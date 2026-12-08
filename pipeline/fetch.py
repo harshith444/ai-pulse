@@ -592,21 +592,12 @@ Stories:
 """
 
 
-def enrich_with_claude(items: list[dict]) -> dict | None:
-    """One streamed request to Claude Haiku that explains every item in simple English."""
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        return None
-    try:
-        import anthropic  # installed by the GitHub workflow; optional on a laptop
-    except ImportError:
-        print("  ! claude: pip install anthropic to enable summaries", file=sys.stderr)
-        return None
+def _claude_batch(client, items: list[dict]) -> dict:
     payload = [{"id": i["id"], "title": i["title"], "source": i["source"], "published": i.get("published"),
                 "text": (i.get("text") or i.get("summary", ""))[:2500]} for i in items]
-    client = anthropic.Anthropic()
     with client.messages.stream(
         model=MODEL,
-        max_tokens=48000,
+        max_tokens=32000,
         output_config={"effort": "low"},  # summaries don't need deep reasoning; keeps cost and time down
         messages=[{"role": "user", "content": PROMPT + json.dumps(payload, ensure_ascii=False)}],
     ) as stream:
@@ -615,9 +606,37 @@ def enrich_with_claude(items: list[dict]) -> dict | None:
         raise RuntimeError(f"Claude stopped early: {msg.stop_reason}")
     text = "".join(b.text for b in msg.content if b.type == "text")
     u = msg.usage
-    cost = u.input_tokens * 0.10 / 1e6 + u.output_tokens * 0.50 / 1e6
-    print(f"  claude   {u.input_tokens} in / {u.output_tokens} out tokens, about ${cost:.3f}")
+    _claude_batch.cost += u.input_tokens * 0.10 / 1e6 + u.output_tokens * 0.50 / 1e6
     return json.loads(text[text.index("{"): text.rindex("}") + 1])
+
+
+_claude_batch.cost = 0.0
+
+
+def enrich_with_claude(items: list[dict], size: int = 20) -> dict | None:
+    """Explain every item in simple English with Claude Haiku, in small groups so no answer is cut off."""
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        return None
+    try:
+        import anthropic  # installed by the GitHub workflow; optional on a laptop
+    except ImportError:
+        print("  ! claude: pip install anthropic to enable summaries", file=sys.stderr)
+        return None
+    client = anthropic.Anthropic()
+    merged: dict = {"stories": []}
+    groups = [items[i:i + size] for i in range(0, len(items), size)]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results = list(pool.map(lambda g: _safe(_claude_batch, client, g), groups))
+    for res in results:  # the first group holds the top news, so its lede/word/trends win
+        if not res:
+            continue
+        merged["stories"] += res.get("stories", [])
+        for k in ("lede", "wordOfDay", "trends"):
+            if res.get(k) and k not in merged:
+                merged[k] = res[k]
+    ok = sum(1 for r in results if r)
+    print(f"  claude   {ok}/{len(groups)} groups, about ${_claude_batch.cost:.3f}")
+    return merged if merged["stories"] else None
 
 
 def apply_enrichment(items: list[dict], data: dict) -> None:
