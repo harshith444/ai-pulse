@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { LAB_NAMES, TAG_COLORS, TAG_INK, ago, compact, loadDays, loadIssue, longDate, type Issue, type Item } from './data'
-import { AllNews, Builders, Deck, Lab, Pips, RepoRace, TermLine, Videos, WordOfDay } from './components/Sections'
+import { AllNews, Builders, Deck, Lab, Pips, RepoRace, TermLine, Videos, Voices, WordOfDay } from './components/Sections'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -400,6 +400,7 @@ export default function App() {
           <main>
             <Deck stories={issue.stories} lede={issue.lede} onOpen={openItem} />
             <Builders builds={issue.builds ?? []} onOpen={openItem} />
+            <Voices posts={issue.voices ?? []} />
             <WordOfDay word={issue.wordOfDay} />
             <Videos videos={issue.videos} onPlay={openItem} />
             <RepoRace repos={issue.repos} onOpen={openItem} />

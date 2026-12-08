@@ -34,7 +34,9 @@ python3 pipeline/fetch.py --reapply           # re-apply pipeline/editorial.json
 ```
 
 Sources: lab blogs, Hacker News, Show HN, Product Hunt (AI), Hugging Face (models, Spaces, papers),
-GitHub, dev.to and YouTube. X, LinkedIn and Instagram have no free access.
+GitHub, dev.to, Lobsters, Bluesky (AI researchers and builders) and YouTube.
+X posts are ready but OFF: add an `APIFY_TOKEN` secret to turn them on. Spending is locked to one run a day,
+$0.03 per run and $1.50 per month (see `pipeline/apify_budget.json`). LinkedIn and Instagram are not used.
 
 ## Files
 

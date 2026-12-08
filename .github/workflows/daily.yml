@@ -33,13 +33,14 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}   # optional: X posts, capped at $1.50/month
 
       - name: Save today's edition to the archive
         if: github.event_name != 'push'
         run: |
           git config user.name "pulse-bot"
           git config user.email "pulse-bot@users.noreply.github.com"
-          git add public/data
+          git add public/data pipeline/apify_budget.json 2>/dev/null || git add public/data
           git diff --cached --quiet || git commit -m "Edition $(date -u +%F)"
           git push
 

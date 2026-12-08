@@ -374,6 +374,135 @@ def builders() -> list[dict]:
     return mixed[:22]
 
 
+# ---------------------------------------------------------------- voices: what AI people are posting
+
+BLUESKY_PEOPLE = [
+    "simonwillison.net", "emollick.bsky.social", "natolambert.bsky.social", "alphaxiv.org", "timkellogg.me",
+    "tedunderwood.com", "colin-fraser.net", "cameron.stream", "anil.recoil.org", "danielvanstrien.bsky.social",
+    "kylecranmer.bsky.social", "mmitchell.bsky.social", "hamel.bsky.social", "chiphuyen.bsky.social", "swyx.io",
+]
+ALWAYS_AI = {"alphaxiv.org", "simonwillison.net", "natolambert.bsky.social", "emollick.bsky.social", "timkellogg.me"}
+
+
+def _bsky_author(handle: str) -> list[dict]:
+    url = ("https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?"
+           + urllib.parse.urlencode({"actor": handle, "limit": 25, "filter": "posts_no_replies"}))
+    out = []
+    for row in get_json(url).get("feed", []):
+        if row.get("reason"):  # reposts of other people
+            continue
+        post = row["post"]
+        rec = post.get("record", {})
+        text = rec.get("text", "")
+        d = parse_date(rec.get("createdAt") or post.get("indexedAt"))
+        if hours_old(d) > 48 or len(text) < 50 or UNSAFE.search(text):
+            continue
+        if handle not in ALWAYS_AI and not AI_WORDS.search(text):
+            continue
+        author = post["author"]
+        embed = post.get("embed") or {}
+        ext = embed.get("external") or (embed.get("media") or {}).get("external") or {}
+        images = embed.get("images") or (embed.get("media") or {}).get("images") or []
+        out.append(item(
+            title=text[:90], url=f"https://bsky.app/profile/{author['handle']}/post/{post['uri'].rsplit('/', 1)[-1]}",
+            summary=text, source="Bluesky", kind="post", published=d.isoformat() if d else None,
+            author=author.get("displayName") or author["handle"], handle=author["handle"], avatar=author.get("avatar"),
+            likes=post.get("likeCount", 0), reposts=post.get("repostCount", 0),
+            link={"url": ext.get("uri"), "title": ext.get("title"), "thumb": ext.get("thumb")} if ext.get("uri") else None,
+            image=(images[0].get("thumb") if images else None),
+            signal=min(100, 10 + post.get("likeCount", 0) / 4), lab="other"))
+    return sorted(out, key=lambda i: i["likes"], reverse=True)[:3]  # at most 3 per person
+
+
+def bluesky() -> list[dict]:
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        groups = list(pool.map(lambda h: _safe(_bsky_author, h), BLUESKY_PEOPLE))
+    posts = [p for g in groups for p in g]
+    return sorted(posts, key=lambda i: i["likes"], reverse=True)[:16]
+
+
+def _safe(fn, *args):
+    try:
+        return fn(*args)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! {fn.__name__}{args}: {e}", file=sys.stderr)
+        return []
+
+
+# X (Twitter) through Apify. OFF unless APIFY_TOKEN is set. Hard money limits:
+#   - one paid run per day (later runs reuse the saved posts)
+#   - Apify stops the run at X_RUN_CAP_USD
+#   - the robot stops for the month once X_MONTH_CAP_USD is spent (tracked in pipeline/apify_budget.json)
+X_ACTOR = "kaitoeasyapi~twitter-x-data-tweet-scraper-pay-per-result-cheapest"
+X_RUN_CAP_USD = 0.03
+X_MONTH_CAP_USD = 1.50
+X_PRICE_PER_ITEM = 0.00014
+BUDGET = Path(__file__).resolve().parent / "apify_budget.json"
+X_PEOPLE = ["AnthropicAI", "OpenAI", "GoogleDeepMind", "huggingface", "karpathy", "simonw", "swyx", "AndrewYNg"]
+
+
+def x_posts() -> list[dict]:
+    token = os.environ.get("APIFY_TOKEN")
+    if not token or BACKFILL:
+        return []
+    today = ARCHIVE / f"{NOW.strftime('%Y-%m-%d')}.json"
+    if today.exists():  # only one paid run per day
+        saved = [v for v in json.loads(today.read_text()).get("voices", []) if v.get("source") == "X"]
+        if saved:
+            print("  x        reused today's saved posts (no charge)")
+            return saved
+    month = NOW.strftime("%Y-%m")
+    budget = json.loads(BUDGET.read_text()) if BUDGET.exists() else {}
+    if budget.get("month") != month:
+        budget = {"month": month, "spentUsd": 0.0, "runs": 0, "items": 0}
+    if budget["spentUsd"] >= X_MONTH_CAP_USD:
+        print(f"  x        skipped: monthly cap ${X_MONTH_CAP_USD} reached")
+        return []
+    since = (NOW - dt.timedelta(hours=48)).strftime("%Y-%m-%d")
+    terms = [
+        f'(built OR shipped OR launched OR "I made") (Claude OR GPT OR Gemini OR "AI agent" OR LLM OR MCP) '
+        f"min_faves:150 lang:en -filter:replies -filter:nativeretweets filter:safe since:{since}",
+        "(" + " OR ".join(f"from:{p}" for p in X_PEOPLE) + f") -filter:replies since:{since}",
+    ]
+    body = json.dumps({"searchTerms": terms, "maxItems": 20, "queryType": "Top"}).encode()
+    req = urllib.request.Request(
+        f"https://api.apify.com/v2/acts/{X_ACTOR}/run-sync-get-dataset-items?timeout=120&maxTotalChargeUsd={X_RUN_CAP_USD}",
+        data=body, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        rows = json.loads(r.read())
+    cost = min(X_RUN_CAP_USD, len(rows) * X_PRICE_PER_ITEM)
+    budget.update(spentUsd=round(budget["spentUsd"] + cost, 4), runs=budget["runs"] + 1, items=budget["items"] + len(rows))
+    BUDGET.write_text(json.dumps(budget, indent=1))
+    print(f"  x        {len(rows)} posts, ~${cost:.4f} (month ${budget['spentUsd']:.3f} of ${X_MONTH_CAP_USD})")
+    out = []
+    for t in rows:
+        d = parse_date(t.get("createdAt"))
+        if d is None:
+            try:
+                d = dt.datetime.strptime(t["createdAt"], "%a %b %d %H:%M:%S %z %Y")
+            except Exception:  # noqa: BLE001
+                d = None
+        text = t.get("text", "")
+        if hours_old(d) > 48 or len(text) < 50 or t.get("possiblySensitive") or UNSAFE.search(text):
+            continue
+        a = t.get("author") or {}
+        out.append(item(title=text[:90], url=t.get("url") or t.get("twitterUrl", ""), summary=text, source="X",
+                        kind="post", published=d.isoformat() if d else None, author=a.get("name"),
+                        handle=a.get("userName"), avatar=a.get("profilePicture"), likes=t.get("likeCount", 0),
+                        reposts=t.get("retweetCount", 0), views=t.get("viewCount", 0),
+                        signal=min(100, 10 + t.get("likeCount", 0) / 40), lab="other"))
+    return sorted(out, key=lambda i: i["likes"], reverse=True)[:16]
+
+
+def voices() -> list[dict]:
+    posts = bluesky() + _safe(x_posts)
+    return sorted(posts, key=lambda i: i["signal"], reverse=True)[:24]
+
+
+def lobsters() -> list[dict]:
+    return [dict(i, kind="community", signal=35) for i in rss("https://lobste.rs/t/ai.rss", "Lobsters", "community", 36)]
+
+
 # ---------------------------------------------------------------- ranking
 
 def dedupe(items: list[dict]) -> list[dict]:
@@ -397,7 +526,7 @@ def dedupe(items: list[dict]) -> list[dict]:
 
 
 def rank(it: dict) -> float:
-    lab_boost = {"lab": 28, "paper": 0, "repo": 4, "model": 4, "community": 0, "video": -5, "build": 0}[it["kind"]]
+    lab_boost = {"lab": 28, "paper": 0, "repo": 4, "model": 4, "community": 0, "video": -5, "build": 0, "post": 0}[it["kind"]]
     big = 12 if it["lab"] in ("openai", "anthropic", "google") else 0
     age = hours_old(parse_date(it.get("published")))
     fresh = max(0, 40 - age * 0.8) - (30 if age > 48 and it["kind"] in ("lab", "community") else 0)
@@ -510,10 +639,11 @@ def fallback_tag(it: dict) -> str:
 # ---------------------------------------------------------------- main
 
 def main() -> None:
-    jobs = {"labs": lab_blogs, "hn": hacker_news, "repos": github_repos, "builds": builders,
+    jobs = {"labs": lab_blogs, "hn": hacker_news, "lobsters": lobsters, "repos": github_repos, "builds": builders,
+            "voices": (lambda: []) if BACKFILL else voices,
             "models": (lambda: []) if BACKFILL else hf_models, "papers": hf_papers, "videos": youtube}
     results: dict[str, list] = {}
-    with ThreadPoolExecutor(max_workers=7) as pool:
+    with ThreadPoolExecutor(max_workers=9) as pool:
         futures = {name: pool.submit(fn) for name, fn in jobs.items()}
         for name, f in futures.items():
             try:
@@ -527,12 +657,12 @@ def main() -> None:
     prev_path = ARCHIVE / f"{NOW.strftime('%Y-%m-%d')}.json"
     if prev_path.exists():
         prev = json.loads(prev_path.read_text())
-        for key in ("repos", "models", "papers", "videos", "builds"):
+        for key in ("repos", "models", "papers", "videos", "builds", "voices"):
             if not results.get(key) and prev.get(key):
                 results[key] = prev[key]
                 print(f"  kept     {key} from earlier run")
 
-    news = dedupe(results["labs"] + results["hn"])
+    news = dedupe(results["labs"] + results["hn"] + results["lobsters"])
     for it in news + results["repos"] + results["models"] + results["papers"] + results["videos"] + results["builds"]:
         it["rank"] = rank(it)
     news.sort(key=lambda i: i["rank"], reverse=True)
@@ -590,6 +720,7 @@ def main() -> None:
         "papers": results["papers"],
         "videos": results["videos"],
         "builds": results["builds"],
+        "voices": results["voices"],
         "counts": {k: len(v) for k, v in results.items()},
     }
     ARCHIVE.mkdir(parents=True, exist_ok=True)

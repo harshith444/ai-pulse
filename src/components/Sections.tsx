@@ -218,6 +218,44 @@ export function Builders({ builds, onOpen }: { builds: Item[]; onOpen: (i: Item)
   )
 }
 
+/* ---------------------------------------------------------- Voices */
+
+export function Voices({ posts }: { posts: Item[] }) {
+  if (!posts.length) return null
+  return (
+    <section className="voices" data-bg="#B9A4FF" data-ink="#3B0A24" aria-labelledby="voices-h">
+      <div className="section-head">
+        <h2 id="voices-h" className="chapter">What AI people<br />are saying</h2>
+        <p className="chapter-note">Posts from researchers and builders worth following, from the last two days.</p>
+      </div>
+      <ul className="voice-wall">
+        {posts.map((p) => (
+          <li key={p.id}>
+            <a className="voice" href={p.url} target="_blank" rel="noreferrer" data-cursor="Open">
+              <span className="voice-who">
+                {p.avatar ? <img src={p.avatar} alt="" loading="lazy" /> : <span className="voice-dot" />}
+                <span>
+                  <span className="voice-name">{p.author}</span>
+                  <span className="voice-handle">@{p.handle} · {p.source}</span>
+                </span>
+              </span>
+              <span className="voice-text">{p.summary}</span>
+              {p.image && <img className="voice-img" src={p.image} alt="" loading="lazy" />}
+              {p.link?.url && (
+                <span className="voice-link">
+                  {p.link.thumb && <img src={p.link.thumb} alt="" loading="lazy" />}
+                  <span>{p.link.title || new URL(p.link.url).hostname}</span>
+                </span>
+              )}
+              <span className="voice-meta">♥ {compact(p.likes)} · ↻ {compact(p.reposts)} · {ago(p.published)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 /* ---------------------------------------------------------- Word of the day */
 
 export function WordOfDay({ word }: { word: Issue['wordOfDay'] }) {
