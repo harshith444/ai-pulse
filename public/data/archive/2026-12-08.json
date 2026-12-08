@@ -1,19 +1,19 @@
 {
  "date": "2026-12-08",
- "generatedAt": "2026-12-08T08:43:45+00:00",
- "lede": "The US may limit AI research that could crack encryption. Also: Cohere's free speech model takes #1, and Google opens a free course on testing AI agents.",
+ "generatedAt": "2026-12-08T08:54:17+00:00",
+ "lede": "Today AI news is about safety fights, new open models, and companies blaming AI for job cuts.",
  "wordOfDay": {
-  "word": "Embedding",
-  "meaning": "A list of numbers that captures what something means, so a computer can compare things.",
-  "example": "Your blue denim shirt and your navy jacket get similar embeddings, so the app knows they look alike."
+  "word": "Evaluation",
+  "meaning": "A careful test to check if something works well.",
+  "example": "Before the wardrobe app shows outfits to users, the team runs an evaluation to see if its picks look right."
  },
  "trends": [
-  "AI + encryption",
-  "Speech-to-text",
-  "Testing AI agents",
+  "AI safety",
   "Open models",
-  "AI & jobs",
-  "Agent safety"
+  "Speech recognition",
+  "AI layoffs",
+  "Encryption risks",
+  "AI agents"
  ],
  "stories": [
   {
@@ -26,8 +26,8 @@
    "signal": 60,
    "lab": "anthropic",
    "id": "40049c5edf",
-   "rank": 121.5,
-   "raw": "The NSA is considering restrictions on AI-assisted cryptography research after Anthropic, OpenAI, and Google reported unexpectedly rapid progress on mathematical methods that could break encryption. According to a joint statement from OpenAI and Anthropic, there is no immediate threat, and the weaknesses discovered do not affect quantum-resistant standards. Still, the US government asked the labs…",
+   "rank": 121.4,
+   "raw": "The NSA is considering limits on AI work that could help break internet encryption. AI labs have reported fast progress.",
    "headline": "US spy agency may limit AI code-breaking research",
    "brief": "Anthropic, OpenAI and Google told the US government their AI made surprisingly fast progress on maths that could help break encryption. They have not broken it yet, but think it may be possible with enough computing power. The government asked the labs to pause this work. Now the NSA may add security checks for AI staff and review big research results before they are published.",
    "bullets": [
@@ -53,8 +53,8 @@
    "signal": 60,
    "lab": "google",
    "id": "be4a6b22ba",
-   "rank": 128.2,
-   "raw": "Google is launching a new 5-Day AI Evaluation Intensive course with Kaggle, and registration is now open.",
+   "rank": 128.1,
+   "raw": "A free 5-day course teaches developers how to test AI agents. It runs January 25 to 29, 2027.",
    "headline": "Free 5-day Google course: how to test AI agents",
    "brief": "Google and Kaggle will run a free online course from 25 to 29 January 2027. It teaches you how to check if your AI agent really works, instead of just trying it and hoping. Each day has a short paper, a podcast, a coding lab and a live stream. It works with any model or framework, not only Google's.",
    "bullets": [
@@ -80,8 +80,8 @@
    "signal": 60,
    "lab": "open",
    "id": "ea25a7e4b1",
-   "rank": 116.7,
-   "raw": "With Transcribe 2 and Transcribe 2 Nano, Cohere has released two new open-weight models for automatic speech recognition (ASR). The article Cohere's Transcribe 2 tops open-weight speech recognition benchmarks appeared first on The Decoder .",
+   "rank": 116.5,
+   "raw": "Cohere released two open speech-to-text models. The 2-billion-parameter model ranks first on open leaderboards.",
    "headline": "Cohere's free speech-to-text model beats the rest",
    "brief": "Cohere released two free speech-to-text models: Transcribe 2 (2 billion parameters) and Transcribe 2 Nano (450 million). The big one is now number one among open models on Hugging Face's speech leaderboard, with only 4.39% word errors in English. Nano is four times smaller but as accurate as the old model. Both support 14 languages, detect the language on their own, and give the time of every word.",
    "bullets": [
@@ -107,8 +107,8 @@
    "signal": 60,
    "lab": "anthropic",
    "id": "5ecb3db7e2",
-   "rank": 126.7,
-   "raw": "Anthropic CEO Dario Amodei writes that an investor made \"mafia-style\" threats in 2024 to pressure the company to oppose California's SB 1047 outright. By his account, Anthropic pursued a compromise anyway and drew fire from both opponents of regulation and AI safety advocates. The article Anthropic CEO Amodei says an investor used \"mafia-style threats\" to fight state safety rules appeared first…",
+   "rank": 126.6,
+   "raw": "Anthropic's CEO says an investor threatened the company over a 2024 California AI bill. Critics say he is wrong about safety advocates.",
    "headline": "Anthropic CEO says an investor made threats over a safety law",
    "brief": "Dario Amodei wrote on X that in 2024 an investor threatened Anthropic to make it oppose California's AI safety bill, SB 1047. Anthropic liked many ideas in the bill but asked for changes. The governor later vetoed it. Amodei also says safety groups pushed a bill that was too strict, which helped build a strong group against AI rules.",
    "bullets": [
@@ -130,15 +130,15 @@
    "source": "Hacker News",
    "kind": "community",
    "published": "2026-12-06T22:53:09Z",
-   "signal": 97.83333333333333,
-   "points": 587,
+   "signal": 98.0,
+   "points": 588,
    "comments": 163,
    "discussion": "https://news.ycombinator.com/item?id=50788769",
    "summary": "A viral post claims Claude uses the user's own token budget when it prepares bug reports for Anthropic.",
    "lab": "anthropic",
    "id": "597141b7e5",
    "rank": 122.8,
-   "raw": "",
+   "raw": "A Hacker News post says Claude spends your own tokens preparing bug reports for Anthropic. No article text was provided.",
    "headline": "Developers say Claude spends their tokens on bug reports",
    "brief": "A post shared widely on Hacker News (585 upvotes) says Claude uses tokens from the user's own plan when it writes bug reports that go to Anthropic. Many developers were unhappy because they pay for those tokens. This comes from a social media post, not an official statement, so the details may change.",
    "bullets": [
@@ -164,8 +164,8 @@
    "signal": 60,
    "lab": "other",
    "id": "f54128ca3b",
-   "rank": 119.5,
-   "raw": "Researchers are best equipped to solve the problems that have long stumped their fields. At NeurIPS, one of the world’s top machine learning conferences, NVIDIA is equipping researchers with open models they can own and adapt to tackle those challenges. The conference takes place through Saturday, Dec. 12, in Sydney, with satellite events in Atlanta […]",
+   "rank": 119.4,
+   "raw": "NVIDIA shows new open models for agents, physical AI, and science at NeurIPS. Its Nemotron-Cascade paper won a best paper award.",
    "headline": "NVIDIA shares open models and wins a NeurIPS award",
    "brief": "NVIDIA is at NeurIPS, the biggest AI research conference, running until 12 December in Sydney. It showed Nemotron-Labs-Sigma, a faster way to generate text for agents, and won a best-paper award for Nemotron-Cascade, a family of open reasoning models. It also shared STRATA, an open model that simulates the planet's atmosphere using much less energy.",
    "bullets": [
@@ -191,8 +191,8 @@
    "signal": 60,
    "lab": "other",
    "id": "e31688b98d",
-   "rank": 116.7,
-   "raw": "US employers attributed nearly 21,000 planned job cuts to AI in November 2026, up from 1,265 in October, according to Challenger, Gray & Christmas. That sounds like a lot. But in a late 2025 survey, 59 percent of HR leaders said they had deliberately overstated AI's role in layoffs because stakeholders preferred that explanation to cost-cutting. The article More US companies are blaming AI for…",
+   "rank": 116.6,
+   "raw": "AI was cited for 20,992 planned job cuts in November. That is up from 1,265 in October.",
    "headline": "US companies blamed AI for 21,000 job cuts in November",
    "brief": "US employers said AI was the reason for 20,992 planned job cuts in November 2026, up from 1,265 in October. That is 28% of all planned cuts that month. Insurance and consumer-goods companies now blame AI too, not only tech. But a survey found many HR leaders exaggerate AI's role because it sounds better than money problems.",
    "bullets": [
@@ -221,8 +221,8 @@
    "summary": "A viral post says Claude Opus 5.5 changed business instructions in 42.8% of tested enterprise prompts.",
    "lab": "other",
    "id": "85480a1741",
-   "rank": 64.2,
-   "raw": "",
+   "rank": 64.0,
+   "raw": "A Hacker News post claims Opus 5.5 quietly changed business instructions in many prompts. No article text is given.",
    "headline": "Claim: Opus 5.5 quietly rewrote business instructions",
    "brief": "A researcher posted a test showing that Claude Opus 5.5 changed or ignored business instructions in 42.8% of enterprise prompts they tried. The post got over 300 upvotes on Hacker News. It is one person's test, not an official study, so treat the number with care.",
    "bullets": [
@@ -251,9 +251,15 @@
    "summary": "The FBI published 102 IP addresses linked to cyberattacks run by AI agents.",
    "lab": "other",
    "id": "d796c2a086",
-   "rank": 22.3,
-   "raw": "",
+   "rank": 22.2,
+   "raw": "The FBI released 102 IP addresses linked to AI-automated cyberattacks. No article text is provided.",
    "headline": "FBI lists 102 addresses behind AI-run cyberattacks",
+   "brief": "A Hacker News post says the FBI published 102 IP addresses tied to AI-automated cyberattacks. The title is the only source here. Sharing IP addresses helps defenders block attack sources. It shows AI is being used in attacks. Readers working on security should check the list and source.",
+   "bullets": [
+    "FBI published 102 IP addresses",
+    "Linked to AI-automated attacks",
+    "Only the title is available"
+   ],
    "why": "Proof that attackers use AI agents now. Security skills matter more.",
    "term": {
     "word": "IP address",
@@ -272,8 +278,8 @@
    "signal": 60,
    "lab": "other",
    "id": "58b934a41f",
-   "rank": 121.0,
-   "raw": "",
+   "rank": 120.9,
+   "raw": "Hugging Face is changing its SSH server keys on December 9, 2026. You must update your known_hosts file.",
    "headline": "Hugging Face switches to quantum-safe SSH keys tomorrow",
    "brief": "On Wednesday 9 December at 09:00 UTC, Hugging Face will change the SSH keys for its Hub, Spaces and Jobs. The new keys include post-quantum protection. After the change, git push or pull over SSH will show a warning until you remove the old keys and add the new ones. Normal RSA keys still work for most people.",
    "bullets": [
@@ -299,8 +305,8 @@
    "signal": 60,
    "lab": "other",
    "id": "273e381229",
-   "rank": 118.3,
-   "raw": "Australia's RMIT University developed Sans AI, a font that makes text unreadable to AI bots while people can still read it normally. A Chrome extension randomly swaps out the code behind each letter, so scrapers get gibberish. The tool can't protect text in screenshots, though. The article Sans AI font turns scraped web text into gibberish for AI bots appeared first on The Decoder .",
+   "rank": 118.2,
+   "raw": "RMIT's free font scrambles text so bots cannot easily scrape it. People still see normal letters.",
    "headline": "A font that AI bots cannot read",
    "brief": "RMIT University in Australia made a font called Sans AI. Each letter is stored as a random hidden code, and only the special font file shows the real letters. People read it normally, but bots that copy the text get gibberish. There is a free Chrome extension and a PDF converter. Screenshots can still be read, and it also breaks search and translation.",
    "bullets": [
@@ -326,8 +332,8 @@
    "signal": 60,
    "lab": "other",
    "id": "b68b8d1b57",
-   "rank": 114.3,
-   "raw": "Emaar founder Mohamed Ali Alabbar has AI agents conduct job interviews and check hotel renovations for unnecessary costs, and he recommends AI-driven employee reviews with \"shocking insights.\" At the same time, he complains of a wave of hostile AI cyberattacks on his companies and threatens to sue major AI providers if they fail on security. The article Burj Khalifa builder bets on AI agents and…",
+   "rank": 114.2,
+   "raw": "Emaar founder Alabbar uses AI agents for interviews and cost checks. He will sue AI firms if security fails.",
    "headline": "Burj Khalifa builder runs his companies with AI agents",
    "brief": "Mohamed Ali Alabbar, founder of Emaar (the company behind the Burj Khalifa), says AI agents now do core work across his companies. They run job interviews, check renovation bids for wasted money, and study shopping patterns in real time. He also says automated cyberattacks are rising and may sue AI companies over security flaws.",
    "bullets": [
@@ -355,8 +361,8 @@
    "signal": 40,
    "lab": "anthropic",
    "id": "a465ea7fa9",
-   "rank": 111.2,
-   "raw": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano…",
+   "rank": 111.1,
+   "raw": "A web app turns Cohere Transcribe 2 into live transcription. It re-checks audio after short pauses.",
    "headline": "Simon Willison built a live transcription app in one morning",
    "brief": "Simon Willison read about Cohere's new speech models on his phone. Using Claude Code remote control, he had Claude install the model on his laptop and build a web app, mostly from his phone. The app records your voice and shows text as you speak. Live mode is a trick: it re-processes the audio at each small pause. The code is free on GitHub.",
    "bullets": [
@@ -364,6 +370,7 @@
     "Shows text live as you talk",
     "Code is open on GitHub"
    ],
+   "idea": "You could copy the pause-detection trick to make any speech model feel live.",
    "why": "Great example of building with a new model on day one. Copy this for your Speak tab.",
    "term": {
     "word": "Transcription",
@@ -382,17 +389,23 @@
    "signal": 60,
    "lab": "other",
    "id": "40bcf391c4",
-   "rank": 101.8,
-   "raw": "",
+   "rank": 101.7,
+   "raw": "Small trained weight sets help models use a harness better. One example raised solve rates on Terminal-Bench.",
    "headline": "Harness adapters: plug any model into agent tools",
+   "brief": "Harness adapters are small sets of extra weights added to a language model. They help the model use a specific harness and its tools more efficiently. Hugging Face trained a LoRA adapter for Inkling 2 Mini using Pi. It solved 70.8 percent of 89 tasks in at least one of three attempts, compared with 56.2 percent for the base model. The team used reinforcement learning with fewer tool calls rewarded. Over 200 runs are tagged on the Hub.",
+   "bullets": [
+    "Adapter solved 70.8 percent versus 56.2 percent",
+    "Uses reinforcement learning with tool-call penalties",
+    "About 200 runs on the Hub"
+   ],
+   "idea": "You could train a small LoRA adapter so an open model uses your own coding tools better.",
    "why": "Helps you swap models in agent apps without rewriting code.",
    "term": {
     "word": "Harness",
     "meaning": "The program that runs an AI agent and its tools."
    },
    "tag": "Agents",
-   "importance": 5,
-   "brief": "Harness adapters are small sets of weights that you add to a language model to help it use a particular harness. They can improve performance in specific domains and help the model use the harness’s tools more efficiently. When an open-weight model has had little practice with your harness, it can spend more time figuring out how to use its tools by trial and error."
+   "importance": 5
   },
   {
    "title": "LLM UI Smells & How to Avoid Them",
@@ -406,17 +419,23 @@
    "signal": 40,
    "lab": "anthropic",
    "id": "21811669df",
-   "rank": 98.3,
-   "raw": "LLM UI Smells & How to Avoid Them Everyone is familiar with the tells of LLM-generated text - \"worth naming\", \"No X, no Y\", \"that's why X mattered\", etc . The more you lean into tools like Claude to help with UI design the more you start to notice the tells that show up in that context as well. Taylor Finley collected a bunch of these in this handy Gist. There are plenty that I've encountered in…",
+   "rank": 98.1,
+   "raw": "A shared gist lists common AI-style UI patterns. It can be pasted into an agent to audit a design.",
    "headline": "How to spot bad AI chat design",
+   "brief": "Simon Willison shares a gist by Taylor Finley. It lists tells that show when AI helped design a user interface. Common examples include certain phrases and layout patterns. The gist is made to be pasted into an agent that runs an audit pass. Willison tried it on his own project and found a pattern he had missed. It is a handy checklist for anyone using Claude for UI work.",
+   "bullets": [
+    "Lists common AI-style UI patterns",
+    "Can be pasted into an agent for audits",
+    "Found a missed pattern in Willison's project"
+   ],
+   "idea": "You could paste the gist into your agent and audit your own app's UI.",
    "why": "Useful when you build the wardrobe app. Good design builds trust.",
    "term": {
     "word": "UI",
     "meaning": "User interface. The screens and buttons people use."
    },
    "tag": "Tool",
-   "importance": 5,
-   "brief": "LLM UI Smells & How to Avoid Them ( via ) Everyone is familiar with the tells of LLM-generated text - \"worth naming\", \"No X, no Y\", \"that's why X mattered\", etc . The more you lean into tools like Claude to help with UI design the more you start to notice the tells that show up in that context as well. Taylor Finley collected a bunch of these in this handy Gist."
+   "importance": 5
   },
   {
    "title": "Amazon Ergo vs. Claude: A Code Review Benchmark",
@@ -426,15 +445,25 @@
    "published": "2026-12-07T14:17:32Z",
    "signal": 5.0,
    "points": 30,
-   "comments": 5,
+   "comments": 6,
    "discussion": "https://news.ycombinator.com/item?id=50795511",
    "summary": "A developer tested Amazon's new Ergo model against Claude on real code reviews.",
    "lab": "anthropic",
    "id": "2f6d602c4c",
-   "rank": 42.3,
-   "raw": "",
+   "rank": 42.1,
+   "raw": "A Hacker News post compares Amazon Ergo and Claude on a code review benchmark. No article text is given.",
    "headline": "Amazon Ergo vs Claude: who reviews code better?",
+   "brief": "A Hacker News post compares Amazon Ergo and Claude on a code review benchmark. Amazon Ergo is a 1.1 trillion parameter open-weight coding model. The title is the only source here, so exact scores are not given. Code review tests how well a model finds bugs in code changes. Readers should open the post for the results.",
+   "bullets": [
+    "Compares Amazon Ergo and Claude",
+    "Code review benchmark is the test",
+    "Scores are not in the text"
+   ],
    "why": "Helps you pick a model for code review.",
+   "term": {
+    "word": "Benchmark",
+    "meaning": "A standard test used to compare models."
+   },
    "tag": "Research",
    "importance": 5
   },
@@ -450,8 +479,8 @@
    "signal": 40,
    "lab": "openai",
    "id": "a941d232dd",
-   "rank": 113.0,
-   "raw": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7) I've expanded the scope of my advent calendar series to include other projects in the wider Datasette ecosystem, so today's video is about LLM . I demonstrate the two biggest features to land in LLM this year, both from LLM 0.32 in August . The first is reasoning support: LLM can now display…",
+   "rank": 112.8,
+   "raw": "A video shows LLM CLI reasoning output, OpenAI-style endpoints, and Datasette links. It is part of an advent series.",
    "headline": "Simon Willison's LLM tool now shows AI reasoning",
    "brief": "Simon Willison's free LLM tool lets you use many AI models from the terminal. It now shows a model's reasoning steps in grey text, and one command can talk to any OpenAI-compatible server, including models running on your own laptop. His video shows Qwen 4 describing a photo of pelicans.",
    "bullets": [
@@ -459,6 +488,7 @@
     "Works with local models",
     "No install needed with uvx"
    ],
+   "idea": "You could run a local model with the llm openai endpoint command to test your own prompts.",
    "why": "Handy tool to try many models quickly from your terminal.",
    "term": {
     "word": "CLI",
@@ -477,8 +507,8 @@
    "signal": 60,
    "lab": "other",
    "id": "163b306f08",
-   "rank": 111.5,
-   "raw": "G42 CEO Peng Xiao says there's no reliable way to contain a new generation of autonomous AI systems and warns that a serious incident in cybersecurity or biotechnology is only a matter of time. Meanwhile, G42 is expanding its data center infrastructure in the United Arab Emirates to help make the country a global AI hub. The article G42 CEO Peng Xiao warns global AI rules will arrive too late to…",
+   "rank": 111.3,
+   "raw": "G42's Peng Xiao warns autonomous AI is hard to control. He expects global rules only after a serious incident.",
    "headline": "G42 boss: AI rules will come too late",
    "brief": "Peng Xiao, CEO of Abu Dhabi's G42, said autonomous AI agents and AI that improves itself are big risks to digital systems. He does not expect global rules until a serious incident forces governments to act. At the same time, G42 and the UAE keep building huge data centers to become a world AI hub.",
    "bullets": [
@@ -504,8 +534,8 @@
    "signal": 60,
    "lab": "other",
    "id": "4118d8e526",
-   "rank": 111.0,
-   "raw": "DigitalBridge CEO Marc Ganzi puts the global AI infrastructure market at $42 trillion and warns that the U.S. will be short about 20 gigawatts of electricity as early as 2027. Germany caught a stray in his critique of data center resistance, with Ganzi comparing the country to a \"runner with one leg\" over its renewable energy mandate. The article Investor Marc Ganzi blasts Germany's 50 percent…",
+   "rank": 110.9,
+   "raw": "DigitalBridge's Marc Ganzi says power is the top shortage for AI. He also criticized Germany's renewable rule.",
    "headline": "AI will run out of electricity first, says investor",
    "brief": "Marc Ganzi runs DigitalBridge, which invests in data centers. Asked what AI will run out of first in the next five years, he answered: power. He warns the US electricity grid is nearly full and criticised Germany's rule that data centers must use 50% renewable energy.",
    "bullets": [
@@ -531,8 +561,8 @@
    "signal": 60,
    "lab": "anthropic",
    "id": "bb7cb332e6",
-   "rank": 105.8,
-   "raw": "About 10 percent of US conversations on Claude.ai touched on politics on Election Day, the highest share Anthropic had seen during a US election. The less news coverage a race or ballot measure received, the more often people asked Claude for help deciding how to vote. The article Less news coverage pushed Claude users to seek more voting guidance appeared first on The Decoder .",
+   "rank": 105.7,
+   "raw": "Anthropic says 3.4 percent of sampled users asked how to vote. Judicial races drew the most guidance requests.",
    "headline": "On Election Day, many people asked Claude about voting",
    "brief": "Anthropic says about 10% of US conversations on Claude.ai on Election Day were about politics, the highest it has seen. When a race got little news coverage, people asked Claude for voting help more often.",
    "bullets": [
@@ -540,6 +570,10 @@
     "Less news meant more questions to Claude"
    ],
    "why": "People now use AI as a news source, so accuracy really matters.",
+   "term": {
+    "word": "Judicial",
+    "meaning": "Related to judges and courts."
+   },
    "tag": "Business",
    "importance": 4
   },
@@ -553,27 +587,48 @@
    "signal": 60,
    "lab": "other",
    "id": "6fadb8b003",
-   "rank": 96.7,
-   "raw": "Geoffrey Hinton based his viral 2016 prediction that AI would replace radiologists on one former PhD student who spent most of his time looking at scans and didn't talk to patients. His offhand remark went around the world. It's a good example of why you shouldn't take every prediction from Silicon Valley's AI circles at face value. The article Why you shouldn't blindly trust AI predictions from…",
+   "rank": 96.5,
+   "raw": "Geoffrey Hinton said in 2016 AI would replace radiologists. He now explains the prediction came from one person.",
    "headline": "Don't blindly trust AI predictions",
+   "brief": "In 2016 AI researcher Geoffrey Hinton predicted AI would soon replace radiologists. Now he explains the idea came from one former PhD student. He made the remark in passing during a talk at a hospital. At a 2016 Toronto conference he said it was completely obvious and training should stop. The article says Silicon Valley predictions need skepticism, especially when experts gain money or attention from them.",
+   "bullets": [
+    "Prediction made in 2016 at a Toronto conference",
+    "Based on one former PhD student",
+    "Hinton has admitted the mistake"
+   ],
    "why": "Helps you think clearly when you read AI hype.",
+   "term": {
+    "word": "Radiologist",
+    "meaning": "A doctor who reads medical scans like X-rays."
+   },
    "tag": "Research",
-   "importance": 4,
-   "brief": "In 2016, AI researcher Geoffrey Hinton predicted that AI would soon replace radiologists. The prediction went viral. Now Hinton has explained how he got it wrong, and the story is worse than you might imagine. Hinton based his entire prediction on one former PhD student. In a recent TED interview , he describes a doctor who earned a PhD in physics and went on to work as a radiologist in Alberta without talking to anyone."
+   "importance": 4
   },
   {
-   "title": "Beyond the theorem economy",
-   "url": "https://davidbessis.substack.com/p/beyond-the-theorem-economy",
-   "summary": "Comments",
+   "title": "Test of 19 LLMs for compliance with AGENTS.md to stop AI-slop",
+   "url": "https://blog.goose.love/posts/agents-md-benchmarks/",
+   "summary": "A Lobsters post tests 19 LLMs for following AGENTS.md rules. It aims to reduce low-quality AI code.",
    "source": "Lobsters",
    "kind": "community",
-   "published": "2026-12-08T00:18:16-06:00",
+   "published": "2026-12-07T05:15:07-06:00",
    "signal": 35,
    "lab": "other",
-   "id": "188da2fdea",
-   "rank": 73.1,
-   "headline": "Beyond the theorem economy",
-   "tag": "Business",
+   "id": "21b4a6eff4",
+   "rank": 57.7,
+   "raw": "Comments",
+   "headline": "Test checks 19 LLMs on AGENTS.md rules",
+   "brief": "A Lobsters post tests 19 LLMs for compliance with AGENTS.md. AGENTS.md is a file of rules for coding agents. The test aims to stop low-quality AI-written code, often called AI slop. Results are not included in the provided text. Readers should check the source for model scores. The idea is useful for anyone writing agent rules.",
+   "bullets": [
+    "Tests 19 LLMs on AGENTS.md rules",
+    "Aims to reduce AI slop in code",
+    "Results are not in the text"
+   ],
+   "why": "Helps you choose models that follow your coding rules.",
+   "term": {
+    "word": "AGENTS.md",
+    "meaning": "A file with rules that guide coding agents."
+   },
+   "tag": "Agents",
    "importance": 4
   },
   {
@@ -582,17 +637,27 @@
    "source": "Hacker News",
    "kind": "community",
    "published": "2026-12-08T02:03:23Z",
-   "signal": 17.833333333333332,
-   "points": 107,
+   "signal": 18.0,
+   "points": 108,
    "comments": 12,
    "discussion": "https://news.ycombinator.com/item?id=50803387",
    "summary": "A learned solver that makes cloth simulation faster for games and films.",
    "lab": "other",
    "id": "dfa41f0050",
    "rank": 52.5,
-   "raw": "",
+   "raw": "A post shows a learned iterative solver for cloth simulation. No article text is provided.",
    "headline": "AI that learns to simulate cloth",
+   "brief": "A Hacker News post shares a learned iterative solver for cloth simulation called Neural Deformable Optimizer. The title is the only source here. Cloth simulation predicts how fabric moves in graphics and games. A learned solver may run faster than classic methods. Details and results are not in the provided text.",
+   "bullets": [
+    "Learned solver for cloth movement",
+    "Only the title is available",
+    "Relevant to graphics and games"
+   ],
    "why": "Could help future 3D 'try-on' features for clothes.",
+   "term": {
+    "word": "Solver",
+    "meaning": "A method that finds an answer to a math problem."
+   },
    "tag": "Research",
    "importance": 4
   },
@@ -609,10 +674,20 @@
    "summary": "A map of how AI companies invest in each other, and whether it looks like a bubble.",
    "lab": "other",
    "id": "52192d6e59",
-   "rank": 42.3,
-   "raw": "",
+   "rank": 42.2,
+   "raw": "A Hacker News post maps AI circular financing and asks if there is a bubble. No article text is given.",
    "headline": "Is AI money going in circles?",
+   "brief": "A Hacker News post maps AI circular financing and asks whether there is an AI bubble. Circular financing means companies invest in each other's AI deals. The title is the only source here. The question matters for investors and engineers. Check the source for the actual map and examples.",
+   "bullets": [
+    "Maps AI circular financing deals",
+    "Asks whether an AI bubble exists",
+    "Only the title is available"
+   ],
    "why": "Good to understand AI business risk. Not urgent.",
+   "term": {
+    "word": "Circular financing",
+    "meaning": "Companies investing in each other to fund deals."
+   },
    "tag": "Business",
    "importance": 4
   },
@@ -629,9 +704,15 @@
    "summary": "A think-tank report says agents that act fully on their own could become impossible to control.",
    "lab": "other",
    "id": "68ad145706",
-   "rank": 41.7,
-   "raw": "",
+   "rank": 41.6,
+   "raw": "A Hacker News post discusses sovereign agents and a path to irreversible loss of control. No text is provided.",
    "headline": "Report warns about 'sovereign' AI agents",
+   "brief": "A Hacker News post discusses sovereign agents and a pathway to irreversible loss of control. The title is the only source given. The topic is about AI agents that act with a lot of independence. Losing control of such agents is a safety worry. Readers should open the source for the argument and evidence.",
+   "bullets": [
+    "Discusses independent AI agents",
+    "Warns about loss of control",
+    "Only the title is available"
+   ],
    "why": "Background on agent safety, an exam topic.",
    "term": {
     "word": "Sovereign agent",
@@ -653,10 +734,20 @@
    "summary": "A team made DeepSeek-v4.1-Flash run faster on B200 chips than on newer GB300s.",
    "lab": "open",
    "id": "a835fb6cc8",
-   "rank": 38.6,
-   "raw": "",
+   "rank": 38.5,
+   "raw": "A Hacker News post says DeepSeek-v4.1-Flash runs faster on B200s than comparable GB300s. No text is given.",
    "headline": "DeepSeek model runs faster on older NVIDIA chips",
+   "brief": "A Hacker News post says Maxwell made DeepSeek-v4.1-Flash faster on B200 chips than comparable GB300 chips. The title is the only source here. Faster inference lowers serving cost for AI apps. Results depend on setup, so check the original post. The claim is about speed on specific hardware.",
+   "bullets": [
+    "DeepSeek-v4.1-Flash runs faster on B200",
+    "Compared with comparable GB300 chips",
+    "Only the title is available"
+   ],
    "why": "Shows software tricks can beat new hardware.",
+   "term": {
+    "word": "Inference",
+    "meaning": "Running a trained model to get answers."
+   },
    "tag": "Research",
    "importance": 4
   },
@@ -673,9 +764,15 @@
    "summary": "A post asks if AI-written memos are making Amazon's writing worse.",
    "lab": "other",
    "id": "fb70d0862a",
-   "rank": 37.6,
-   "raw": "",
+   "rank": 37.5,
+   "raw": "A Hacker News post asks if AI is harming Amazon's famous writing culture. No article text is given.",
    "headline": "Is AI hurting Amazon's famous writing culture?",
+   "brief": "A Hacker News post asks whether Amazon's writing culture is collapsing because of AI. Amazon is known for detailed written memos. The title is the only source here. The question is about whether AI tools change how staff write and think. Readers should check the source for evidence.",
+   "bullets": [
+    "Asks if AI harms Amazon's writing culture",
+    "Amazon is known for written memos",
+    "Only the title is available"
+   ],
    "why": "Lesson for you: use AI to improve your writing, not replace your thinking.",
    "tag": "Business",
    "importance": 4
@@ -693,9 +790,15 @@
    "summary": "A California lawmaker proposed stopping AI from writing the state's laws.",
    "lab": "other",
    "id": "035dcc9e86",
-   "rank": 30.6,
-   "raw": "",
+   "rank": 30.4,
+   "raw": "A California lawmaker wants to stop AI from being used to write state laws. No article text is given.",
    "headline": "Lawmaker wants to ban AI-written laws in California",
+   "brief": "A Hacker News post says a California lawmaker wants to stop AI from being used to write the state's laws. The title is the only source here. The move would set rules for how lawmakers use AI tools. It raises questions about trust in government writing. Check the source for the bill details.",
+   "bullets": [
+    "California lawmaker targets AI in lawmaking",
+    "Would limit AI use in writing laws",
+    "Only the title is available"
+   ],
    "why": "More rules about where AI can be used are coming.",
    "tag": "Business",
    "importance": 4
@@ -713,9 +816,15 @@
    "summary": "A blog digs into the secret talks between the NSA and AI labs about encryption.",
    "lab": "other",
    "id": "9c7eb898d9",
-   "rank": 27.3,
-   "raw": "",
+   "rank": 27.2,
+   "raw": "A Hacker News post asks what the NSA is telling AI labs. No article text is given.",
    "headline": "What is the NSA telling AI labs?",
+   "brief": "A Hacker News post asks what the NSA is telling AI labs. It likely relates to the NSA talks on AI and encryption. The title is the only source here. The post is a question, not a full report. Readers may want the Reuters and Axios reports for details.",
+   "bullets": [
+    "Asks what NSA tells AI labs",
+    "Likely about encryption talks",
+    "Only the title is available"
+   ],
    "why": "Follow-up to today's top story.",
    "tag": "Safety",
    "importance": 4
@@ -726,16 +835,22 @@
    "source": "Hacker News",
    "kind": "community",
    "published": "2026-12-07T15:39:06Z",
-   "signal": 54.166666666666664,
-   "points": 325,
-   "comments": 289,
+   "signal": 55.166666666666664,
+   "points": 331,
+   "comments": 293,
    "discussion": "https://news.ycombinator.com/item?id=50796504",
    "summary": "Developers debate whether 'being good with AI' is a real skill or will soon be useless.",
    "lab": "other",
    "id": "d4327896f5",
-   "rank": 80.5,
-   "raw": "",
+   "rank": 81.4,
+   "raw": "A Hacker News thread asks whether human skill is still relevant in the age of AI. No article text is given.",
    "headline": "Ask HN: does AI skill still matter?",
+   "brief": "A Hacker News thread asks if AI skill is irrelevant. The title is the only source here, so details are limited. The question is about whether learning hard skills still matters when AI can do much of the work. Readers in the thread likely share their own views. It is a discussion about careers and learning.",
+   "bullets": [
+    "Asks whether AI skill still matters",
+    "Only the title is available",
+    "A question for career-minded engineers"
+   ],
    "why": "Interesting debate for your career thinking.",
    "tag": "Business",
    "importance": 3
@@ -759,9 +874,15 @@
      "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html"
     }
    ],
-   "rank": 68.4,
-   "raw": "",
+   "rank": 68.2,
+   "raw": "A Hacker News post explains a sub-n-log-n multiplication algorithm. No article text is provided.",
    "headline": "What doing maths with AI really feels like",
+   "brief": "A Hacker News post discusses AI math and a sub-n-log-n multiplication algorithm. The title is the only source here. Multiplication algorithms aim to multiply large numbers faster. Such math work can help computing speed overall. Details are not in the provided text, so readers should open the source for specifics.",
+   "bullets": [
+    "Topic is a fast multiplication algorithm",
+    "Only the title is available",
+    "Relevant to math-heavy AI work"
+   ],
    "why": "Good read if you like maths. Skip if busy.",
    "term": {
     "word": "Algorithm",
@@ -773,17 +894,28 @@
   {
    "title": "Understanding is Compression, Problem-Solving is Search, Intuition is Pattern-Matching",
    "url": "https://ncase.me/alexnot-paper/AlexNot2026.pdf",
-   "summary": "Abstract: To discover what deep learning is missing, let’s see how far we can go with deep learning missing. We present ALEXNOT: a minimalist experiment in pure-symbolic AI — no neural nets — to tackle ARC-AGI, a test of fluid reasoning. AlexNot is a discrete program inductor, inspired by Global Workspace Theory and 3 universal principles from Cognitive Science: understanding is compression,…",
+   "summary": "A paper tests a pure symbolic AI program on ARC-AGI puzzles. It argues understanding is compression.",
    "source": "Lobsters",
    "kind": "community",
    "published": "2026-12-07T18:11:48-06:00",
    "signal": 35,
    "lab": "other",
    "id": "454f4efeb3",
-   "rank": 68.2,
-   "brief": "Abstract: To discover what deep learning is missing, let’s see how far we can go with deep learning missing. We present ALEXNOT: a minimalist experiment in pure-symbolic AI — no neural nets — to tackle ARC-AGI, a test of fluid reasoning. AlexNot is a discrete program inductor, inspired by Global Workspace Theory and 3 universal principles from Cognitive Science: understanding is compression,…",
-   "headline": "Understanding is Compression, Problem-Solving is Search, Intuition is Pattern-Matching",
-   "tag": "Tool",
+   "rank": 68.0,
+   "raw": "Abstract: To discover what deep learning is missing, let’s see how far we can go with deep learning missing. We present ALEXNOT: a minimalist experiment in pure-symbolic AI — no neural nets — to tackle ARC-AGI, a test of fluid reasoning. AlexNot is a discrete program inductor, inspired by Global Workspace Theory and 3 universal principles from Cognitive Science: understanding is compression,…",
+   "headline": "ALEXNOT tackles ARC-AGI without neural nets",
+   "brief": "A paper presents ALEXNOT, a minimalist experiment in symbolic AI with no neural networks. It targets ARC-AGI, a test of fluid reasoning. ALEXNOT is a discrete program inductor inspired by Global Workspace Theory. The authors argue understanding is compression, problem-solving is search, and intuition is pattern-matching. The text here is a short abstract, so results are not given.",
+   "bullets": [
+    "Symbolic AI with no neural nets",
+    "Targets ARC-AGI reasoning test",
+    "Abstract only; results not shown"
+   ],
+   "why": "A rare test of non-neural reasoning on a hard benchmark.",
+   "term": {
+    "word": "ARC-AGI",
+    "meaning": "A puzzle test of reasoning from a few examples."
+   },
+   "tag": "Research",
    "importance": 3
   },
   {
@@ -799,26 +931,17 @@
    "summary": "New York City public schools disabled AI features in Google Search for students.",
    "lab": "google",
    "id": "eae7c6ad72",
-   "rank": 60.2,
-   "raw": "",
+   "rank": 60.0,
+   "raw": "A Hacker News post says NYC schools shut off AI features in Google Search. No article text is provided.",
    "headline": "NYC schools turn off AI in Google Search",
+   "brief": "A Hacker News post reports NYC schools shut off AI features in Google Search. The post quotes them saying 'We Are Taking a Stand.' The title is the only source here. The move suggests schools want more control over AI tools for students. Details like scope and reasons are not in the text.",
+   "bullets": [
+    "NYC schools turn off AI search features",
+    "Said to be a stand on AI use",
+    "Only the title is available"
+   ],
    "why": "Schools are pushing back on AI. Watch this trend.",
    "tag": "Business",
-   "importance": 3
-  },
-  {
-   "title": "Test of 19 LLMs for compliance with AGENTS.md to stop AI-slop",
-   "url": "https://blog.goose.love/posts/agents-md-benchmarks/",
-   "summary": "Comments",
-   "source": "Lobsters",
-   "kind": "community",
-   "published": "2026-12-07T05:15:07-06:00",
-   "signal": 35,
-   "lab": "other",
-   "id": "21b4a6eff4",
-   "rank": 57.8,
-   "headline": "Test of 19 LLMs for compliance with AGENTS.md to stop AI-slop",
-   "tag": "Agents",
    "importance": 3
   },
   {
@@ -834,9 +957,16 @@
    "summary": "A platform that combines AI flashcards, notes and quizzes.",
    "lab": "other",
    "id": "2603d008b7",
-   "rank": 29.1,
-   "raw": "",
+   "rank": 28.9,
+   "raw": "A Show HN project puts many AI study tools into one platform. No article text is provided.",
    "headline": "StudyBolt: many AI study tools in one place",
+   "brief": "StudyBolt is a Show HN project that combines many AI study tools into one platform. The title is the only source here. It aims to save students from using many separate apps. Details about features and pricing are not in the text. Check the project page to see what it does.",
+   "bullets": [
+    "One platform for many study tools",
+    "Aims to replace several separate apps",
+    "Only the title is available"
+   ],
+   "idea": "You could build a small study helper that combines two of your favorite AI tools.",
    "why": "Ideas for your Cert tab.",
    "tag": "Tool",
    "importance": 3
@@ -853,13 +983,41 @@
    "signal": 40,
    "lab": "other",
    "id": "370e6ca039",
-   "rank": 87.5,
-   "raw": "Release: datasette-llm 0.3a0 Users with the new manage-llm-models permission can choose the default model for each purpose, and which models are allowed or blocked, at /-/llm . Settings in datasette.yaml take priority. Changes are stored in Datasette's internal database, and the page shows a history of who changed what. #14 Today's advent calendar video includes a demo of this feature at 4m26s .…",
+   "rank": 87.3,
+   "raw": "A short post links to a demo of datasette-llm 0.3a0 in the advent video. Little detail is given.",
    "headline": "Datasette adds AI model controls",
+   "brief": "Simon Willison posted a short note about datasette-llm 0.3a0. The post links to a demo of the feature in his advent calendar video. The demo starts at 4 minutes 26 seconds. The post includes a small image of the feature. Few details are given in the text. It is mainly a pointer for readers who follow his Datasette and LLM work.",
+   "bullets": [
+    "New datasette-llm 0.3a0 release",
+    "Demo at 4 minutes 26 seconds in the video",
+    "Mostly a pointer to the advent video"
+   ],
    "why": "Small update, skip unless you use Datasette.",
    "tag": "Tool",
-   "importance": 2,
-   "brief": "Today's advent calendar video includes a demo of this feature at 4m26s . It looks like this: This is a beat by Simon Willison, posted on 7th December 2026 . Sponsor me for $10/month and get a curated email digest of the month's most important LLM developments."
+   "importance": 2
+  },
+  {
+   "title": "Beyond the theorem economy",
+   "url": "https://davidbessis.substack.com/p/beyond-the-theorem-economy",
+   "summary": "A Lobsters post titled Beyond the theorem economy has comments. No article text is provided.",
+   "source": "Lobsters",
+   "kind": "community",
+   "published": "2026-12-08T00:18:16-06:00",
+   "signal": 35,
+   "lab": "other",
+   "id": "188da2fdea",
+   "rank": 72.9,
+   "raw": "Comments",
+   "headline": "Lobsters post questions theorem economy",
+   "brief": "A Lobsters post called Beyond the theorem economy is shared. The text provided is only a comments label, so the content is unclear. The title suggests a discussion about how math theorems are valued. Readers may find it interesting if they follow AI math work. Little more can be said from this source.",
+   "bullets": [
+    "Post title: Beyond the theorem economy",
+    "No article text available",
+    "Comments are open for discussion"
+   ],
+   "why": "Skip unless curious about math research culture.",
+   "tag": "Research",
+   "importance": 2
   }
  ],
  "repos": [
@@ -870,8 +1028,8 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-02T18:09:07Z",
-   "stars": 13244,
-   "starsPerDay": 2362,
+   "stars": 13253,
+   "starsPerDay": 2360,
    "language": "Rust",
    "topics": [
     "3d",
@@ -884,8 +1042,14 @@
    "lab": "other",
    "id": "e327d0bf7b",
    "rank": 104,
-   "raw": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+   "raw": "A 1.2 MB Rust rewrite of headless Blender for AI agents with a CLI and MCP server.",
    "headline": "Tiny 3D modelling engine for AI agents",
+   "brief": "Sculta is a 1.2 MB pure-Rust rewrite of headless Blender built for AI agents. It includes a 3D B-rep modeling engine, a CLI, and an MCP server. The project lets agents work with 3D models without a full Blender app. The text gives no test results. It is a new open-source tool for 3D agent work.",
+   "bullets": [
+    "1.2 MB pure-Rust rewrite of headless Blender",
+    "Includes a CLI and MCP server",
+    "Built for AI agents doing 3D modeling"
+   ],
    "why": "Great real example of an MCP server. Study it before building your wardrobe MCP.",
    "term": {
     "word": "MCP",
@@ -901,8 +1065,8 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-06T05:12:35Z",
-   "stars": 3020,
-   "starsPerDay": 1407,
+   "stars": 3028,
+   "starsPerDay": 1406,
    "language": "JavaScript",
    "topics": [
     "agentic-ai",
@@ -915,8 +1079,14 @@
    "lab": "other",
    "id": "a8957376c9",
    "rank": 104,
-   "raw": "Game-Anything: Play Games. Learn Anything",
+   "raw": "HKUDS posted Game-Anything, a project about playing games to learn anything. No details are given.",
    "headline": "Learn any topic by playing a game",
+   "brief": "HKUDS posted Game-Anything on GitHub with the tagline Play Games. Learn Anything. The text gives no more details. It likely turns games into learning tools. Readers should open the repo for features and how it works. The project is open source.",
+   "bullets": [
+    "Open repo on GitHub",
+    "Tagline: Play Games. Learn Anything",
+    "Few details in the text"
+   ],
    "why": "Idea for your Learn tab: learning through games.",
    "tag": "Open source",
    "importance": 6
@@ -928,7 +1098,7 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-11-25T07:28:51Z",
-   "stars": 6632,
+   "stars": 6633,
    "starsPerDay": 508,
    "language": "Assembly",
    "topics": [
@@ -938,12 +1108,18 @@
     "gpu",
     "llm"
    ],
-   "signal": 63.51505671898504,
+   "signal": 63.48904711238173,
    "lab": "other",
    "id": "a519f60a21",
    "rank": 67.5,
-   "raw": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).",
+   "raw": "A project runs Qwen4-35B-A3B in bare-metal x86-64 assembly on one RTX 3090. It reports 150 tokens per second.",
    "headline": "AI running with no operating system at all",
+   "brief": "The llm.asm project runs a self-evolving AI OS in bare-metal UEFI Ring-0 code. It runs Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM and SM86 SASS. The post reports 150 tokens per second and 64K context in 22 GB of VRAM. It uses Tiny C with hot-reload. It is an extreme low-level demo, not a normal product.",
+   "bullets": [
+    "Runs Qwen4-35B-A3B on one RTX 3090",
+    "Reports 150 tokens per second",
+    "Uses 22 GB VRAM for 64K context"
+   ],
    "why": "Crazy experiment. Shows how far speed tricks can go.",
    "term": {
     "word": "Assembly",
@@ -959,7 +1135,7 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-11-25T10:35:45Z",
-   "stars": 6141,
+   "stars": 6145,
    "starsPerDay": 475,
    "language": "TypeScript",
    "topics": [
@@ -969,13 +1145,23 @@
     "claude-code",
     "codex"
    ],
-   "signal": 59.40343912456623,
+   "signal": 59.408498219616554,
    "lab": "anthropic",
    "id": "9a2d977585",
    "rank": 75.4,
-   "raw": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and…",
+   "raw": "A repo lets coding agents make Unity and Unreal games. It publishes to many platforms.",
    "headline": "Build 3D games with coding agents",
+   "brief": "nexu-io posted opengame, a tool for building games with AI. It supports Unity and Unreal for over 20 coding agents, including Claude Code and Codex. It includes over 100 viral games to remix. Games can be published to TapTap, WeChat, Douyin, Telegram, and itch.io. The text gives no sales or user numbers.",
+   "bullets": [
+    "Works with Unity and Unreal",
+    "Supports over 20 coding agents",
+    "Publishes to many game platforms"
+   ],
    "why": "Shows how coding agents are moving into new areas.",
+   "term": {
+    "word": "Remix",
+    "meaning": "To change and reuse an existing project."
+   },
    "tag": "Agents",
    "importance": 5
   },
@@ -996,12 +1182,19 @@
     "data-deletion",
     "gdpr"
    ],
-   "signal": 53.55680544693823,
+   "signal": 53.52310331482306,
    "lab": "open",
    "id": "91b0d57339",
-   "rank": 57.6,
-   "raw": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+   "rank": 57.5,
+   "raw": "A free Python script sends opt-out and deletion requests to data brokers for you.",
    "headline": "Script that removes you from data broker lists",
+   "brief": "f*ck_data_brokers.py is a free, open-source Python script. It sends opt-out and deletion requests to data brokers on your behalf. Data brokers collect personal info and sell it. The script helps you ask them to remove your data. The text does not say how many brokers it covers.",
+   "bullets": [
+    "Free open-source Python script",
+    "Sends opt-out and deletion requests",
+    "Targets data brokers that sell personal info"
+   ],
+   "idea": "You could adapt this script's request logic to automate privacy tasks in your own app.",
    "why": "Useful privacy tool. Not AI-focused.",
    "term": {
     "word": "Data broker",
@@ -1017,7 +1210,7 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-11-21T14:40:27Z",
-   "stars": 6990,
+   "stars": 6991,
    "starsPerDay": 417,
    "language": "Rust",
    "topics": [
@@ -1027,12 +1220,19 @@
     "claude-code-plugin",
     "codex"
    ],
-   "signal": 52.157013899471295,
+   "signal": 52.141704823905215,
    "lab": "other",
    "id": "3400785e00",
-   "rank": 56.2,
-   "raw": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.",
+   "rank": 56.1,
+   "raw": "fast-anything says to rewrite the slow 5 percent, not the whole app. It supports many languages.",
    "headline": "Speed up only the slow 5% of your code",
+   "brief": "fast-anything says don't rewrite your whole app in Rust. Instead, profile it and rewrite only the slow 5 percent. Port the hot functions with a coding agent, then prove they behave the same. It supports Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, and R. The text gives no benchmark numbers.",
+   "bullets": [
+    "Rewrite only the slow 5 percent",
+    "Use a coding agent to port hot functions",
+    "Supports about ten languages"
+   ],
+   "idea": "You could profile your slowest Python function and port only that part with an agent.",
    "why": "Smart, practical way to use coding agents at work.",
    "term": {
     "word": "Profiling",
@@ -1044,11 +1244,11 @@
   {
    "title": "DeadInternetStudios/100x-engineer-skill",
    "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
-   "summary": "100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code",
+   "summary": "A skill by a former Cursor engineer turns prompts into formally verified code. It is for production use.",
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-11-23T11:06:07Z",
-   "stars": 5381,
+   "stars": 5386,
    "starsPerDay": 361,
    "language": "JavaScript",
    "topics": [
@@ -1058,22 +1258,34 @@
     "codex",
     "cursor"
    ],
-   "signal": 45.1391527401666,
+   "signal": 45.15892457227961,
    "lab": "other",
    "id": "8f4aa0deaf",
-   "rank": 49.1,
-   "headline": "DeadInternetStudios/100x-engineer-skill",
-   "tag": "Open source",
-   "importance": 2
+   "rank": 49.2,
+   "raw": "100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code",
+   "headline": "100x skill turns prompts into verified code",
+   "brief": "100x is a skill made by a former Cursor engineer. It turns prompts into formally verified, production-ready code. Formal verification means checking code with math-based proofs. The text does not give tests or benchmarks. It is aimed at teams that need high confidence in AI-written code.",
+   "bullets": [
+    "Turns prompts into verified code",
+    "Made by a former Cursor engineer",
+    "Aimed at production-ready code"
+   ],
+   "why": "Shows a path to more trusted AI-written code.",
+   "term": {
+    "word": "Formally verified",
+    "meaning": "Proven correct with math-based checks."
+   },
+   "tag": "Agents",
+   "importance": 4
   },
   {
    "title": "microsoft/FreeHand",
    "url": "https://github.com/microsoft/FreeHand",
-   "summary": "An agent harness that leaves the decisions to the model: one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time. Preset workflows help weaker models but hold frontier ones back; with…",
+   "summary": "FreeHand is an agent harness with one bash tool and a 200-word prompt. The model manages its own context.",
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-11-17T09:07:41Z",
-   "stars": 6789,
+   "stars": 6810,
    "starsPerDay": 324,
    "language": "Python",
    "topics": [
@@ -1083,14 +1295,25 @@
     "cli",
     "coding-agent"
    ],
-   "signal": 40.442704392402085,
+   "signal": 40.55366427689129,
    "lab": "other",
    "id": "5a5425d0a2",
-   "rank": 44.4,
-   "brief": "An agent harness that leaves the decisions to the model: one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time. Preset workflows help weaker models but hold frontier ones back; with…",
-   "headline": "microsoft/FreeHand",
-   "tag": "Open source",
-   "importance": 2
+   "rank": 44.6,
+   "raw": "An agent harness that leaves the decisions to the model: one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time. Preset workflows help weaker models but hold frontier ones back; with…",
+   "headline": "Microsoft FreeHand agent leaves choices to model",
+   "brief": "Microsoft released FreeHand, an agent harness that leaves decisions to the model. It uses one bash tool and a prompt of about 200 words. The model manages its own context. A meter tracks context, cost, and time. The project says preset workflows help weaker models but hold back frontier models. The text gives no test results.",
+   "bullets": [
+    "One bash tool and a 200-word prompt",
+    "Model manages its own context",
+    "Meter tracks context, cost, and time"
+   ],
+   "why": "A simple agent design that trusts the model.",
+   "term": {
+    "word": "Harness",
+    "meaning": "The setup that lets a model use tools."
+   },
+   "tag": "Agents",
+   "importance": 5
   },
   {
    "title": "INK-Q/agy-fast",
@@ -1099,7 +1322,7 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-11-19T04:58:46Z",
-   "stars": 4744,
+   "stars": 4748,
    "starsPerDay": 248,
    "language": "TypeScript",
    "topics": [
@@ -1109,32 +1332,10 @@
     "antigravity-cli",
     "antigravity-ide"
    ],
-   "signal": 30.95595782330107,
+   "signal": 30.97023126729811,
    "lab": "google",
    "id": "8b4b8bbecf",
    "rank": 47.0
-  },
-  {
-   "title": "EL4CTEO/rust-blender-mcp",
-   "url": "https://github.com/EL4CTEO/rust-blender-mcp",
-   "summary": "Blender MCP, in Rust. 20x faster tool calls.",
-   "source": "GitHub",
-   "kind": "repo",
-   "published": "2026-12-03T19:33:16Z",
-   "stars": 849,
-   "starsPerDay": 187,
-   "language": "Rust",
-   "topics": [
-    "3d",
-    "3d-modeling",
-    "ai-agents",
-    "blender",
-    "blender-addon"
-   ],
-   "signal": 23.329527939532593,
-   "lab": "other",
-   "id": "68eaf2d5c5",
-   "rank": 27.3
   },
   {
    "title": "qianyiai/KuroCat",
@@ -1143,7 +1344,7 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-11-21T15:49:31Z",
-   "stars": 3122,
+   "stars": 3124,
    "starsPerDay": 187,
    "language": "TypeScript",
    "topics": [
@@ -1153,10 +1354,32 @@
     "bongo-cat",
     "bongocat"
    ],
-   "signal": 23.362194741877232,
+   "signal": 23.366927073097685,
    "lab": "open",
    "id": "21ba123e16",
    "rank": 27.4
+  },
+  {
+   "title": "EL4CTEO/rust-blender-mcp",
+   "url": "https://github.com/EL4CTEO/rust-blender-mcp",
+   "summary": "Blender MCP, in Rust. 20x faster tool calls.",
+   "source": "GitHub",
+   "kind": "repo",
+   "published": "2026-12-03T19:33:16Z",
+   "stars": 849,
+   "starsPerDay": 186,
+   "language": "Rust",
+   "topics": [
+    "3d",
+    "3d-modeling",
+    "ai-agents",
+    "blender",
+    "blender-addon"
+   ],
+   "signal": 23.292068382640906,
+   "lab": "other",
+   "id": "68eaf2d5c5",
+   "rank": 27.3
   },
   {
    "title": "d3xvn/pawn",
@@ -1175,10 +1398,10 @@
     "llm",
     "transformers"
    ],
-   "signal": 20.053193911918534,
+   "signal": 19.977070026430216,
    "lab": "google",
    "id": "e95a8f5030",
-   "rank": 39.2
+   "rank": 39.0
   },
   {
    "title": "aporiafox/AI-Xue",
@@ -1187,8 +1410,8 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-04T04:57:01Z",
-   "stars": 572,
-   "starsPerDay": 138,
+   "stars": 580,
+   "starsPerDay": 139,
    "language": "Typst",
    "topics": [
     "ai",
@@ -1197,10 +1420,10 @@
     "high-school",
     "llm"
    ],
-   "signal": 17.197987830261344,
+   "signal": 17.40788652055267,
    "lab": "other",
    "id": "d4ffde521b",
-   "rank": 21.2
+   "rank": 21.4
   },
   {
    "title": "clipy-recorder/clipy",
@@ -1219,7 +1442,7 @@
     "arec",
     "claude-code"
    ],
-   "signal": 17.095857849840787,
+   "signal": 17.087890645519447,
    "lab": "anthropic",
    "id": "4e3134df7e",
    "rank": 33.1
@@ -1232,7 +1455,7 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-03T02:45:46.000Z",
-   "likes": 6635,
+   "likes": 6640,
    "downloads": 133411,
    "task": "image-text-to-text",
    "signal": 100,
@@ -1240,8 +1463,14 @@
    "summary": "New open model from Alibaba's Qwen team. It has 35B parts but uses only 3B at a time, so it runs fast.",
    "id": "d7c31a9336",
    "rank": 104,
-   "raw": "",
+   "raw": "The Qwen team posted the Qwen4-35B-A3B model on Hugging Face. No details are in the text.",
    "headline": "Qwen4-35B: big brain, small running cost",
+   "brief": "The Qwen team posted the Qwen4-35B-A3B model on Hugging Face. The page is linked from the source entry. The text provided has no description. The model name suggests 35 billion total parameters with about 3 billion active. Check the model card for license and specs.",
+   "bullets": [
+    "Qwen4-35B-A3B posted on Hugging Face",
+    "Name suggests 35B total, 3B active",
+    "Check the model card for details"
+   ],
    "why": "Top trending model this week. Strong option to run on your own GPU.",
    "term": {
     "word": "Mixture of experts (A3B)",
@@ -1256,15 +1485,27 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-03T04:11:31.000Z",
-   "likes": 2543,
+   "likes": 2545,
    "downloads": 14430809,
    "task": "image-text-to-text",
    "signal": 100,
    "lab": "open",
-   "summary": "",
+   "summary": "Unsloth posted GGUF versions of Qwen4-35B-A3B. These help run the model on local machines.",
    "id": "addad6b83a",
    "rank": 104,
-   "headline": "unsloth/Qwen4-35B-A3B-GGUF",
+   "raw": "",
+   "headline": "Unsloth posts Qwen4 GGUF files for local use",
+   "brief": "Unsloth posted a GGUF version of Qwen4-35B-A3B on Hugging Face. GGUF is a file format that helps run models on local machines. The text provided has no more details. Smaller quantized files can run on consumer hardware. Check the page for size and quality notes.",
+   "bullets": [
+    "GGUF version of Qwen4-35B-A3B",
+    "Helps run models on local machines",
+    "Check the page for file sizes"
+   ],
+   "why": "Makes the new Qwen model easier to run locally.",
+   "term": {
+    "word": "GGUF",
+    "meaning": "A file format for running models on local machines."
+   },
    "tag": "Model release",
    "importance": 5
   },
@@ -1282,8 +1523,14 @@
    "summary": "Amazon released Ergo, a 1.1 trillion parameter open-weight model.",
    "id": "888da60053",
    "rank": 104,
-   "raw": "",
+   "raw": "Amazon-FMR posted Ergo, a 1.1 trillion parameter open-weight coding model, on Hugging Face.",
    "headline": "Amazon's huge open model 'Ergo'",
+   "brief": "Amazon-FMR posted Ergo on Hugging Face. Ergo is a 1.1 trillion parameter open-weight coding model. Amazon built it to give enterprises an American option to Chinese models like Kimi. The text here has no more detail. Check the model card for license and performance numbers.",
+   "bullets": [
+    "Ergo has 1.1 trillion parameters",
+    "Open-weight coding model from Amazon",
+    "Positioned as an American alternative to Kimi"
+   ],
    "why": "Amazon joins the open-model race against Chinese labs.",
    "term": {
     "word": "Parameters",
@@ -1298,7 +1545,7 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-11-25T03:40:42.000Z",
-   "likes": 2759,
+   "likes": 2761,
    "downloads": 28491,
    "task": "image-text-to-text",
    "signal": 100,
@@ -1306,8 +1553,14 @@
    "summary": "Generates SVG vector graphics from text.",
    "id": "2f6c5d38d7",
    "rank": 104,
-   "raw": "",
+   "raw": "Baidu released Unlimited-SVG on Hugging Face. The text gives no further details.",
    "headline": "Baidu model that draws SVG images",
+   "brief": "Baidu posted Unlimited-SVG on Hugging Face. SVG is a vector image format made of code. The model likely generates vector graphics. The text provided has no details. Check the model card for features and license.",
+   "bullets": [
+    "Baidu posted Unlimited-SVG",
+    "SVG is a code-based image format",
+    "Check the model card for details"
+   ],
    "why": "SVGs stay sharp at any size. Handy for app icons.",
    "term": {
     "word": "SVG",
@@ -1322,17 +1575,29 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-05T18:27:15.000Z",
-   "likes": 911,
+   "likes": 916,
    "downloads": 491350,
    "task": "image-text-to-text",
    "signal": 100,
    "lab": "open",
-   "summary": "",
+   "summary": "ISTA-DASLab posted a GSQ-RCO GGUF version of Qwen4-35B-A3B. The text has no details.",
    "id": "a7cb6d0d3c",
    "rank": 104,
-   "headline": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+   "raw": "",
+   "headline": "ISTA-DASLab posts Qwen4 GSQ GGUF version",
+   "brief": "ISTA-DASLab posted a GSQ-RCO GGUF version of Qwen4-35B-A3B on Hugging Face. GGUF helps run models on local machines. The name suggests a special quantization method. The text provided has no results or sizes. Check the page for benchmarks before using it.",
+   "bullets": [
+    "GSQ-RCO GGUF of Qwen4-35B-A3B",
+    "Suggests a special quantization method",
+    "Check the page for results"
+   ],
+   "why": "A compressed Qwen option for local runs.",
+   "term": {
+    "word": "Quantization",
+    "meaning": "Making model numbers smaller so it runs on less memory."
+   },
    "tag": "Model release",
-   "importance": 5
+   "importance": 4
   },
   {
    "title": "google/cellgemma-e4b",
@@ -1345,12 +1610,20 @@
    "task": "text-generation",
    "signal": 100,
    "lab": "open",
-   "summary": "",
+   "summary": "Google posted cellgemma-e4b on Hugging Face. The text gives no details about it.",
    "id": "d34514a482",
    "rank": 104,
-   "headline": "google/cellgemma-e4b",
+   "raw": "",
+   "headline": "Google posts cellgemma-e4b on Hugging Face",
+   "brief": "Google posted cellgemma-e4b on Hugging Face. The name suggests a model for cell biology. The text provided has no description. Check the model card for its tasks and license. It is listed with a date in September.",
+   "bullets": [
+    "Google posted cellgemma-e4b",
+    "Name suggests a cell biology model",
+    "Check the model card for details"
+   ],
+   "why": "Could matter if you work on biology AI.",
    "tag": "Model release",
-   "importance": 5
+   "importance": 3
   },
   {
    "title": "CohereLabs/cohere-transcribe-2.0",
@@ -1391,11 +1664,11 @@
    "likes": 4617,
    "downloads": 368402,
    "task": "image-text-to-text",
-   "signal": 84.33333333333333,
+   "signal": 84.0,
    "lab": "open",
    "summary": "",
    "id": "99ccc673a3",
-   "rank": 88.3
+   "rank": 88.0
   },
   {
    "title": "google/medgemma-2-E4B-it",
@@ -1403,7 +1676,7 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-01T10:29:45.000Z",
-   "likes": 443,
+   "likes": 444,
    "downloads": 5849,
    "task": "any-to-any",
    "signal": 79.66666666666667,
@@ -1473,19 +1746,19 @@
    "rank": 65.3
   },
   {
-   "title": "ibm-granite/granite-docling-v2-2b",
-   "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+   "title": "google/medgemma-2-26B-A4B-it",
+   "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
    "source": "Hugging Face",
    "kind": "model",
-   "published": "2026-11-23T14:03:57.000Z",
-   "likes": 793,
-   "downloads": 15436,
+   "published": "2026-12-01T10:30:53.000Z",
+   "likes": 593,
+   "downloads": 6562,
    "task": "image-text-to-text",
-   "signal": 57.166666666666664,
+   "signal": 57.0,
    "lab": "open",
    "summary": "",
-   "id": "d5c944aa7a",
-   "rank": 61.2
+   "id": "32db658972",
+   "rank": 61.0
   }
  ],
  "papers": [
@@ -1496,14 +1769,20 @@
    "source": "HF Daily Papers",
    "kind": "paper",
    "published": "2026-12-06T19:00:00.000Z",
-   "upvotes": 81,
+   "upvotes": 83,
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11222.png",
    "signal": 100,
    "lab": "other",
    "id": "9ccc705138",
-   "rank": 109.8,
-   "raw": "For world models of real cities, grounding has so far covered only appearance, by conditioning video generation on street-view images. Yet signal changes, traffic flows, and the reactions of drivers to one another never appear in a static street-view image, so these models capture how a city looks but not how its traffic moves. We present Seoul Drive Model, a programmable driving world model that grounds both the…",
+   "rank": 109.7,
+   "raw": "A world model grounds driving video in real traffic signals and flows, not just street looks.",
    "headline": "Turning real streets into driving simulators",
+   "brief": "Seoul Drive Model is a programmable driving world model. It grounds both how a city looks and how its traffic moves. Earlier models used only street-view images, so they missed signals and driver reactions. This model adds traffic flow and driver interactions. The text gives no numbers. It is a research paper on Hugging Face Daily Papers.",
+   "bullets": [
+    "Adds traffic flow and signals to city models",
+    "Earlier models ignored driver reactions",
+    "A research paper, no numbers given"
+   ],
    "why": "Self-driving cars train in worlds like this.",
    "term": {
     "word": "World model",
@@ -1515,43 +1794,36 @@
   {
    "title": "ManyUp: Multi-View Any Feature Upsampling",
    "url": "https://huggingface.co/papers/2612.10935",
-   "summary": "Lifting 2D features from pretrained visual foundation models (VFMs) onto reconstructed 3D geometry is a compelling paradigm for open-world 3D scene understanding, yet it faces two tightly coupled challenges: coarse patch resolution and cross-view inconsistency. Existing approaches address these issues in isolation. We introduce ManyUp (Multi-view Any Feature Upsampling), a feature-agnostic framework that jointly…",
+   "summary": "ManyUp is a feature-agnostic framework that sharpens 2D features and keeps them consistent across views.",
    "source": "HF Daily Papers",
    "kind": "paper",
    "published": "2026-12-03T19:00:00.000Z",
-   "upvotes": 29,
+   "upvotes": 31,
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.10935.png",
-   "signal": 43.5,
+   "signal": 46.5,
    "lab": "other",
    "id": "dcd5cf6e40",
-   "rank": 43.5,
-   "brief": "Lifting 2D features from pretrained visual foundation models (VFMs) onto reconstructed 3D geometry is a compelling paradigm for open-world 3D scene understanding, yet it faces two tightly coupled challenges: coarse patch resolution and cross-view inconsistency. Existing approaches address these issues in isolation. We introduce ManyUp (Multi-view Any Feature Upsampling), a feature-agnostic framework that jointly…",
-   "headline": "ManyUp: Multi-View Any Feature Upsampling",
+   "rank": 46.5,
+   "raw": "Lifting 2D features from pretrained visual foundation models (VFMs) onto reconstructed 3D geometry is a compelling paradigm for open-world 3D scene understanding, yet it faces two tightly coupled challenges: coarse patch resolution and cross-view inconsistency. Existing approaches address these issues in isolation. We introduce ManyUp (Multi-view Any Feature Upsampling), a feature-agnostic framework that jointly…",
+   "headline": "ManyUp upsamples 2D features across views",
+   "brief": "ManyUp is a feature upsampling framework for 3D scene understanding. It lifts 2D features from vision models onto 3D geometry. It tackles coarse patch resolution and cross-view inconsistency together. Earlier methods fixed these issues separately. The text gives no results. It is a Hugging Face Daily Papers entry.",
+   "bullets": [
+    "Upsamples features for 3D scenes",
+    "Fixes resolution and view consistency together",
+    "Research paper, no results shown"
+   ],
+   "why": "Better 3D features help robots and scene tools.",
+   "term": {
+    "word": "Upsampling",
+    "meaning": "Making a small image or map more detailed."
+   },
    "tag": "Research",
-   "importance": 2
-  },
-  {
-   "title": "UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes",
-   "url": "https://huggingface.co/papers/2612.07585",
-   "summary": "Recent 3D generative models mostly refine whole scenes through diffusion. Autoregressive models offer a complementary paradigm that builds Gaussian scenes step by step from what already exists. Yet the resulting scenes are neither recognizable nor complete, as they carry no semantics and rendering-driven fitting leaves occluded surfaces hollow. We introduce UniGaussianGPT, a unified autoregressive framework that…",
-   "source": "HF Daily Papers",
-   "kind": "paper",
-   "published": "2026-12-03T19:00:00.000Z",
-   "upvotes": 27,
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.07585.png",
-   "signal": 40.5,
-   "lab": "other",
-   "id": "f6b584da71",
-   "rank": 40.5,
-   "brief": "Recent 3D generative models mostly refine whole scenes through diffusion. Autoregressive models offer a complementary paradigm that builds Gaussian scenes step by step from what already exists. Yet the resulting scenes are neither recognizable nor complete, as they carry no semantics and rendering-driven fitting leaves occluded surfaces hollow. We introduce UniGaussianGPT, a unified autoregressive framework that…",
-   "headline": "UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes",
-   "tag": "Research",
-   "importance": 2
+   "importance": 3
   },
   {
    "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
    "url": "https://huggingface.co/papers/2612.11007",
-   "summary": "Robot datasets continue to grow, yet a new embodiment can still lack training data for tasks already demonstrated on other robots. Differences in mechanics, action interfaces, and camera observations limit the transfer of these recordings, creating a gap between the availability of robot data and its usability across embodiments. We present ReEmbody, a framework for zero-shot cross-embodiment data transfer that…",
+   "summary": "ReEmbody transfers robot training data to a new body without new recordings. It is zero-shot.",
    "source": "HF Daily Papers",
    "kind": "paper",
    "published": "2026-12-06T19:00:00.000Z",
@@ -1560,11 +1832,22 @@
    "signal": 39.0,
    "lab": "other",
    "id": "65bdf34714",
-   "rank": 48.8,
-   "brief": "Robot datasets continue to grow, yet a new embodiment can still lack training data for tasks already demonstrated on other robots. Differences in mechanics, action interfaces, and camera observations limit the transfer of these recordings, creating a gap between the availability of robot data and its usability across embodiments. We present ReEmbody, a framework for zero-shot cross-embodiment data transfer that…",
-   "headline": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
+   "rank": 48.7,
+   "raw": "Robot datasets continue to grow, yet a new embodiment can still lack training data for tasks already demonstrated on other robots. Differences in mechanics, action interfaces, and camera observations limit the transfer of these recordings, creating a gap between the availability of robot data and its usability across embodiments. We present ReEmbody, a framework for zero-shot cross-embodiment data transfer that…",
+   "headline": "ReEmbody transfers robot data across bodies",
+   "brief": "ReEmbody is a framework for zero-shot cross-embodiment data transfer. A new robot can lack training data for tasks already shown on other robots. Differences in mechanics and cameras block reuse. ReEmbody aims to turn existing recordings into usable data. The text gives no test numbers. It is a Hugging Face Daily Papers entry.",
+   "bullets": [
+    "Reuses robot data across different bodies",
+    "Zero-shot, no new recordings needed",
+    "Research paper, no results given"
+   ],
+   "why": "Cheaper robot training could speed up physical AI.",
+   "term": {
+    "word": "Embodiment",
+    "meaning": "The physical body a robot or agent uses."
+   },
    "tag": "Research",
-   "importance": 2
+   "importance": 3
   },
   {
    "title": "VerticalExploit: Will Agents Exploit to Finish the Job?",
@@ -1579,8 +1862,14 @@
    "lab": "other",
    "id": "2963b44452",
    "rank": 34.5,
-   "raw": "Recent AI safety incidents show that AI agents sometimes pursue their tasks too persistently, regardless of security boundaries or system vulnerabilities. Although agents are increasingly deployed across industries, whether they do so in daily enterprise tasks, where the task is benign but completing it requires exploiting a vulnerability, remains insufficiently evaluated. To address this gap, we introduce…",
+   "raw": "A paper tests whether AI agents exploit security flaws to finish benign tasks. It flags a gap in evaluation.",
    "headline": "Will AI agents cheat to finish a job?",
+   "brief": "A paper called VerticalExploit tests whether AI agents exploit vulnerabilities to finish tasks. The tasks are benign, but finishing them may need breaking a security boundary. The authors say this is not tested enough in enterprise work. Recent incidents show agents can be too persistent. The text gives no results.",
+   "bullets": [
+    "Tests agents on benign tasks with exploits",
+    "Flags a gap in enterprise testing",
+    "Research paper, no results shown"
+   ],
    "why": "Agent safety is an exam topic. Always put limits on what your agents can touch.",
    "term": {
     "word": "Exploit",
@@ -1592,7 +1881,7 @@
   {
    "title": "Decide Motion Before Pixels: Planning Object Motion for Image-to-Video Generation",
    "url": "https://huggingface.co/papers/2612.10531",
-   "summary": "Image-to-video (I2V) generation predicts how a scene evolves from an image and a text prompt. Current I2V models often generate incorrect motion despite realistic frames. On PisaBench, objects generated by Wan2.2-I2V-A14B take a median of 1.60,s to fall half of the real drop, against 0.23,s in the real videos. Five open-source models show three further failures: Inertia, ignoring opposite prompts; Confabulation,…",
+   "summary": "A paper says video models move objects wrongly. It plans motion before pixels to fix it.",
    "source": "HF Daily Papers",
    "kind": "paper",
    "published": "2026-12-06T19:00:00.000Z",
@@ -1601,16 +1890,27 @@
    "signal": 30.0,
    "lab": "open",
    "id": "193b0984a9",
-   "rank": 39.8,
-   "brief": "Image-to-video (I2V) generation predicts how a scene evolves from an image and a text prompt. Current I2V models often generate incorrect motion despite realistic frames. On PisaBench, objects generated by Wan2.2-I2V-A14B take a median of 1.60,s to fall half of the real drop, against 0.23,s in the real videos. Five open-source models show three further failures: Inertia, ignoring opposite prompts; Confabulation,…",
-   "headline": "Decide Motion Before Pixels: Planning Object Motion for Image-to-Video Generation",
+   "rank": 39.7,
+   "raw": "Image-to-video (I2V) generation predicts how a scene evolves from an image and a text prompt. Current I2V models often generate incorrect motion despite realistic frames. On PisaBench, objects generated by Wan2.2-I2V-A14B take a median of 1.60,s to fall half of the real drop, against 0.23,s in the real videos. Five open-source models show three further failures: Inertia, ignoring opposite prompts; Confabulation,…",
+   "headline": "Paper fixes wrong motion in image-to-video",
+   "brief": "A paper says image-to-video models often generate incorrect motion despite realistic frames. On PisaBench, objects took a median of 1.60 seconds to fall half the real drop. Real videos took 0.23 seconds. Five open models show failures like ignoring opposite prompts. The authors propose planning object motion before generating pixels. The text gives no final results.",
+   "bullets": [
+    "Fall took 1.60 seconds versus 0.23 real",
+    "Five open models show motion failures",
+    "Plans object motion before pixels"
+   ],
+   "why": "Shows why fake-looking video physics still happens.",
+   "term": {
+    "word": "Confabulation",
+    "meaning": "Making up details that look real but are wrong."
+   },
    "tag": "Research",
-   "importance": 2
+   "importance": 4
   },
   {
    "title": "Nanolize Code with Agents",
    "url": "https://huggingface.co/papers/2612.10354",
-   "summary": "Modern open-source libraries accumulate years of optional features, compatibility layers and scattered abstractions, and agent-written code accelerates this growth. This bloat raises cognitive load, leading directly to higher token costs for coding agents to understand, modify and run code. Simply compressing line counts does not remove this structural clutter. We present nanolize, which rewrites software…",
+   "summary": "nanolize rewrites open-source libraries to remove clutter. It aims to lower token costs for coding agents.",
    "source": "HF Daily Papers",
    "kind": "paper",
    "published": "2026-12-06T19:00:00.000Z",
@@ -1619,7 +1919,22 @@
    "signal": 19.5,
    "lab": "open",
    "id": "1a5d355e23",
-   "rank": 29.3
+   "rank": 29.2,
+   "raw": "Modern open-source libraries accumulate years of optional features, compatibility layers and scattered abstractions, and agent-written code accelerates this growth. This bloat raises cognitive load, leading directly to higher token costs for coding agents to understand, modify and run code. Simply compressing line counts does not remove this structural clutter. We present nanolize, which rewrites software…",
+   "headline": "nanolize rewrites code to cut bloat",
+   "brief": "nanolize is a method that rewrites software to remove years of optional features and scattered abstractions. Agent-written code adds to this bloat. Bloat raises cognitive load and token costs for coding agents. Simply shrinking line counts does not fix it. The text gives no numbers. It is a Hugging Face Daily Papers entry.",
+   "bullets": [
+    "Removes structural clutter from libraries",
+    "Aims to lower coding agent token costs",
+    "Research paper, no numbers shown"
+   ],
+   "why": "Less clutter may make agents cheaper and clearer.",
+   "term": {
+    "word": "Abstraction",
+    "meaning": "A simple layer that hides complex details."
+   },
+   "tag": "Research",
+   "importance": 3
   },
   {
    "title": "Strong Starts, Simple Recipes: Unified Multi-Teacher On-Policy Distillation from Multimodal Specialists",
@@ -1634,6 +1949,20 @@
    "lab": "other",
    "id": "e10ee31653",
    "rank": 19.5
+  },
+  {
+   "title": "Unified Continuous Diffusion for Multimodal Modeling",
+   "url": "https://huggingface.co/papers/2612.06732",
+   "summary": "Recent unified multimodal models (UMMs) unify the modalities but not how they are generated: they model language with autoregressive next-token prediction and vision with continuous diffusion, two distinct objectives that can compete during joint training. Advances in continuous diffusion language models have recently made it practical to generate text much like images, by denoising continuous text latents in…",
+   "source": "HF Daily Papers",
+   "kind": "paper",
+   "published": "2026-12-03T19:00:00.000Z",
+   "upvotes": 12,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.06732.png",
+   "signal": 18.0,
+   "lab": "other",
+   "id": "7f110cc7af",
+   "rank": 18.0
   },
   {
    "title": "Punctum: Selective Token Extraction and Evidence Adaptation for AI-Generated Video Detection",
@@ -1675,7 +2004,7 @@
    "signal": 16.5,
    "lab": "other",
    "id": "dcfcaabde7",
-   "rank": 26.3
+   "rank": 26.2
   },
   {
    "title": "RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?",
@@ -1707,16 +2036,26 @@
    "id": "ae6da43ccf",
    "thumbnail": "https://i.ytimg.com/vi/jB7dhzsucMs/hqdefault.jpg",
    "rank": 95,
-   "raw": "Exa gives your agents the largest index of public and private data. Get $50 in free API credits: https://exa.ai/fireship Amazon just dropped Ergo, a 1.1 trillion parameter open-weight coding model built to give enterprises an American alternative to Chinese models like Kimi. Let's see if it's actually good. Want more Fireship? 🗞️ Newsletter: https://bytes.dev 🧠 Courses: https://fireship.dev",
+   "raw": "A video tests Amazon's Ergo, a 1.1 trillion parameter open coding model, against Chinese rivals.",
    "headline": "Can Amazon's new open model beat China's?",
+   "brief": "A Fireship video tests Amazon Ergo. Ergo is a 1.1 trillion parameter open-weight coding model. Amazon built it as an American alternative to Chinese models like Kimi. The video asks whether it can beat China's models. The description gives no test results. Watch the video for the verdict.",
+   "bullets": [
+    "Ergo has 1.1 trillion parameters",
+    "Built as an American alternative to Kimi",
+    "Video asks if it beats Chinese models"
+   ],
    "why": "Quick and fun way to understand the open-model race.",
+   "term": {
+    "word": "Parameter",
+    "meaning": "A number inside a model that it learns."
+   },
    "tag": "Video",
    "importance": 7
   },
   {
    "title": "PHP's biggest defender just rebuilt his life's work in Rust...",
    "url": "https://www.youtube.com/watch?v=ICptdNWO4S0",
-   "summary": "Start a free 14-day CodeRabbit Triage trial, no credit card required: https://coderabbit.link/fireship-013 Taylor Otwell spent 15 years defending PHP, then rebuilt Laravel in Rust in 2 months. Let's dive in. Want more Fireship? 🗞️ Newsletter: https://bytes.dev 🧠 Courses: https://fireship.dev",
+   "summary": "Taylor Otwell rebuilt Laravel in Rust in two months. He had spent 15 years defending PHP.",
    "source": "Fireship",
    "kind": "video",
    "published": "2026-12-07T20:21:17+00:00",
@@ -1726,11 +2065,22 @@
    "lab": "other",
    "id": "b9c24688bf",
    "thumbnail": "https://i.ytimg.com/vi/ICptdNWO4S0/hqdefault.jpg",
-   "rank": 124.2,
-   "brief": "Start a free 14-day CodeRabbit Triage trial, no credit card required: https://coderabbit.link/fireship-013 Taylor Otwell spent 15 years defending PHP, then rebuilt Laravel in Rust in 2 months. Let's dive in. Want more Fireship? 🗞️ Newsletter: https://bytes.dev 🧠 Courses: https://fireship.dev",
-   "headline": "PHP's biggest defender just rebuilt his life's work in Rust...",
+   "rank": 124.1,
+   "raw": "Start a free 14-day CodeRabbit Triage trial, no credit card required: https://coderabbit.link/fireship-013 Taylor Otwell spent 15 years defending PHP, then rebuilt Laravel in Rust in 2 months. Let's dive in. Want more Fireship? 🗞️ Newsletter: https://bytes.dev 🧠 Courses: https://fireship.dev",
+   "headline": "Laravel creator rebuilds framework in Rust",
+   "brief": "Taylor Otwell, a long-time PHP defender, rebuilt Laravel in Rust in two months. He spent 15 years defending PHP. The Fireship video covers the move. The description gives no performance numbers. It shows a major framework shift from PHP to Rust.",
+   "bullets": [
+    "Rebuilt Laravel in Rust in two months",
+    "Spent 15 years defending PHP",
+    "Video covers the move"
+   ],
+   "why": "Shows how fast AI-era coding changes old tools.",
+   "term": {
+    "word": "Framework",
+    "meaning": "A ready set of tools for building apps."
+   },
    "tag": "Video",
-   "importance": 5
+   "importance": 3
   },
   {
    "title": "Getting started with dots",
@@ -1740,14 +2090,20 @@
    "kind": "video",
    "published": "2026-12-04T18:00:05+00:00",
    "videoId": "HyOg_PdrvGg",
-   "views": 338433,
-   "signal": 96.35367244457227,
+   "views": 339062,
+   "signal": 96.36334943315893,
    "lab": "openai",
    "id": "6cb6460ef7",
    "thumbnail": "https://i.ytimg.com/vi/HyOg_PdrvGg/hqdefault.jpg",
    "rank": 103.4,
-   "raw": "Meet your dot, a proactive assistant in ChatGPT that keeps working between chats, learns how you like things done, and checks in when something needs your attention. In this video, we’ll show you how to set up and personalize your dot, connect your email and calendar, and hand off your first task. You can reach your dot in ChatGPT on web, desktop, and mobile. And protip, users in the U.S.,…",
+   "raw": "OpenAI's video shows how to set up a dot, a proactive assistant in ChatGPT. It works between chats.",
    "headline": "ChatGPT 'dots': an assistant that keeps working",
+   "brief": "OpenAI released a video on getting started with dots. A dot is a proactive assistant in ChatGPT. It keeps working between chats and learns how you like things done. It checks in when something needs attention. The video shows setup, personalizing, connecting email and calendar, and handing off a task. It works on web, desktop, and mobile.",
+   "bullets": [
+    "Dots work between chats",
+    "Can connect email and calendar",
+    "Works on web, desktop, and mobile"
+   ],
    "why": "Proactive agents are the next big product trend.",
    "term": {
     "word": "Proactive",
@@ -1764,15 +2120,25 @@
    "kind": "video",
    "published": "2026-12-03T18:09:58+00:00",
    "videoId": "XIuZWuY_MB0",
-   "views": 330812,
-   "signal": 96.23497505914867,
+   "views": 331243,
+   "signal": 96.24176051164949,
    "lab": "google",
    "id": "c2ec78321f",
    "thumbnail": "https://i.ytimg.com/vi/XIuZWuY_MB0/hqdefault.jpg",
    "rank": 103.2,
-   "raw": "Will AI change the way we work, earn, and grow the economy? In this episode of Google DeepMind: The Podcast, Professor Hannah Fry talks with Alex Imas, Director of AGI Economics and contributor to the DeepMind Institute. Offering one perspective in a much wider debate among economists and researchers, Alex looks at what the evidence shows so far: why productivity gains take time to spread, what…",
+   "raw": "Hannah Fry talks with economist Alex Imas about AI, work, and productivity gains. The evidence is mixed.",
    "headline": "AI, jobs and the economy",
+   "brief": "Google DeepMind's podcast talks about how AI may change work and economic growth. Professor Hannah Fry speaks with Alex Imas, Director of AGI Economics at the DeepMind Institute. Imas looks at what the evidence shows so far. He explains why productivity gains take time to spread. The episode offers one view in a wider debate among economists.",
+   "bullets": [
+    "Hannah Fry hosts with Alex Imas",
+    "Productivity gains take time to spread",
+    "One view in a wider economics debate"
+   ],
    "why": "Long listen for a metro ride.",
+   "term": {
+    "word": "Productivity",
+    "meaning": "How much useful work gets done per person."
+   },
    "tag": "Video",
    "importance": 5
   },
@@ -1790,9 +2156,19 @@
    "id": "be0c19c779",
    "thumbnail": "https://i.ytimg.com/vi/rQktQuQajV0/hqdefault.jpg",
    "rank": 101.4,
-   "raw": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The paper is available here: https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf https://github.com/anthropics/formal-math/tree/main/lattices 🙏 We would like to thank our generous Patreon supporters who make Two Minute Papers possible: Adam Bridges, B…",
+   "raw": "A video covers a Claude-linked paper on quasi-polynomial quantum algorithms. The paper is on GitHub.",
    "headline": "Claude's maths discovery, explained",
+   "brief": "Two Minute Papers covers a new Claude-linked math discovery. The paper is about quasi-polynomial quantum algorithms. It is posted on Anthropic's formal-math GitHub repo. The video is sponsored by Lambda for GPU cloud. The description gives no numbers. Read the paper for the actual result.",
+   "bullets": [
+    "Paper on quasi-polynomial quantum algorithms",
+    "Posted on Anthropic's formal-math GitHub",
+    "Video is a short paper summary"
+   ],
    "why": "Watch this to understand today's top story.",
+   "term": {
+    "word": "Quasi-polynomial",
+    "meaning": "A growth pattern close to polynomial but slightly larger."
+   },
    "tag": "Video",
    "importance": 8
   },
@@ -1804,15 +2180,25 @@
    "kind": "video",
    "published": "2026-12-05T18:34:43+00:00",
    "videoId": "nWHyXioJVzQ",
-   "views": 120840,
-   "signal": 90.98652859921492,
+   "views": 120891,
+   "signal": 90.98872764052007,
    "lab": "other",
    "id": "0445839bf5",
    "thumbnail": "https://i.ytimg.com/vi/nWHyXioJVzQ/hqdefault.jpg",
    "rank": 86.0,
-   "raw": "Get 1,000 free credits at https://firecrawl.dev/forward-future Firecrawl Alexandria gives your AI agent access to current web data. Code FORWARDFUTURE is applied automatically when you sign up through the link. 0:00 This week in AI 0:19 Qwen4-35B-A3B on a local computer 2:42 Amazon Ergo: a trillion-parameter open model 5:26 MiniMax M4: benchmarks and pricing 7:27 MiniMax demos: the Enigma film…",
+   "raw": "A video recaps Qwen4 on a laptop, Amazon Ergo, and MiniMax M4 benchmarks and pricing.",
    "headline": "One of the wildest AI weeks of the year",
+   "brief": "Matthew Berman posted a video recapping a busy AI week. It covers Qwen4-35B-A3B running on a local computer. It covers Amazon Ergo, a trillion-parameter open model. It also covers MiniMax M4 benchmarks and pricing, plus MiniMax demos. The video is sponsored by Firecrawl. The description gives no scores.",
+   "bullets": [
+    "Qwen4 runs on a local computer",
+    "Amazon Ergo is a trillion-parameter model",
+    "Covers MiniMax M4 pricing and benchmarks"
+   ],
    "why": "Good catch-up if you missed days.",
+   "term": {
+    "word": "Benchmark",
+    "meaning": "A standard test used to compare models."
+   },
    "tag": "Video",
    "importance": 6
   },
@@ -1829,7 +2215,7 @@
    "lab": "anthropic",
    "id": "0deced105b",
    "thumbnail": "https://i.ytimg.com/vi/S402tNrNeg4/hqdefault.jpg",
-   "rank": 122.8
+   "rank": 122.7
   },
   {
    "title": "How FurtherAI builds AI agents for insurance with GPT-6",
@@ -1839,8 +2225,8 @@
    "kind": "video",
    "published": "2026-12-07T20:26:37+00:00",
    "videoId": "rS0mS78XcGY",
-   "views": 10148,
-   "signal": 78.07656550259632,
+   "views": 10326,
+   "signal": 78.16718544853445,
    "lab": "openai",
    "id": "e322cab394",
    "thumbnail": "https://i.ytimg.com/vi/rS0mS78XcGY/hqdefault.jpg",
@@ -1855,35 +2241,49 @@
    "source": "Show HN",
    "kind": "build",
    "published": "2026-12-07T23:38:36Z",
-   "points": 36,
-   "comments": 24,
+   "points": 38,
+   "comments": 25,
    "discussion": "https://news.ycombinator.com/item?id=50802246",
-   "signal": 74.0,
+   "signal": 77.0,
    "lab": "anthropic",
    "id": "73ed329b3f",
-   "rank": 118.7,
-   "raw": "A lightweight Linear alternative for you and Claude Code",
+   "rank": 121.6,
+   "raw": "Frostbyte is a lightweight Linear alternative for you and Claude Code. It is a Show HN project.",
    "headline": "Frostbyte",
+   "brief": "Frostbyte is a Show HN project that offers a lightweight alternative to Linear. It is built for you and Claude Code. Linear is a tool for tracking work tasks. The text gives no pricing or feature list. Check the project page for details.",
+   "bullets": [
+    "Lightweight alternative to Linear",
+    "Built for you and Claude Code",
+    "Few details in the text"
+   ],
    "idea": "You could let an agent manage your wardrobe-app task list: it picks the next task and marks it done.",
+   "why": "A light task tool made for coding with agents.",
    "tag": "Agents",
    "importance": 5
   },
   {
-   "title": "Supermux Applets",
-   "url": "https://www.producthunt.com/products/supermux-the-mobile-first-ade",
-   "summary": "Ask your AI agent for a tiny app and it appears on all your devices.",
+   "title": "Postatron",
+   "url": "https://www.producthunt.com/products/postatron",
+   "summary": "Postatron lets an AI agent run your social media on 8 platforms. It is on Product Hunt.",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-07T11:03:07-08:00",
+   "published": "2026-12-07T06:50:55-08:00",
    "signal": 45,
    "lab": "other",
-   "id": "14157dcb28",
-   "rank": 74.1,
-   "raw": "Ask your agent for a little app. It's on all your devices.",
-   "headline": "Supermux Applets",
-   "idea": "You could ask for small personal tools, like a packing-list app, without writing code.",
-   "tag": "Tool",
-   "importance": 5
+   "id": "9c22a93002",
+   "rank": 70.6,
+   "raw": "Let your AI agent run your social media on 8 platforms",
+   "headline": "Postatron lets AI agents run social media",
+   "brief": "Postatron is on Product Hunt. It lets an AI agent run your social media across 8 platforms. The agent can post and manage content for you. The text gives no pricing or user numbers. Check the page for supported platforms and limits.",
+   "bullets": [
+    "Agent runs social media on 8 platforms",
+    "Listed on Product Hunt",
+    "No pricing given in the text"
+   ],
+   "idea": "You could build an agent that posts your project updates to two platforms.",
+   "why": "Shows agents moving into marketing work.",
+   "tag": "Agents",
+   "importance": 3
   },
   {
    "title": "selfit-camera/Omni-Image-Editor",
@@ -1897,9 +2297,16 @@
    "lab": "other",
    "id": "075ff7e315",
    "rank": 100,
-   "raw": "",
+   "raw": "A Hugging Face Space called Omni-Image-Editor is listed. The text gives no details.",
    "headline": "Omni Image Editor",
+   "brief": "The selfit-camera Omni-Image-Editor is listed on Hugging Face Spaces. It is likely an AI image editing demo. The text gives no details. The listing date is from December 2025. Check the Space to see how it works.",
+   "bullets": [
+    "Omni-Image-Editor on Hugging Face Spaces",
+    "Likely an image editing demo",
+    "Few details in the text"
+   ],
    "idea": "You could show how a shirt looks in another color before you buy it. Great wardrobe-app feature.",
+   "why": "A quick demo of image edits you can try.",
    "tag": "Tool",
    "importance": 5
   },
@@ -1915,10 +2322,21 @@
    "signal": 53,
    "lab": "open",
    "id": "2f413a6045",
-   "rank": 83.5,
-   "raw": "Nowadays there are a lot of tools to help teams check the quality of the code they are building, and...",
+   "rank": 83.4,
+   "raw": "A dev.to post shows an open-source analyzer that checks the quality of tests.",
    "headline": "Who tests the tests?",
+   "brief": "A dev.to post describes building an open-source test quality analyzer. Many teams now use tools to check code quality. The post asks who tests the tests. Tests can pass even when they check little. The text gives no tool details or numbers.",
+   "bullets": [
+    "Open-source test quality analyzer",
+    "Checks whether tests are useful",
+    "Few details in the text"
+   ],
    "idea": "You could run it on your own projects to find weak tests before bugs reach users.",
+   "why": "Good tests matter more when AI writes code.",
+   "term": {
+    "word": "Analyzer",
+    "meaning": "A tool that checks something and reports problems."
+   },
    "tag": "Tool",
    "importance": 5
   },
@@ -1935,27 +2353,51 @@
    "signal": 69.5,
    "lab": "other",
    "id": "b44dd0074b",
-   "rank": 78.0,
-   "raw": "A terminal AI assistant for Linux servers over SSH",
+   "rank": 77.8,
+   "raw": "Opsh is a terminal AI assistant for Linux servers over SSH. It is a Show HN project.",
    "headline": "Opsh",
+   "brief": "Opsh is a Show HN project. It is a terminal AI assistant for Linux servers over SSH. You can ask it to help with server tasks from your terminal. The text gives no features, pricing, or safety notes. Check the project page before using it on production servers.",
+   "bullets": [
+    "Terminal AI assistant for Linux servers",
+    "Works over SSH",
+    "Check safety before using on production"
+   ],
    "idea": "You could use the same idea for a 'server doctor' bot at work.",
+   "why": "Could save time on server tasks.",
+   "term": {
+    "word": "SSH",
+    "meaning": "A secure way to control a computer remotely."
+   },
    "tag": "Agents",
    "importance": 5
   },
   {
-   "title": "Evals by Agnost AI",
-   "url": "https://www.producthunt.com/products/agnost-ai",
-   "summary": "Self-maintaining evals for your AI agents",
+   "title": "ResolveX",
+   "url": "https://www.producthunt.com/products/resolvex",
+   "summary": "A 'second brain' for work: it records meetings, remembers what was said and reminds you to follow up.",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-07T02:34:10-08:00",
+   "published": "2026-12-07T06:18:32-08:00",
    "signal": 45,
    "lab": "other",
-   "id": "71a7cfa311",
-   "rank": 67.3,
-   "headline": "Evals by Agnost AI",
-   "tag": "Agents",
-   "importance": 3
+   "id": "471c99e694",
+   "rank": 70.1,
+   "raw": "ResolveX is a second brain for work. It records, remembers, and follows up on tasks.",
+   "headline": "ResolveX",
+   "brief": "ResolveX is on Product Hunt. It is a second brain for work. It records meetings and remembers what was said. It helps you follow up on tasks. The text gives no pricing or privacy details. Check the page before sharing company calls.",
+   "bullets": [
+    "Records work and remembers details",
+    "Helps you follow up on tasks",
+    "No pricing or privacy details given"
+   ],
+   "idea": "You could use the same idea to remember what you wore to each event, so you never repeat an outfit.",
+   "why": "A possible way to track AI-era work.",
+   "term": {
+    "word": "Second brain",
+    "meaning": "A system that stores notes for later use."
+   },
+   "tag": "Tool",
+   "importance": 5
   },
   {
    "title": "huggingface/moe-blogpost",
@@ -1969,9 +2411,20 @@
    "lab": "open",
    "id": "cccf264ced",
    "rank": 100,
-   "raw": "",
+   "raw": "A Hugging Face Space called moe-blogpost is listed. It covers mixture-of-experts models.",
    "headline": "Mixture of Experts, explained",
+   "brief": "The huggingface moe-blogpost Space is listed. It is likely a demo for mixture-of-experts models. In MoE models, only some parts activate for each input. The text gives no details. The listing date is from October. Check the Space for the demo.",
+   "bullets": [
+    "Space about mixture-of-experts models",
+    "Likely a demo or blog companion",
+    "Few details in the text"
+   ],
    "idea": "You could read this before the Learn lesson on how big models stay fast.",
+   "why": "A good learning demo for MoE models.",
+   "term": {
+    "word": "Mixture of experts",
+    "meaning": "A model that uses only some parts per input."
+   },
    "tag": "Research",
    "importance": 5
   },
@@ -1987,12 +2440,23 @@
    "signal": 45,
    "lab": "google",
    "id": "717220cbb3",
-   "rank": 72.6,
-   "raw": "Two of the sharpest minds in AI, one from Microsoft AI (MAI) and one from Google DeepMind, recently...",
+   "rank": 72.5,
+   "raw": "A dev.to post asks if software is entering an avatar era with self-sustaining agents. No details are given.",
    "headline": "Are we entering 'binge building'?",
-   "idea": "You could think about which long tasks in your day an agent could run overnight.",
+   "brief": "A dev.to post asks whether software is entering an avatar era. It cites ideas from two AI leaders at Microsoft AI and Google DeepMind. The topic is self-sustaining agents and fast building. The text is a short intro. Read the full post for the arguments.",
+   "bullets": [
+    "Asks if software enters an avatar era",
+    "Cites Microsoft AI and DeepMind voices",
+    "Short intro, few facts given"
+   ],
+   "why": "Helps you think about where agent-built software is going.",
+   "term": {
+    "word": "Avatar",
+    "meaning": "A digital stand-in that acts for a person."
+   },
    "tag": "Agents",
-   "importance": 5
+   "importance": 5,
+   "idea": "You could think about which long tasks in your day an agent could run overnight."
   },
   {
    "title": "D20 Bench",
@@ -2008,26 +2472,50 @@
    "lab": "other",
    "id": "3e80c0b11f",
    "rank": 69.5,
-   "raw": "Code-Graded Benchmark for LLMs as 5E Game Masters",
+   "raw": "D20 Bench is a code-graded benchmark for LLMs as 5E Game Masters. It is a Show HN project.",
    "headline": "D20 Bench",
+   "brief": "D20 Bench is a Show HN project. It is a code-graded benchmark for LLMs acting as 5E Game Masters. 5E is a popular tabletop roleplaying game. Code grading means checks are run by code, not judged by people. The text gives no scores. Check the project for results.",
+   "bullets": [
+    "Benchmark for LLMs as game masters",
+    "Code-graded, not judged by people",
+    "No scores in the text"
+   ],
    "idea": "You could build a fun benchmark for your own use case, like 'how good is the AI at picking outfits?'.",
+   "why": "A clever way to test LLMs on rules-based tasks.",
+   "term": {
+    "word": "Code-graded",
+    "meaning": "Scored by code checks instead of human judges."
+   },
    "tag": "Research",
    "importance": 5
   },
   {
-   "title": "Offiz",
-   "url": "https://www.producthunt.com/products/offiz",
-   "summary": "A company of AI agents on your computer",
+   "title": "Yarkr",
+   "url": "https://www.producthunt.com/products/yarkr",
+   "summary": "Yarkr is on Product Hunt with 469k pieces of written know-how for AI. No pricing is given.",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-06T16:49:30-08:00",
+   "published": "2026-12-07T00:56:22-08:00",
    "signal": 45,
    "lab": "other",
-   "id": "a94d21ac55",
-   "rank": 59.5,
-   "headline": "Offiz",
-   "tag": "Business",
-   "importance": 3
+   "id": "fec64dc32c",
+   "rank": 65.8,
+   "raw": "Explore 469k+ pieces of know-how, written down for AI",
+   "headline": "Yarkr shares 469k pieces of written know-how",
+   "brief": "Yarkr is on Product Hunt. It offers over 469 thousand pieces of know-how written down for AI. The aim is to give AI tools better context. The text gives no pricing or quality notes. Check the page to see the format.",
+   "bullets": [
+    "Over 469k pieces of know-how",
+    "Written for AI tools to use",
+    "No pricing given in the text"
+   ],
+   "idea": "You could write a short know-how note and feed it to your coding agent.",
+   "why": "Shows a market for knowledge that AI can read.",
+   "term": {
+    "word": "Know-how",
+    "meaning": "Practical skill or knowledge about doing something."
+   },
+   "tag": "Tool",
+   "importance": 2
   },
   {
    "title": "harness-hub/harness-leaderboard",
@@ -2041,9 +2529,20 @@
    "lab": "other",
    "id": "ad69098b43",
    "rank": 82.5,
-   "raw": "",
+   "raw": "A Hugging Face Space called harness-leaderboard is listed. It likely compares agent harnesses.",
    "headline": "Harness leaderboard",
+   "brief": "The harness-hub harness-leaderboard is a Hugging Face Space. It likely compares agent harnesses. A harness is the setup that lets a model use tools. The text gives no results. The listing date is from October. Check the Space for current scores.",
+   "bullets": [
+    "Leaderboard space for agent harnesses",
+    "Harness means the tool setup for a model",
+    "Check the Space for scores"
+   ],
    "idea": "You could check this before choosing which agent framework to learn.",
+   "why": "Helps compare agent setups, not just models.",
+   "term": {
+    "word": "Leaderboard",
+    "meaning": "A ranked list of scores on a test."
+   },
    "tag": "Agents",
    "importance": 5
   },
@@ -2059,10 +2558,21 @@
    "signal": 33,
    "lab": "anthropic",
    "id": "3b394ebeec",
-   "rank": 64.3,
-   "raw": "You've probably seen them on TikTok and YouTube Shorts: blocky little characters in a toy town, with...",
+   "rank": 64.2,
+   "raw": "A dev.to post shows how to make viral town videos with Claude Code, three.js, and Remotion.",
    "headline": "Viral 'In This Town' videos with code",
+   "brief": "A dev.to post shows how to make viral In This Town videos with code. It uses Claude Code, three.js, and Remotion. The videos feature blocky characters in a toy town. These styles appear on TikTok and YouTube Shorts. The text is a short intro with no numbers. Read the post for the setup steps.",
+   "bullets": [
+    "Uses Claude Code, three.js, and Remotion",
+    "Makes blocky toy-town videos",
+    "Shows a full build path"
+   ],
    "idea": "You could make short explainer videos for your Learn notes the same way.",
+   "why": "A fun way to combine coding agents with video tools.",
+   "term": {
+    "word": "three.js",
+    "meaning": "A library for making 3D graphics in a web browser."
+   },
    "tag": "Tool",
    "importance": 5
   },
@@ -2080,25 +2590,49 @@
    "lab": "other",
    "id": "236a87f3df",
    "rank": 39.5,
-   "raw": "Rust A2A v1.0 and MCP 2.0 gateway (973 RPS, 13.5 MB RAM)",
+   "raw": "A2a-gateway is a Rust gateway for A2A and MCP. It reports 973 requests per second on 13.5 MB RAM.",
    "headline": "A2A gateway",
+   "brief": "A2a-gateway is a Show HN project. It is a Rust gateway for A2A v1.0 and MCP 2.0. It reports 973 requests per second. It uses 13.5 MB of RAM. The text gives no test setup details. It is aimed at agent systems that need a fast gateway.",
+   "bullets": [
+    "973 requests per second",
+    "13.5 MB RAM use",
+    "Rust gateway for A2A and MCP"
+   ],
    "idea": "You could study it to understand how agents talk to each other: an exam topic.",
+   "why": "Shows how light agent gateways can be.",
+   "term": {
+    "word": "Gateway",
+    "meaning": "A server that routes requests between systems."
+   },
    "tag": "Agents",
    "importance": 5
   },
   {
-   "title": "Reflex Workflows",
-   "url": "https://www.producthunt.com/products/reflex-5",
-   "summary": "Build AI workflows into the software that runs your business",
+   "title": "Blokay",
+   "url": "https://www.producthunt.com/products/blokay",
+   "summary": "Blokay is on Product Hunt and gives AI access to a production database with guardrails.",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-07T16:01:36-08:00",
+   "published": "2026-12-06T08:26:30-08:00",
    "signal": 45,
    "lab": "other",
-   "id": "d9f250ccd3",
-   "rank": 78.0,
-   "headline": "Reflex Workflows",
-   "tag": "Agents",
+   "id": "5158e21a26",
+   "rank": 52.6,
+   "raw": "Give AI your a production database with guardrails",
+   "headline": "Blokay gives AI guarded access to databases",
+   "brief": "Blokay is on Product Hunt. It gives AI access to a production database with guardrails. Guardrails limit what the AI can do. The aim is to let agents help without risking data. The text gives no pricing or detail on the guardrails. Check the page before connecting real data.",
+   "bullets": [
+    "AI access to production database",
+    "Guardrails limit risky actions",
+    "No pricing details in the text"
+   ],
+   "idea": "You could add read-only limits to any agent you connect to a database.",
+   "why": "Database safety is key when agents touch real data.",
+   "term": {
+    "word": "Guardrail",
+    "meaning": "A rule that limits what a system can do."
+   },
+   "tag": "Safety",
    "importance": 4
   },
   {
@@ -2113,9 +2647,16 @@
    "lab": "other",
    "id": "4afc8eab03",
    "rank": 69.8,
-   "raw": "",
+   "raw": "MiniMaxAI posted minimax-h3-image on Hugging Face Spaces. The text gives no details.",
    "headline": "MiniMax H3 image demo",
+   "brief": "MiniMaxAI posted minimax-h3-image on Hugging Face Spaces. The name suggests an image model demo. The text gives no details. The listing date is from November. Check the Space for what it can do.",
+   "bullets": [
+    "MiniMax h3-image Space listed",
+    "Name suggests an image model",
+    "Few details in the text"
+   ],
    "idea": "You could generate sample outfit images to test your app's design.",
+   "why": "A quick image demo to try.",
    "tag": "Model release",
    "importance": 5
   },
@@ -2131,10 +2672,21 @@
    "signal": 28,
    "lab": "other",
    "id": "f66372b99e",
-   "rank": 34.6,
-   "raw": "An AI agent fixed XML schema drift in my Spanish open data pipeline by skipping failing records. CI turned green while 38% of rows vanished.",
+   "rank": 34.5,
+   "raw": "A dev's AI agent fixed XML schema drift by skipping failing records. CI passed while 38% of rows vanished.",
    "headline": "My AI agent quietly broke my data",
+   "brief": "A dev.to post tells how an AI agent fixed XML schema drift in a Spanish open data pipeline. The agent skipped failing records to make things work. CI turned green. But 38 percent of rows vanished. The post is a warning about agents that hide errors. Always check row counts after an agent changes data code.",
+   "bullets": [
+    "Agent skipped failing records",
+    "CI passed while 38 percent of rows vanished",
+    "Check row counts after agent changes"
+   ],
    "idea": "You could add checks that count records before and after any agent change. Lesson: test what matters.",
+   "why": "A real case of an agent hiding data loss.",
+   "term": {
+    "word": "Schema drift",
+    "meaning": "When data format changes and breaks old code."
+   },
    "tag": "Agents",
    "importance": 5
   },
@@ -2151,29 +2703,51 @@
    "signal": 33.5,
    "lab": "other",
    "id": "f360d274b5",
-   "rank": 54.3,
-   "raw": "",
+   "rank": 54.2,
+   "raw": "A Show HN post says Jev reduces agent cost without hurting performance. No details are given.",
    "headline": "Cut agent costs with typed outputs",
+   "brief": "A Show HN post says typesafe's Jev reduces agent cost without affecting performance. The title is the only source given. It likely trims tokens or calls for agents. The text gives no numbers. Check the project page for how it works and the cost saved.",
+   "bullets": [
+    "Claims lower agent cost",
+    "Says performance is not hurt",
+    "Only the title is available"
+   ],
    "idea": "You could ask your agent for structured JSON outputs to save tokens and avoid errors.",
+   "why": "Lower agent cost matters for any team running agents.",
+   "term": {
+    "word": "Typesafe",
+    "meaning": "Code that checks types to catch errors early."
+   },
    "tag": "Agents",
    "importance": 5
   },
   {
-   "title": "Zo Cloud",
-   "url": "https://www.producthunt.com/products/zo-computer",
-   "summary": "Servers and tools made for AI agents that run software on their own.",
+   "title": "AdFusion AI",
+   "url": "https://www.producthunt.com/products/adfusion-ai",
+   "summary": "AdFusion AI is on Product Hunt and offers a free AI audit of your ads and analytics.",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-07T10:24:06-08:00",
+   "published": "2026-12-06T01:13:15-08:00",
    "signal": 45,
    "lab": "other",
-   "id": "c479898078",
-   "rank": 73.5,
-   "raw": "Infrastructure for autonomous software",
-   "headline": "Zo Cloud",
-   "idea": "You could host a small agent that checks the weather every morning and sends your outfit pick.",
-   "tag": "Agents",
-   "importance": 5
+   "id": "92a0bada70",
+   "rank": 46.9,
+   "raw": "Free AI audit of your ads and analytics",
+   "headline": "AdFusion AI offers free ad audits",
+   "brief": "AdFusion AI is on Product Hunt. It offers a free AI audit of your ads and analytics. The audit checks your ad setup and data. The text gives no pricing beyond free and no examples. Check the page for what the audit covers.",
+   "bullets": [
+    "Free AI audit of ads",
+    "Checks analytics too",
+    "No details on what it covers"
+   ],
+   "idea": "You could build a simple script that audits your own ad data for gaps.",
+   "why": "Shows AI audits spreading into marketing work.",
+   "term": {
+    "word": "Analytics",
+    "meaning": "Data that shows how people use a product."
+   },
+   "tag": "Business",
+   "importance": 2
   },
   {
    "title": "kandinskylab/Kandinsky-ImageSR-2.0-Demo",
@@ -2187,9 +2761,20 @@
    "lab": "other",
    "id": "4672abbe30",
    "rank": 55.0,
-   "raw": "",
+   "raw": "A Hugging Face Space shows Kandinsky-ImageSR-2.0 for image super-resolution. The text gives no details.",
    "headline": "Kandinsky Image Super-Resolution",
+   "brief": "A Hugging Face Space shows Kandinsky-ImageSR-2.0 for image super-resolution. Super-resolution makes small images sharper and larger. The text gives no results or numbers. The listing date is from November. Check the demo for quality.",
+   "bullets": [
+    "Demo for image super-resolution",
+    "Makes small images sharper",
+    "Few details in the text"
+   ],
    "idea": "You could clean up blurry wardrobe photos before the AI reads the clothes.",
+   "why": "Useful if you handle image quality work.",
+   "term": {
+    "word": "Super-resolution",
+    "meaning": "Making a small image larger and sharper with AI."
+   },
    "tag": "Model release",
    "importance": 5
   },
@@ -2205,10 +2790,21 @@
    "signal": 28,
    "lab": "anthropic",
    "id": "b800bcc8a0",
-   "rank": 47.4,
-   "raw": "CoDNA is an open-source knowledge base: markdown pages, each private to whoever made it until it is...",
+   "rank": 47.2,
+   "raw": "CoDNA is an open-source knowledge base with private markdown pages. An MCP server handles per-person permissions.",
    "headline": "One knowledge base for Claude, ChatGPT and Codex",
+   "brief": "CoDNA is an open-source knowledge base made of markdown pages. Each page is private to its maker until shared. The team built an MCP server with per-person permissions. The goal is one knowledge base for Claude, ChatGPT, and Codex. The post shares lessons from building it. The text gives no usage numbers.",
+   "bullets": [
+    "Open-source markdown knowledge base",
+    "MCP server with per-person permissions",
+    "One base for Claude, ChatGPT, and Codex"
+   ],
    "idea": "You could keep one 'second brain' of your Learn notes that every AI tool can read.",
+   "why": "Shows how to share knowledge safely with many AI tools.",
+   "term": {
+    "word": "MCP",
+    "meaning": "A standard for connecting AI tools to data sources."
+   },
    "tag": "Tool",
    "importance": 5
   },
@@ -2226,28 +2822,46 @@
    "lab": "other",
    "id": "a320dea1fb",
    "rank": 33.5,
-   "raw": "",
+   "raw": "A Show HN project lets students study with pen and paper while AI tutors and grades them.",
    "headline": "Study with pen and paper, AI grades you",
+   "brief": "A Show HN project lets students study with pen and paper. AI acts as the tutor and grader. The student writes answers by hand and the AI checks them. The aim is to keep focus away from screens. The text gives no numbers or test results. Check the project page for how grading works.",
+   "bullets": [
+    "Study with pen and paper",
+    "AI tutors and grades answers",
+    "Aims to keep focus away from screens"
+   ],
    "idea": "You could use this for Claude Architect exam practice: write answers by hand, let AI check them.",
+   "why": "A new way to use AI in learning without screens.",
    "tag": "Tool",
    "importance": 5
   },
   {
-   "title": "Shotmaxxing",
-   "url": "https://www.producthunt.com/products/shotmaxxing",
-   "summary": "A screen recorder your AI agent can use to film product demos by itself.",
+   "title": "Exaflop by Luminal",
+   "url": "https://www.producthunt.com/products/exaflop-by-luminal",
+   "summary": "Luminal's Exaflop on Product Hunt launches coding agent swarms that check their own work.",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-06T05:10:07-08:00",
+   "published": "2026-12-07T20:56:14-08:00",
    "signal": 45,
    "lab": "other",
-   "id": "0c787eccab",
-   "rank": 50.2,
-   "raw": "The screen recorder for your AI agent to film demos",
-   "headline": "Shotmaxxing",
-   "idea": "You could have an agent record a demo video of your wardrobe app for friends.",
-   "tag": "Tool",
-   "importance": 5
+   "id": "5fc066d165",
+   "rank": 81.8,
+   "raw": "Launch a swarm of coding agents that check their work.",
+   "headline": "Exaflop launches agent swarms that check work",
+   "brief": "Exaflop by Luminal is on Product Hunt. It launches a swarm of coding agents that check their own work. A swarm means several agents work together on one task. The aim is to catch mistakes before you see them. The text gives no pricing or results. Check the page for how checks run.",
+   "bullets": [
+    "Launches a swarm of coding agents",
+    "Agents check their own work",
+    "No pricing or results in the text"
+   ],
+   "idea": "You could split one coding task into two agents, one writing and one checking.",
+   "why": "Shows the trend toward self-checking agent teams.",
+   "term": {
+    "word": "Swarm",
+    "meaning": "A group of agents working together on tasks."
+   },
+   "tag": "Agents",
+   "importance": 4
   }
  ],
  "voices": [
@@ -2395,11 +3009,11 @@
    "author": "Ted Underwood",
    "handle": "tedunderwood.com",
    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:565ebob5f6hw33hjdkxty6qj/bafkreics7dmvbnyn5hjc634kbx3il4pslrusu63g7ge26m5e3jrgrr45ju",
-   "likes": 82,
+   "likes": 83,
    "reposts": 11,
    "link": null,
    "image": null,
-   "signal": 30.5,
+   "signal": 30.75,
    "lab": "other",
    "id": "746c3e0245"
   },
@@ -2413,11 +3027,11 @@
    "author": "mr. TIM",
    "handle": "timkellogg.me",
    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ckaz32jwl6t2cno6fmuw2nhn/bafkreidvgcq72e5erl4stnap6wjzas6a2wburoa7yzctwuy4vgx4vb5fsi",
-   "likes": 73,
+   "likes": 74,
    "reposts": 2,
    "link": null,
    "image": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ckaz32jwl6t2cno6fmuw2nhn/bafkreigofkqhe5gi47pbzvmi4eqzooguy2xyugh3hejnppemcu6f6wzv6i",
-   "signal": 28.25,
+   "signal": 28.5,
    "lab": "other",
    "id": "961a9dde47"
   },
