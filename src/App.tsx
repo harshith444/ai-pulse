@@ -408,7 +408,7 @@ export default function App() {
             <AllNews stories={issue.stories} onOpen={openItem} />
             <footer className="foot" data-bg="#3B0A24" data-ink="#FFF3F8">
               <p className="foot-big">See you<br />tomorrow.</p>
-              <p>Collected from lab blogs, Hacker News, GitHub, Hugging Face, research papers and YouTube. Explained in simple words by Claude. Edition {issue.date}.</p>
+              <p>Collected from lab blogs, Hacker News, Show HN, Product Hunt, GitHub, Hugging Face, dev.to, Lobsters, Bluesky, research papers and YouTube. Explained in simple words by Claude. Edition {issue.date}.</p>
             </footer>
           </main>
         </>
