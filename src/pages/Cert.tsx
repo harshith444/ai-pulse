@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { DOMAINS, QUESTIONS, RESOURCES, type Question } from '../content/cert'
+import { DOMAINS, EXAM_FACTS, QUESTIONS, RESOURCES, type Question } from '../content/cert'
 import { shuffle, useMarkDay, useStored } from '../lib/store'
 import './pages.css'
 
@@ -102,11 +102,16 @@ export default function Cert() {
   const { score, per } = useMemo(() => readiness(results), [results])
   const weakest = [...per].sort((a, b) => a.pct - b.pct)[0]
 
-  const start = (domain?: string, mock = false) => {
+  const start = (domain?: string, mock = false, diagnostic = false) => {
     const qs = domain ? QUESTIONS.filter((q) => q.domain === domain) : QUESTIONS
     setExam(mock)
     setRunId((n) => n + 1)
-    setPool(shuffle(qs).slice(0, domain || mock ? qs.length : 8))
+    if (diagnostic) {
+      // 2 questions from each area, like a real diagnostic: shows where to study first
+      setPool(DOMAINS.flatMap((d) => shuffle(QUESTIONS.filter((q) => q.domain === d.id)).slice(0, 2)))
+    } else {
+      setPool(shuffle(qs).slice(0, domain || mock ? qs.length : 8))
+    }
     setTimeout(() => document.getElementById('practice')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
   }
 
@@ -114,7 +119,7 @@ export default function Cert() {
     <main className="pg pg-cert">
       <header className="pg-hero cert-hero">
         <div>
-          <p className="pg-kicker">Claude Certified Architect · Foundations</p>
+          <p className="pg-kicker">Claude Certified Architect · Foundations (CCAR-F)</p>
           <h1 className="pg-title">Get exam<br />ready.</h1>
           <p className="pg-lead">Five areas, scenario questions with simple explanations, and one score that shows how ready you are.</p>
           {streak > 0 && <p className="pg-kicker">🔥 {streak}-day study streak</p>}
@@ -133,14 +138,18 @@ export default function Cert() {
         <div className="section-row">
           <h2 className="pg-h2">The five areas</h2>
           <div className="row-btns">
-            <button className="pill solid" onClick={() => start()}>Quick round · 8 questions</button>
+            {Object.keys(results).length === 0 && <button className="pill solid" onClick={() => start(undefined, false, true)}>Start here: 10-question diagnostic</button>}
+            <button className={Object.keys(results).length ? 'pill solid' : 'pill'} onClick={() => start()}>Quick round · 8 questions</button>
             <button className="pill" onClick={() => start(undefined, true)}>Mock exam · all {QUESTIONS.length}, timed</button>
             {weakest && Object.keys(results).length > 0 && (
               <button className="pill" onClick={() => start(weakest.id)}>Practice my weakest: {weakest.name}</button>
             )}
           </div>
         </div>
-        <p className="pg-note warn">Exam facts here come from community guides (about 60 scenario questions, pass mark 720/1000). Area weights are approximate: check Anthropic's official exam guide before you book.</p>
+        <dl className="facts-grid">
+          {EXAM_FACTS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <p className="pg-note warn">Facts and area weights as listed by aicertguides.com (a community site your senior recommended), which cites Anthropic's Exam Guide v1.0, July 2026. Booking is currently through Anthropic's Partner Academy for partner companies: confirm on the official page before you plan. This tab's pass line (72%) is a simple stand-in for the real 720 scaled score.</p>
         <ul className="areas">
           {per.map((d) => (
             <li key={d.id} className={`area ${openArea === d.id ? 'open' : ''}`}>

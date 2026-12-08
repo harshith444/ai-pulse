@@ -8,14 +8,13 @@ export interface Domain {
 }
 
 /**
- * Claude Certified Architect – Foundations (CCA-F).
- * Area names and weights are from community study guides, not yet checked against
- * Anthropic's official exam guide; the page says so.
+ * Claude Certified Architect – Foundations (CCAR-F).
+ * Area names and weights as listed by aicertguides.com, which cites Anthropic's Exam Guide v1.0 (July 2026).
  */
 export const DOMAINS: Domain[] = [
   {
     id: 'agents',
-    name: 'Agent design',
+    name: 'Agentic Architecture & Orchestration',
     weight: 27,
     simple: 'When to use an agent, and how to split big jobs between a lead agent and helpers.',
     learn: [
@@ -28,7 +27,7 @@ export const DOMAINS: Domain[] = [
   },
   {
     id: 'tools',
-    name: 'Tools and MCP',
+    name: 'Tool Design & MCP Integration',
     weight: 18,
     simple: 'How Claude uses tools, and how MCP plugs tools and data into any AI app.',
     learn: [
@@ -41,7 +40,7 @@ export const DOMAINS: Domain[] = [
   },
   {
     id: 'code',
-    name: 'Claude Code setup',
+    name: 'Claude Code Configuration & Workflows',
     weight: 20,
     simple: 'Setting up Claude Code for a team: memory files, hooks, skills, permissions.',
     learn: [
@@ -54,7 +53,7 @@ export const DOMAINS: Domain[] = [
   },
   {
     id: 'prompts',
-    name: 'Prompts and structured output',
+    name: 'Prompt Engineering & Structured Output',
     weight: 20,
     simple: 'Writing clear instructions, and getting clean JSON back every time.',
     learn: [
@@ -67,7 +66,7 @@ export const DOMAINS: Domain[] = [
   },
   {
     id: 'context',
-    name: 'Context and reliability',
+    name: 'Context Management & Reliability',
     weight: 15,
     simple: 'Managing long conversations, saving money with caching, and testing quality.',
     learn: [
@@ -254,7 +253,21 @@ export const QUESTIONS: Question[] = [
   },
 ]
 
+export const EXAM_FACTS = [
+  ['Questions', '60 (multiple choice and multiple response)'],
+  ['Time', '120 minutes'],
+  ['Pass mark', '720 on a 100–1,000 scale'],
+  ['Fee', '$125 per attempt'],
+  ['Where', 'Pearson VUE, online or at a test centre'],
+  ['Valid for', '12 months'],
+  ['Retakes', 'Wait 14, 30, then 90 days; up to 4 tries a year'],
+  ['Booking', 'Anthropic Partner Academy (currently partner companies)'],
+]
+
 export const RESOURCES = [
+  { label: 'AI Cert Guides: CCAR-F free lessons', url: 'https://aicertguides.com/ccar-f' },
+  { label: 'AI Cert Guides: home (diagnostic, glossary)', url: 'https://aicertguides.com/' },
+  { label: 'Official: partner certifications', url: 'https://anthropic-partners.skilljar.com/page/partner-certifications' },
   { label: 'Claude API docs', url: 'https://platform.claude.com/docs' },
   { label: 'Claude Code docs', url: 'https://code.claude.com/docs' },
   { label: 'Model Context Protocol', url: 'https://modelcontextprotocol.io' },
