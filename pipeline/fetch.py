@@ -573,6 +573,14 @@ Also return:
 - lede: one sentence (max 22 words) that sums up today in AI, plain and a little fun
 - wordOfDay: {"word", "meaning" (simple, max 15 words), "example" (one sentence using the wardrobe-app idea: an app that picks outfits from your photos)}
 - trends: 3-6 short topic names that are hot today
+- bites: exactly 3 tiny learning cards that make the reader curious, each linked to one of today's stories.
+  Mix the types. Each is {"type", "hook", "body", "storyId", plus the fields for its type}:
+    "guess": a question + "options" (3 short answers) + "answer" (index of the right one)
+    "fact":  a surprising fact + "big" (a short number or word to show huge, max 6 characters)
+    "how":   how something in the story works + "steps" (exactly 3 steps, max 10 words each)
+    "myth":  a common wrong belief as the hook + "isMyth" (true or false)
+  hook: max 12 words, makes you want to know more. body: max 45 words, simple English, explains the answer.
+  Only use facts from the stories or very well-known basics. If unsure of a number, do not use a number.
 
 Rules you must follow:
 - Use only facts that are in the story's own title and text. Never invent numbers, names, dates or quotes.
@@ -586,7 +594,7 @@ Rules you must follow:
 - Keep every id exactly as given. Return one object per story, in any order.
 - Plain English: short sentences, everyday words, explain any technical word in brackets the first time.
 
-Return ONLY valid JSON, no markdown fences: {"lede": "...", "wordOfDay": {...}, "trends": [...], "stories": [...]}
+Return ONLY valid JSON, no markdown fences: {"lede": "...", "wordOfDay": {...}, "trends": [...], "bites": [...], "stories": [...]}
 
 Stories:
 """
@@ -631,7 +639,7 @@ def enrich_with_claude(items: list[dict], size: int = 20) -> dict | None:
         if not res:
             continue
         merged["stories"] += res.get("stories", [])
-        for k in ("lede", "wordOfDay", "trends"):
+        for k in ("lede", "wordOfDay", "trends", "bites"):
             if res.get(k) and k not in merged:
                 merged[k] = res[k]
     ok = sum(1 for r in results if r)
@@ -649,6 +657,26 @@ def apply_enrichment(items: list[dict], data: dict) -> None:
         for k in ("headline", "summary", "brief", "bullets", "idea", "why", "term", "tag", "importance"):
             if s.get(k) is not None:
                 it[k] = s[k]
+
+
+def clean_bites(raw: list, date: str) -> list[dict]:
+    """Keep only well-formed bites, so a bad one never breaks the page."""
+    out = []
+    for i, b in enumerate(raw[:3]):
+        if not isinstance(b, dict) or not b.get("hook") or not b.get("body"):
+            continue
+        t = b.get("type")
+        if t == "guess" and not (isinstance(b.get("options"), list) and len(b["options"]) >= 2
+                                 and isinstance(b.get("answer"), int) and 0 <= b["answer"] < len(b["options"])):
+            continue
+        if t == "how" and not (isinstance(b.get("steps"), list) and b["steps"]):
+            continue
+        if t == "myth" and not isinstance(b.get("isMyth"), bool):
+            continue
+        if t not in ("guess", "fact", "how", "myth"):
+            continue
+        out.append({**b, "id": f"n-{date}-{i}"})
+    return out
 
 
 def first_sentences(text: str, max_words: int) -> str:
@@ -733,7 +761,7 @@ def main() -> None:
     manual = json.loads(EDITORIAL.read_text()) if EDITORIAL.exists() else {}
     if manual.get("date") == NOW.strftime("%Y-%m-%d"):  # hand-written notes for that day win
         apply_enrichment(to_explain, manual)
-        for k in ("lede", "wordOfDay", "trends"):
+        for k in ("lede", "wordOfDay", "trends", "bites"):
             extras.setdefault(k, manual.get(k))
 
     for it in to_explain:  # no AI summary? use the article's own first sentences
@@ -756,6 +784,7 @@ def main() -> None:
         "lede": extras.get("lede") or (f"Top story: {news[0].get('headline') or news[0]['title']}." if news else "Here is what moved in AI today."),
         "wordOfDay": extras.get("wordOfDay"),
         "trends": extras.get("trends") or [],
+        "bites": clean_bites(extras.get("bites") or [], NOW.strftime("%Y-%m-%d")),
         "stories": news,
         "repos": results["repos"],
         "models": results["models"],
@@ -784,6 +813,8 @@ def reapply() -> None:
     for k in ("lede", "wordOfDay", "trends"):
         if manual.get(k):
             issue[k] = manual[k]
+    if manual.get("bites"):
+        issue["bites"] = clean_bites(manual["bites"], issue["date"])
     issue["stories"].sort(key=lambda i: (i.get("importance", 0), i["rank"]), reverse=True)
     text = json.dumps(issue, ensure_ascii=False, indent=1)
     (DATA / "latest.json").write_text(text)

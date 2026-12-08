@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { todaysBites, type Bite, type BiteType } from '../content/bites'
+import { useMarkDay } from '../lib/store'
 import { TAG_COLORS, TAG_INK, ago, compact, type Issue, type Item, type Tag } from '../data'
 
 const tagVars = (tag: Tag) =>
@@ -34,125 +36,133 @@ export function TermLine({ term }: { term: Item['term'] }) {
   )
 }
 
-/* ---------------------------------------------------------- Swipe deck */
+/* ---------------------------------------------------------- Daily bites: 5 tiny story cards */
 
-function DeckCard({ item, rank, onOpen }: { item: Item; rank: number; onOpen: (i: Item) => void }) {
-  const [flipped, setFlipped] = useState(false)
+const BITE_LABEL: Record<BiteType, string> = { guess: 'Guess first', fact: 'Did you know?', how: 'How it works', myth: 'Myth or fact?' }
+
+function BiteCard({ bite, pick, setPick, story, onOpen }: {
+  bite: Bite
+  pick: number | boolean | undefined
+  setPick: (v: number | boolean) => void
+  story?: Item
+  onOpen: (i: Item) => void
+}) {
+  const answered = pick !== undefined
+  const showBody = bite.type === 'fact' || bite.type === 'how' || answered
   return (
-    <li className="deck-slot" style={tagVars(item.tag)}>
-      <div className={`flip ${flipped ? 'is-flipped' : ''}`}>
-        <div className="face front" aria-hidden={flipped}>
-          <button className="front-hit" onClick={() => onOpen(item)} data-cursor="Read" tabIndex={flipped ? -1 : 0}>
-            <span className="sr-only">Read summary: {item.headline}</span>
-          </button>
-          <span className="face-top">
-            <span className="face-rank">{rank}</span>
-            <span className="face-meta">
-              <span className="face-tag">{item.tag}</span>
-              <Pips value={item.importance} />
-            </span>
-          </span>
-          <span className="face-body">
-            <span className="face-headline">{item.headline}</span>
-            <span className="face-summary">{item.summary}</span>
-          </span>
-          <span className="face-foot">
-            <span>{item.source} · {ago(item.published)}</span>
-            <button className="flip-btn" onClick={() => setFlipped(true)} tabIndex={flipped ? -1 : 0} data-cursor="Flip">
-              Why care? ↻
-            </button>
-          </span>
+    <div className={`bite bite-${bite.type}`}>
+      <span className="bite-label">{BITE_LABEL[bite.type]}</span>
+      {bite.type === 'fact' && bite.big && <span className="bite-big">{bite.big}</span>}
+      <p className="bite-hook">{bite.hook}</p>
+
+      {bite.type === 'how' && bite.steps && (
+        <ol className="bite-steps">{bite.steps.map((s, i) => <li key={s} style={{ '--i': i } as React.CSSProperties}>{s}</li>)}</ol>
+      )}
+
+      {bite.type === 'guess' && bite.options && (
+        <div className="bite-opts">
+          {bite.options.map((o, n) => {
+            const state = !answered ? '' : n === bite.answer ? 'right' : n === pick ? 'wrong' : 'dim'
+            return <button key={o} className={`bite-opt ${state}`} disabled={answered} onClick={() => setPick(n)}>{o}</button>
+          })}
         </div>
-        <div className="face back" aria-hidden={!flipped}>
-          <p className="back-label">Why you should care</p>
-          <p className="back-why">{item.why ?? 'Good to know. Not urgent.'}</p>
-          <TermLine term={item.term} />
-          <div className="back-actions">
-            <button className="pill solid" onClick={() => onOpen(item)} tabIndex={flipped ? 0 : -1}>Read summary</button>
-            <button className="pill" onClick={() => setFlipped(false)} tabIndex={flipped ? 0 : -1}>Flip back</button>
-          </div>
+      )}
+
+      {bite.type === 'myth' && (
+        <div className="bite-opts two">
+          {[true, false].map((v) => {
+            const state = !answered ? '' : v === bite.isMyth ? 'right' : v === pick ? 'wrong' : 'dim'
+            return <button key={String(v)} className={`bite-opt ${state}`} disabled={answered} onClick={() => setPick(v)}>{v ? 'Myth' : 'Fact'}</button>
+          })}
         </div>
-      </div>
-    </li>
+      )}
+
+      {showBody && (
+        <p className="bite-body">
+          {answered && bite.type === 'guess' && <strong>{pick === bite.answer ? 'You got it. ' : 'Not quite. '}</strong>}
+          {answered && bite.type === 'myth' && <strong>{pick === bite.isMyth ? 'You got it. ' : 'Not quite. '}</strong>}
+          {bite.body}
+        </p>
+      )}
+      {showBody && story && (
+        <button className="bite-story" onClick={() => onOpen(story)}>From today's news: {story.headline} →</button>
+      )}
+    </div>
   )
 }
 
-export function Deck({ stories, lede, onOpen }: { stories: Item[]; lede: string; onOpen: (i: Item) => void }) {
-  const top = stories.slice(0, 12)
-  const track = useRef<HTMLOListElement>(null)
-  const drag = useRef({ down: false, x: 0, left: 0, moved: false })
-  const [pos, setPos] = useState({ index: 0, progress: 0 })
-  const [dragging, setDragging] = useState(false)
+export function Bites({ issue, onOpen }: { issue: Issue; onOpen: (i: Item) => void }) {
+  const list = useMemo(() => todaysBites(issue.bites, issue.date), [issue])
+  const [i, setI] = useState(0)
+  const [picks, setPicks] = useState<Record<string, number | boolean>>({})
+  const { streak, mark } = useMarkDay('bites-days')
+  const touch = useRef<number | null>(null)
+  const done = i >= list.length
+  const stories = useMemo(() => new Map([...issue.stories, ...issue.repos, ...(issue.builds ?? [])].map((s) => [s.id, s])), [issue])
 
-  const step = () => {
-    const el = track.current
-    const card = el?.querySelector<HTMLElement>('.deck-slot')
-    return card ? card.offsetWidth + parseFloat(getComputedStyle(el!).columnGap || '0') : 300
+  const go = (n: number) => {
+    const next = Math.max(0, Math.min(list.length, n))
+    if (next === list.length) mark()
+    setI(next)
   }
-
-  const onScroll = () => {
-    const el = track.current
-    if (!el) return
-    const max = el.scrollWidth - el.clientWidth
-    setPos({ index: Math.min(top.length - 1, Math.round(el.scrollLeft / step())), progress: max ? el.scrollLeft / max : 0 })
-  }
-
-  const go = (dir: number) => track.current?.scrollBy({ left: dir * step(), behavior: 'smooth' })
-
-  const onPointerDown = (e: React.PointerEvent) => {
-    if (e.pointerType !== 'mouse' || !track.current) return
-    drag.current = { down: true, x: e.clientX, left: track.current.scrollLeft, moved: false }
-  }
-  const onPointerMove = (e: React.PointerEvent) => {
-    const d = drag.current
-    if (!d.down || !track.current) return
-    const dx = e.clientX - d.x
-    if (Math.abs(dx) > 6 && !d.moved) { d.moved = true; setDragging(true) }
-    if (d.moved) track.current.scrollLeft = d.left - dx
-  }
-  const endDrag = () => {
-    if (!drag.current.down) return
-    drag.current.down = false
-    setDragging(false)
-    // let snapping settle on the nearest card
-    const el = track.current
-    if (el && drag.current.moved) el.scrollTo({ left: Math.round(el.scrollLeft / step()) * step(), behavior: 'smooth' })
-  }
-  const onClickCapture = (e: React.MouseEvent) => {
-    if (drag.current.moved) { e.stopPropagation(); e.preventDefault(); drag.current.moved = false }
+  const onCardClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('button, a')) return
+    const r = e.currentTarget.getBoundingClientRect()
+    go(i + (e.clientX - r.left > r.width * 0.35 ? 1 : -1))
   }
 
   return (
-    <section className="deck" data-bg="#FFF3F8" data-ink="#3B0A24" aria-labelledby="deck-h">
-      <div className="deck-intro">
-        <div>
-          <p className="deck-lede">{lede}</p>
-          <h2 id="deck-h" className="chapter">Today's deck</h2>
-        </div>
-        <div className="deck-controls">
-          <p className="chapter-note">Swipe or drag the cards. Tap one to read its summary.</p>
-          <div className="deck-nav">
-            <button onClick={() => go(-1)} disabled={pos.index === 0} aria-label="Previous story" data-cursor="Back">←</button>
-            <span className="deck-count" aria-live="polite">{pos.index + 1} / {top.length}</span>
-            <button onClick={() => go(1)} disabled={pos.index >= top.length - 1} aria-label="Next story" data-cursor="Next">→</button>
-          </div>
-        </div>
+    <section className="bites" data-bg="#FFF3F8" data-ink="#3B0A24" aria-labelledby="bites-h">
+      <div className="bites-head">
+        <p className="deck-lede">{issue.lede}</p>
+        <h2 id="bites-h" className="chapter">Daily bites</h2>
+        <p className="chapter-note">5 tiny cards, 1 minute. Guess first, then see the answer. Tap the right side for the next card.</p>
       </div>
-      <ol
-        ref={track}
-        className={`deck-track ${dragging ? 'dragging' : ''}`}
-        onScroll={onScroll}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerLeave={endDrag}
-        onClickCapture={onClickCapture}
-        onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }}
-        aria-label="Top stories"
+
+      <div
+        className="bite-stage"
+        onClick={done ? undefined : onCardClick}
+        onPointerDown={(e) => { touch.current = e.clientX }}
+        onPointerUp={(e) => {
+          if (touch.current === null) return
+          const dx = e.clientX - touch.current
+          touch.current = null
+          if (Math.abs(dx) > 45) go(i + (dx < 0 ? 1 : -1))
+        }}
+        onKeyDown={(e) => { if (e.key === 'ArrowRight') go(i + 1); if (e.key === 'ArrowLeft') go(i - 1) }}
+        tabIndex={0}
+        role="region"
+        aria-roledescription="stories"
+        aria-label={done ? 'Daily bites finished' : `Card ${i + 1} of ${list.length}`}
       >
-        {top.map((s, i) => <DeckCard key={s.id} item={s} rank={i + 1} onOpen={onOpen} />)}
-      </ol>
-      <div className="deck-progress" aria-hidden><span style={{ transform: `scaleX(${0.08 + pos.progress * 0.92})` }} /></div>
+        <div className="bite-progress" aria-hidden>
+          {list.map((b, n) => <i key={b.id} className={n < i ? 'full' : n === i ? 'now' : ''} />)}
+        </div>
+        {done ? (
+          <div className="bite bite-done">
+            <span className="bite-big">🔥 {streak}</span>
+            <p className="bite-hook">{streak > 1 ? `${streak}-day learning streak!` : 'Day 1 of your learning streak!'}</p>
+            <p className="bite-body">You learned 5 new things today. New bites arrive with tomorrow's news.</p>
+            <button className="pill solid" onClick={() => { setI(0); setPicks({}) }}>See them again</button>
+          </div>
+        ) : (
+          <BiteCard
+            key={list[i].id}
+            bite={list[i]}
+            pick={picks[list[i].id]}
+            setPick={(v) => setPicks((p) => ({ ...p, [list[i].id]: v }))}
+            story={list[i].storyId ? stories.get(list[i].storyId!) : undefined}
+            onOpen={onOpen}
+          />
+        )}
+        {!done && (
+          <div className="bite-nav">
+            <button className="pill" onClick={() => go(i - 1)} disabled={i === 0}>Back</button>
+            <span>{i + 1} / {list.length}</span>
+            <button className="pill solid" onClick={() => go(i + 1)}>{i + 1 === list.length ? 'Finish' : 'Next'}</button>
+          </div>
+        )}
+      </div>
     </section>
   )
 }
@@ -392,7 +402,7 @@ export function Lab({ models, papers, onOpen }: { models: Item[]; papers: Item[]
 /* ---------------------------------------------------------- Everything else */
 
 export function AllNews({ stories, onOpen }: { stories: Item[]; onOpen: (i: Item) => void }) {
-  const rest = stories.slice(12)
+  const rest = stories.slice(7) // the hero cards show the top stories
   const tags = useMemo(() => [...new Set(rest.map((s) => s.tag))], [rest])
   const [filter, setFilter] = useState<Tag | null>(null)
   const shown = filter ? rest.filter((s) => s.tag === filter) : rest
@@ -400,7 +410,7 @@ export function AllNews({ stories, onOpen }: { stories: Item[]; onOpen: (i: Item
   return (
     <section className="rest" data-bg="#FFF3F8" data-ink="#3B0A24" aria-labelledby="rest-h">
       <div className="section-head">
-        <h2 id="rest-h" className="chapter">Everything<br />else</h2>
+        <h2 id="rest-h" className="chapter">More<br />news</h2>
         <div className="chips" role="group" aria-label="Filter by type">
           <button aria-pressed={!filter} onClick={() => setFilter(null)}>All</button>
           {tags.map((t) => (

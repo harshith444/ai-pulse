@@ -922,5 +922,37 @@
    "tag": "Tool",
    "importance": 5
   }
+ ],
+ "bites": [
+  {
+   "type": "guess",
+   "hook": "How often does Cohere's new speech model mishear an English word?",
+   "options": [
+    "About 1 word in 4",
+    "About 1 word in 23",
+    "Never"
+   ],
+   "answer": 1,
+   "body": "Its word error rate is 4.39%: roughly one wrong word in every 23. That is the best score among free (open) speech models right now.",
+   "storyId": "ea25a7e4b1"
+  },
+  {
+   "type": "how",
+   "hook": "How encryption keeps your messages secret",
+   "steps": [
+    "Your message is scrambled using a secret key",
+    "Only the matching key can unscramble it",
+    "Breaking it without the key needs extremely hard maths"
+   ],
+   "body": "Today's news: AI got faster at that hard maths. That is why governments want everyone to move to new 'post-quantum' locks.",
+   "storyId": "40049c5edf"
+  },
+  {
+   "type": "myth",
+   "hook": "If an AI agent works once, it will work every time.",
+   "isMyth": true,
+   "body": "Myth. The same agent can act differently on each run. Evals run many test cases to measure how often it really works. Google's free course in today's news teaches this.",
+   "storyId": "be4a6b22ba"
+  }
  ]
 }

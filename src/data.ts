@@ -66,6 +66,7 @@ export interface Issue {
   papers: Item[]
   videos: Item[]
   builds?: Item[]
+  bites?: import('./content/bites').Bite[]
   voices?: Item[]
 }
 

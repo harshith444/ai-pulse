@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { LAB_NAMES, TAG_COLORS, TAG_INK, ago, compact, loadDays, loadIssue, longDate, type Issue, type Item } from './data'
-import { AllNews, Builders, Deck, Lab, Pips, RepoRace, TermLine, Videos, Voices, WordOfDay } from './components/Sections'
+import { AllNews, Bites, Builders, Lab, Pips, RepoRace, TermLine, Videos, Voices, WordOfDay } from './components/Sections'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -450,7 +450,7 @@ export default function App() {
         <>
           <SafeZone><Hero issue={issue} onOpen={openItem} reduced={reduced} days={days} onDay={pickDay} /></SafeZone>
           <main>
-            <SafeZone><Deck stories={issue.stories} lede={issue.lede} onOpen={openItem} /></SafeZone>
+            <SafeZone><Bites issue={issue} onOpen={openItem} /></SafeZone>
             <SafeZone><Builders builds={issue.builds ?? []} onOpen={openItem} /></SafeZone>
             <SafeZone><Voices posts={issue.voices ?? []} /></SafeZone>
             <SafeZone><WordOfDay word={issue.wordOfDay} /></SafeZone>
