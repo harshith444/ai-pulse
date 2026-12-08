@@ -29,7 +29,11 @@ DATA = ROOT / "public" / "data"
 ARCHIVE = DATA / "archive"
 EDITORIAL = Path(__file__).resolve().parent / "editorial.json"
 UA = "ai-pulse-reader/1.0 (personal news dashboard)"
-NOW = dt.datetime.now(dt.timezone.utc)
+_DATE_ARG = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--date=")), os.environ.get("PULSE_DATE"))
+# --date=YYYY-MM-DD rebuilds a past day's edition (end of that day, UTC) for the archive
+BACKFILL = bool(_DATE_ARG)
+NOW = (dt.datetime.fromisoformat(_DATE_ARG).replace(hour=23, minute=59, tzinfo=dt.timezone.utc)
+       if BACKFILL else dt.datetime.now(dt.timezone.utc))
 MODEL = os.environ.get("PULSE_MODEL", "claude-haiku-5-5")
 
 LAB_FEEDS = {
@@ -111,7 +115,10 @@ def parse_date(s: str | None) -> dt.datetime | None:
 
 
 def hours_old(d: dt.datetime | None) -> float:
-    return 48.0 if d is None else max(0.0, (NOW - d).total_seconds() / 3600)
+    if d is None:
+        return 48.0
+    h = (NOW - d).total_seconds() / 3600
+    return 1e9 if h < 0 else h  # items from after the edition date are excluded
 
 
 def lab_of(text: str) -> str:
@@ -172,12 +179,13 @@ def lab_blogs() -> list[dict]:
 
 def hacker_news() -> list[dict]:
     since = int((NOW - dt.timedelta(hours=36)).timestamp())
+    until = int(NOW.timestamp())
     url = ("https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=100"
-           f"&numericFilters=created_at_i>{since},points>40")
+           f"&numericFilters=created_at_i>{since},created_at_i<{until},points>25")
     out = []
     for h in get_json(url)["hits"]:
         title = h.get("title") or ""
-        if not AI_WORDS.search(title):
+        if not AI_WORDS.search(title) or title.startswith("Show HN"):
             continue
         link = h.get("url") or f"https://news.ycombinator.com/item?id={h['objectID']}"
         out.append(item(title=title, url=link, source="Hacker News", kind="community",
@@ -212,9 +220,10 @@ def github_repos() -> list[dict]:
     token = os.environ.get("GITHUB_TOKEN")
     headers = {"Accept": "application/vnd.github+json", **({"Authorization": f"Bearer {token}"} if token else {})}
     since = (NOW - dt.timedelta(days=21)).strftime("%Y-%m-%d")
+    until = NOW.strftime("%Y-%m-%d")
     seen, out = set(), []
     for topic in ("llm", "ai-agents", "mcp", "rag", "generative-ai", "machine-learning"):
-        q = urllib.parse.quote(f"topic:{topic} created:>{since} stars:>150")
+        q = urllib.parse.quote(f"topic:{topic} created:{since}..{until} stars:>150")
         try:
             data = get_json(f"https://api.github.com/search/repositories?q={q}&sort=stars&order=desc&per_page=12",
                             headers=headers)
@@ -250,7 +259,8 @@ def hf_models() -> list[dict]:
 
 def hf_papers() -> list[dict]:
     out = []
-    for p in get_json("https://huggingface.co/api/daily_papers?limit=30"):
+    day = f"&date={NOW.strftime('%Y-%m-%d')}" if BACKFILL else ""
+    for p in get_json(f"https://huggingface.co/api/daily_papers?limit=30{day}"):
         paper = p.get("paper", {})
         out.append(item(title=clean(paper.get("title") or p.get("title"), 220),
                         url=f"https://huggingface.co/papers/{paper.get('id')}",
@@ -278,6 +288,92 @@ def youtube() -> list[dict]:
     return out[:10]
 
 
+# ---------------------------------------------------------------- builders: what people made with AI
+
+UNSAFE = re.compile(r"uncensored|abliterated|nsfw|nude|naked|porn|hentai|lewd|eros|erotic|18\+|onlyfans|undress|waifu|face.?swap|deepfake", re.I)
+BUILD_WORDS = re.compile(r"\b(built|build|building|made|make|launch|launched|released|open.?source|i created|side project|my )\b", re.I)
+
+
+def show_hn() -> list[dict]:
+    since = int((NOW - dt.timedelta(hours=72)).timestamp())
+    q = urllib.parse.urlencode({"tags": "show_hn", "hitsPerPage": 100,
+                                "numericFilters": f"created_at_i>{since},created_at_i<{int(NOW.timestamp())},points>3"})
+    out = []
+    for h in get_json(f"https://hn.algolia.com/api/v1/search?{q}")["hits"]:
+        title = h.get("title") or ""
+        if not AI_WORDS.search(title) or UNSAFE.search(title):
+            continue
+        name, _, tagline = title.removeprefix("Show HN:").strip().partition(" – ")
+        if not tagline:
+            name, _, tagline = title.removeprefix("Show HN:").strip().partition(" - ")
+        out.append(item(title=name.strip() or title, url=h.get("url") or f"https://news.ycombinator.com/item?id={h['objectID']}",
+                        summary=tagline.strip(), source="Show HN", kind="build", published=h.get("created_at"),
+                        points=h.get("points", 0), comments=h.get("num_comments", 0),
+                        discussion=f"https://news.ycombinator.com/item?id={h['objectID']}",
+                        signal=min(100, 20 + h.get("points", 0) * 1.5)))
+    return out
+
+
+def product_hunt() -> list[dict]:
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    root = ET.fromstring(get("https://www.producthunt.com/feed?category=artificial-intelligence"))
+    out = []
+    for e in root.findall("a:entry", ns)[:25]:
+        d = parse_date(e.findtext("a:published", namespaces=ns))
+        if hours_old(d) > 72:
+            continue
+        title = clean(e.findtext("a:title", namespaces=ns), 120)
+        link = e.find("a:link", ns)
+        desc = re.sub(r"\s*Discussion\s*\|\s*Link\s*$", "", clean(e.findtext("a:content", namespaces=ns), 300))
+        if UNSAFE.search(title + desc):
+            continue
+        out.append(item(title=title, url=link.get("href") if link is not None else "", summary=desc,
+                        source="Product Hunt", kind="build", published=d.isoformat() if d else None, signal=45))
+    return out
+
+
+def hf_spaces() -> list[dict]:
+    out = []
+    for sp in get_json("https://huggingface.co/api/spaces?sort=trendingScore&direction=-1&limit=40"):
+        sid = sp["id"]
+        desc = ((sp.get("cardData") or {}).get("short_description") or "")
+        if UNSAFE.search(sid + " " + desc):
+            continue
+        out.append(item(title=sid, url=f"https://huggingface.co/spaces/{sid}", summary=desc, source="HF Spaces",
+                        kind="build", published=sp.get("createdAt"), likes=sp.get("likes", 0),
+                        signal=min(100, 25 + sp.get("likes", 0) / 12)))
+    return out[:12]
+
+
+def dev_to() -> list[dict]:
+    out = []
+    for a in get_json("https://dev.to/api/articles?tag=ai&top=2&per_page=40"):
+        if not BUILD_WORDS.search(a["title"]) or UNSAFE.search(a["title"]) or hours_old(parse_date(a.get("published_at"))) > 96:
+            continue
+        out.append(item(title=clean(a["title"], 160), url=a["url"], summary=clean(a.get("description"), 240),
+                        source="dev.to", kind="build", published=a.get("published_at"),
+                        likes=a.get("public_reactions_count", 0), author=a.get("user", {}).get("name"),
+                        signal=min(100, 20 + a.get("public_reactions_count", 0))))
+    return out
+
+
+def builders() -> list[dict]:
+    """A mix of things people built with AI, at most 6 from each source."""
+    pools = []
+    # trending lists have no history, so a backfilled day only uses sources with dates
+    for fn in ((show_hn, product_hunt, dev_to) if BACKFILL else (show_hn, product_hunt, hf_spaces, dev_to)):
+        try:
+            got = sorted(fn(), key=lambda i: i["signal"], reverse=True)[:6]
+            pools.append(got)
+            print(f"  build/{fn.__name__:12} {len(got)}")
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! build/{fn.__name__}: {e}", file=sys.stderr)
+    mixed = []
+    for row in zip(*[p + [None] * 6 for p in pools]):  # interleave sources
+        mixed += [i for i in row if i]
+    return mixed[:22]
+
+
 # ---------------------------------------------------------------- ranking
 
 def dedupe(items: list[dict]) -> list[dict]:
@@ -301,7 +397,7 @@ def dedupe(items: list[dict]) -> list[dict]:
 
 
 def rank(it: dict) -> float:
-    lab_boost = {"lab": 28, "paper": 0, "repo": 4, "model": 4, "community": 0, "video": -5}[it["kind"]]
+    lab_boost = {"lab": 28, "paper": 0, "repo": 4, "model": 4, "community": 0, "video": -5, "build": 0}[it["kind"]]
     big = 12 if it["lab"] in ("openai", "anthropic", "google") else 0
     age = hours_old(parse_date(it.get("published")))
     fresh = max(0, 40 - age * 0.8) - (30 if age > 48 and it["kind"] in ("lab", "community") else 0)
@@ -316,8 +412,12 @@ def article_text(url: str, limit: int = 3500) -> str:
         return ""
     raw = re.sub(r"(?is)<(script|style|nav|header|footer|aside)[^>]*>.*?</\1>", " ", raw)
     paras = [clean(p, 2000) for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", raw)]
-    paras = [p for p in paras if len(p) > 60 and not re.search(r"cookie|subscribe|sign up|newsletter", p, re.I)]
-    return " ".join(paras)[:limit]
+    junk = re.compile(r'cookie|subscribe|sign up|newsletter|">|\]:|Back to Articles|Show Gist|You must be signed in'
+                      r'|Ask a question about the article|^Ad$', re.I)
+    paras = [p for p in paras if len(p) > 60 and not junk.search(p)]
+    text = " ".join(paras)
+    text = re.sub(r"^(Easy Perspectives Terms Own question\s*)?(Key Points\s*)?", "", text)
+    return text[:limit]
 
 
 # ---------------------------------------------------------------- Claude
@@ -333,6 +433,8 @@ For EVERY story return an object with:
 - brief: 3-5 short sentences, 50-90 words. Explain what happened, who did it, the key numbers or facts,
   and what changes now. Use ONLY facts from the story text. This lets the reader skip the full article.
 - bullets: 2-3 key facts as short strings, max 12 words each
+- idea: ONLY for items whose source is Show HN, Product Hunt, HF Spaces or dev.to: one sentence,
+  "You could..." — how the reader could use this idea in their own work or projects. Otherwise null.
 - why: one sentence, why an AI engineer should care (or "Skip unless curious" if low value)
 - term: the single hardest word in the story, or null. If present: {"word": "...", "meaning": "max 12 simple words"}
 - tag: one of "Model release", "Tool", "Research", "Agents", "Open source", "Business", "Safety", "Video"
@@ -356,7 +458,7 @@ def enrich_with_claude(items: list[dict]) -> dict | None:
     payload = [{"id": i["id"], "title": i["title"], "source": i["source"], "published": i.get("published"),
                 "text": (i.get("text") or i.get("summary", ""))[:2500]} for i in items]
     body = json.dumps({
-        "model": MODEL, "max_tokens": 20000,
+        "model": MODEL, "max_tokens": 32000,
         "messages": [{"role": "user", "content": PROMPT + json.dumps(payload, ensure_ascii=False)}],
     }).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
@@ -373,21 +475,43 @@ def apply_enrichment(items: list[dict], data: dict) -> None:
         if not s:
             continue
         it["raw"] = it.get("summary", "")
-        for k in ("headline", "summary", "brief", "bullets", "why", "term", "tag", "importance"):
+        for k in ("headline", "summary", "brief", "bullets", "idea", "why", "term", "tag", "importance"):
             if s.get(k) is not None:
                 it[k] = s[k]
 
 
+def first_sentences(text: str, max_words: int) -> str:
+    out: list[str] = []
+    for sent in re.split(r"(?<=[.!?])\s+", text.strip()):
+        if out and len(" ".join(out + [sent]).split()) > max_words:
+            break
+        out.append(sent)
+    return " ".join(out)
+
+
+TAG_RULES = [
+    ("Safety", r"safety|security|attack|cyber|encrypt|crypto|nsa|fbi|risk|regulat|law|ban|threat|privacy|deepfake"),
+    ("Business", r"layoff|job|invest|fund|billion|market|bubble|revenue|ceo|compan|economy|price|deal|power|data center"),
+    ("Model release", r"releas|launch|introduc|new model|open.weight|gpt-|claude \d|gemini \d|qwen|llama|ergo|model"),
+    ("Agents", r"agent|mcp|a2a|autonom|harness|workflow"),
+    ("Research", r"paper|research|study|benchmark|math|algorithm|neurips|arxiv"),
+    ("Open source", r"open.source|github|repo"),
+]
+
+
 def fallback_tag(it: dict) -> str:
-    return {"repo": "Open source", "model": "Model release", "paper": "Research", "video": "Video"}.get(
-        it["kind"], "Agents" if re.search(r"agent|mcp", it["title"], re.I) else "Tool")
+    fixed = {"repo": "Open source", "model": "Model release", "paper": "Research", "video": "Video"}.get(it["kind"])
+    if fixed:
+        return fixed
+    text = f"{it['title']} {it.get('summary', '')}"
+    return next((tag for tag, rx in TAG_RULES if re.search(rx, text, re.I)), "Tool")
 
 
 # ---------------------------------------------------------------- main
 
 def main() -> None:
-    jobs = {"labs": lab_blogs, "hn": hacker_news, "repos": github_repos,
-            "models": hf_models, "papers": hf_papers, "videos": youtube}
+    jobs = {"labs": lab_blogs, "hn": hacker_news, "repos": github_repos, "builds": builders,
+            "models": (lambda: []) if BACKFILL else hf_models, "papers": hf_papers, "videos": youtube}
     results: dict[str, list] = {}
     with ThreadPoolExecutor(max_workers=7) as pool:
         futures = {name: pool.submit(fn) for name, fn in jobs.items()}
@@ -399,14 +523,23 @@ def main() -> None:
                 results[name] = []
             print(f"  {name:8} {len(results[name])}")
 
+    # if a source failed this run (rate limit, outage), keep what we saved earlier for the same day
+    prev_path = ARCHIVE / f"{NOW.strftime('%Y-%m-%d')}.json"
+    if prev_path.exists():
+        prev = json.loads(prev_path.read_text())
+        for key in ("repos", "models", "papers", "videos", "builds"):
+            if not results.get(key) and prev.get(key):
+                results[key] = prev[key]
+                print(f"  kept     {key} from earlier run")
+
     news = dedupe(results["labs"] + results["hn"])
-    for it in news + results["repos"] + results["models"] + results["papers"] + results["videos"]:
+    for it in news + results["repos"] + results["models"] + results["papers"] + results["videos"] + results["builds"]:
         it["rank"] = rank(it)
     news.sort(key=lambda i: i["rank"], reverse=True)
-    news = news[:24]
+    news = news[:40]
 
     with ThreadPoolExecutor(max_workers=8) as pool:  # read the real articles for the top stories
-        texts = list(pool.map(lambda it: article_text(it["url"]), news[:14]))
+        texts = list(pool.map(lambda it: article_text(it["url"]), news[:20]))
     for it, t in zip(news, texts):
         if t:
             it["text"] = t
@@ -415,7 +548,7 @@ def main() -> None:
             [{k: i.get(k) for k in ("id", "title", "source", "published", "summary", "text", "url")} for i in news],
             ensure_ascii=False, indent=1))
 
-    to_explain = news + results["repos"][:8] + results["papers"][:6] + results["models"][:6] + results["videos"][:6]
+    to_explain = news + results["repos"][:8] + results["papers"][:6] + results["models"][:6] + results["videos"][:6] + results["builds"]
     extras: dict = {}
     try:
         extras = enrich_with_claude(to_explain) or {}
@@ -431,7 +564,12 @@ def main() -> None:
         for k in ("lede", "wordOfDay", "trends"):
             extras.setdefault(k, manual.get(k))
 
-    for it in to_explain:
+    for it in to_explain:  # no AI summary? use the article's own first sentences
+        source_text = it.get("text") or (it.get("summary") if len(it.get("summary") or "") > 120 else "")
+        if not it.get("brief") and source_text:
+            it["brief"] = first_sentences(source_text, 85)
+        if not it.get("summary") and it.get("brief"):
+            it["summary"] = first_sentences(it["brief"], 32)
         it.setdefault("headline", it["title"])
         it.setdefault("tag", fallback_tag(it))
         it.setdefault("importance", max(1, min(5, round(it["rank"] / 20))))
@@ -443,7 +581,7 @@ def main() -> None:
     issue = {
         "date": date,
         "generatedAt": NOW.isoformat(timespec="seconds"),
-        "lede": extras.get("lede") or "Here is what moved in AI today.",
+        "lede": extras.get("lede") or (f"Top story: {news[0].get('headline') or news[0]['title']}." if news else "Here is what moved in AI today."),
         "wordOfDay": extras.get("wordOfDay"),
         "trends": extras.get("trends") or [],
         "stories": news,
@@ -451,11 +589,13 @@ def main() -> None:
         "models": results["models"],
         "papers": results["papers"],
         "videos": results["videos"],
+        "builds": results["builds"],
         "counts": {k: len(v) for k, v in results.items()},
     }
     ARCHIVE.mkdir(parents=True, exist_ok=True)
     text = json.dumps(issue, ensure_ascii=False, indent=1)
-    (DATA / "latest.json").write_text(text)
+    if not BACKFILL:
+        (DATA / "latest.json").write_text(text)
     (ARCHIVE / f"{date}.json").write_text(text)
     days = sorted((p.stem for p in ARCHIVE.glob("*.json")), reverse=True)
     (DATA / "index.json").write_text(json.dumps({"days": days}))
@@ -466,7 +606,8 @@ def reapply() -> None:
     """Apply pipeline/editorial.json to the current latest.json without fetching again."""
     issue = json.loads((DATA / "latest.json").read_text())
     manual = json.loads(EDITORIAL.read_text())
-    apply_enrichment(issue["stories"] + issue["repos"] + issue["models"] + issue["papers"] + issue["videos"], manual)
+    apply_enrichment(issue["stories"] + issue["repos"] + issue["models"] + issue["papers"] + issue["videos"]
+                     + issue.get("builds", []), manual)
     for k in ("lede", "wordOfDay", "trends"):
         if manual.get(k):
             issue[k] = manual[k]
@@ -478,4 +619,4 @@ def reapply() -> None:
 
 
 if __name__ == "__main__":
-    reapply() if "--reapply" in sys.argv else main()
+    reapply() if "--reapply" in sys.argv else main()  # also: --date=YYYY-MM-DD to backfill a past day

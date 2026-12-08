@@ -2,7 +2,7 @@
 
 Your daily AI news, explained in simple words. Every story is a star in a 3D sky.
 
-Tabs: **Pulse** (live), Learn, Cert, Speak, Focus (coming).
+Sections: **Pulse** (live), Learn, Cert, Speak, Focus (coming). Past 3+ days are kept in the archive.
 
 ## How it updates by itself
 
@@ -25,6 +25,17 @@ python3 pipeline/fetch.py   # get fresh news (add ANTHROPIC_API_KEY for summarie
 npm run dev
 ```
 
+## Useful commands
+
+```bash
+python3 pipeline/fetch.py                     # today's edition
+python3 pipeline/fetch.py --date=2026-12-06   # rebuild a past day for the archive
+python3 pipeline/fetch.py --reapply           # re-apply pipeline/editorial.json without fetching
+```
+
+Sources: lab blogs, Hacker News, Show HN, Product Hunt (AI), Hugging Face (models, Spaces, papers),
+GitHub, dev.to and YouTube. X, LinkedIn and Instagram have no free access.
+
 ## Files
 
 | Path | What it does |
@@ -32,7 +43,7 @@ npm run dev
 | `pipeline/fetch.py` | Collects, ranks and explains the news. Python, no extra packages. |
 | `pipeline/editorial.json` | Hand-written notes for one day. Used only when its date matches. |
 | `public/data/` | `latest.json`, `index.json`, and `archive/YYYY-MM-DD.json`. |
-| `src/components/Sky.tsx` | The 3D star sky (React Three Fiber). |
-| `src/components/Sections.tsx` | Top five, word of the day, videos, repos, models, papers. |
+| `src/components/Deck3D.tsx` | The 3D card deck in the hero (React Three Fiber). |
+| `src/components/Sections.tsx` | Swipe deck, people are building, word of the day, videos, GitHub race, lab, everything else. |
 | `src/styles.css` | All styles and design tokens. |
 | `.github/workflows/daily.yml` | The cloud robot. |

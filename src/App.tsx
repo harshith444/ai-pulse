@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { LAB_NAMES, TAG_COLORS, TAG_INK, ago, compact, loadDays, loadIssue, longDate, type Issue, type Item } from './data'
-import { AllNews, Deck, Lab, Pips, RepoRace, TermLine, Videos, WordOfDay } from './components/Sections'
+import { AllNews, Builders, Deck, Lab, Pips, RepoRace, TermLine, Videos, WordOfDay } from './components/Sections'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -130,6 +130,12 @@ function Sheet({ item, onClose }: { item: Item | null; onClose: () => void }) {
                 <p>{item.why}</p>
               </div>
             )}
+            {item.idea && (
+              <div className="why idea">
+                <p className="why-label">Use the idea</p>
+                <p>{item.idea}</p>
+              </div>
+            )}
             <TermLine term={item.term} />
             <dl className="facts">
               <div><dt>Source</dt><dd>{item.source}</dd></div>
@@ -225,9 +231,9 @@ function Hero({ issue, onOpen, reduced, days, onDay }: {
 }) {
   const root = useRef<HTMLElement>(null)
   const { weekday, rest } = longDate(issue.date)
-  const idx = days.indexOf(issue.date)
-  const older = idx >= 0 ? days[idx + 1] : undefined
-  const newer = idx > 0 ? days[idx - 1] : undefined
+  const dayLabel = (d: string, i: number) =>
+    i === 0 ? 'Today' : i === 1 ? 'Yesterday'
+      : `${new Date(`${d}T12:00:00`).toLocaleDateString('en', { weekday: 'short' })} ${Number(d.slice(8))}`
 
   useLayoutEffect(() => {
     if (reduced || !root.current) return
@@ -258,10 +264,15 @@ function Hero({ issue, onOpen, reduced, days, onDay }: {
         <h1 className="sr-only">AI news for {weekday}, {rest}</h1>
         <div className="hero-meta">
           <span className="hero-date">{weekday}, {rest}</span>
-          <span className="day-nav">
-            <button disabled={!older} onClick={() => older && onDay(older)} aria-label="Previous day">‹</button>
-            <button disabled={!newer} onClick={() => newer && onDay(newer)} aria-label="Next day">›</button>
-          </span>
+          {days.length > 1 && (
+            <span className="day-pick" role="group" aria-label="Choose a day">
+              {days.slice(0, 5).map((d, i) => (
+                <button key={d} aria-pressed={d === issue.date} onClick={() => d !== issue.date && onDay(d)} data-cursor="Go">
+                  {dayLabel(d, i)}
+                </button>
+              ))}
+            </span>
+          )}
           <span className="hero-tip">Hover a card. Tap to read.</span>
         </div>
       </div>
@@ -356,6 +367,7 @@ export default function App() {
   const openItem = (i: Item) => (i.kind === 'video' && i.videoId ? setVideo(i) : setOpen(i))
   const pickDay = (d: string) => {
     setIssue(null)
+    scrollTo(0, 0)
     loadIssue(d).then(setIssue).catch((e) => setError(String(e.message ?? e)))
   }
 
@@ -387,6 +399,7 @@ export default function App() {
           <Hero issue={issue} onOpen={openItem} reduced={reduced} days={days} onDay={pickDay} />
           <main>
             <Deck stories={issue.stories} lede={issue.lede} onOpen={openItem} />
+            <Builders builds={issue.builds ?? []} onOpen={openItem} />
             <WordOfDay word={issue.wordOfDay} />
             <Videos videos={issue.videos} onPlay={openItem} />
             <RepoRace repos={issue.repos} onOpen={openItem} />

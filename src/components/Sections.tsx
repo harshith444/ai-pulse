@@ -78,7 +78,7 @@ function DeckCard({ item, rank, onOpen }: { item: Item; rank: number; onOpen: (i
 }
 
 export function Deck({ stories, lede, onOpen }: { stories: Item[]; lede: string; onOpen: (i: Item) => void }) {
-  const top = stories.slice(0, 8)
+  const top = stories.slice(0, 12)
   const track = useRef<HTMLOListElement>(null)
   const drag = useRef({ down: false, x: 0, left: 0, moved: false })
   const [pos, setPos] = useState({ index: 0, progress: 0 })
@@ -153,6 +153,67 @@ export function Deck({ stories, lede, onOpen }: { stories: Item[]; lede: string;
         {top.map((s, i) => <DeckCard key={s.id} item={s} rank={i + 1} onOpen={onOpen} />)}
       </ol>
       <div className="deck-progress" aria-hidden><span style={{ transform: `scaleX(${0.08 + pos.progress * 0.92})` }} /></div>
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------- People are building */
+
+const SOURCE_STYLE: Record<string, { bg: string; ink: string; label: string }> = {
+  'Show HN': { bg: '#FFB31A', ink: '#3B0A24', label: 'Show HN' },
+  'Product Hunt': { bg: '#FFF3F8', ink: '#3B0A24', label: 'Product Hunt' },
+  'HF Spaces': { bg: '#B9A4FF', ink: '#3B0A24', label: 'Try it live' },
+  'dev.to': { bg: '#8FE3C8', ink: '#3B0A24', label: 'How I built it' },
+}
+
+export function Builders({ builds, onOpen }: { builds: Item[]; onOpen: (i: Item) => void }) {
+  const sources = useMemo(() => [...new Set(builds.map((b) => b.source))], [builds])
+  const [only, setOnly] = useState<string | null>(null)
+  const shown = only ? builds.filter((b) => b.source === only) : builds
+  if (!builds.length) return null
+  return (
+    <section className="builds" data-bg="#FF4A2E" data-ink="#FFF3F8" aria-labelledby="builds-h">
+      <div className="section-head">
+        <div>
+          <h2 id="builds-h" className="chapter">People are<br />building</h2>
+          <p className="chapter-note builds-note">Real things people made with AI in the last few days. Steal the ideas.</p>
+        </div>
+        <div className="chips light" role="group" aria-label="Filter by where it came from">
+          <button aria-pressed={!only} onClick={() => setOnly(null)}>All {builds.length}</button>
+          {sources.map((src) => (
+            <button key={src} aria-pressed={only === src} onClick={() => setOnly(only === src ? null : src)}>
+              {SOURCE_STYLE[src]?.label ?? src}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ul className="build-wall">
+        {shown.map((b, i) => {
+          const st = SOURCE_STYLE[b.source] ?? { bg: '#FFF3F8', ink: '#3B0A24', label: b.source }
+          const name = b.kind === 'build' && b.source === 'HF Spaces' ? b.title.split('/')[1] ?? b.title : b.headline || b.title
+          return (
+            <li key={b.id} style={{ '--bg': st.bg, '--ink': st.ink, '--r': `${(i % 3 - 1) * 1.4}deg` } as React.CSSProperties}>
+              <button className="build" onClick={() => onOpen(b)} data-cursor="Open">
+                <span className="build-src">{st.label}</span>
+                <span className="build-name">{name}</span>
+                {b.summary && <span className="build-what">{b.summary}</span>}
+                {b.idea && (
+                  <span className="build-idea">
+                    <span className="build-idea-label">Use the idea</span>
+                    {b.idea}
+                  </span>
+                )}
+                <span className="build-meta">
+                  {b.points != null && <span>▲ {b.points}</span>}
+                  {b.likes != null && <span>♥ {compact(b.likes)}</span>}
+                  {b.author && <span>by {b.author}</span>}
+                  <span>{b.source === 'HF Spaces' ? 'Trending now' : ago(b.published)}</span>
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
     </section>
   )
 }
@@ -293,7 +354,7 @@ export function Lab({ models, papers, onOpen }: { models: Item[]; papers: Item[]
 /* ---------------------------------------------------------- Everything else */
 
 export function AllNews({ stories, onOpen }: { stories: Item[]; onOpen: (i: Item) => void }) {
-  const rest = stories.slice(8)
+  const rest = stories.slice(12)
   const tags = useMemo(() => [...new Set(rest.map((s) => s.tag))], [rest])
   const [filter, setFilter] = useState<Tag | null>(null)
   const shown = filter ? rest.filter((s) => s.tag === filter) : rest

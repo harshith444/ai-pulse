@@ -19,11 +19,13 @@ export interface Item {
   headline: string
   url: string
   source: string
-  kind: 'lab' | 'community' | 'repo' | 'model' | 'paper' | 'video'
+  kind: 'lab' | 'community' | 'repo' | 'model' | 'paper' | 'video' | 'build'
   lab: 'openai' | 'anthropic' | 'google' | 'meta' | 'open' | 'other'
   published?: string | null
   summary?: string
   brief?: string
+  idea?: string | null
+  author?: string
   raw?: string
   bullets?: string[]
   why?: string
@@ -58,6 +60,7 @@ export interface Issue {
   models: Item[]
   papers: Item[]
   videos: Item[]
+  builds?: Item[]
 }
 
 export const TAG_COLORS: Record<Tag, string> = {

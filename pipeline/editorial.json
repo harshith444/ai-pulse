@@ -617,6 +617,310 @@
    "term": null,
    "tag": "Tool",
    "importance": 1
+  },
+  {
+   "id": "73ed329b3f",
+   "headline": "Frostbyte",
+   "summary": "A small, fast task tracker (like Linear) that Claude Code can read and update for you.",
+   "idea": "You could let an agent manage your wardrobe-app task list: it picks the next task and marks it done.",
+   "tag": "Agents",
+   "importance": 5
+  },
+  {
+   "id": "c479898078",
+   "headline": "Zo Cloud",
+   "summary": "Servers and tools made for AI agents that run software on their own.",
+   "idea": "You could host a small agent that checks the weather every morning and sends your outfit pick.",
+   "tag": "Agents",
+   "importance": 5
+  },
+  {
+   "id": "075ff7e315",
+   "headline": "Omni Image Editor",
+   "summary": "Edit any photo by typing what you want changed, like 'make the shirt blue'.",
+   "idea": "You could show how a shirt looks in another color before you buy it. Great wardrobe-app feature.",
+   "tag": "Tool",
+   "importance": 5
+  },
+  {
+   "id": "2f413a6045",
+   "headline": "Who tests the tests?",
+   "summary": "An open-source tool that checks if your automated tests are actually good.",
+   "idea": "You could run it on your own projects to find weak tests before bugs reach users.",
+   "tag": "Tool",
+   "importance": 5
+  },
+  {
+   "id": "b44dd0074b",
+   "headline": "Opsh",
+   "summary": "An AI helper in the terminal that fixes Linux server problems over SSH.",
+   "idea": "You could use the same idea for a 'server doctor' bot at work.",
+   "tag": "Agents",
+   "importance": 5
+  },
+  {
+   "id": "ce719bf1e4",
+   "headline": "Trigger.dev agent observability",
+   "summary": "Shows why your AI agent failed, then lets you fix it and run it again.",
+   "idea": "You could use this kind of tracing to debug your LangGraph stylist agent step by step.",
+   "tag": "Agents",
+   "importance": 5
+  },
+  {
+   "id": "cccf264ced",
+   "headline": "Mixture of Experts, explained",
+   "summary": "A visual Hugging Face explainer of how 'mixture of experts' models work.",
+   "idea": "You could read this before the Learn lesson on how big models stay fast.",
+   "tag": "Research",
+   "importance": 5
+  },
+  {
+   "id": "717220cbb3",
+   "headline": "Are we entering 'binge building'?",
+   "summary": "Two AI leaders talk about agents that keep working for hours and people building non-stop.",
+   "idea": "You could think about which long tasks in your day an agent could run overnight.",
+   "tag": "Agents",
+   "importance": 5
+  },
+  {
+   "id": "3e80c0b11f",
+   "headline": "D20 Bench",
+   "summary": "A test that scores AI models on how well they run a Dungeons & Dragons game.",
+   "idea": "You could build a fun benchmark for your own use case, like 'how good is the AI at picking outfits?'.",
+   "tag": "Research",
+   "importance": 5
+  },
+  {
+   "id": "14157dcb28",
+   "headline": "Supermux Applets",
+   "summary": "Ask your AI agent for a tiny app and it appears on all your devices.",
+   "idea": "You could ask for small personal tools, like a packing-list app, without writing code.",
+   "tag": "Tool",
+   "importance": 5
+  },
+  {
+   "id": "ad69098b43",
+   "headline": "Harness leaderboard",
+   "summary": "Ranks the programs that run AI agents (harnesses) by how well they do tasks.",
+   "idea": "You could check this before choosing which agent framework to learn.",
+   "tag": "Agents",
+   "importance": 5
+  },
+  {
+   "id": "3b394ebeec",
+   "headline": "Viral 'In This Town' videos with code",
+   "summary": "A creator makes viral TikTok-style toy-town videos using Claude Code and code-made animation.",
+   "idea": "You could make short explainer videos for your Learn notes the same way.",
+   "tag": "Tool",
+   "importance": 5
+  },
+  {
+   "id": "236a87f3df",
+   "headline": "A2A gateway",
+   "summary": "A tiny, fast Rust server that connects AI agents (A2A) and tools (MCP) together.",
+   "idea": "You could study it to understand how agents talk to each other: an exam topic.",
+   "tag": "Agents",
+   "importance": 5
+  },
+  {
+   "id": "de7f0005b8",
+   "headline": "Remix 2.0",
+   "summary": "Agents take an idea, research it, test it and ship it inside your real app.",
+   "idea": "You could use this flow: idea → research → test → ship, for each wardrobe-app feature.",
+   "tag": "Agents",
+   "importance": 5
+  },
+  {
+   "id": "4afc8eab03",
+   "headline": "MiniMax H3 image demo",
+   "summary": "Try MiniMax's new image-generation model in your browser.",
+   "idea": "You could generate sample outfit images to test your app's design.",
+   "tag": "Model release",
+   "importance": 5
+  },
+  {
+   "id": "f66372b99e",
+   "headline": "My AI agent quietly broke my data",
+   "summary": "An agent 'fixed' a data pipeline by skipping bad records. Tests passed, but data went missing.",
+   "idea": "You could add checks that count records before and after any agent change. Lesson: test what matters.",
+   "tag": "Agents",
+   "importance": 5
+  },
+  {
+   "id": "f360d274b5",
+   "headline": "Cut agent costs with typed outputs",
+   "summary": "A tool that lowers agent cost without hurting quality by forcing clean, typed answers.",
+   "idea": "You could ask your agent for structured JSON outputs to save tokens and avoid errors.",
+   "tag": "Agents",
+   "importance": 5
+  },
+  {
+   "id": "98c6791db5",
+   "headline": "Shotik",
+   "summary": "An AI 'growth engineer' that suggests and tests ways to get more users for your app.",
+   "idea": "You could use it later when you launch the wardrobe app to friends.",
+   "tag": "Tool",
+   "importance": 5
+  },
+  {
+   "id": "4672abbe30",
+   "headline": "Kandinsky Image Super-Resolution",
+   "summary": "Makes blurry, small photos sharp and big.",
+   "idea": "You could clean up blurry wardrobe photos before the AI reads the clothes.",
+   "tag": "Model release",
+   "importance": 5
+  },
+  {
+   "id": "b800bcc8a0",
+   "headline": "One knowledge base for Claude, ChatGPT and Codex",
+   "summary": "An open-source notes base that all your AI tools can share.",
+   "idea": "You could keep one 'second brain' of your Learn notes that every AI tool can read.",
+   "tag": "Tool",
+   "importance": 5
+  },
+  {
+   "id": "a320dea1fb",
+   "headline": "Study with pen and paper, AI grades you",
+   "summary": "Write answers on paper, take a photo, and AI tutors and grades you.",
+   "idea": "You could use this for Claude Architect exam practice: write answers by hand, let AI check them.",
+   "tag": "Tool",
+   "importance": 5
+  },
+  {
+   "id": "4fe0ba172c",
+   "headline": "Chord",
+   "summary": "Use Claude, Codex and Antigravity coding agents from your phone in one app.",
+   "idea": "You could work on your projects from the metro using your phone.",
+   "tag": "Tool",
+   "importance": 5
+  },
+  {
+   "id": "d796c2a086",
+   "headline": "FBI lists 102 addresses behind AI-run cyberattacks",
+   "summary": "The FBI published 102 IP addresses linked to cyberattacks run by AI agents.",
+   "why": "Proof that attackers use AI agents now. Security skills matter more.",
+   "tag": "Safety",
+   "importance": 6,
+   "term": {
+    "word": "IP address",
+    "meaning": "The number that identifies a computer on the internet."
+   }
+  },
+  {
+   "id": "2f6d602c4c",
+   "headline": "Amazon Ergo vs Claude: who reviews code better?",
+   "summary": "A developer tested Amazon's new Ergo model against Claude on real code reviews.",
+   "why": "Helps you pick a model for code review.",
+   "tag": "Research",
+   "importance": 5,
+   "term": null
+  },
+  {
+   "id": "035dcc9e86",
+   "headline": "Lawmaker wants to ban AI-written laws in California",
+   "summary": "A California lawmaker proposed stopping AI from writing the state's laws.",
+   "why": "More rules about where AI can be used are coming.",
+   "tag": "Business",
+   "importance": 4,
+   "term": null
+  },
+  {
+   "id": "52192d6e59",
+   "headline": "Is AI money going in circles?",
+   "summary": "A map of how AI companies invest in each other, and whether it looks like a bubble.",
+   "why": "Good to understand AI business risk. Not urgent.",
+   "tag": "Business",
+   "importance": 4,
+   "term": null
+  },
+  {
+   "id": "68ad145706",
+   "headline": "Report warns about 'sovereign' AI agents",
+   "summary": "A think-tank report says agents that act fully on their own could become impossible to control.",
+   "why": "Background on agent safety, an exam topic.",
+   "tag": "Safety",
+   "importance": 4,
+   "term": {
+    "word": "Sovereign agent",
+    "meaning": "An AI agent that acts with no human in control."
+   }
+  },
+  {
+   "id": "a835fb6cc8",
+   "headline": "DeepSeek model runs faster on older NVIDIA chips",
+   "summary": "A team made DeepSeek-v4.1-Flash run faster on B200 chips than on newer GB300s.",
+   "why": "Shows software tricks can beat new hardware.",
+   "tag": "Research",
+   "importance": 4,
+   "term": null
+  },
+  {
+   "id": "fb70d0862a",
+   "headline": "Is AI hurting Amazon's famous writing culture?",
+   "summary": "A post asks if AI-written memos are making Amazon's writing worse.",
+   "why": "Lesson for you: use AI to improve your writing, not replace your thinking.",
+   "tag": "Business",
+   "importance": 4,
+   "term": null
+  },
+  {
+   "id": "9c7eb898d9",
+   "headline": "What is the NSA telling AI labs?",
+   "summary": "A blog digs into the secret talks between the NSA and AI labs about encryption.",
+   "why": "Follow-up to today's top story.",
+   "tag": "Safety",
+   "importance": 4,
+   "term": null
+  },
+  {
+   "id": "dfa41f0050",
+   "headline": "AI that learns to simulate cloth",
+   "summary": "A learned solver that makes cloth simulation faster for games and films.",
+   "why": "Could help future 3D 'try-on' features for clothes.",
+   "tag": "Research",
+   "importance": 4,
+   "term": null
+  },
+  {
+   "id": "2603d008b7",
+   "headline": "StudyBolt: many AI study tools in one place",
+   "summary": "A platform that combines AI flashcards, notes and quizzes.",
+   "why": "Ideas for your Cert tab.",
+   "tag": "Tool",
+   "importance": 3,
+   "term": null
+  },
+  {
+   "id": "471c99e694",
+   "headline": "ResolveX",
+   "summary": "A 'second brain' for work: it records meetings, remembers what was said and reminds you to follow up.",
+   "idea": "You could use the same idea to remember what you wore to each event, so you never repeat an outfit.",
+   "tag": "Tool",
+   "importance": 5
+  },
+  {
+   "id": "b0cce8673c",
+   "headline": "Aux Browser",
+   "summary": "A web browser made for you and your AI agents to use together.",
+   "idea": "You could let an agent compare prices for the same jacket across H&M, Puma and Amazon.",
+   "tag": "Agents",
+   "importance": 5
+  },
+  {
+   "id": "c54419673a",
+   "headline": "Makelead",
+   "summary": "An AI sales helper that finds customers and books meetings for you.",
+   "idea": "You could build a small agent that finds recruiters for your job search and drafts messages.",
+   "tag": "Agents",
+   "importance": 5
+  },
+  {
+   "id": "0c787eccab",
+   "headline": "Shotmaxxing",
+   "summary": "A screen recorder your AI agent can use to film product demos by itself.",
+   "idea": "You could have an agent record a demo video of your wardrobe app for friends.",
+   "tag": "Tool",
+   "importance": 5
   }
  ]
 }
