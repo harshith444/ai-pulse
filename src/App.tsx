@@ -28,6 +28,7 @@ class SafeZone extends Component<{ fallback?: ReactNode; children: ReactNode }, 
 /** 3D only where it is safe: WebGL works, enough memory, user didn't ask for less data. ?lite forces the flat deck. */
 function canUse3D() {
   if (new URLSearchParams(location.search).has('lite')) return false
+  if (matchMedia('(pointer: coarse)').matches) return false // phones/tablets: lighter, swipeable flat fan
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
   if (nav.connection?.saveData) return false
   if ((nav.deviceMemory ?? 8) <= 4) return false
@@ -418,7 +419,12 @@ export default function App() {
       <a className="logo" href="#" onClick={(e) => { e.preventDefault(); go('pulse') }} aria-label="Pulse home">
         pulse<span className="logo-dot" />
       </a>
-      {issue && page === 'pulse' && <p className="fresh">Updated {ago(issue.generatedAt)}</p>}
+      {issue && page === 'pulse' && (
+        <p className="fresh" title={new Date(issue.generatedAt).toString()}>
+          Updated {new Date(issue.generatedAt).toLocaleString('en', { weekday: 'short', hour: 'numeric', minute: '2-digit' })}
+          <span className="fresh-ago"> · {ago(issue.generatedAt)}</span>
+        </p>
+      )}
 
       <button className={`menu-btn ${menu ? 'open' : ''}`} onClick={() => setMenu(!menu)} aria-expanded={menu} data-cursor={menu ? 'Close' : 'Menu'}>
         <span className="menu-btn-icon" aria-hidden><i /><i /></span>
