@@ -581,19 +581,30 @@ Stories:
 
 
 def enrich_with_claude(items: list[dict]) -> dict | None:
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    if not key:
+    """One streamed request to Claude Haiku that explains every item in simple English."""
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        return None
+    try:
+        import anthropic  # installed by the GitHub workflow; optional on a laptop
+    except ImportError:
+        print("  ! claude: pip install anthropic to enable summaries", file=sys.stderr)
         return None
     payload = [{"id": i["id"], "title": i["title"], "source": i["source"], "published": i.get("published"),
                 "text": (i.get("text") or i.get("summary", ""))[:2500]} for i in items]
-    body = json.dumps({
-        "model": MODEL, "max_tokens": 32000,
-        "messages": [{"role": "user", "content": PROMPT + json.dumps(payload, ensure_ascii=False)}],
-    }).encode()
-    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
-        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        text = json.loads(r.read())["content"][0]["text"]
+    client = anthropic.Anthropic()
+    with client.messages.stream(
+        model=MODEL,
+        max_tokens=48000,
+        output_config={"effort": "low"},  # summaries don't need deep reasoning; keeps cost and time down
+        messages=[{"role": "user", "content": PROMPT + json.dumps(payload, ensure_ascii=False)}],
+    ) as stream:
+        msg = stream.get_final_message()
+    if msg.stop_reason not in ("end_turn", "stop_sequence"):
+        raise RuntimeError(f"Claude stopped early: {msg.stop_reason}")
+    text = "".join(b.text for b in msg.content if b.type == "text")
+    u = msg.usage
+    cost = u.input_tokens * 0.10 / 1e6 + u.output_tokens * 0.50 / 1e6
+    print(f"  claude   {u.input_tokens} in / {u.output_tokens} out tokens, about ${cost:.3f}")
     return json.loads(text[text.index("{"): text.rindex("}") + 1])
 
 

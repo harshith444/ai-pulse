@@ -29,6 +29,8 @@ jobs:
         with:
           python-version: '3.12'
       - if: github.event_name != 'push'
+        run: pip install --quiet anthropic
+      - if: github.event_name != 'push'
         run: python pipeline/fetch.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
