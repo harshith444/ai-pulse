@@ -109,13 +109,14 @@ function shadowTexture(): THREE.CanvasTexture {
 
 interface Slot { x: number; y: number; rz: number; z: number }
 
-function Card({ item, rank, slot, order, shadow, hovered, setHover, onSelect, reduced }: {
+function Card({ item, rank, slot, order, shadow, hovered, dimmed, setHover, onSelect, reduced }: {
   item: Item
   rank: number
   slot: Slot
   order: number
   shadow: THREE.Texture
   hovered: boolean
+  dimmed: boolean
   setHover: (id: string | null) => void
   onSelect: (i: Item) => void
   reduced: boolean
@@ -134,16 +135,16 @@ function Card({ item, rank, slot, order, shadow, hovered, setHover, onSelect, re
     const scroll = Math.min(window.scrollY / window.innerHeight, 1.2)
     const spread = 1 + scroll * 0.5
     const float = reduced ? 0 : Math.sin(t * 0.9 + phase) * 0.05
-    const lift = hovered ? 0.45 : 0
+    const lift = hovered ? 0.7 : dimmed ? -0.25 : 0
     const tx = slot.x * spread
     const ty = THREE.MathUtils.lerp(-7, slot.y + float + lift + scroll * 1.2 * (1 - Math.abs(slot.x) * 0.1), k)
-    const tz = slot.z + (hovered ? 0.8 : 0)
+    const tz = slot.z + (hovered ? 1.6 : dimmed ? -0.8 : 0)
     const trz = THREE.MathUtils.lerp(spin0, hovered ? slot.rz * 0.3 : slot.rz * spread, k)
     g.position.x = THREE.MathUtils.lerp(g.position.x, tx, 0.12)
     g.position.y = THREE.MathUtils.lerp(g.position.y, ty, 0.12)
     g.position.z = THREE.MathUtils.lerp(g.position.z, tz, 0.12)
     g.rotation.z = THREE.MathUtils.lerp(g.rotation.z, trz, 0.12)
-    const s = hovered ? 1.06 : 1
+    const s = hovered ? 1.12 : dimmed ? 0.93 : 1
     g.scale.setScalar(THREE.MathUtils.lerp(g.scale.x, s, 0.15))
   })
 
@@ -235,6 +236,7 @@ export default function Deck3D({ items, onSelect, reduced }: {
               order={n - 1 - i}
               shadow={shadow}
               hovered={hover === item.id}
+              dimmed={!!hover && hover !== item.id}
               setHover={setHover}
               onSelect={onSelect}
               reduced={reduced}

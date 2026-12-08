@@ -130,7 +130,7 @@ def item(**kw) -> dict:
 
 # ---------------------------------------------------------------- sources
 
-def rss(url: str, source: str, kind: str, max_age_h: float = 96) -> list[dict]:
+def rss(url: str, source: str, kind: str, max_age_h: float = 60) -> list[dict]:
     root = ET.fromstring(get(url))
     ns = {"a": "http://www.w3.org/2005/Atom", "media": "http://search.yahoo.com/mrss/",
           "yt": "http://www.youtube.com/xml/schemas/2015"}
@@ -163,7 +163,7 @@ def lab_blogs() -> list[dict]:
     out = []
     for name, url in LAB_FEEDS.items():
         try:
-            items = rss(url, name, "lab")
+            items = rss(url, name, "lab", max_age_h=48)
             out += [i for i in items if name in ("OpenAI", "Google DeepMind", "Hugging Face", "The Decoder") or AI_WORDS.search(i["title"] + i["summary"])]
         except Exception as e:  # noqa: BLE001
             print(f"  ! {name}: {e}", file=sys.stderr)
@@ -303,8 +303,21 @@ def dedupe(items: list[dict]) -> list[dict]:
 def rank(it: dict) -> float:
     lab_boost = {"lab": 28, "paper": 0, "repo": 4, "model": 4, "community": 0, "video": -5}[it["kind"]]
     big = 12 if it["lab"] in ("openai", "anthropic", "google") else 0
-    fresh = max(0, 20 - hours_old(parse_date(it.get("published"))) / 3)
+    age = hours_old(parse_date(it.get("published")))
+    fresh = max(0, 40 - age * 0.8) - (30 if age > 48 and it["kind"] in ("lab", "community") else 0)
     return round(it["signal"] + lab_boost + big + fresh, 1)
+
+
+def article_text(url: str, limit: int = 3500) -> str:
+    """Main paragraphs of an article page, so summaries are based on the real story."""
+    try:
+        raw = get(url, timeout=15).decode("utf-8", "ignore")
+    except Exception:  # noqa: BLE001
+        return ""
+    raw = re.sub(r"(?is)<(script|style|nav|header|footer|aside)[^>]*>.*?</\1>", " ", raw)
+    paras = [clean(p, 2000) for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", raw)]
+    paras = [p for p in paras if len(p) > 60 and not re.search(r"cookie|subscribe|sign up|newsletter", p, re.I)]
+    return " ".join(paras)[:limit]
 
 
 # ---------------------------------------------------------------- Claude
@@ -316,7 +329,10 @@ smart 14 year old). No hype words. Each story below has an id.
 For EVERY story return an object with:
 - id (same id)
 - headline: max 9 words, plain words, says what happened
-- summary: 1-2 short sentences, max 30 words total
+- summary: 1-2 short sentences, max 30 words total (shown on the card)
+- brief: 3-5 short sentences, 50-90 words. Explain what happened, who did it, the key numbers or facts,
+  and what changes now. Use ONLY facts from the story text. This lets the reader skip the full article.
+- bullets: 2-3 key facts as short strings, max 12 words each
 - why: one sentence, why an AI engineer should care (or "Skip unless curious" if low value)
 - term: the single hardest word in the story, or null. If present: {"word": "...", "meaning": "max 12 simple words"}
 - tag: one of "Model release", "Tool", "Research", "Agents", "Open source", "Business", "Safety", "Video"
@@ -337,10 +353,10 @@ def enrich_with_claude(items: list[dict]) -> dict | None:
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key:
         return None
-    payload = [{"id": i["id"], "title": i["title"], "source": i["source"], "text": i.get("summary", "")[:300]}
-               for i in items]
+    payload = [{"id": i["id"], "title": i["title"], "source": i["source"], "published": i.get("published"),
+                "text": (i.get("text") or i.get("summary", ""))[:2500]} for i in items]
     body = json.dumps({
-        "model": MODEL, "max_tokens": 12000,
+        "model": MODEL, "max_tokens": 20000,
         "messages": [{"role": "user", "content": PROMPT + json.dumps(payload, ensure_ascii=False)}],
     }).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
@@ -357,7 +373,7 @@ def apply_enrichment(items: list[dict], data: dict) -> None:
         if not s:
             continue
         it["raw"] = it.get("summary", "")
-        for k in ("headline", "summary", "why", "term", "tag", "importance"):
+        for k in ("headline", "summary", "brief", "bullets", "why", "term", "tag", "importance"):
             if s.get(k) is not None:
                 it[k] = s[k]
 
@@ -389,6 +405,16 @@ def main() -> None:
     news.sort(key=lambda i: i["rank"], reverse=True)
     news = news[:24]
 
+    with ThreadPoolExecutor(max_workers=8) as pool:  # read the real articles for the top stories
+        texts = list(pool.map(lambda it: article_text(it["url"]), news[:14]))
+    for it, t in zip(news, texts):
+        if t:
+            it["text"] = t
+    if os.environ.get("PULSE_DUMP"):
+        Path(os.environ["PULSE_DUMP"]).write_text(json.dumps(
+            [{k: i.get(k) for k in ("id", "title", "source", "published", "summary", "text", "url")} for i in news],
+            ensure_ascii=False, indent=1))
+
     to_explain = news + results["repos"][:8] + results["papers"][:6] + results["models"][:6] + results["videos"][:6]
     extras: dict = {}
     try:
@@ -411,6 +437,8 @@ def main() -> None:
         it.setdefault("importance", max(1, min(5, round(it["rank"] / 20))))
 
     news.sort(key=lambda i: (i.get("importance", 0), i["rank"]), reverse=True)
+    for it in news:
+        it.pop("text", None)
     date = NOW.strftime("%Y-%m-%d")
     issue = {
         "date": date,
@@ -434,5 +462,20 @@ def main() -> None:
     print(f"wrote {date}: {len(news)} stories")
 
 
+def reapply() -> None:
+    """Apply pipeline/editorial.json to the current latest.json without fetching again."""
+    issue = json.loads((DATA / "latest.json").read_text())
+    manual = json.loads(EDITORIAL.read_text())
+    apply_enrichment(issue["stories"] + issue["repos"] + issue["models"] + issue["papers"] + issue["videos"], manual)
+    for k in ("lede", "wordOfDay", "trends"):
+        if manual.get(k):
+            issue[k] = manual[k]
+    issue["stories"].sort(key=lambda i: (i.get("importance", 0), i["rank"]), reverse=True)
+    text = json.dumps(issue, ensure_ascii=False, indent=1)
+    (DATA / "latest.json").write_text(text)
+    (ARCHIVE / f"{issue['date']}.json").write_text(text)
+    print("re-applied notes to", issue["date"])
+
+
 if __name__ == "__main__":
-    main()
+    reapply() if "--reapply" in sys.argv else main()

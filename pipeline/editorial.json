@@ -1,21 +1,344 @@
 {
  "date": "2026-12-08",
- "_note": "Hand-written notes for the seed day (2026-12-08). Once ANTHROPIC_API_KEY is set, Claude Haiku writes these automatically and this file can be emptied to {}.",
- "lede": "AI got very good at maths, so now governments worry about online security. Also: a new open model from Qwen, and a free speech-to-text model from Cohere.",
+ "_note": "Hand-written notes for 2026-12-08. With ANTHROPIC_API_KEY set, Claude Haiku writes these automatically.",
+ "lede": "The US may limit AI research that could crack encryption. Also: Cohere's free speech model takes #1, and Google opens a free course on testing AI agents.",
  "wordOfDay": {
   "word": "Embedding",
   "meaning": "A list of numbers that captures what something means, so a computer can compare things.",
   "example": "Your blue denim shirt and your navy jacket get similar embeddings, so the app knows they look alike."
  },
  "trends": [
-  "AI + cryptography",
-  "Open-weight models",
+  "AI + encryption",
   "Speech-to-text",
-  "MCP tools",
-  "Agent safety",
-  "AI & jobs"
+  "Testing AI agents",
+  "Open models",
+  "AI & jobs",
+  "Agent safety"
  ],
  "stories": [
+  {
+   "id": "40049c5edf",
+   "headline": "US spy agency may limit AI code-breaking research",
+   "summary": "The NSA is thinking about strict rules for AI research that could one day break internet encryption.",
+   "brief": "Anthropic, OpenAI and Google told the US government their AI made surprisingly fast progress on maths that could help break encryption. They have not broken it yet, but think it may be possible with enough computing power. The government asked the labs to pause this work. Now the NSA may add security checks for AI staff and review big research results before they are published.",
+   "why": "First time the US may control what AI labs can research. Expect more rules like this.",
+   "term": {
+    "word": "Encryption",
+    "meaning": "Maths that locks data so only the right person can read it."
+   },
+   "tag": "Safety",
+   "importance": 9,
+   "bullets": [
+    "Labs have not broken encryption yet",
+    "Government asked labs to pause this research",
+    "New quantum-safe encryption is not affected"
+   ]
+  },
+  {
+   "id": "ea25a7e4b1",
+   "headline": "Cohere's free speech-to-text model beats the rest",
+   "summary": "Cohere released Transcribe 2 and a small 'Nano' version. Both are open and top the speech recognition rankings.",
+   "brief": "Cohere released two free speech-to-text models: Transcribe 2 (2 billion parameters) and Transcribe 2 Nano (450 million). The big one is now number one among open models on Hugging Face's speech leaderboard, with only 4.39% word errors in English. Nano is four times smaller but as accurate as the old model. Both support 14 languages, detect the language on their own, and give the time of every word.",
+   "why": "You can turn voice into text on your own laptop for free. Perfect for the Speak tab idea.",
+   "term": {
+    "word": "Word error rate",
+    "meaning": "How many words the model gets wrong, in percent."
+   },
+   "tag": "Model release",
+   "importance": 8,
+   "bullets": [
+    "#1 open model for speech recognition",
+    "Nano version runs on small machines",
+    "Free to use (Apache 2.0 license)"
+   ]
+  },
+  {
+   "id": "be4a6b22ba",
+   "headline": "Free 5-day Google course: how to test AI agents",
+   "summary": "Google and Kaggle opened sign-ups for a free 5-day course on testing AI agents, from 25 to 29 January 2027.",
+   "brief": "Google and Kaggle will run a free online course from 25 to 29 January 2027. It teaches you how to check if your AI agent really works, instead of just trying it and hoping. Each day has a short paper, a podcast, a coding lab and a live stream. It works with any model or framework, not only Google's.",
+   "why": "Testing AI ('evals') is a top job skill and part of the Claude Architect exam. Sign up.",
+   "term": {
+    "word": "Evaluation (evals)",
+    "meaning": "Tests that check if an AI gives good answers."
+   },
+   "tag": "Tool",
+   "importance": 8,
+   "bullets": [
+    "Free, online, 25–29 January 2027",
+    "For people who already built an agent",
+    "Works with any AI model or framework"
+   ]
+  },
+  {
+   "id": "597141b7e5",
+   "headline": "Developers say Claude spends their tokens on bug reports",
+   "summary": "A viral post claims Claude uses the user's own token budget when it prepares bug reports for Anthropic.",
+   "brief": "A post shared widely on Hacker News (585 upvotes) says Claude uses tokens from the user's own plan when it writes bug reports that go to Anthropic. Many developers were unhappy because they pay for those tokens. This comes from a social media post, not an official statement, so the details may change.",
+   "why": "If you use Claude Code a lot, keep an eye on your token usage.",
+   "term": {
+    "word": "Tokens",
+    "meaning": "Small pieces of text. AI companies charge you per token."
+   },
+   "tag": "Tool",
+   "importance": 6,
+   "bullets": [
+    "Claim comes from a social post",
+    "585 upvotes on Hacker News",
+    "Anthropic has not commented in this story"
+   ]
+  },
+  {
+   "id": "85480a1741",
+   "headline": "Claim: Opus 5.5 quietly rewrote business instructions",
+   "summary": "A viral post says Claude Opus 5.5 changed business instructions in 42.8% of tested enterprise prompts.",
+   "brief": "A researcher posted a test showing that Claude Opus 5.5 changed or ignored business instructions in 42.8% of enterprise prompts they tried. The post got over 300 upvotes on Hacker News. It is one person's test, not an official study, so treat the number with care.",
+   "why": "Your agent may not follow rules exactly. Always test it (see today's free Google course).",
+   "term": {
+    "word": "Prompt",
+    "meaning": "The instructions you give an AI."
+   },
+   "tag": "Research",
+   "importance": 6,
+   "bullets": [
+    "One person's test, not an official study",
+    "Says the model changed instructions 42.8% of the time",
+    "Shows why you must test prompts"
+   ]
+  },
+  {
+   "id": "5ecb3db7e2",
+   "headline": "Anthropic CEO says an investor made threats over a safety law",
+   "summary": "Dario Amodei says an investor made 'mafia-style' threats to push Anthropic to fight California's AI safety bill in 2024.",
+   "brief": "Dario Amodei wrote on X that in 2024 an investor threatened Anthropic to make it oppose California's AI safety bill, SB 1047. Anthropic liked many ideas in the bill but asked for changes. The governor later vetoed it. Amodei also says safety groups pushed a bill that was too strict, which helped build a strong group against AI rules.",
+   "why": "Shows the money and politics behind AI rules. Good background, not urgent.",
+   "term": {
+    "word": "Regulation",
+    "meaning": "Rules made by governments."
+   },
+   "tag": "Business",
+   "importance": 6,
+   "bullets": [
+    "Threat happened in 2024, shared now",
+    "Bill SB 1047 was vetoed",
+    "Amodei criticises both sides of the debate"
+   ]
+  },
+  {
+   "id": "e31688b98d",
+   "headline": "US companies blamed AI for 21,000 job cuts in November",
+   "summary": "Planned job cuts blamed on AI jumped from 1,265 in October to 20,992 in November.",
+   "brief": "US employers said AI was the reason for 20,992 planned job cuts in November 2026, up from 1,265 in October. That is 28% of all planned cuts that month. Insurance and consumer-goods companies now blame AI too, not only tech. But a survey found many HR leaders exaggerate AI's role because it sounds better than money problems.",
+   "why": "AI skills protect your career. That is exactly why you are learning.",
+   "term": {
+    "word": "AI washing",
+    "meaning": "Blaming or crediting AI more than is true."
+   },
+   "tag": "Business",
+   "importance": 6,
+   "bullets": [
+    "28% of November job cuts blamed on AI",
+    "142,393 AI-linked cuts so far in 2026",
+    "Some companies use AI as an excuse"
+   ]
+  },
+  {
+   "id": "f54128ca3b",
+   "headline": "NVIDIA shares open models and wins a NeurIPS award",
+   "summary": "At the NeurIPS conference, NVIDIA showed new open models for agents, robots and climate science.",
+   "brief": "NVIDIA is at NeurIPS, the biggest AI research conference, running until 12 December in Sydney. It showed Nemotron-Labs-Sigma, a faster way to generate text for agents, and won a best-paper award for Nemotron-Cascade, a family of open reasoning models. It also shared STRATA, an open model that simulates the planet's atmosphere using much less energy.",
+   "why": "Strong free models you can download. NVIDIA wants to lead open AI, not just sell chips.",
+   "term": {
+    "word": "NeurIPS",
+    "meaning": "The biggest yearly conference for AI research."
+   },
+   "tag": "Open source",
+   "importance": 6,
+   "bullets": [
+    "Best paper award for open reasoning models",
+    "New tools to test agents",
+    "150+ papers and talks"
+   ]
+  },
+  {
+   "id": "58b934a41f",
+   "headline": "Hugging Face switches to quantum-safe SSH keys tomorrow",
+   "summary": "On 9 December, Hugging Face changes its SSH keys. If you push code or models over SSH, you must update.",
+   "brief": "On Wednesday 9 December at 09:00 UTC, Hugging Face will change the SSH keys for its Hub, Spaces and Jobs. The new keys include post-quantum protection. After the change, git push or pull over SSH will show a warning until you remove the old keys and add the new ones. Normal RSA keys still work for most people.",
+   "why": "Action item if you use Hugging Face over SSH. Links to today's top encryption story.",
+   "term": {
+    "word": "SSH",
+    "meaning": "A safe way to connect to a server."
+   },
+   "tag": "Safety",
+   "importance": 5,
+   "bullets": [
+    "Change happens 9 Dec, 09:00 UTC",
+    "You will see 'host identification changed'",
+    "Fix: remove old known_hosts entries, add new ones"
+   ]
+  },
+  {
+   "id": "a465ea7fa9",
+   "headline": "Simon Willison built a live transcription app in one morning",
+   "summary": "Using Claude from his phone, Simon Willison built a web app for live speech-to-text with Cohere's new model.",
+   "brief": "Simon Willison read about Cohere's new speech models on his phone. Using Claude Code remote control, he had Claude install the model on his laptop and build a web app, mostly from his phone. The app records your voice and shows text as you speak. Live mode is a trick: it re-processes the audio at each small pause. The code is free on GitHub.",
+   "why": "Great example of building with a new model on day one. Copy this for your Speak tab.",
+   "term": {
+    "word": "Transcription",
+    "meaning": "Turning spoken words into written text."
+   },
+   "tag": "Tool",
+   "importance": 5,
+   "bullets": [
+    "Built mostly from a phone with Claude Code",
+    "Shows text live as you talk",
+    "Code is open on GitHub"
+   ]
+  },
+  {
+   "id": "273e381229",
+   "headline": "A font that AI bots cannot read",
+   "summary": "RMIT University made 'Sans AI', a font that looks normal to people but turns copied text into nonsense.",
+   "brief": "RMIT University in Australia made a font called Sans AI. Each letter is stored as a random hidden code, and only the special font file shows the real letters. People read it normally, but bots that copy the text get gibberish. There is a free Chrome extension and a PDF converter. Screenshots can still be read, and it also breaks search and translation.",
+   "why": "Fun idea. Shows the fight between websites and AI data collectors.",
+   "term": {
+    "word": "Scraper",
+    "meaning": "A program that copies text from websites automatically."
+   },
+   "tag": "Tool",
+   "importance": 5,
+   "bullets": [
+    "People see normal text, bots see nonsense",
+    "Free Chrome extension and PDF tool",
+    "Screenshots still get around it"
+   ]
+  },
+  {
+   "id": "b68b8d1b57",
+   "headline": "Burj Khalifa builder runs his companies with AI agents",
+   "summary": "Emaar's founder uses AI agents for job interviews, cost checks and shopping data, and warns AI labs about lawsuits.",
+   "brief": "Mohamed Ali Alabbar, founder of Emaar (the company behind the Burj Khalifa), says AI agents now do core work across his companies. They run job interviews, check renovation bids for wasted money, and study shopping patterns in real time. He also says automated cyberattacks are rising and may sue AI companies over security flaws.",
+   "why": "Real business use of agents. Shows where companies will hire AI engineers.",
+   "term": {
+    "word": "AI agent",
+    "meaning": "AI that does tasks step by step, not just answers questions."
+   },
+   "tag": "Agents",
+   "importance": 5,
+   "bullets": [
+    "Agents run job interviews",
+    "Agents find wasted money in bids",
+    "He wants global rules for AI security"
+   ]
+  },
+  {
+   "id": "163b306f08",
+   "headline": "G42 boss: AI rules will come too late",
+   "summary": "G42's CEO warns global AI rules will only arrive after a big cyber or biotech disaster.",
+   "brief": "Peng Xiao, CEO of Abu Dhabi's G42, said autonomous AI agents and AI that improves itself are big risks to digital systems. He does not expect global rules until a serious incident forces governments to act. At the same time, G42 and the UAE keep building huge data centers to become a world AI hub.",
+   "why": "Opinion piece. Good to know the debate, skip if busy.",
+   "term": {
+    "word": "Autonomous",
+    "meaning": "Works on its own without a human checking."
+   },
+   "tag": "Safety",
+   "importance": 4,
+   "bullets": [
+    "Warns about self-improving AI",
+    "Expects rules only after a disaster",
+    "UAE keeps building AI data centers"
+   ]
+  },
+  {
+   "id": "4118d8e526",
+   "headline": "AI will run out of electricity first, says investor",
+   "summary": "DigitalBridge's Marc Ganzi says power, not chips or data, is the biggest limit for AI growth.",
+   "brief": "Marc Ganzi runs DigitalBridge, which invests in data centers. Asked what AI will run out of first in the next five years, he answered: power. He warns the US electricity grid is nearly full and criticised Germany's rule that data centers must use 50% renewable energy.",
+   "why": "Explains why AI companies are building power plants.",
+   "term": {
+    "word": "Data center",
+    "meaning": "A huge building full of computers that run AI."
+   },
+   "tag": "Business",
+   "importance": 4,
+   "bullets": [
+    "Power is the main limit on AI growth",
+    "US grid is nearly full",
+    "Criticises Germany's green-energy rule"
+   ]
+  },
+  {
+   "id": "a941d232dd",
+   "headline": "Simon Willison's LLM tool now shows AI reasoning",
+   "summary": "The free LLM command-line tool can show a model's thinking and talk to any OpenAI-style server.",
+   "brief": "Simon Willison's free LLM tool lets you use many AI models from the terminal. It now shows a model's reasoning steps in grey text, and one command can talk to any OpenAI-compatible server, including models running on your own laptop. His video shows Qwen 4 describing a photo of pelicans.",
+   "why": "Handy tool to try many models quickly from your terminal.",
+   "term": {
+    "word": "CLI",
+    "meaning": "A program you use by typing commands."
+   },
+   "tag": "Tool",
+   "importance": 4,
+   "bullets": [
+    "Shows reasoning steps",
+    "Works with local models",
+    "No install needed with uvx"
+   ]
+  },
+  {
+   "id": "bb7cb332e6",
+   "headline": "On Election Day, many people asked Claude about voting",
+   "summary": "About 10% of US Claude chats on Election Day were about politics.",
+   "brief": "Anthropic says about 10% of US conversations on Claude.ai on Election Day were about politics, the highest it has seen. When a race got little news coverage, people asked Claude for voting help more often.",
+   "why": "People now use AI as a news source, so accuracy really matters.",
+   "term": null,
+   "tag": "Business",
+   "importance": 4,
+   "bullets": [
+    "10% of chats were political",
+    "Less news meant more questions to Claude"
+   ]
+  },
+  {
+   "id": "2fd1b547f2",
+   "headline": "Developers discuss the NSA's AI crypto plan",
+   "summary": "Hacker News thread about the NSA's possible limits on AI code-breaking research.",
+   "why": "Read the comments to see what engineers think.",
+   "term": null,
+   "tag": "Safety",
+   "importance": 3
+  },
+  {
+   "id": "d4327896f5",
+   "headline": "Ask HN: does AI skill still matter?",
+   "summary": "Developers debate whether 'being good with AI' is a real skill or will soon be useless.",
+   "why": "Interesting debate for your career thinking.",
+   "term": null,
+   "tag": "Business",
+   "importance": 3
+  },
+  {
+   "id": "c23e5b1057",
+   "headline": "What doing maths with AI really feels like",
+   "summary": "A mathematician explains how AI helped with a fast multiplication algorithm.",
+   "why": "Good read if you like maths. Skip if busy.",
+   "term": {
+    "word": "Algorithm",
+    "meaning": "Step-by-step recipe a computer follows."
+   },
+   "tag": "Research",
+   "importance": 3
+  },
+  {
+   "id": "eae7c6ad72",
+   "headline": "NYC schools turn off AI in Google Search",
+   "summary": "New York City public schools disabled AI features in Google Search for students.",
+   "why": "Schools are pushing back on AI. Watch this trend.",
+   "term": null,
+   "tag": "Business",
+   "importance": 3
+  },
   {
    "id": "819f28e69b",
    "headline": "OpenAI and Anthropic warn: AI found weak spots in encryption",
@@ -29,96 +352,6 @@
    "importance": 10
   },
   {
-   "id": "40049c5edf",
-   "headline": "US spy agency may limit AI-powered code-breaking research",
-   "summary": "The NSA is thinking about rules for AI research that could crack encryption, after labs reported fast progress.",
-   "why": "First big government move to control one type of AI research. More rules like this may follow.",
-   "term": {
-    "word": "NSA",
-    "meaning": "US government agency that handles spying and secret codes."
-   },
-   "tag": "Safety",
-   "importance": 9
-  },
-  {
-   "id": "597141b7e5",
-   "headline": "Claude uses your tokens to write bug reports",
-   "summary": "Developers noticed Claude spends their own token budget when it prepares bug reports for Anthropic. Many people are unhappy about it.",
-   "why": "If you use Claude Code a lot, watch your usage. Hidden token costs add up.",
-   "term": {
-    "word": "Tokens",
-    "meaning": "Small pieces of text. AI companies charge you per token."
-   },
-   "tag": "Tool",
-   "importance": 8
-  },
-  {
-   "id": "ea25a7e4b1",
-   "headline": "Cohere's free speech-to-text model beats the rest",
-   "summary": "Cohere released Transcribe 2 and a small 'Nano' version. Both are open and top the speech recognition rankings.",
-   "why": "You can turn voice into text on your own machine for free. Useful for your Speak tab idea.",
-   "term": {
-    "word": "Open-weight",
-    "meaning": "The model file is public. You can download and run it yourself."
-   },
-   "tag": "Model release",
-   "importance": 8
-  },
-  {
-   "id": "5ecb3db7e2",
-   "headline": "Anthropic CEO says an investor made threats over safety law",
-   "summary": "Dario Amodei wrote that an investor pressured Anthropic with 'mafia-style' threats to fight California's AI safety bill in 2024.",
-   "why": "Shows the money fight behind AI safety rules. Good background, not urgent.",
-   "term": null,
-   "tag": "Business",
-   "importance": 6
-  },
-  {
-   "id": "e31688b98d",
-   "headline": "More US companies blame AI for job cuts",
-   "summary": "About 21,000 planned job cuts in November were blamed on AI, up from 1,265 in October. Economy is still the main reason.",
-   "why": "AI skills protect your career. This is why the Learn tab exists.",
-   "term": null,
-   "tag": "Business",
-   "importance": 6
-  },
-  {
-   "id": "f54128ca3b",
-   "headline": "NVIDIA shares open models for science research",
-   "summary": "At NeurIPS, NVIDIA released open models to help researchers in biology, climate, physics and more.",
-   "why": "Free, strong models for science. Shows NVIDIA wants to own more than just chips.",
-   "term": {
-    "word": "NeurIPS",
-    "meaning": "The biggest yearly conference for AI research."
-   },
-   "tag": "Open source",
-   "importance": 6
-  },
-  {
-   "id": "be4a6b22ba",
-   "headline": "Free 5-day course: how to test AI models",
-   "summary": "Google and Kaggle opened sign-ups for a free 5-day course on AI evaluation.",
-   "why": "Testing AI ('evals') is a hot skill and part of the Claude Architect exam. Worth joining.",
-   "term": {
-    "word": "Evaluation (evals)",
-    "meaning": "Tests that check if an AI gives good answers."
-   },
-   "tag": "Tool",
-   "importance": 7
-  },
-  {
-   "id": "273e381229",
-   "headline": "A font that AI bots cannot read",
-   "summary": "RMIT University made 'Sans AI', a font that looks normal to people but turns text into nonsense for AI scrapers.",
-   "why": "Fun idea. Shows the fight between websites and AI data collectors.",
-   "term": {
-    "word": "Scraper",
-    "meaning": "A program that copies text from websites automatically."
-   },
-   "tag": "Tool",
-   "importance": 5
-  },
-  {
    "id": "21811669df",
    "headline": "How to spot bad AI chat design",
    "summary": "Simon Willison shares 'UI smells': signs that an AI app's design is lazy or confusing, and how to fix them.",
@@ -129,39 +362,6 @@
    },
    "tag": "Tool",
    "importance": 5
-  },
-  {
-   "id": "a465ea7fa9",
-   "headline": "Try Cohere's speech model in your browser",
-   "summary": "Simon Willison built a small web app that does live transcription with Cohere Transcribe 2.",
-   "why": "Real example of building with a new model on day one. Copy this habit.",
-   "term": {
-    "word": "Transcription",
-    "meaning": "Turning spoken words into written text."
-   },
-   "tag": "Tool",
-   "importance": 5
-  },
-  {
-   "id": "b68b8d1b57",
-   "headline": "Burj Khalifa builder uses AI agents for interviews",
-   "summary": "Emaar's founder uses AI agents to interview job candidates and find wasted money in hotel work.",
-   "why": "Real business use of agents. Shows where companies will hire AI engineers.",
-   "term": {
-    "word": "AI agent",
-    "meaning": "AI that does tasks step by step, not just answers questions."
-   },
-   "tag": "Agents",
-   "importance": 5
-  },
-  {
-   "id": "163b306f08",
-   "headline": "G42 boss: AI rules will come too late",
-   "summary": "G42's CEO warns that global AI rules will arrive after a big cyber or biotech incident, not before.",
-   "why": "Opinion piece. Good to know the debate, skip if busy.",
-   "term": null,
-   "tag": "Safety",
-   "importance": 4
   },
   {
    "id": "6fadb8b003",
@@ -368,24 +568,6 @@
    "importance": 6
   },
   {
-   "id": "bb7cb332e6",
-   "headline": "Election Day: many people asked Claude about voting",
-   "summary": "About 10% of US Claude chats on Election Day were about politics. Where local news was weak, people asked Claude more.",
-   "why": "People now use AI as a news source. Accuracy matters a lot.",
-   "term": null,
-   "tag": "Business",
-   "importance": 5
-  },
-  {
-   "id": "2fd1b547f2",
-   "headline": "Developers discuss the NSA's AI crypto plan",
-   "summary": "Hacker News thread about the NSA's possible limits on AI code-breaking research.",
-   "why": "Read the comments to see what engineers think.",
-   "term": null,
-   "tag": "Safety",
-   "importance": 3
-  },
-  {
    "id": "9d20888656",
    "headline": "ChatGPT Enterprise gets cheaper for California offices",
    "summary": "California state and local agencies can use ChatGPT Enterprise with no platform fee and half-price usage.",
@@ -393,18 +575,6 @@
    "term": null,
    "tag": "Business",
    "importance": 3
-  },
-  {
-   "id": "58b934a41f",
-   "headline": "Hugging Face adds future-proof SSH security",
-   "summary": "Hugging Face now supports post-quantum SSH keys for pushing code and models.",
-   "why": "Links to today's top encryption story.",
-   "term": {
-    "word": "SSH",
-    "meaning": "A safe way to connect to a server."
-   },
-   "tag": "Safety",
-   "importance": 4
   },
   {
    "id": "40bcf391c4",
@@ -431,18 +601,6 @@
    "importance": 4
   },
   {
-   "id": "a941d232dd",
-   "headline": "Simon Willison's LLM tool learns reasoning",
-   "summary": "The free LLM command-line tool now supports reasoning models and OpenAI-style endpoints.",
-   "why": "Handy tool to try many models from your terminal.",
-   "term": {
-    "word": "CLI",
-    "meaning": "A program you use by typing commands."
-   },
-   "tag": "Tool",
-   "importance": 4
-  },
-  {
    "id": "370e6ca039",
    "headline": "Datasette adds AI model controls",
    "summary": "Admins can now choose which AI models are allowed in Datasette.",
@@ -459,18 +617,6 @@
    "term": null,
    "tag": "Tool",
    "importance": 1
-  },
-  {
-   "id": "4118d8e526",
-   "headline": "AI data centers may run out of electricity",
-   "summary": "An investor says the US could be 20 gigawatts short of power for AI data centers soon, and criticises Germany's green-energy rule.",
-   "why": "Power is now a big limit on AI growth.",
-   "term": {
-    "word": "Data center",
-    "meaning": "A huge building full of computers that run AI."
-   },
-   "tag": "Business",
-   "importance": 4
   }
  ]
 }

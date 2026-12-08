@@ -13,10 +13,10 @@ type Page = 'pulse' | 'learn' | 'cert' | 'speak' | 'focus'
 
 const PAGES: { id: Page; label: string; line: string; bg: string; ink: string }[] = [
   { id: 'pulse', label: 'Pulse', line: "Today's AI news, in simple words", bg: '#E5177A', ink: '#FFF3F8' },
-  { id: 'learn', label: 'Learn', line: 'Build your wardrobe app, one lesson at a time', bg: '#8BD43B', ink: '#3B0A24' },
+  { id: 'learn', label: 'Learn', line: 'Build your wardrobe app, one lesson at a time', bg: '#B9A4FF', ink: '#3B0A24' },
   { id: 'cert', label: 'Cert', line: 'Get ready for the Claude Architect exam', bg: '#FFB31A', ink: '#3B0A24' },
   { id: 'speak', label: 'Speak', line: 'Your English coach', bg: '#FF4A2E', ink: '#FFF3F8' },
-  { id: 'focus', label: 'Focus', line: 'Five minutes of brain games', bg: '#B9A4FF', ink: '#3B0A24' },
+  { id: 'focus', label: 'Focus', line: 'Five minutes of brain games', bg: '#FFC2D9', ink: '#3B0A24' },
 ]
 
 const COMING: Record<Exclude<Page, 'pulse'>, { when: string; title: string; line: string; points: string[] }> = {
@@ -69,7 +69,8 @@ function Cursor() {
       x = e.clientX
       y = e.clientY
       const el = (e.target as HTMLElement | null)?.closest?.('[data-cursor]') as HTMLElement | null
-      setLabel(el?.dataset.cursor ?? document.body.dataset.cursor ?? '')
+      const onCanvas = (e.target as HTMLElement | null)?.tagName === 'CANVAS'
+      setLabel(el?.dataset.cursor ?? (onCanvas ? document.body.dataset.cursor ?? '' : ''))
     }
     const loop = () => {
       cx += (x - cx) * 0.2
@@ -114,7 +115,15 @@ function Sheet({ item, onClose }: { item: Item | null; onClose: () => void }) {
             <Pips value={item.importance} />
             <h2 className="sheet-headline">{item.headline}</h2>
             {item.headline !== item.title && <p className="sheet-original">Original title: {item.title}</p>}
-            {item.summary && <p className="sheet-summary">{item.summary}</p>}
+            <div className="brief">
+              <p className="brief-label">Quick summary</p>
+              <p className="sheet-summary">{item.brief ?? item.summary ?? item.raw ?? 'No summary yet. Open the full story below.'}</p>
+              {item.bullets && item.bullets.length > 0 && (
+                <ul className="bullets">
+                  {item.bullets.map((b) => <li key={b}>{b}</li>)}
+                </ul>
+              )}
+            </div>
             {item.why && (
               <div className="why">
                 <p className="why-label">Why you should care</p>
@@ -131,7 +140,7 @@ function Sheet({ item, onClose }: { item: Item | null; onClose: () => void }) {
               {item.likes != null && <div><dt>Likes</dt><dd>{compact(item.likes)}</dd></div>}
             </dl>
             <div className="sheet-actions">
-              <a className="pill solid" href={item.url} target="_blank" rel="noreferrer">Read the original</a>
+              <a className="pill solid" href={item.url} target="_blank" rel="noreferrer">Read the full story</a>
               {item.discussion && <a className="pill" href={item.discussion} target="_blank" rel="noreferrer">See the discussion</a>}
             </div>
             {item.alsoOn && item.alsoOn.length > 0 && (
@@ -336,25 +345,6 @@ export default function App() {
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
   }, [page, issue])
-
-  // horizontal card deck on wide screens
-  useLayoutEffect(() => {
-    if (!issue || page !== 'pulse' || reduced) return
-    const mm = gsap.matchMedia()
-    mm.add('(min-width: 900px)', () => {
-      const track = document.querySelector<HTMLElement>('.deck-track')
-      const deck = document.querySelector<HTMLElement>('.deck')
-      if (!track || !deck) return
-      const dist = () => track.scrollWidth - innerWidth + 48
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: deck, pin: true, scrub: 0.8, start: 'top top', end: () => `+=${dist()}`, invalidateOnRefresh: true },
-      })
-      tl.to(track, { x: () => -dist(), ease: 'none' }, 0)
-      tl.to('.deck-intro', { opacity: 0, x: -60, ease: 'power1.in', duration: 0.18 }, 0)
-    })
-    const t = setTimeout(() => ScrollTrigger.refresh(), 600)
-    return () => { clearTimeout(t); mm.revert() }
-  }, [issue, page, reduced])
 
   const go = (p: Page) => {
     setPage(p)

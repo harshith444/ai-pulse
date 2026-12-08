@@ -23,6 +23,9 @@ export interface Item {
   lab: 'openai' | 'anthropic' | 'google' | 'meta' | 'open' | 'other'
   published?: string | null
   summary?: string
+  brief?: string
+  raw?: string
+  bullets?: string[]
   why?: string
   term?: Term | null
   tag: Tag
@@ -59,7 +62,7 @@ export interface Issue {
 
 export const TAG_COLORS: Record<Tag, string> = {
   'Model release': '#FFB31A',
-  'Open source': '#8BD43B',
+  'Open source': '#8FE3C8',
   Tool: '#00806E',
   Agents: '#E5177A',
   Research: '#B9A4FF',

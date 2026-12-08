@@ -34,20 +34,17 @@ export function TermLine({ term }: { term: Item['term'] }) {
   )
 }
 
-/* ---------------------------------------------------------- Flip deck */
+/* ---------------------------------------------------------- Swipe deck */
 
-function FlipCard({ item, rank, onOpen }: { item: Item; rank: number; onOpen: (i: Item) => void }) {
+function DeckCard({ item, rank, onOpen }: { item: Item; rank: number; onOpen: (i: Item) => void }) {
   const [flipped, setFlipped] = useState(false)
   return (
-    <li className="deck-slot" style={{ ...tagVars(item.tag), '--n': rank } as React.CSSProperties}>
+    <li className="deck-slot" style={tagVars(item.tag)}>
       <div className={`flip ${flipped ? 'is-flipped' : ''}`}>
-        <button
-          className="face front"
-          onClick={() => setFlipped(true)}
-          aria-label={`${item.headline}. Flip to see why it matters.`}
-          data-cursor="Flip"
-          tabIndex={flipped ? -1 : 0}
-        >
+        <div className="face front" aria-hidden={flipped}>
+          <button className="front-hit" onClick={() => onOpen(item)} data-cursor="Read" tabIndex={flipped ? -1 : 0}>
+            <span className="sr-only">Read summary: {item.headline}</span>
+          </button>
           <span className="face-top">
             <span className="face-rank">{rank}</span>
             <span className="face-meta">
@@ -61,15 +58,17 @@ function FlipCard({ item, rank, onOpen }: { item: Item; rank: number; onOpen: (i
           </span>
           <span className="face-foot">
             <span>{item.source} · {ago(item.published)}</span>
-            <span className="face-hint">Flip for why ↻</span>
+            <button className="flip-btn" onClick={() => setFlipped(true)} tabIndex={flipped ? -1 : 0} data-cursor="Flip">
+              Why care? ↻
+            </button>
           </span>
-        </button>
+        </div>
         <div className="face back" aria-hidden={!flipped}>
           <p className="back-label">Why you should care</p>
           <p className="back-why">{item.why ?? 'Good to know. Not urgent.'}</p>
           <TermLine term={item.term} />
           <div className="back-actions">
-            <button className="pill solid" onClick={() => onOpen(item)} tabIndex={flipped ? 0 : -1}>Full story</button>
+            <button className="pill solid" onClick={() => onOpen(item)} tabIndex={flipped ? 0 : -1}>Read summary</button>
             <button className="pill" onClick={() => setFlipped(false)} tabIndex={flipped ? 0 : -1}>Flip back</button>
           </div>
         </div>
@@ -80,20 +79,80 @@ function FlipCard({ item, rank, onOpen }: { item: Item; rank: number; onOpen: (i
 
 export function Deck({ stories, lede, onOpen }: { stories: Item[]; lede: string; onOpen: (i: Item) => void }) {
   const top = stories.slice(0, 8)
+  const track = useRef<HTMLOListElement>(null)
+  const drag = useRef({ down: false, x: 0, left: 0, moved: false })
+  const [pos, setPos] = useState({ index: 0, progress: 0 })
+  const [dragging, setDragging] = useState(false)
+
+  const step = () => {
+    const el = track.current
+    const card = el?.querySelector<HTMLElement>('.deck-slot')
+    return card ? card.offsetWidth + parseFloat(getComputedStyle(el!).columnGap || '0') : 300
+  }
+
+  const onScroll = () => {
+    const el = track.current
+    if (!el) return
+    const max = el.scrollWidth - el.clientWidth
+    setPos({ index: Math.min(top.length - 1, Math.round(el.scrollLeft / step())), progress: max ? el.scrollLeft / max : 0 })
+  }
+
+  const go = (dir: number) => track.current?.scrollBy({ left: dir * step(), behavior: 'smooth' })
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse' || !track.current) return
+    drag.current = { down: true, x: e.clientX, left: track.current.scrollLeft, moved: false }
+  }
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = drag.current
+    if (!d.down || !track.current) return
+    const dx = e.clientX - d.x
+    if (Math.abs(dx) > 6 && !d.moved) { d.moved = true; setDragging(true) }
+    if (d.moved) track.current.scrollLeft = d.left - dx
+  }
+  const endDrag = () => {
+    if (!drag.current.down) return
+    drag.current.down = false
+    setDragging(false)
+    // let snapping settle on the nearest card
+    const el = track.current
+    if (el && drag.current.moved) el.scrollTo({ left: Math.round(el.scrollLeft / step()) * step(), behavior: 'smooth' })
+  }
+  const onClickCapture = (e: React.MouseEvent) => {
+    if (drag.current.moved) { e.stopPropagation(); e.preventDefault(); drag.current.moved = false }
+  }
+
   return (
     <section className="deck" data-bg="#FFF3F8" data-ink="#3B0A24" aria-labelledby="deck-h">
       <div className="deck-intro">
-        <p className="deck-lede">{lede}</p>
-        <h2 id="deck-h" className="chapter">Today's<br />deck</h2>
-        <p className="chapter-note">Eight stories, most important first. Tap a card to flip it.</p>
+        <div>
+          <p className="deck-lede">{lede}</p>
+          <h2 id="deck-h" className="chapter">Today's deck</h2>
+        </div>
+        <div className="deck-controls">
+          <p className="chapter-note">Swipe or drag the cards. Tap one to read its summary.</p>
+          <div className="deck-nav">
+            <button onClick={() => go(-1)} disabled={pos.index === 0} aria-label="Previous story" data-cursor="Back">←</button>
+            <span className="deck-count" aria-live="polite">{pos.index + 1} / {top.length}</span>
+            <button onClick={() => go(1)} disabled={pos.index >= top.length - 1} aria-label="Next story" data-cursor="Next">→</button>
+          </div>
+        </div>
       </div>
-      <ol className="deck-track">
-        {top.map((s, i) => <FlipCard key={s.id} item={s} rank={i + 1} onOpen={onOpen} />)}
-        <li className="deck-end" aria-hidden>
-          <span>That's the deck.</span>
-          <span>Keep scrolling for videos, code and research.</span>
-        </li>
+      <ol
+        ref={track}
+        className={`deck-track ${dragging ? 'dragging' : ''}`}
+        onScroll={onScroll}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerLeave={endDrag}
+        onClickCapture={onClickCapture}
+        onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }}
+        aria-label="Top stories"
+      >
+        {top.map((s, i) => <DeckCard key={s.id} item={s} rank={i + 1} onOpen={onOpen} />)}
       </ol>
+      <div className="deck-progress" aria-hidden><span style={{ transform: `scaleX(${0.08 + pos.progress * 0.92})` }} /></div>
     </section>
   )
 }
@@ -257,7 +316,10 @@ export function AllNews({ stories, onOpen }: { stories: Item[]; onOpen: (i: Item
           <li key={s.id} style={tagVars(s.tag)}>
             <button className="rest-row" onClick={() => onOpen(s)} data-cursor="Read">
               <span className="rest-tag">{s.tag}</span>
-              <span className="rest-headline">{s.headline}</span>
+              <span className="rest-text">
+                <span className="rest-headline">{s.headline}</span>
+                {s.summary && s.summary !== s.title && <span className="rest-summary">{s.summary}</span>}
+              </span>
               <span className="rest-src">{s.source}</span>
             </button>
           </li>
