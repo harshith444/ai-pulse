@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CODE, GLOSSARY, KMEANS_STEPS, LEVELS, MEANING, MEME, QUIZ, TASK_STEPS, type Term } from '../content/learn'
-import { daysBetween, today, useStored } from '../lib/store'
+import { daysBetween, today, useMarkDay, useStored } from '../lib/store'
 import { loadIssue } from '../data'
 import './pages.css'
 
@@ -254,7 +254,7 @@ function Quiz({ onDone }: { onDone: (score: number) => void }) {
 
 const GAPS = [1, 3, 7, 14, 30] // days until a card comes back, by box
 
-function Revision({ unlocked }: { unlocked: number }) {
+function Revision({ unlocked, onGrade }: { unlocked: number; onGrade: () => void }) {
   const [boxes, setBoxes] = useStored<Record<string, { box: number; last: string }>>('learn-boxes', {})
   const [flip, setFlip] = useState(false)
   const due = GLOSSARY.filter((t) => t.level <= unlocked).filter((t) => {
@@ -263,6 +263,7 @@ function Revision({ unlocked }: { unlocked: number }) {
   })
   const card = due[0]
   const grade = (knew: boolean) => {
+    onGrade()
     setBoxes((b) => ({ ...b, [card.word]: { box: knew ? Math.min(4, (b[card.word]?.box ?? -1) + 1) : 0, last: today() } }))
     setFlip(false)
   }
@@ -312,6 +313,7 @@ function Dictionary() {
 
 export default function Learn() {
   const [done, setDone] = useStored<number[]>('learn-done', [])
+  const { mark } = useMarkDay('learn-days')
   const [open, setOpen] = useState<number | null>(null)
   const [ranDemo, setRanDemo] = useState(false)
   const [trends, setTrends] = useState<string[]>([])
@@ -394,7 +396,7 @@ export default function Learn() {
 
           <div className="step">
             <span className="step-n">4 · Quick game: true or false?</span>
-            <Quiz onDone={() => {}} />
+            <Quiz onDone={mark} />
           </div>
 
           <div className="step">
@@ -424,7 +426,7 @@ export default function Learn() {
         <div className="pg-panel">
           <h2 className="pg-h2">Revision cards</h2>
           <p className="pg-note">Words come back after 1, 3, 7, 14 and 30 days, so you never forget them.</p>
-          <Revision unlocked={unlocked} />
+          <Revision unlocked={unlocked} onGrade={mark} />
         </div>
         <div className="pg-panel">
           <h2 className="pg-h2">Jargon buster</h2>

@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Component, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -206,6 +206,18 @@ function Player({ video, onClose }: { video: Item | null; onClose: () => void })
 
 /* ---------------------------------------------------------- Menu */
 
+const GOAL_KEY: Record<Page, string> = { pulse: 'bites-days', learn: 'learn-days', cert: 'cert-days', speak: 'speak-days', focus: 'focus-days' }
+const GOAL_TEXT: Record<Page, string> = { pulse: 'Finish the daily bites', learn: 'Do a quiz or revision cards', cert: 'Finish a practice round', speak: 'Play a speaking game', focus: 'Win one focus game' }
+
+function doneToday(page: Page) {
+  try {
+    const days = JSON.parse(localStorage.getItem(`pulse:${GOAL_KEY[page]}`) || '[]') as string[]
+    return days.includes(new Date().toISOString().slice(0, 10))
+  } catch {
+    return false
+  }
+}
+
 function Menu({ open, page, onPick, onClose }: { open: boolean; page: Page; onPick: (p: Page) => void; onClose: () => void }) {
   useEffect(() => {
     if (!open) return
@@ -213,15 +225,25 @@ function Menu({ open, page, onPick, onClose }: { open: boolean; page: Page; onPi
     addEventListener('keydown', k)
     return () => removeEventListener('keydown', k)
   }, [open, onClose])
+  // re-read on every open so goals finished in other tabs show up
+  const done = useMemo(() => (open ? PAGES.map((p) => doneToday(p.id)) : []), [open])
+  const count = done.filter(Boolean).length
   return (
     <div className={`menu ${open ? 'open' : ''}`} aria-hidden={!open} inert={!open}>
       <nav aria-label="Sections">
+        <p className="goals">
+          <span className="goals-num">{count} / {PAGES.length}</span> daily goals done
+          {count === PAGES.length && <span> · perfect day 🔥</span>}
+        </p>
         <ul>
           {PAGES.map((p, i) => (
             <li key={p.id} style={{ '--i': i, '--bg': p.bg, '--ink': p.ink } as React.CSSProperties}>
               <button onClick={() => onPick(p.id)} aria-current={page === p.id ? 'page' : undefined} data-cursor="Go">
                 <span className="menu-label">{p.label}</span>
-                <span className="menu-line">{p.line}</span>
+                <span className="menu-line">
+                  {p.line}
+                  <span className={`goal ${done[i] ? 'done' : ''}`}>{done[i] ? '✓ Done today' : `Today: ${GOAL_TEXT[p.id].toLowerCase()}`}</span>
+                </span>
               </button>
             </li>
           ))}

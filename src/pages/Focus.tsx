@@ -1,19 +1,21 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { loadIssue, type Item } from '../data'
 import { shuffle, useMarkDay, useStored } from '../lib/store'
 import './pages.css'
 
-type Game = 'grid' | 'memory' | 'breathe'
+type Game = 'grid' | 'stroop' | 'sprint' | 'memory' | 'breathe'
 
 /* ---------------------------------------------------------- Schulte grid: tap 1 → 25 in order */
 
-function Schulte({ onWin }: { onWin: () => void }) {
-  const [nums, setNums] = useState(() => shuffle(Array.from({ length: 25 }, (_, i) => i + 1)))
+function Schulte({ onWin, size }: { onWin: () => void; size: number }) {
+  const total = size * size
+  const [nums, setNums] = useState(() => shuffle(Array.from({ length: total }, (_, i) => i + 1)))
   const [next, setNext] = useState(1)
   const [start, setStart] = useState<number | null>(null)
   const [now, setNow] = useState(0)
   const [miss, setMiss] = useState<number | null>(null)
-  const [best, setBest] = useStored<number | null>('focus-grid-best', null)
-  const done = next > 25
+  const [best, setBest] = useStored<number | null>(`focus-grid-best-${size}`, null)
+  const done = next > total
 
   useEffect(() => {
     if (!start || done) return
@@ -25,7 +27,7 @@ function Schulte({ onWin }: { onWin: () => void }) {
     if (done) return
     if (n !== next) { setMiss(n); setTimeout(() => setMiss(null), 300); return }
     if (n === 1) setStart(Date.now())
-    if (n === 25) {
+    if (n === total) {
       const t = (Date.now() - (start ?? Date.now())) / 1000
       setNow(Date.now())
       if (best === null || t < best) setBest(Math.round(t * 10) / 10)
@@ -43,7 +45,7 @@ function Schulte({ onWin }: { onWin: () => void }) {
         <span>{elapsed.toFixed(1)}s</span>
         <span>Best {best ?? '—'}s</span>
       </div>
-      <div className="schulte" role="grid" aria-label="Tap the numbers from 1 to 25 in order">
+      <div className="schulte" role="grid" aria-label={`Tap the numbers from 1 to ${total} in order`} style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}>
         {nums.map((n) => (
           <button key={n} className={`cell ${n < next ? 'hit' : ''} ${miss === n ? 'miss' : ''}`} onClick={() => tap(n)}>{n}</button>
         ))}
@@ -133,10 +135,153 @@ function Breathe({ onWin }: { onWin: () => void }) {
   )
 }
 
+/* ---------------------------------------------------------- Color Trap (Stroop): tap the INK color, not the word */
+
+const INKS = [
+  { name: 'PINK', c: '#E5177A' },
+  { name: 'YELLOW', c: '#E0A000' },
+  { name: 'GREEN', c: '#00806E' },
+  { name: 'PURPLE', c: '#6B4FD8' },
+]
+
+function ColorTrap({ onWin }: { onWin: () => void }) {
+  const ROUNDS = 20
+  const make = () => {
+    const word = Math.floor(Math.random() * 4)
+    let ink = Math.floor(Math.random() * 4)
+    if (Math.random() < 0.75) while (ink === word) ink = Math.floor(Math.random() * 4) // mostly tricky
+    return { word, ink }
+  }
+  const [round, setRound] = useState(0)
+  const [card, setCard] = useState(make)
+  const [right, setRight] = useState(0)
+  const [flash, setFlash] = useState<'ok' | 'no' | null>(null)
+  const [start, setStart] = useState<number | null>(null)
+  const [time, setTime] = useState<number | null>(null)
+  const [best, setBest] = useStored<number | null>('focus-stroop-best', null)
+
+  const answer = (i: number) => {
+    if (time !== null) return
+    const s = start ?? Date.now()
+    if (start === null) setStart(s)
+    const ok = i === card.ink
+    setFlash(ok ? 'ok' : 'no')
+    setTimeout(() => setFlash(null), 160)
+    const nr = right + (ok ? 1 : 0)
+    setRight(nr)
+    if (round + 1 >= ROUNDS) {
+      const t = Math.round((Date.now() - s) / 100) / 10 + (ROUNDS - nr) * 1.5
+      setTime(t)
+      if (best === null || t < best) setBest(t)
+      if (nr >= 16) onWin()
+    } else {
+      setRound(round + 1)
+      setCard(make())
+    }
+  }
+  const reset = () => { setRound(0); setRight(0); setStart(null); setTime(null); setCard(make()) }
+
+  return (
+    <div className="game">
+      <div className="game-bar">
+        <span>{time === null ? `${round + 1} / ${ROUNDS}` : 'Done'}</span>
+        <span>Right {right}</span>
+        <span>Best {best ?? '—'}s</span>
+      </div>
+      {time === null ? (
+        <>
+          <p className={`stroop-word ${flash ?? ''}`} style={{ color: INKS[card.ink].c }}>{INKS[card.word].name}</p>
+          <p className="pg-note">Tap the color of the ink, not the word.</p>
+          <div className="stroop-btns">
+            {INKS.map((k, i) => <button key={k.name} style={{ '--c': k.c } as React.CSSProperties} onClick={() => answer(i)} aria-label={k.name.toLowerCase()} />)}
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="stroop-word" style={{ color: 'var(--wine)' }}>{time}s</p>
+          <p className="pg-note">{right}/{ROUNDS} right ({ROUNDS - right} mistakes add 1.5s each). Your brain wants to read the word; this trains it to stay on task.</p>
+          <button className="pill solid" onClick={reset}>Play again</button>
+        </>
+      )}
+    </div>
+  )
+}
+
+/* ---------------------------------------------------------- Reading Sprint: one word at a time, then a question */
+
+function ReadingSprint({ onWin }: { onWin: () => void }) {
+  const [pool, setPool] = useState<Item[]>([])
+  const [wpm, setWpm] = useStored<number>('focus-sprint-wpm', 250)
+  const [story, setStory] = useState<Item | null>(null)
+  const [idx, setIdx] = useState(-1)
+  const [pick, setPick] = useState<number | null>(null)
+  useEffect(() => { loadIssue().then((i) => setPool(i.stories.filter((s) => (s.brief || s.summary || '').split(' ').length > 25))).catch(() => {}) }, [])
+
+  const words = useMemo(() => (story ? (story.brief || story.summary || '').split(/\s+/) : []), [story])
+  const options = useMemo(() => {
+    if (!story) return []
+    const others = shuffle(pool.filter((p) => p.id !== story.id)).slice(0, 2)
+    return shuffle([story, ...others])
+  }, [story, pool])
+
+  useEffect(() => {
+    if (idx < 0 || idx >= words.length) return
+    const w = words[idx]
+    const pause = /[.,!?;:]$/.test(w) ? 1.8 : 1
+    const id = setTimeout(() => setIdx(idx + 1), (60000 / wpm) * pause)
+    return () => clearTimeout(id)
+  }, [idx, words, wpm])
+
+  const go = () => { setStory(shuffle(pool)[0] ?? null); setIdx(0); setPick(null) }
+  const reading = idx >= 0 && idx < words.length
+  const asked = story && idx >= words.length
+
+  return (
+    <div className="game">
+      <div className="game-bar">
+        <span>{wpm} words/min</span>
+        <span>{reading ? `${idx + 1} / ${words.length}` : ''}</span>
+      </div>
+      {!story && (
+        <>
+          <div className="chips">
+            {[200, 250, 300, 400].map((n) => <button key={n} aria-pressed={wpm === n} onClick={() => setWpm(n)}>{n}</button>)}
+          </div>
+          <p className="pg-note">A real story from today's news flashes one word at a time. Keep your eyes still in the middle. Then answer one question.</p>
+          <button className="pill solid" onClick={go} disabled={!pool.length}>{pool.length ? 'Start' : 'Loading…'}</button>
+        </>
+      )}
+      {reading && <p className="rsvp" aria-live="off">{words[idx]}</p>}
+      {asked && (
+        <>
+          <p className="cq-q">What was it about?</p>
+          <div className="bite-opts">
+            {options.map((o, n) => {
+              const state = pick === null ? '' : o.id === story!.id ? 'right' : n === pick ? 'wrong' : 'dim'
+              return (
+                <button key={o.id} className={`bite-opt ${state}`} disabled={pick !== null} onClick={() => { setPick(n); if (o.id === story!.id) onWin() }}>
+                  {o.headline}
+                </button>
+              )
+            })}
+          </div>
+          {pick !== null && (
+            <div className="row-btns">
+              <button className="pill solid" onClick={go}>Next story</button>
+              {options[pick]?.id === story!.id && wpm < 400 && <button className="pill" onClick={() => { setWpm(wpm + 50); go() }}>Faster: {wpm + 50}</button>}
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  )
+}
+
 /* ---------------------------------------------------------- page */
 
 export default function Focus() {
   const [game, setGame] = useState<Game>('grid')
+  const [size, setSize] = useStored<number>('focus-grid-size', 5)
   const { days, mark, streak } = useMarkDay('focus-days')
   const week = Array.from({ length: 7 }, (_, i) => {
     const d = new Date()
@@ -145,7 +290,7 @@ export default function Focus() {
     return { key, label: d.toLocaleDateString('en', { weekday: 'narrow' }), on: days.includes(key) }
   })
   const urge = () => {
-    setGame((['grid', 'memory', 'breathe'] as Game[])[Math.floor(Math.random() * 3)])
+    setGame((['grid', 'stroop', 'sprint', 'memory', 'breathe'] as Game[])[Math.floor(Math.random() * 5)])
     setTimeout(() => document.getElementById('play')?.scrollIntoView({ behavior: 'smooth' }), 50)
   }
 
@@ -170,10 +315,21 @@ export default function Focus() {
       <section className="pg-section" id="play">
         <div className="chips game-tabs" role="group" aria-label="Choose a game">
           <button aria-pressed={game === 'grid'} onClick={() => setGame('grid')}>Number grid</button>
+          <button aria-pressed={game === 'stroop'} onClick={() => setGame('stroop')}>Color trap</button>
+          <button aria-pressed={game === 'sprint'} onClick={() => setGame('sprint')}>Reading sprint</button>
           <button aria-pressed={game === 'memory'} onClick={() => setGame('memory')}>Memory chain</button>
           <button aria-pressed={game === 'breathe'} onClick={() => setGame('breathe')}>1-minute breathing</button>
         </div>
-        {game === 'grid' && <Schulte onWin={mark} />}
+        {game === 'grid' && (
+          <>
+            <div className="chips size-chips" role="group" aria-label="Grid size">
+              {[4, 5, 6].map((n) => <button key={n} aria-pressed={size === n} onClick={() => setSize(n)}>{n}×{n}</button>)}
+            </div>
+            <Schulte key={size} size={size} onWin={mark} />
+          </>
+        )}
+        {game === 'stroop' && <ColorTrap onWin={mark} />}
+        {game === 'sprint' && <ReadingSprint onWin={mark} />}
         {game === 'memory' && <Memory onWin={mark} />}
         {game === 'breathe' && <Breathe onWin={mark} />}
       </section>

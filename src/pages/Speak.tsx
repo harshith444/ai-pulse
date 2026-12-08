@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { COACH, FILLERS, HEDGES, PITCH_TOPICS, POINT_FIRST } from '../content/speak'
 import { loadIssue } from '../data'
-import { today, useStored } from '../lib/store'
+import { today, useMarkDay, useStored } from '../lib/store'
+import { getSR, type SR } from '../lib/speech'
+import { SayIt, FillerHunt, WordUpgrade } from './SpeakGames'
 import './pages.css'
 
 /* ---------------------------------------------------------- analysis (runs in the browser) */
@@ -69,18 +71,6 @@ function Highlighted({ text }: { text: string }) {
 
 /* ---------------------------------------------------------- microphone (browser speech-to-text) */
 
-type SR = {
-  lang: string; continuous: boolean; interimResults: boolean
-  start: () => void; stop: () => void
-  onresult: ((e: { resultIndex: number; results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => void) | null
-  onend: (() => void) | null; onerror: ((e: { error: string }) => void) | null
-}
-
-function getSR(): (new () => SR) | null {
-  const w = window as unknown as { SpeechRecognition?: new () => SR; webkitSpeechRecognition?: new () => SR }
-  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null
-}
-
 function useMic(onText: (t: string) => void) {
   const [on, setOn] = useState(false)
   const [err, setErr] = useState('')
@@ -147,6 +137,9 @@ export default function Speak() {
   const [text, setText] = useState('')
   const [topic, setTopic] = useState(PITCH_TOPICS[0])
   const [saved, setSaved] = useStored<Saved[]>('speak-sessions', [])
+  const { mark, streak } = useMarkDay('speak-days')
+  const [game, setGame] = useState<'hunt' | 'upgrade' | 'say'>('hunt')
+  const [gameKey, setGameKey] = useState(0)
   const [pf, setPf] = useState(0)
   const [pfPick, setPfPick] = useState<number | null>(null)
   const [secs, setSecs] = useState(0)
@@ -172,7 +165,7 @@ export default function Speak() {
     return () => { if (timer.current) clearInterval(timer.current) }
   }, [mic.on])
 
-  const save = () => a && setSaved((s) => [...s, { date: today(), topic, scores: a.scores, words: a.words }].slice(-120))
+  const save = () => { if (!a) return; setSaved((s) => [...s, { date: today(), topic, scores: a.scores, words: a.words }].slice(-120)); mark() }
   const drill = POINT_FIRST[pf]
 
   return (
@@ -237,6 +230,26 @@ export default function Speak() {
         ) : (
           <p className="pg-note">Speak or paste at least 15 words to see your scores.</p>
         )}
+      </section>
+
+      <section className="pg-section">
+        <div className="section-row">
+          <div>
+            <h2 className="pg-h2">Speaking games</h2>
+            <p className="pg-note">Two minutes a day. {streak > 0 ? `🔥 ${streak}-day speaking streak.` : 'Finish one game to start your streak.'}</p>
+          </div>
+          <div className="chips" role="group" aria-label="Choose a game">
+            <button aria-pressed={game === 'hunt'} onClick={() => { setGame('hunt'); setGameKey((k) => k + 1) }}>Filler hunt</button>
+            <button aria-pressed={game === 'upgrade'} onClick={() => { setGame('upgrade'); setGameKey((k) => k + 1) }}>Word upgrade</button>
+            <button aria-pressed={game === 'say'} onClick={() => { setGame('say'); setGameKey((k) => k + 1) }}>Say it clearly</button>
+          </div>
+        </div>
+        <div className="sg-wrap">
+          {game === 'hunt' && <FillerHunt key={gameKey} onDone={mark} />}
+          {game === 'upgrade' && <WordUpgrade key={gameKey} onDone={mark} />}
+          {game === 'say' && <SayIt key={gameKey} onDone={mark} />}
+          <button className="link-btn" onClick={() => setGameKey((k) => k + 1)}>New round</button>
+        </div>
       </section>
 
       <section className="pg-split">

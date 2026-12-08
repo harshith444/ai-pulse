@@ -82,3 +82,41 @@ export const PITCH_TOPICS = [
   'Tell a recruiter what you are best at.',
   'Explain why simple English matters at work.',
 ]
+
+/** Filler Hunt: words marked with * are fillers the player must tap. */
+export const FILLER_HUNT = [
+  'So* I was, like*, thinking we could, um*, ship it on Friday.',
+  'Basically* the model is, you_know*, really* fast at reading invoices.',
+  'Yeah* so* the main problem is, actually*, the database.',
+  'I just* wanted to, like*, quickly explain the, uh*, new feature.',
+  'The results are, honestly*, kind_of* better than, um*, last week.',
+  'Okay* so* our team literally* finished the whole project yesterday.',
+]
+
+export interface Upgrade { weak: string; sentence: string; options: string[]; best: number; why: string }
+
+/** Word Upgrade: swap a weak phrase for a clear, professional one. */
+export const WORD_UPGRADE: Upgrade[] = [
+  { weak: 'very big', sentence: 'We have a very big problem with the login page.', options: ['serious', 'biggest big', 'large-ish'], best: 0, why: '"Serious problem" is short and strong. "Very" usually weakens what follows.' },
+  { weak: 'I think maybe we should', sentence: 'I think maybe we should test it again.', options: ['Possibly we might', 'I recommend we', 'Maybe I think we'], best: 1, why: '"I recommend" gives a clear opinion and sounds confident.' },
+  { weak: 'make the search better', sentence: 'This change will make the search better.', options: ['improve the search', 'more better the search', 'fix up the search'], best: 0, why: 'One precise verb beats two vague words: "will improve the search".' },
+  { weak: 'a lot of', sentence: 'A lot of users asked for dark mode.', options: ['Lots and lots of', 'Many', 'A bunch of'], best: 1, why: '"Many users" is simple and professional. "A bunch of" is casual.' },
+  { weak: 'very important', sentence: 'Testing is very important before release.', options: ['super important', 'critical', 'really very important'], best: 1, why: '"Critical" says it in one strong word.' },
+  { weak: 'fix the problem', sentence: 'We need to fix the problem with payments.', options: ['resolve the issue', 'do the fixing', 'sort out stuff'], best: 0, why: '"Resolve the issue" is the standard professional phrase.' },
+  { weak: "I'm not sure but", sentence: "I'm not sure but it will take two weeks.", options: ['I guess maybe', 'My best estimate is', 'Not sure, honestly,'], best: 1, why: 'You can be uncertain and still sound confident: give an estimate.' },
+  { weak: 'stuff', sentence: 'I finished the backend stuff yesterday.', options: ['things', 'tasks', 'stuffs'], best: 1, why: 'Name what it is: "backend tasks", "API changes", "tests".' },
+  { weak: 'tell me', sentence: 'Tell me if you need anything.', options: ['Let me know', 'Inform to me', 'Say me'], best: 0, why: '"Let me know if you need anything" is the natural, polite form.' },
+  { weak: 'do a meeting', sentence: 'Can we do a meeting tomorrow?', options: ['make a meeting', 'meet', 'have meeting'], best: 1, why: '"Can we meet tomorrow?" is shorter and correct.' },
+]
+
+/** Say It Clearly: read these aloud; the mic checks how much was understood. */
+export const SAY_IT = [
+  'I recommend we ship the feature on Friday.',
+  'The main risk is the database migration.',
+  'I have eleven years of experience in machine learning.',
+  'Let me summarize the three key points.',
+  'Our model improved accuracy by twelve percent.',
+  'Could you share the requirements by Monday?',
+  'This agent checks the weather before it picks an outfit.',
+  'Retrieval augmented generation answers from your own data.',
+]

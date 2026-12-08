@@ -224,7 +224,12 @@ section, .foot { padding: clamp(5rem, 12vw, 10rem) var(--gut); }
   letter-spacing: -0.05em;
 }
 
-.menu-line { font-size: var(--s1); opacity: 0.85; }
+.menu-line { display: grid; gap: 0.2rem; font-size: var(--s1); opacity: 0.85; }
+.goal { font-size: 0.82rem; font-weight: 700; opacity: 0.8; }
+.goal.done { opacity: 1; color: var(--marigold); }
+.menu li button:hover .goal.done, .menu li button[aria-current='page'] .goal.done { color: inherit; }
+.goals { margin: 0 0 1rem 1.2rem; color: var(--blush); font-weight: 700; }
+.goals-num { font-family: var(--display); font-weight: 900; font-variation-settings: 'wdth' 125; font-size: 1.6rem; color: var(--marigold); margin-right: 0.3rem; }
 
 .cursor {
   position: fixed;

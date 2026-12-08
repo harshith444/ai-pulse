@@ -256,3 +256,43 @@ mark.hl-hedge { padding: 0.05rem 0.3rem; border-radius: 6px; background: var(--m
 .qr { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
 .qr svg { width: 104px; height: 104px; padding: 8px; border-radius: 12px; background: #fff; }
 .qr p { margin: 0; max-width: 28ch; }
+
+/* ---------------------------------------------------------- Speak games */
+
+.sg-wrap { display: grid; gap: 0.6rem; justify-items: start; }
+.sg-card { display: grid; gap: 1rem; justify-items: start; width: min(100%, 620px); padding: clamp(1.2rem, 3vw, 1.8rem); border-radius: 26px; background: var(--blush); color: var(--wine); box-shadow: 0 24px 50px -26px rgb(59 10 36 / 0.55); }
+.sg-card .pill.solid { background: var(--wine); color: var(--blush); }
+.sg-card p { margin: 0; }
+.sg-meta { font-weight: 700; font-size: var(--s-1); opacity: 0.7; }
+.sg-big { font-family: var(--display); font-weight: 900; font-variation-settings: 'wdth' 125; font-size: clamp(3rem, 2rem + 5vw, 5rem); line-height: 0.9; color: var(--chilli); }
+.sg-big.small { font-size: 2.4rem; }
+.sg-why { font-weight: 700; }
+.hunt { display: flex; flex-wrap: wrap; gap: 0.4rem; line-height: 1; }
+.hunt-word { padding: 0.55rem 0.7rem; border-radius: 10px; background: rgb(59 10 36 / 0.07); font-family: var(--display); font-weight: 800; font-size: var(--s1); transition: background 0.2s, transform 0.25s var(--spring); }
+.hunt-word:active { transform: scale(0.94); }
+.hunt-word.got { background: var(--chilli); color: var(--blush); text-decoration: line-through; transform: rotate(-3deg); }
+.upg-sentence { font-family: var(--display); font-weight: 800; font-size: var(--s2); line-height: 1.15; }
+.upg-sentence mark { padding: 0 0.25rem; border-radius: 6px; background: var(--marigold); color: var(--wine); }
+.say-target { font-family: var(--display); font-weight: 900; font-variation-settings: 'wdth' 105; font-size: var(--s2); line-height: 1.1; }
+.say-heard { font-style: italic; opacity: 0.8; }
+.mic.small { width: 120px; height: 120px; background: var(--chilli); color: var(--blush); font-size: 0.9rem; }
+.mic.small.on { background: var(--marigold); color: var(--wine); }
+.mic.small .mic-ring { border-color: var(--chilli); }
+
+/* ---------------------------------------------------------- Focus: new games */
+
+.size-chips { justify-content: center; margin-bottom: 1rem; }
+.stroop-word { margin: 0.5rem 0; font-family: var(--display); font-weight: 900; font-variation-settings: 'wdth' 125; font-size: clamp(2.8rem, 2rem + 6vw, 4.5rem); letter-spacing: -0.03em; transition: transform 0.15s; }
+.stroop-word.ok { transform: scale(1.08); }
+.stroop-word.no { animation: shake 0.3s; }
+.stroop-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; }
+.stroop-btns button { aspect-ratio: 1; border-radius: 18px; background: var(--c); box-shadow: inset 0 -5px 0 rgb(0 0 0 / 0.18); transition: transform 0.15s; }
+.stroop-btns button:active { transform: scale(0.9); }
+.rsvp { display: grid; place-items: center; width: 100%; min-height: 160px; margin: 0; border-radius: 20px; background: var(--wine); color: var(--blush); font-family: var(--display); font-weight: 800; font-variation-settings: 'wdth' 100; font-size: clamp(2rem, 1.4rem + 3vw, 2.8rem); }
+.game .cq-q { margin: 0; align-self: start; }
+.game .bite-opts { width: 100%; }
+.game .bite-opt { background: rgb(185 164 255 / 0.3); }
+
+.exam-verdict { margin: 0.2rem 0 0.6rem; font-weight: 800; font-size: var(--s1); }
+.exam-verdict.pass { color: #0a6b55; }
+.exam-verdict.fail { color: var(--chilli); }
