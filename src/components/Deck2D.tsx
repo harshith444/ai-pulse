@@ -7,11 +7,15 @@ import { TAG_COLORS, TAG_INK, type Item } from '../data'
  */
 export default function Deck2D({ items, onSelect }: { items: Item[]; onSelect: (i: Item) => void }) {
   const cards = items.slice(0, 10)
-  const [center, setCenter] = useState(0)
+  // same layout as the 3D deck: #1 in the middle, then left, right, left, right…
+  const seats = cards.map((_, i) => (i === 0 ? 0 : i % 2 ? -Math.ceil(i / 2) : Math.ceil(i / 2)))
+  const minSeat = Math.min(...seats)
+  const maxSeat = Math.max(...seats)
+  const [offset, setOffset] = useState(0) // which seat sits in the middle
   const start = useRef<{ x: number; y: number } | null>(null)
   const swiped = useRef(false)
 
-  const go = (n: number) => setCenter(Math.max(0, Math.min(cards.length - 1, n)))
+  const go = (seat: number) => setOffset(Math.max(minSeat, Math.min(maxSeat, seat)))
 
   const onDown = (e: React.PointerEvent) => {
     start.current = { x: e.clientX, y: e.clientY }
@@ -25,7 +29,7 @@ export default function Deck2D({ items, onSelect }: { items: Item[]; onSelect: (
     const dy = e.clientY - s.y
     if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
       swiped.current = true
-      go(center + (dx < 0 ? 1 : -1))
+      go(offset + (dx < 0 ? 1 : -1))
     }
   }
 
@@ -38,10 +42,10 @@ export default function Deck2D({ items, onSelect }: { items: Item[]; onSelect: (
       onPointerDown={onDown}
       onPointerUp={onUp}
       onPointerCancel={() => (start.current = null)}
-      onKeyDown={(e) => { if (e.key === 'ArrowRight') go(center + 1); if (e.key === 'ArrowLeft') go(center - 1) }}
+      onKeyDown={(e) => { if (e.key === 'ArrowRight') go(offset + 1); if (e.key === 'ArrowLeft') go(offset - 1) }}
     >
       {cards.map((item, i) => {
-        const d = i - center
+        const d = seats[i] - offset
         const hidden = Math.abs(d) > 3
         return (
           <button
@@ -53,7 +57,7 @@ export default function Deck2D({ items, onSelect }: { items: Item[]; onSelect: (
             onClick={() => {
               if (swiped.current) { swiped.current = false; return }
               if (d === 0) onSelect(item)
-              else go(i)
+              else go(seats[i])
             }}
             data-cursor={d === 0 ? 'Read' : 'Show'}
             style={{
@@ -69,15 +73,12 @@ export default function Deck2D({ items, onSelect }: { items: Item[]; onSelect: (
               <span className="fan-tag">{item.tag}</span>
             </span>
             <span className="fan-headline">{item.headline}</span>
-            {d === 0 && item.summary && <span className="fan-summary">{item.summary}</span>}
-            <span className="fan-foot">{item.source}{d === 0 ? ' · Tap to read' : ''}</span>
+            <span className="fan-foot">{item.source}</span>
           </button>
         )
       })}
-      <div className="fan-nav">
-        <button onClick={() => go(center - 1)} disabled={center === 0} aria-label="Previous story">‹</button>
-        <span aria-live="polite">{center + 1} / {cards.length}</span>
-        <button onClick={() => go(center + 1)} disabled={center === cards.length - 1} aria-label="Next story">›</button>
+      <div className="fan-dots" aria-hidden>
+        {Array.from({ length: maxSeat - minSeat + 1 }, (_, k) => <i key={k} className={minSeat + k === offset ? 'on' : ''} />)}
       </div>
     </div>
   )
