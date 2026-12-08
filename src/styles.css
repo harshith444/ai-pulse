@@ -376,6 +376,46 @@ section, .foot { padding: clamp(5rem, 12vw, 10rem) var(--gut); }
   .fresh { display: none; }
 }
 
+/* ---------------------------------------------------------- flat card fan (no 3D) */
+
+.fan { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 6vh; }
+
+.fan-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  width: clamp(150px, 19vw, 230px);
+  aspect-ratio: 21 / 29;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--blush);
+  color: var(--wine);
+  box-shadow: 0 0 0 3px #f3dfe9, 0 26px 40px -18px rgb(59 10 36 / 0.6);
+  z-index: var(--z);
+  transform: translateX(calc(var(--d) * min(15vw, 150px))) translateY(calc(var(--d) * var(--d) * 9px)) rotate(calc(var(--d) * -5deg));
+  transition: transform 0.45s var(--spring), box-shadow 0.3s;
+  animation: deal 0.9s var(--spring) both;
+  animation-delay: calc(0.3s + var(--i) * 0.09s);
+}
+
+@keyframes deal { from { opacity: 0; transform: translateY(70vh) rotate(25deg); } }
+
+@media (hover: hover) {
+  .fan-card:hover { z-index: 20; transform: translateX(calc(var(--d) * min(15vw, 150px))) translateY(-30px) scale(1.12); box-shadow: 0 0 0 4px var(--wine), 0 36px 60px -20px rgb(59 10 36 / 0.7); }
+}
+
+.fan-top { display: flex; justify-content: space-between; align-items: flex-end; padding: 0.7rem 0.8rem; min-height: 36%; background: var(--tag); color: var(--tag-ink); }
+.fan-rank { font-family: var(--display); font-weight: 900; font-variation-settings: 'wdth' 125; font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 0.8; }
+.fan-tag { font-size: 0.7rem; font-weight: 700; }
+.fan-headline { flex: 1; padding: 0.7rem 0.8rem 0; font-family: var(--display); font-weight: 800; font-variation-settings: 'wdth' 100; font-size: clamp(0.85rem, 1.4vw, 1.15rem); line-height: 1.05; text-align: left; overflow: hidden; }
+.fan-foot { padding: 0.5rem 0.8rem 0.7rem; font-size: 0.68rem; opacity: 0.6; text-align: left; }
+
+@media (max-width: 700px) {
+  .fan-card { width: 38vw; transform: translateX(calc(var(--d) * 21vw)) translateY(calc(var(--d) * var(--d) * 8px)) rotate(calc(var(--d) * -6deg)); }
+}
+
+.safe-note { margin: 2rem var(--gut); padding: 1rem 1.2rem; border-radius: 14px; background: rgb(59 10 36 / 0.12); font-weight: 700; }
+
 /* ---------------------------------------------------------- deck */
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

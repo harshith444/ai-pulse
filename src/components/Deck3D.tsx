@@ -25,13 +25,14 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxW: number): string
   return lines
 }
 
-function cardTexture(item: Item, rank: number): THREE.CanvasTexture {
+function cardTexture(item: Item, rank: number, scale: number): THREE.CanvasTexture {
   const w = Math.round(W * PX)
   const h = Math.round(H * PX)
   const c = document.createElement('canvas')
-  c.width = w
-  c.height = h
+  c.width = Math.round(w * scale) // smaller texture on phones = less graphics memory
+  c.height = Math.round(h * scale)
   const g = c.getContext('2d')! as CanvasRenderingContext2D & { fontStretch?: string; letterSpacing?: string }
+  g.scale(scale, scale)
   const color = TAG_COLORS[item.tag]
   const ink = TAG_INK[item.tag]
   const pad = 54
@@ -89,7 +90,7 @@ function cardTexture(item: Item, rank: number): THREE.CanvasTexture {
 
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
-  t.anisotropy = 8
+  t.anisotropy = 4
   return t
 }
 
@@ -109,7 +110,7 @@ function shadowTexture(): THREE.CanvasTexture {
 
 interface Slot { x: number; y: number; rz: number; z: number }
 
-function Card({ item, rank, slot, order, shadow, hovered, dimmed, setHover, onSelect, reduced }: {
+function Card({ item, rank, slot, order, shadow, hovered, dimmed, setHover, onSelect, reduced, texScale }: {
   item: Item
   rank: number
   slot: Slot
@@ -120,9 +121,11 @@ function Card({ item, rank, slot, order, shadow, hovered, dimmed, setHover, onSe
   setHover: (id: string | null) => void
   onSelect: (i: Item) => void
   reduced: boolean
+  texScale: number
 }) {
   const ref = useRef<THREE.Group>(null)
-  const tex = useMemo(() => cardTexture(item, rank), [item, rank])
+  const tex = useMemo(() => cardTexture(item, rank, texScale), [item, rank, texScale])
+  useEffect(() => () => tex.dispose(), [tex])
   const phase = seeded(item.id, 7) * 6
   const spin0 = (seeded(item.id, 8) - 0.5) * 1.6
   const delay = 0.35 + order * 0.11
@@ -195,14 +198,19 @@ function Cam() {
   return null
 }
 
-export default function Deck3D({ items, onSelect, reduced }: {
+export default function Deck3D({ items, onSelect, reduced, active, onLost }: {
   items: Item[]
   onSelect: (i: Item) => void
   reduced: boolean
+  active: boolean // false when the hero is off screen: stop drawing to save battery and memory
+  onLost: () => void // graphics memory ran out: switch to the flat deck
 }) {
   const [ready, setReady] = useState(false)
   const [hover, setHover] = useState<string | null>(null)
   const shadow = useMemo(shadowTexture, [])
+  useEffect(() => () => shadow.dispose(), [shadow])
+  const small = typeof window !== 'undefined' && window.innerWidth < 700
+  const texScale = small ? 0.6 : 1
 
   useEffect(() => {
     Promise.all([
@@ -219,7 +227,16 @@ export default function Deck3D({ items, onSelect, reduced }: {
   const seats = cards.map((_, i) => (i === 0 ? 0 : i % 2 ? -Math.ceil(i / 2) : Math.ceil(i / 2)))
 
   return (
-    <Canvas camera={{ fov: 34, position: [0, -0.3, 10.5] }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }} aria-hidden>
+    <Canvas
+      camera={{ fov: 34, position: [0, -0.3, 10.5] }}
+      dpr={small ? [1, 1.5] : [1, 2]}
+      frameloop={active ? 'always' : 'never'}
+      gl={{ antialias: !small, alpha: true, powerPreference: small ? 'low-power' : 'default' }}
+      onCreated={({ gl }) => {
+        gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); onLost() }, { once: true })
+      }}
+      aria-hidden
+    >
       <Cam />
       <ambientLight intensity={1.6} />
       <directionalLight position={[3, 5, 6]} intensity={1.4} />
@@ -240,6 +257,7 @@ export default function Deck3D({ items, onSelect, reduced }: {
               setHover={setHover}
               onSelect={onSelect}
               reduced={reduced}
+              texScale={texScale}
             />
           )
         })}

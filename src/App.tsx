@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -8,6 +8,36 @@ import { AllNews, Builders, Deck, Lab, Pips, RepoRace, TermLine, Videos, Voices,
 gsap.registerPlugin(ScrollTrigger)
 
 const Deck3D = lazy(() => import('./components/Deck3D'))
+import Deck2D from './components/Deck2D'
+
+/** If any part of the page throws, show a small note (or a fallback) instead of a blank screen. */
+class SafeZone extends Component<{ fallback?: ReactNode; children: ReactNode }, { broken: boolean }> {
+  state = { broken: false }
+  static getDerivedStateFromError() {
+    return { broken: true }
+  }
+  componentDidCatch(err: unknown) {
+    console.error('Section failed:', err)
+  }
+  render() {
+    if (!this.state.broken) return this.props.children
+    return this.props.fallback ?? <p className="safe-note">This part did not load. The rest of the page still works.</p>
+  }
+}
+
+/** 3D only where it is safe: WebGL works, enough memory, user didn't ask for less data. ?lite forces the flat deck. */
+function canUse3D() {
+  if (new URLSearchParams(location.search).has('lite')) return false
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
+  if (nav.connection?.saveData) return false
+  if ((nav.deviceMemory ?? 8) <= 4) return false
+  try {
+    const c = document.createElement('canvas')
+    return !!(c.getContext('webgl2') || c.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
 
 type Page = 'pulse' | 'learn' | 'cert' | 'speak' | 'focus'
 
@@ -231,6 +261,18 @@ function Hero({ issue, onOpen, reduced, days, onDay }: {
 }) {
   const root = useRef<HTMLElement>(null)
   const { weekday, rest } = longDate(issue.date)
+  const [use3D, setUse3D] = useState(canUse3D)
+  const [visible, setVisible] = useState(true)
+  useEffect(() => {
+    const el = root.current
+    if (!el) return
+    let onScreen = true
+    const update = () => setVisible(onScreen && document.visibilityState === 'visible')
+    const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; update() })
+    io.observe(el)
+    document.addEventListener('visibilitychange', update)
+    return () => { io.disconnect(); document.removeEventListener('visibilitychange', update) }
+  }, [])
   const dayLabel = (d: string, i: number) =>
     i === 0 ? 'Today' : i === 1 ? 'Yesterday'
       : `${new Date(`${d}T12:00:00`).toLocaleDateString('en', { weekday: 'short' })} ${Number(d.slice(8))}`
@@ -256,9 +298,15 @@ function Hero({ issue, onOpen, reduced, days, onDay }: {
         {weekday.split('').map((c, i) => <span key={i}>{c}</span>)}
       </p>
       <div className="hero-cards">
-        <Suspense fallback={null}>
-          <Deck3D items={issue.stories} onSelect={onOpen} reduced={reduced} />
-        </Suspense>
+        {use3D ? (
+          <SafeZone fallback={<Deck2D items={issue.stories} onSelect={onOpen} />}>
+            <Suspense fallback={null}>
+              <Deck3D items={issue.stories} onSelect={onOpen} reduced={reduced} active={visible} onLost={() => setUse3D(false)} />
+            </Suspense>
+          </SafeZone>
+        ) : (
+          <Deck2D items={issue.stories} onSelect={onOpen} />
+        )}
       </div>
       <div className="hero-bottom">
         <h1 className="sr-only">AI news for {weekday}, {rest}</h1>
@@ -396,16 +444,16 @@ export default function App() {
         <main className="state" aria-busy="true"><span className="shuffle"><i /><i /><i /></span>Shuffling today's deck</main>
       ) : (
         <>
-          <Hero issue={issue} onOpen={openItem} reduced={reduced} days={days} onDay={pickDay} />
+          <SafeZone><Hero issue={issue} onOpen={openItem} reduced={reduced} days={days} onDay={pickDay} /></SafeZone>
           <main>
-            <Deck stories={issue.stories} lede={issue.lede} onOpen={openItem} />
-            <Builders builds={issue.builds ?? []} onOpen={openItem} />
-            <Voices posts={issue.voices ?? []} />
-            <WordOfDay word={issue.wordOfDay} />
-            <Videos videos={issue.videos} onPlay={openItem} />
-            <RepoRace repos={issue.repos} onOpen={openItem} />
-            <Lab models={issue.models} papers={issue.papers} onOpen={openItem} />
-            <AllNews stories={issue.stories} onOpen={openItem} />
+            <SafeZone><Deck stories={issue.stories} lede={issue.lede} onOpen={openItem} /></SafeZone>
+            <SafeZone><Builders builds={issue.builds ?? []} onOpen={openItem} /></SafeZone>
+            <SafeZone><Voices posts={issue.voices ?? []} /></SafeZone>
+            <SafeZone><WordOfDay word={issue.wordOfDay} /></SafeZone>
+            <SafeZone><Videos videos={issue.videos} onPlay={openItem} /></SafeZone>
+            <SafeZone><RepoRace repos={issue.repos} onOpen={openItem} /></SafeZone>
+            <SafeZone><Lab models={issue.models} papers={issue.papers} onOpen={openItem} /></SafeZone>
+            <SafeZone><AllNews stories={issue.stories} onOpen={openItem} /></SafeZone>
             <footer className="foot" data-bg="#3B0A24" data-ink="#FFF3F8">
               <p className="foot-big">See you<br />tomorrow.</p>
               <p>Collected from lab blogs, Hacker News, Show HN, Product Hunt, GitHub, Hugging Face, dev.to, Lobsters, Bluesky, research papers and YouTube. Explained in simple words by Claude. Edition {issue.date}.</p>
