@@ -238,12 +238,14 @@ def github_repos() -> list[dict]:
 
 def hf_models() -> list[dict]:
     out = []
-    for m in get_json("https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=15"):
+    for m in get_json("https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=25"):
+        if re.search(r"uncensored|abliterated|nsfw", m["id"], re.I):
+            continue
         out.append(item(title=m["id"], url=f"https://huggingface.co/{m['id']}", source="Hugging Face",
                         kind="model", published=m.get("createdAt"), likes=m.get("likes", 0),
                         downloads=m.get("downloads", 0), task=m.get("pipeline_tag"),
                         signal=min(100, (m.get("trendingScore") or 0) / 3), lab="open"))
-    return out
+    return out[:15]
 
 
 def hf_papers() -> list[dict]:

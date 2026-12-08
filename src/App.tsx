@@ -1,52 +1,55 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
-import { LAB_NAMES, SKY_TAGS, TAG_COLORS, ago, compact, loadDays, loadIssue, longDate, type Issue, type Item } from './data'
-import { AllNews, Models, Papers, Repos, TagPill, TermChip, TopStories, Videos, WordOfDay } from './components/Sections'
+import { LAB_NAMES, TAG_COLORS, TAG_INK, ago, compact, loadDays, loadIssue, longDate, type Issue, type Item } from './data'
+import { AllNews, Deck, Lab, Pips, RepoRace, TermLine, Videos, WordOfDay } from './components/Sections'
 
-const Sky = lazy(() => import('./components/Sky'))
+gsap.registerPlugin(ScrollTrigger)
 
-type Tab = 'pulse' | 'learn' | 'cert' | 'speak' | 'focus'
+const Deck3D = lazy(() => import('./components/Deck3D'))
 
-const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: 'pulse', label: 'Pulse', icon: 'M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z' },
-  { id: 'learn', label: 'Learn', icon: 'M3 7l9-4 9 4-9 4-9-4zm3 3v5c0 1.5 3 3 6 3s6-1.5 6-3v-5' },
-  { id: 'cert', label: 'Cert', icon: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3zm-3 9l2 2 4-4' },
-  { id: 'speak', label: 'Speak', icon: 'M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3zm-7 9a7 7 0 0014 0M12 19v3' },
-  { id: 'focus', label: 'Focus', icon: 'M12 12m-9 0a9 9 0 1018 0 9 9 0 10-18 0M12 12m-4 0a4 4 0 108 0 4 4 0 10-8 0' },
+type Page = 'pulse' | 'learn' | 'cert' | 'speak' | 'focus'
+
+const PAGES: { id: Page; label: string; line: string; bg: string; ink: string }[] = [
+  { id: 'pulse', label: 'Pulse', line: "Today's AI news, in simple words", bg: '#E5177A', ink: '#FFF3F8' },
+  { id: 'learn', label: 'Learn', line: 'Build your wardrobe app, one lesson at a time', bg: '#8BD43B', ink: '#3B0A24' },
+  { id: 'cert', label: 'Cert', line: 'Get ready for the Claude Architect exam', bg: '#FFB31A', ink: '#3B0A24' },
+  { id: 'speak', label: 'Speak', line: 'Your English coach', bg: '#FF4A2E', ink: '#FFF3F8' },
+  { id: 'focus', label: 'Focus', line: 'Five minutes of brain games', bg: '#B9A4FF', ink: '#3B0A24' },
 ]
 
-const COMING: Record<Exclude<Tab, 'pulse'>, { title: string; line: string; when: string; points: string[] }> = {
+const COMING: Record<Exclude<Page, 'pulse'>, { when: string; title: string; line: string; points: string[] }> = {
   learn: {
-    title: 'Learn by building your wardrobe app',
-    line: 'Ten-minute lessons. A meme, a simple meaning, a small animation, a quick game, then one real piece of code.',
     when: 'Opens week 3',
+    title: 'Learn by building',
+    line: 'Ten-minute lessons: a meme, a simple meaning, a small animation, a quick game, then one real piece of your wardrobe app.',
     points: ['How AI sees photos', 'Embeddings', 'Vector databases', 'RAG', 'LangGraph agents', 'Your own MCP server'],
   },
   cert: {
-    title: 'Claude Certified Architect prep',
-    line: 'Study plan by exam area, scenario questions with simple answers, and a readiness score.',
     when: 'Opens week 4',
-    points: ['Agent design', 'Tools and MCP', 'Claude Code', 'Prompts and structured output', 'Context and reliability'],
+    title: 'Architect exam prep',
+    line: 'A study plan for each exam area, real scenario questions with simple answers, and a score that shows when you are ready.',
+    points: ['Agent design', 'Tools and MCP', 'Claude Code', 'Prompts and output', 'Context and reliability'],
   },
   speak: {
-    title: 'Your English coach',
-    line: 'Paste a voice-memo transcript. Get scores, a cleaner version of what you said, and one drill for tomorrow.',
     when: 'Opens week 3',
+    title: 'Speak with confidence',
+    line: 'Paste a voice-memo transcript. Get scores, a cleaner version of what you said, and one drill for tomorrow.',
     points: ['Filler hunt', 'Point first', '30-second pitch', 'Progress chart'],
   },
   focus: {
-    title: 'Five minutes of focus',
-    line: 'Short brain games to train attention. Play one round instead of scrolling.',
     when: 'Later',
+    title: 'Train your focus',
+    line: 'Short brain games. Play one round instead of scrolling.',
     points: ['Schulte grid', 'Memory chain', 'Reading sprint', 'Daily streak'],
   },
 }
 
-function usePrefersReducedMotion() {
-  const [r, setR] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+function useReducedMotion() {
+  const [r, setR] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
-    const m = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const m = matchMedia('(prefers-reduced-motion: reduce)')
     const f = () => setR(m.matches)
     m.addEventListener('change', f)
     return () => m.removeEventListener('change', f)
@@ -54,15 +57,38 @@ function usePrefersReducedMotion() {
   return r
 }
 
-function Icon({ d }: { d: string }) {
+/* ---------------------------------------------------------- Cursor */
+
+function Cursor() {
+  const dot = useRef<HTMLDivElement>(null)
+  const [label, setLabel] = useState('')
+  useEffect(() => {
+    if (!matchMedia('(pointer: fine)').matches) return
+    let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, raf = 0
+    const move = (e: PointerEvent) => {
+      x = e.clientX
+      y = e.clientY
+      const el = (e.target as HTMLElement | null)?.closest?.('[data-cursor]') as HTMLElement | null
+      setLabel(el?.dataset.cursor ?? document.body.dataset.cursor ?? '')
+    }
+    const loop = () => {
+      cx += (x - cx) * 0.2
+      cy += (y - cy) * 0.2
+      if (dot.current) dot.current.style.transform = `translate3d(${cx}px, ${cy}px, 0)`
+      raf = requestAnimationFrame(loop)
+    }
+    addEventListener('pointermove', move)
+    raf = requestAnimationFrame(loop)
+    return () => { removeEventListener('pointermove', move); cancelAnimationFrame(raf) }
+  }, [])
   return (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d={d} />
-    </svg>
+    <div ref={dot} className={`cursor ${label ? 'has-label' : ''}`} aria-hidden>
+      <span>{label}</span>
+    </div>
   )
 }
 
-/* ---------------------------------------------------------- Story sheet */
+/* ---------------------------------------------------------- Story sheet + player */
 
 function Sheet({ item, onClose }: { item: Item | null; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -75,48 +101,49 @@ function Sheet({ item, onClose }: { item: Item | null; onClose: () => void }) {
   return (
     <dialog ref={ref} className="sheet" onClose={onClose} onClick={(e) => e.target === ref.current && onClose()}>
       {item && (
-        <div className="sheet-inner" style={{ '--tag': TAG_COLORS[item.tag] } as React.CSSProperties}>
-          <button className="sheet-close" onClick={onClose} aria-label="Close">
-            <Icon d="M6 6l12 12M18 6L6 18" />
-          </button>
-          <div className="row-meta">
-            <TagPill tag={item.tag} />
-            {item.lab !== 'other' && <span className="sheet-lab">{LAB_NAMES[item.lab]}</span>}
+        <article
+          className="sheet-inner"
+          style={{ '--tag': TAG_COLORS[item.tag], '--tag-ink': TAG_INK[item.tag] } as React.CSSProperties}
+        >
+          <header className="sheet-band">
+            <span className="sheet-tag">{item.tag}</span>
+            {item.lab !== 'other' && <span>{LAB_NAMES[item.lab]}</span>}
+            <button className="x" onClick={onClose} aria-label="Close">✕</button>
+          </header>
+          <div className="sheet-body">
+            <Pips value={item.importance} />
+            <h2 className="sheet-headline">{item.headline}</h2>
+            {item.headline !== item.title && <p className="sheet-original">Original title: {item.title}</p>}
+            {item.summary && <p className="sheet-summary">{item.summary}</p>}
+            {item.why && (
+              <div className="why">
+                <p className="why-label">Why you should care</p>
+                <p>{item.why}</p>
+              </div>
+            )}
+            <TermLine term={item.term} />
+            <dl className="facts">
+              <div><dt>Source</dt><dd>{item.source}</dd></div>
+              {item.published && <div><dt>When</dt><dd>{ago(item.published)}</dd></div>}
+              {item.points != null && <div><dt>Upvotes</dt><dd>{compact(item.points)}</dd></div>}
+              {item.stars != null && <div><dt>Stars</dt><dd>{compact(item.stars)}</dd></div>}
+              {item.upvotes != null && <div><dt>Votes</dt><dd>{item.upvotes}</dd></div>}
+              {item.likes != null && <div><dt>Likes</dt><dd>{compact(item.likes)}</dd></div>}
+            </dl>
+            <div className="sheet-actions">
+              <a className="pill solid" href={item.url} target="_blank" rel="noreferrer">Read the original</a>
+              {item.discussion && <a className="pill" href={item.discussion} target="_blank" rel="noreferrer">See the discussion</a>}
+            </div>
+            {item.alsoOn && item.alsoOn.length > 0 && (
+              <p className="also">
+                Also talked about on{' '}
+                {item.alsoOn.map((a, i) => (
+                  <span key={a.url}>{i > 0 && ', '}<a href={a.url} target="_blank" rel="noreferrer">{a.source}</a></span>
+                ))}
+              </p>
+            )}
           </div>
-          <h2 className="sheet-headline">{item.headline}</h2>
-          {item.headline !== item.title && <p className="sheet-original">Original title: {item.title}</p>}
-          {item.summary && <p className="sheet-summary">{item.summary}</p>}
-          {item.why && (
-            <p className="why">
-              <span className="why-label">Why you should care</span>
-              {item.why}
-            </p>
-          )}
-          <TermChip term={item.term} />
-          <dl className="sheet-facts">
-            <div><dt>Source</dt><dd>{item.source}</dd></div>
-            {item.published && <div><dt>When</dt><dd>{ago(item.published)}</dd></div>}
-            {item.points != null && <div><dt>Upvotes</dt><dd>{compact(item.points)}</dd></div>}
-            {item.stars != null && <div><dt>Stars</dt><dd>{compact(item.stars)}</dd></div>}
-            {item.upvotes != null && <div><dt>Votes</dt><dd>{item.upvotes}</dd></div>}
-            {item.likes != null && <div><dt>Likes</dt><dd>{compact(item.likes)}</dd></div>}
-          </dl>
-          <div className="sheet-actions">
-            <a className="btn primary" href={item.url} target="_blank" rel="noreferrer">Read the original</a>
-            {item.discussion && <a className="btn" href={item.discussion} target="_blank" rel="noreferrer">See the discussion</a>}
-          </div>
-          {item.alsoOn && item.alsoOn.length > 0 && (
-            <p className="sheet-also">
-              Also talked about on{' '}
-              {item.alsoOn.map((a, i) => (
-                <span key={a.url}>
-                  {i > 0 && ', '}
-                  <a href={a.url} target="_blank" rel="noreferrer">{a.source}</a>
-                </span>
-              ))}
-            </p>
-          )}
-        </div>
+        </article>
       )}
     </dialog>
   )
@@ -133,10 +160,8 @@ function Player({ video, onClose }: { video: Item | null; onClose: () => void })
   return (
     <dialog ref={ref} className="player" onClose={onClose} onClick={(e) => e.target === ref.current && onClose()}>
       {video && (
-        <div className="player-inner">
-          <button className="sheet-close" onClick={onClose} aria-label="Close video">
-            <Icon d="M6 6l12 12M18 6L6 18" />
-          </button>
+        <div>
+          <button className="x" onClick={onClose} aria-label="Close video">✕</button>
           <div className="player-frame">
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${video.videoId}?autoplay=1&rel=0`}
@@ -146,10 +171,37 @@ function Player({ video, onClose }: { video: Item | null; onClose: () => void })
             />
           </div>
           <p className="player-title">{video.headline}</p>
-          {video.summary && video.headline !== video.title && <p className="player-why">{video.summary}</p>}
+          {video.headline !== video.title && video.summary && <p className="player-sub">{video.summary}</p>}
         </div>
       )}
     </dialog>
+  )
+}
+
+/* ---------------------------------------------------------- Menu */
+
+function Menu({ open, page, onPick, onClose }: { open: boolean; page: Page; onPick: (p: Page) => void; onClose: () => void }) {
+  useEffect(() => {
+    if (!open) return
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    addEventListener('keydown', k)
+    return () => removeEventListener('keydown', k)
+  }, [open, onClose])
+  return (
+    <div className={`menu ${open ? 'open' : ''}`} aria-hidden={!open} inert={!open}>
+      <nav aria-label="Sections">
+        <ul>
+          {PAGES.map((p, i) => (
+            <li key={p.id} style={{ '--i': i, '--bg': p.bg, '--ink': p.ink } as React.CSSProperties}>
+              <button onClick={() => onPick(p.id)} aria-current={page === p.id ? 'page' : undefined} data-cursor="Go">
+                <span className="menu-label">{p.label}</span>
+                <span className="menu-line">{p.line}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
   )
 }
 
@@ -162,77 +214,52 @@ function Hero({ issue, onOpen, reduced, days, onDay }: {
   days: string[]
   onDay: (d: string) => void
 }) {
-  const skyItems = useMemo(
-    () => [...issue.stories, ...issue.repos.slice(0, 6), ...issue.models.slice(0, 4), ...issue.papers.slice(0, 5)]
-      .filter((i) => SKY_TAGS.includes(i.tag)),
-    [issue],
-  )
-  const presentTags = SKY_TAGS.filter((t) => skyItems.some((i) => i.tag === t))
+  const root = useRef<HTMLElement>(null)
   const { weekday, rest } = longDate(issue.date)
   const idx = days.indexOf(issue.date)
   const older = idx >= 0 ? days[idx + 1] : undefined
   const newer = idx > 0 ? days[idx - 1] : undefined
-  const cut = issue.lede.search(/[.!?]\s/)
-  const main = cut > 0 ? issue.lede.slice(0, cut + 1) : issue.lede
-  const more = cut > 0 ? issue.lede.slice(cut + 2) : ''
-  const words = main.split(' ')
-  const root = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
     if (reduced || !root.current) return
     const ctx = gsap.context(() => {
-      gsap.from('.hero-day', { opacity: 0, y: 16, duration: 0.8, ease: 'power3.out', delay: 0.2 })
-      gsap.from('.lede-word', { opacity: 0, y: '0.6em', rotateX: -50, duration: 0.9, ease: 'power3.out', stagger: 0.035, delay: 0.45 })
-      gsap.from('.lede-more', { opacity: 0, y: 12, duration: 0.8, ease: 'power2.out', delay: 1.05 })
-      gsap.from('.hero-foot > *', { opacity: 0, y: 12, duration: 0.7, ease: 'power2.out', stagger: 0.08, delay: 1.3 })
+      gsap.fromTo('.giant span', { '--wd': 62, opacity: 0, yPercent: 30 }, {
+        '--wd': 125, opacity: 1, yPercent: 0, duration: 1.4, ease: 'expo.out', stagger: 0.05, delay: 0.1,
+      })
+      gsap.from('.hero-meta > *', { opacity: 0, y: 18, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 1.1 })
+      gsap.to('.giant', {
+        yPercent: -35, ease: 'none',
+        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+      })
     }, root)
     return () => ctx.revert()
   }, [issue.date, reduced])
 
   return (
-    <header className="hero" ref={root}>
-      <div className="hero-sky">
+    <header className="hero" ref={root} data-bg="#E5177A" data-ink="#FFF3F8">
+      <p className="giant" aria-hidden style={{ '--len': weekday.length } as React.CSSProperties}>
+        {weekday.split('').map((c, i) => <span key={i}>{c}</span>)}
+      </p>
+      <div className="hero-cards">
         <Suspense fallback={null}>
-          <Sky items={skyItems} onSelect={onOpen} reduced={reduced} />
+          <Deck3D items={issue.stories} onSelect={onOpen} reduced={reduced} />
         </Suspense>
       </div>
-      <div className="hero-copy">
-        <div className="hero-day">
-          <span className="hero-weekday">{weekday}</span>
-          <span className="hero-date">{rest}</span>
-          <span className="hero-days" aria-label="Change day">
-            <button disabled={!older} onClick={() => older && onDay(older)} aria-label="Previous day">
-              <Icon d="M15 6l-6 6 6 6" />
-            </button>
-            <button disabled={!newer} onClick={() => newer && onDay(newer)} aria-label="Next day">
-              <Icon d="M9 6l6 6-6 6" />
-            </button>
+      <div className="hero-bottom">
+        <h1 className="sr-only">AI news for {weekday}, {rest}</h1>
+        <div className="hero-meta">
+          <span className="hero-date">{weekday}, {rest}</span>
+          <span className="day-nav">
+            <button disabled={!older} onClick={() => older && onDay(older)} aria-label="Previous day">‹</button>
+            <button disabled={!newer} onClick={() => newer && onDay(newer)} aria-label="Next day">›</button>
           </span>
-        </div>
-        <h1 className="lede" aria-label={main}>
-          {words.map((w, i) => (
-            <span className="lede-word" key={i} aria-hidden>{w} </span>
-          ))}
-        </h1>
-        {more && <p className="lede-more">{more}</p>}
-        <div className="hero-foot">
-          <p className="hero-hint">Every star is a story. Bigger and brighter means more important. Tap one to read it.</p>
-          <ul className="legend" aria-label="Star colors">
-            {presentTags.map((t) => (
-              <li key={t} style={{ '--tag': TAG_COLORS[t] } as React.CSSProperties}>
-                <span className="tag-dot" />
-                {t}
-              </li>
-            ))}
-          </ul>
+          <span className="hero-tip">Hover a card. Tap to read.</span>
         </div>
       </div>
       {issue.trends.length > 0 && (
-        <div className="trend-strip" aria-label="Hot topics today">
-          <div className="trend-track">
-            {[...issue.trends, ...issue.trends].map((t, i) => (
-              <span key={i} aria-hidden={i >= issue.trends.length}>{t}</span>
-            ))}
+        <div className="tape" aria-label={`Hot today: ${issue.trends.join(', ')}`}>
+          <div className="tape-track" aria-hidden>
+            {[...issue.trends, ...issue.trends, ...issue.trends].map((t, i) => <span key={i}>{t}</span>)}
           </div>
         </div>
       )}
@@ -240,18 +267,19 @@ function Hero({ issue, onOpen, reduced, days, onDay }: {
   )
 }
 
-/* ---------------------------------------------------------- Coming tabs */
+/* ---------------------------------------------------------- Coming pages */
 
-function Coming({ tab }: { tab: Exclude<Tab, 'pulse'> }) {
-  const c = COMING[tab]
+function Coming({ page }: { page: Exclude<Page, 'pulse'> }) {
+  const c = COMING[page]
+  const p = PAGES.find((x) => x.id === page)!
   return (
-    <main className="coming">
+    <main className="coming" style={{ '--bg': p.bg, '--ink': p.ink } as React.CSSProperties}>
       <p className="coming-when">{c.when}</p>
       <h1 className="coming-title">{c.title}</h1>
       <p className="coming-line">{c.line}</p>
-      <ul className="coming-points">
-        {c.points.map((p, i) => (
-          <li key={p} style={{ '--i': i } as React.CSSProperties}>{p}</li>
+      <ul className="stickers">
+        {c.points.map((pt, i) => (
+          <li key={pt} style={{ '--i': i, '--r': `${((i * 37) % 9) - 4}deg` } as React.CSSProperties}>{pt}</li>
         ))}
       </ul>
     </main>
@@ -261,8 +289,9 @@ function Coming({ tab }: { tab: Exclude<Tab, 'pulse'> }) {
 /* ---------------------------------------------------------- App */
 
 export default function App() {
-  const reduced = usePrefersReducedMotion()
-  const [tab, setTab] = useState<Tab>(() => (location.hash.slice(1) as Tab) || 'pulse')
+  const reduced = useReducedMotion()
+  const [page, setPage] = useState<Page>(() => (location.hash.slice(1) as Page) || 'pulse')
+  const [menu, setMenu] = useState(false)
   const [issue, setIssue] = useState<Issue | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [days, setDays] = useState<string[]>([])
@@ -274,19 +303,65 @@ export default function App() {
     loadDays().then(setDays)
   }, [])
 
+  // smooth scroll, synced with GSAP
   useEffect(() => {
     if (reduced) return
-    const lenis = new Lenis({ lerp: 0.11 })
-    let raf = 0
-    const loop = (t: number) => { lenis.raf(t); raf = requestAnimationFrame(loop) }
-    raf = requestAnimationFrame(loop)
-    return () => { cancelAnimationFrame(raf); lenis.destroy() }
+    const lenis = new Lenis({ lerp: 0.1 })
+    lenis.on('scroll', ScrollTrigger.update)
+    const tick = (t: number) => lenis.raf(t * 1000)
+    gsap.ticker.add(tick)
+    gsap.ticker.lagSmoothing(0)
+    return () => { gsap.ticker.remove(tick); lenis.destroy() }
   }, [reduced])
 
+  // page color changes as each section reaches the middle of the screen
   useEffect(() => {
-    history.replaceState(null, '', tab === 'pulse' ? location.pathname : `#${tab}`)
-    window.scrollTo(0, 0)
-  }, [tab])
+    const root = document.documentElement
+    if (page !== 'pulse') {
+      const p = PAGES.find((x) => x.id === page)!
+      root.style.setProperty('--bg', p.bg)
+      root.style.setProperty('--ink', p.ink)
+      return
+    }
+    const els = document.querySelectorAll<HTMLElement>('[data-bg]')
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue
+        const el = e.target as HTMLElement
+        root.style.setProperty('--bg', el.dataset.bg!)
+        root.style.setProperty('--ink', el.dataset.ink!)
+        document.querySelector('meta[name=theme-color]')?.setAttribute('content', el.dataset.bg!)
+      }
+    }, { rootMargin: '-50% 0px -50% 0px' })
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [page, issue])
+
+  // horizontal card deck on wide screens
+  useLayoutEffect(() => {
+    if (!issue || page !== 'pulse' || reduced) return
+    const mm = gsap.matchMedia()
+    mm.add('(min-width: 900px)', () => {
+      const track = document.querySelector<HTMLElement>('.deck-track')
+      const deck = document.querySelector<HTMLElement>('.deck')
+      if (!track || !deck) return
+      const dist = () => track.scrollWidth - innerWidth + 48
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: deck, pin: true, scrub: 0.8, start: 'top top', end: () => `+=${dist()}`, invalidateOnRefresh: true },
+      })
+      tl.to(track, { x: () => -dist(), ease: 'none' }, 0)
+      tl.to('.deck-intro', { opacity: 0, x: -60, ease: 'power1.in', duration: 0.18 }, 0)
+    })
+    const t = setTimeout(() => ScrollTrigger.refresh(), 600)
+    return () => { clearTimeout(t); mm.revert() }
+  }, [issue, page, reduced])
+
+  const go = (p: Page) => {
+    setPage(p)
+    setMenu(false)
+    history.replaceState(null, '', p === 'pulse' ? location.pathname : `#${p}`)
+    scrollTo(0, 0)
+  }
 
   const openItem = (i: Item) => (i.kind === 'video' && i.videoId ? setVideo(i) : setOpen(i))
   const pickDay = (d: string) => {
@@ -296,55 +371,48 @@ export default function App() {
 
   return (
     <>
-      <nav className="topbar" aria-label="Main">
-        <a className="brand" href="#" onClick={(e) => { e.preventDefault(); setTab('pulse') }}>
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="#FFC94D" /></svg>
-          pulse
-        </a>
-        <div className="tabs" role="tablist">
-          {TABS.map((t) => (
-            <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>
-              <Icon d={t.icon} />
-              <span>{t.label}</span>
-            </button>
-          ))}
-        </div>
-        {issue && <span className="updated">Updated {ago(issue.generatedAt)}</span>}
-      </nav>
+      <a className="logo" href="#" onClick={(e) => { e.preventDefault(); go('pulse') }} aria-label="Pulse home">
+        pulse<span className="logo-dot" />
+      </a>
+      {issue && page === 'pulse' && <p className="fresh">Updated {ago(issue.generatedAt)}</p>}
 
-      {tab === 'pulse' ? (
-        error ? (
-          <main className="state">
-            <h1>Today's news did not load</h1>
-            <p>{error}. Check your connection, then reload the page.</p>
-            <button className="btn primary" onClick={() => location.reload()}>Reload</button>
-          </main>
-        ) : !issue ? (
-          <main className="state loading" aria-busy="true"><span className="loader" />Lighting up today's sky</main>
-        ) : (
-          <>
-            <Hero issue={issue} onOpen={openItem} reduced={reduced} days={days} onDay={pickDay} />
-            <main className="page">
-              <TopStories stories={issue.stories} onOpen={openItem} />
-              <WordOfDay word={issue.wordOfDay} />
-              <Videos videos={issue.videos} onPlay={openItem} />
-              <Repos repos={issue.repos} onOpen={openItem} />
-              <Models models={issue.models} onOpen={openItem} />
-              <Papers papers={issue.papers} onOpen={openItem} />
-              <AllNews stories={issue.stories} onOpen={openItem} />
-              <footer className="foot">
-                <p>Collected from lab blogs, Hacker News, GitHub, Hugging Face, arXiv papers and YouTube. Explained in simple words by Claude.</p>
-                <p>Edition {issue.date} · updated {new Date(issue.generatedAt).toLocaleString('en', { hour: 'numeric', minute: '2-digit', weekday: 'short' })}</p>
-              </footer>
-            </main>
-          </>
-        )
+      <button className={`menu-btn ${menu ? 'open' : ''}`} onClick={() => setMenu(!menu)} aria-expanded={menu} data-cursor={menu ? 'Close' : 'Menu'}>
+        <span className="menu-btn-icon" aria-hidden><i /><i /></span>
+        {menu ? 'Close' : PAGES.find((p) => p.id === page)!.label}
+      </button>
+      <Menu open={menu} page={page} onPick={go} onClose={() => setMenu(false)} />
+
+      {page !== 'pulse' ? (
+        <Coming page={page} />
+      ) : error ? (
+        <main className="state">
+          <h1>Today's news did not load</h1>
+          <p>{error}. Check your connection, then reload.</p>
+          <button className="pill solid" onClick={() => location.reload()}>Reload</button>
+        </main>
+      ) : !issue ? (
+        <main className="state" aria-busy="true"><span className="shuffle"><i /><i /><i /></span>Shuffling today's deck</main>
       ) : (
-        <Coming tab={tab} />
+        <>
+          <Hero issue={issue} onOpen={openItem} reduced={reduced} days={days} onDay={pickDay} />
+          <main>
+            <Deck stories={issue.stories} lede={issue.lede} onOpen={openItem} />
+            <WordOfDay word={issue.wordOfDay} />
+            <Videos videos={issue.videos} onPlay={openItem} />
+            <RepoRace repos={issue.repos} onOpen={openItem} />
+            <Lab models={issue.models} papers={issue.papers} onOpen={openItem} />
+            <AllNews stories={issue.stories} onOpen={openItem} />
+            <footer className="foot" data-bg="#3B0A24" data-ink="#FFF3F8">
+              <p className="foot-big">See you<br />tomorrow.</p>
+              <p>Collected from lab blogs, Hacker News, GitHub, Hugging Face, research papers and YouTube. Explained in simple words by Claude. Edition {issue.date}.</p>
+            </footer>
+          </main>
+        </>
       )}
 
       <Sheet item={open} onClose={() => setOpen(null)} />
       <Player video={video} onClose={() => setVideo(null)} />
+      <Cursor />
     </>
   )
 }

@@ -13,8 +13,8 @@ export default defineConfig({
         name: 'Pulse — AI news, made simple',
         short_name: 'Pulse',
         description: 'Your daily AI news, explained in simple words.',
-        theme_color: '#15114A',
-        background_color: '#15114A',
+        theme_color: '#E5177A',
+        background_color: '#E5177A',
         display: 'standalone',
         start_url: '.',
         icons: [

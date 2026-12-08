@@ -1,85 +1,99 @@
-import { useMemo, useState } from 'react'
-import { TAG_COLORS, ago, compact, type Issue, type Item, type Tag } from '../data'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { TAG_COLORS, TAG_INK, ago, compact, type Issue, type Item, type Tag } from '../data'
 
-const tagStyle = (tag: Tag) => ({ '--tag': TAG_COLORS[tag] ?? '#fff' }) as React.CSSProperties
+const tagVars = (tag: Tag) =>
+  ({ '--tag': TAG_COLORS[tag] ?? '#fff', '--tag-ink': TAG_INK[tag] ?? '#3B0A24' }) as React.CSSProperties
 
-function Meter({ value }: { value: number }) {
+function useInView<T extends Element>(threshold = 0.25) {
+  const ref = useRef<T>(null)
+  const [seen, setSeen] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setSeen(true), { threshold })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [threshold])
+  return [ref, seen] as const
+}
+
+export function Pips({ value }: { value: number }) {
   return (
-    <span className="meter" role="img" aria-label={`Importance ${value} out of 10`}>
-      {Array.from({ length: 10 }, (_, i) => (
-        <i key={i} className={i < value ? 'on' : ''} />
-      ))}
+    <span className="pips" role="img" aria-label={`Importance ${value} out of 10`}>
+      {Array.from({ length: 10 }, (_, i) => <i key={i} className={i < value ? 'on' : ''} />)}
     </span>
   )
 }
 
-export function TagPill({ tag }: { tag: Tag }) {
-  return (
-    <span className="tag" style={tagStyle(tag)}>
-      <span className="tag-dot" />
-      {tag}
-    </span>
-  )
-}
-
-export function TermChip({ term }: { term: Item['term'] }) {
+export function TermLine({ term }: { term: Item['term'] }) {
   if (!term) return null
   return (
     <p className="term">
-      <span className="term-word">{term.word}</span>
-      <span className="term-eq">=</span>
-      {term.meaning}
+      <span className="term-word">{term.word}</span> means {term.meaning.charAt(0).toLowerCase() + term.meaning.slice(1)}
     </p>
   )
 }
 
-/* ---------------------------------------------------------- Top stories */
+/* ---------------------------------------------------------- Flip deck */
 
-export function TopStories({ stories, onOpen }: { stories: Item[]; onOpen: (i: Item) => void }) {
-  const [lead, ...rest] = stories.slice(0, 5)
-  if (!lead) return null
+function FlipCard({ item, rank, onOpen }: { item: Item; rank: number; onOpen: (i: Item) => void }) {
+  const [flipped, setFlipped] = useState(false)
   return (
-    <section className="block top" aria-labelledby="top-h">
-      <h2 id="top-h" className="block-title">The five that matter</h2>
-      <div className="top-grid">
-        <article className="lead" style={tagStyle(lead.tag)}>
-          <button className="lead-hit" onClick={() => onOpen(lead)} aria-label={`Open: ${lead.headline}`} />
-          <div className="lead-rank" aria-hidden>1</div>
-          <div className="lead-body">
-            <div className="row-meta">
-              <TagPill tag={lead.tag} />
-              <Meter value={lead.importance} />
-            </div>
-            <h3 className="lead-headline">{lead.headline}</h3>
-            <p className="lead-summary">{lead.summary}</p>
-            {lead.why && (
-              <p className="why">
-                <span className="why-label">Why you should care</span>
-                {lead.why}
-              </p>
-            )}
-            <TermChip term={lead.term} />
-            <p className="src">{lead.source} · {ago(lead.published)}</p>
+    <li className="deck-slot" style={{ ...tagVars(item.tag), '--n': rank } as React.CSSProperties}>
+      <div className={`flip ${flipped ? 'is-flipped' : ''}`}>
+        <button
+          className="face front"
+          onClick={() => setFlipped(true)}
+          aria-label={`${item.headline}. Flip to see why it matters.`}
+          data-cursor="Flip"
+          tabIndex={flipped ? -1 : 0}
+        >
+          <span className="face-top">
+            <span className="face-rank">{rank}</span>
+            <span className="face-meta">
+              <span className="face-tag">{item.tag}</span>
+              <Pips value={item.importance} />
+            </span>
+          </span>
+          <span className="face-body">
+            <span className="face-headline">{item.headline}</span>
+            <span className="face-summary">{item.summary}</span>
+          </span>
+          <span className="face-foot">
+            <span>{item.source} · {ago(item.published)}</span>
+            <span className="face-hint">Flip for why ↻</span>
+          </span>
+        </button>
+        <div className="face back" aria-hidden={!flipped}>
+          <p className="back-label">Why you should care</p>
+          <p className="back-why">{item.why ?? 'Good to know. Not urgent.'}</p>
+          <TermLine term={item.term} />
+          <div className="back-actions">
+            <button className="pill solid" onClick={() => onOpen(item)} tabIndex={flipped ? 0 : -1}>Full story</button>
+            <button className="pill" onClick={() => setFlipped(false)} tabIndex={flipped ? 0 : -1}>Flip back</button>
           </div>
-        </article>
-        <ol className="runners" start={2}>
-          {rest.map((s, i) => (
-            <li key={s.id} style={tagStyle(s.tag)}>
-              <button className="runner" onClick={() => onOpen(s)}>
-                <span className="runner-rank" aria-hidden>{i + 2}</span>
-                <span className="runner-body">
-                  <span className="row-meta">
-                    <TagPill tag={s.tag} />
-                    <Meter value={s.importance} />
-                  </span>
-                  <span className="runner-headline">{s.headline}</span>
-                  <span className="runner-summary">{s.summary}</span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ol>
+        </div>
       </div>
+    </li>
+  )
+}
+
+export function Deck({ stories, lede, onOpen }: { stories: Item[]; lede: string; onOpen: (i: Item) => void }) {
+  const top = stories.slice(0, 8)
+  return (
+    <section className="deck" data-bg="#FFF3F8" data-ink="#3B0A24" aria-labelledby="deck-h">
+      <div className="deck-intro">
+        <p className="deck-lede">{lede}</p>
+        <h2 id="deck-h" className="chapter">Today's<br />deck</h2>
+        <p className="chapter-note">Eight stories, most important first. Tap a card to flip it.</p>
+      </div>
+      <ol className="deck-track">
+        {top.map((s, i) => <FlipCard key={s.id} item={s} rank={i + 1} onOpen={onOpen} />)}
+        <li className="deck-end" aria-hidden>
+          <span>That's the deck.</span>
+          <span>Keep scrolling for videos, code and research.</span>
+        </li>
+      </ol>
     </section>
   )
 }
@@ -87,92 +101,22 @@ export function TopStories({ stories, onOpen }: { stories: Item[]; onOpen: (i: I
 /* ---------------------------------------------------------- Word of the day */
 
 export function WordOfDay({ word }: { word: Issue['wordOfDay'] }) {
+  const [ref, seen] = useInView<HTMLDivElement>(0.4)
   if (!word) return null
   return (
-    <section className="block word" aria-labelledby="word-h">
-      <h2 id="word-h" className="block-title">Word of the day</h2>
-      <div className="word-inner">
-        <p className="word-big" aria-hidden>
-          {word.word.split('').map((ch, i) => (
-            <span key={i} style={{ '--i': i } as React.CSSProperties}>{ch}</span>
-          ))}
+    <section className="word" data-bg="#FFB31A" data-ink="#3B0A24" aria-labelledby="word-h">
+      <h2 id="word-h" className="kicker">Word of the day</h2>
+      <div ref={ref} className={`word-big ${seen ? 'in' : ''}`} aria-label={word.word}>
+        {word.word.split('').map((ch, i) => (
+          <span key={i} aria-hidden style={{ '--i': i } as React.CSSProperties}>{ch}</span>
+        ))}
+      </div>
+      <div className="word-cols">
+        <p className="word-meaning">{word.meaning}</p>
+        <p className="word-example">
+          <span className="sticker">In your wardrobe app</span>
+          {word.example}
         </p>
-        <div className="word-text">
-          <p className="word-sr">{word.word}</p>
-          <p className="word-meaning">{word.meaning}</p>
-          <p className="word-example">
-            <span className="word-example-label">In your wardrobe app</span>
-            {word.example}
-          </p>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* ---------------------------------------------------------- GitHub */
-
-export function Repos({ repos, onOpen }: { repos: Item[]; onOpen: (i: Item) => void }) {
-  const list = repos.slice(0, 8)
-  const max = Math.max(...list.map((r) => r.starsPerDay ?? 0), 1)
-  if (!list.length) return null
-  return (
-    <section className="block repos" aria-labelledby="repos-h">
-      <div className="block-head">
-        <h2 id="repos-h" className="block-title">Rising on GitHub</h2>
-        <p className="block-note">New projects, sorted by how fast people star them.</p>
-      </div>
-      <ul className="repo-list">
-        {list.map((r) => {
-          const [owner, name] = r.title.split('/')
-          return (
-            <li key={r.id}>
-              <button className="repo" onClick={() => onOpen(r)}>
-                <span className="repo-name">
-                  <span className="repo-owner">{owner}/</span>
-                  {name}
-                </span>
-                <span className="repo-headline">{r.headline !== r.title ? r.headline : r.summary}</span>
-                <span className="repo-bar" aria-hidden>
-                  <span style={{ width: `${((r.starsPerDay ?? 0) / max) * 100}%` }} />
-                </span>
-                <span className="repo-stat">
-                  <strong>{compact(r.starsPerDay)}</strong> stars a day
-                  <span className="repo-total"> · {compact(r.stars)} total{r.language ? ` · ${r.language}` : ''}</span>
-                </span>
-              </button>
-            </li>
-          )
-        })}
-      </ul>
-    </section>
-  )
-}
-
-/* ---------------------------------------------------------- Models */
-
-export function Models({ models, onOpen }: { models: Item[]; onOpen: (i: Item) => void }) {
-  if (!models.length) return null
-  return (
-    <section className="block models" aria-labelledby="models-h">
-      <div className="block-head">
-        <h2 id="models-h" className="block-title">Trending models</h2>
-        <p className="block-note">What people download on Hugging Face right now.</p>
-      </div>
-      <div className="model-rail" role="list">
-        {models.slice(0, 10).map((m) => {
-          const [org, name] = m.title.split('/')
-          return (
-            <button role="listitem" key={m.id} className="model" onClick={() => onOpen(m)}>
-              <span className="model-org">{org}</span>
-              <span className="model-name">{name}</span>
-              {m.headline !== m.title && <span className="model-headline">{m.headline}</span>}
-              <span className="model-stat">
-                {m.task ? m.task.replace(/-/g, ' ') : 'model'} · {compact(m.likes)} likes
-              </span>
-            </button>
-          )
-        })}
       </div>
     </section>
   )
@@ -183,21 +127,27 @@ export function Models({ models, onOpen }: { models: Item[]; onOpen: (i: Item) =
 export function Videos({ videos, onPlay }: { videos: Item[]; onPlay: (i: Item) => void }) {
   if (!videos.length) return null
   return (
-    <section className="block videos" aria-labelledby="videos-h">
-      <div className="block-head">
-        <h2 id="videos-h" className="block-title">Watch instead of read</h2>
-        <p className="block-note">Fresh videos from AI channels. Tap to play here.</p>
+    <section className="videos" data-bg="#3B0A24" data-ink="#FFF3F8" aria-labelledby="videos-h">
+      <div className="section-head">
+        <h2 id="videos-h" className="chapter">Watch,<br />don't read</h2>
+        <p className="chapter-note">Fresh videos from AI channels. They play right here.</p>
       </div>
-      <div className="video-rail" role="list">
-        {videos.map((v) => (
-          <button role="listitem" key={v.id} className="video" onClick={() => onPlay(v)}>
-            <span className="video-thumb">
+      <div className="polaroids" role="list">
+        {videos.map((v, i) => (
+          <button
+            role="listitem"
+            key={v.id}
+            className="polaroid"
+            style={{ '--r': `${(i % 2 ? 1 : -1) * (2 + (i % 3))}deg` } as React.CSSProperties}
+            onClick={() => onPlay(v)}
+            data-cursor="Play"
+          >
+            <span className="polaroid-img">
               <img src={v.thumbnail} alt="" loading="lazy" />
-              <span className="video-play" aria-hidden />
+              <span className="play" aria-hidden />
             </span>
-            <span className="video-channel">{v.source} · {compact(v.views)} views</span>
-            <span className="video-title">{v.headline !== v.title ? v.headline : v.title}</span>
-            {v.why && <span className="video-why">{v.why}</span>}
+            <span className="polaroid-title">{v.headline !== v.title ? v.headline : v.title}</span>
+            <span className="polaroid-meta">{v.source} · {compact(v.views)} views</span>
           </button>
         ))}
       </div>
@@ -205,26 +155,74 @@ export function Videos({ videos, onPlay }: { videos: Item[]; onPlay: (i: Item) =
   )
 }
 
-/* ---------------------------------------------------------- Papers */
+/* ---------------------------------------------------------- GitHub race */
 
-export function Papers({ papers, onOpen }: { papers: Item[]; onOpen: (i: Item) => void }) {
-  if (!papers.length) return null
+export function RepoRace({ repos, onOpen }: { repos: Item[]; onOpen: (i: Item) => void }) {
+  const list = repos.slice(0, 8)
+  const max = Math.max(...list.map((r) => r.starsPerDay ?? 0), 1)
+  const [ref, seen] = useInView<HTMLOListElement>(0.2)
+  if (!list.length) return null
   return (
-    <section className="block papers" aria-labelledby="papers-h">
-      <div className="block-head">
-        <h2 id="papers-h" className="block-title">New research</h2>
-        <p className="block-note">The papers researchers voted up today.</p>
+    <section className="race" data-bg="#00806E" data-ink="#FFF3F8" aria-labelledby="race-h">
+      <div className="section-head">
+        <h2 id="race-h" className="chapter">The GitHub<br />race</h2>
+        <p className="chapter-note">New projects, sorted by how many stars they get each day. Longer bar means faster growth.</p>
       </div>
-      <ul className="paper-list">
-        {papers.slice(0, 6).map((p) => (
-          <li key={p.id}>
-            <button className="paper" onClick={() => onOpen(p)}>
-              {p.thumbnail && <img src={p.thumbnail} alt="" loading="lazy" />}
-              <span className="paper-body">
-                <span className="paper-votes">▲ {p.upvotes}</span>
-                <span className="paper-headline">{p.headline !== p.title ? p.headline : p.title}</span>
+      <ol ref={ref} className={`race-list ${seen ? 'in' : ''}`}>
+        {list.map((r, i) => {
+          const [owner, name] = r.title.split('/')
+          return (
+            <li key={r.id} style={{ '--w': (r.starsPerDay ?? 0) / max, '--i': i } as React.CSSProperties}>
+              <button className="lane" onClick={() => onOpen(r)} data-cursor="Open">
+                <span className="lane-pos">{i + 1}</span>
+                <span className="lane-main">
+                  <span className="lane-name"><span className="lane-owner">{owner}/</span>{name}</span>
+                  <span className="lane-what">{r.headline !== r.title ? r.headline : r.summary}</span>
+                  <span className="lane-bar"><span /></span>
+                </span>
+                <span className="lane-stat"><strong>{compact(r.starsPerDay)}</strong> stars / day</span>
+              </button>
+            </li>
+          )
+        })}
+      </ol>
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------- Models + papers */
+
+export function Lab({ models, papers, onOpen }: { models: Item[]; papers: Item[]; onOpen: (i: Item) => void }) {
+  return (
+    <section className="lab" data-bg="#FFF3F8" data-ink="#3B0A24" aria-labelledby="lab-h">
+      <div className="section-head">
+        <h2 id="lab-h" className="chapter">Fresh from<br />the lab</h2>
+        <p className="chapter-note">New models people are downloading, and research papers that got the most votes.</p>
+      </div>
+      <div className="model-strip" role="list" aria-label="Trending models">
+        {models.filter((m) => !/uncensored|abliterated|nsfw/i.test(m.title)).slice(0, 8).map((m) => {
+          const [org, name] = m.title.split('/')
+          return (
+            <button role="listitem" key={m.id} className="model" onClick={() => onOpen(m)} data-cursor="Open">
+              <span className="model-org">{org}</span>
+              <span className="model-name">{name}</span>
+              {m.headline !== m.title && <span className="model-what">{m.headline}</span>}
+              <span className="model-likes">♥ {compact(m.likes)}</span>
+            </button>
+          )
+        })}
+      </div>
+      <ul className="papers">
+        {papers.slice(0, 6).map((p, i) => (
+          <li key={p.id} style={tagVars(p.tag)}>
+            <button className="paper" onClick={() => onOpen(p)} data-cursor="Read">
+              <span className="paper-n">{String(i + 1).padStart(2, '0')}</span>
+              <span className="paper-main">
+                <span className="paper-title">{p.headline !== p.title ? p.headline : p.title}</span>
                 {p.why && <span className="paper-why">{p.why}</span>}
               </span>
+              <span className="paper-votes">▲ {p.upvotes}</span>
+              {p.thumbnail && <img className="paper-peek" src={p.thumbnail} alt="" loading="lazy" />}
             </button>
           </li>
         ))}
@@ -233,35 +231,34 @@ export function Papers({ papers, onOpen }: { papers: Item[]; onOpen: (i: Item) =
   )
 }
 
-/* ---------------------------------------------------------- Everything */
+/* ---------------------------------------------------------- Everything else */
 
 export function AllNews({ stories, onOpen }: { stories: Item[]; onOpen: (i: Item) => void }) {
-  const rest = stories.slice(5)
+  const rest = stories.slice(8)
   const tags = useMemo(() => [...new Set(rest.map((s) => s.tag))], [rest])
   const [filter, setFilter] = useState<Tag | null>(null)
   const shown = filter ? rest.filter((s) => s.tag === filter) : rest
   if (!rest.length) return null
   return (
-    <section className="block all" aria-labelledby="all-h">
-      <div className="block-head">
-        <h2 id="all-h" className="block-title">Everything else</h2>
-        <div className="filters" role="group" aria-label="Filter by type">
+    <section className="rest" data-bg="#FFF3F8" data-ink="#3B0A24" aria-labelledby="rest-h">
+      <div className="section-head">
+        <h2 id="rest-h" className="chapter">Everything<br />else</h2>
+        <div className="chips" role="group" aria-label="Filter by type">
           <button aria-pressed={!filter} onClick={() => setFilter(null)}>All</button>
           {tags.map((t) => (
-            <button key={t} aria-pressed={filter === t} onClick={() => setFilter(filter === t ? null : t)} style={tagStyle(t)}>
-              <span className="tag-dot" />
+            <button key={t} aria-pressed={filter === t} onClick={() => setFilter(filter === t ? null : t)} style={tagVars(t)}>
               {t}
             </button>
           ))}
         </div>
       </div>
-      <ul className="all-list">
+      <ul className="rest-list">
         {shown.map((s) => (
-          <li key={s.id} style={tagStyle(s.tag)}>
-            <button className="all-row" onClick={() => onOpen(s)}>
-              <span className="all-dot" aria-hidden />
-              <span className="all-headline">{s.headline}</span>
-              <span className="all-src">{s.source}</span>
+          <li key={s.id} style={tagVars(s.tag)}>
+            <button className="rest-row" onClick={() => onOpen(s)} data-cursor="Read">
+              <span className="rest-tag">{s.tag}</span>
+              <span className="rest-headline">{s.headline}</span>
+              <span className="rest-src">{s.source}</span>
             </button>
           </li>
         ))}

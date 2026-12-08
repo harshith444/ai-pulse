@@ -58,17 +58,27 @@ export interface Issue {
 }
 
 export const TAG_COLORS: Record<Tag, string> = {
-  'Model release': '#FFC94D',
-  'Open source': '#7CF29A',
-  Tool: '#5CE1E6',
-  Agents: '#FF6B8B',
-  Research: '#B7A8FF',
-  Safety: '#FF8A3D',
-  Business: '#E4E0FF',
-  Video: '#FF9BEA',
+  'Model release': '#FFB31A',
+  'Open source': '#8BD43B',
+  Tool: '#00806E',
+  Agents: '#E5177A',
+  Research: '#B9A4FF',
+  Safety: '#FF4A2E',
+  Business: '#FFC2D9',
+  Video: '#FF4A2E',
 }
 
-export const SKY_TAGS: Tag[] = ['Model release', 'Open source', 'Tool', 'Agents', 'Research', 'Safety', 'Business']
+/** Text color that reads well on each tag color. */
+export const TAG_INK: Record<Tag, string> = {
+  'Model release': '#3B0A24',
+  'Open source': '#3B0A24',
+  Tool: '#FFF3F8',
+  Agents: '#FFF3F8',
+  Research: '#3B0A24',
+  Safety: '#FFF3F8',
+  Business: '#3B0A24',
+  Video: '#FFF3F8',
+}
 
 export const LAB_NAMES: Record<Item['lab'], string> = {
   openai: 'OpenAI',
