@@ -574,7 +574,19 @@ Also return:
 - wordOfDay: {"word", "meaning" (simple, max 15 words), "example" (one sentence using the wardrobe-app idea: an app that picks outfits from your photos)}
 - trends: 3-6 short topic names that are hot today
 
-Return ONLY JSON: {"lede": "...", "wordOfDay": {...}, "trends": [...], "stories": [...]}
+Rules you must follow:
+- Use only facts that are in the story's own title and text. Never invent numbers, names, dates or quotes.
+  If the text is empty or too short, keep brief to 1-2 sentences and set bullets to [].
+- Never write about the source text itself ("the text says", "no pricing is given", "results are not
+  included", "check the page"). Say only what is known; a short brief is better than filler.
+- If the source is a social post (Hacker News link to x.com, Bluesky, X) or the claim is not confirmed,
+  say so plainly, for example "A viral post claims...".
+- The reader has a wardrobe-app learning project, but only mention it in wordOfDay.example or when a story
+  really connects to it (images, outfits, recommendations, vision models).
+- Keep every id exactly as given. Return one object per story, in any order.
+- Plain English: short sentences, everyday words, explain any technical word in brackets the first time.
+
+Return ONLY valid JSON, no markdown fences: {"lede": "...", "wordOfDay": {...}, "trends": [...], "stories": [...]}
 
 Stories:
 """
