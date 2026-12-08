@@ -49,31 +49,11 @@ const PAGES: { id: Page; label: string; line: string; bg: string; ink: string }[
   { id: 'focus', label: 'Focus', line: 'Five minutes of brain games', bg: '#FFC2D9', ink: '#3B0A24' },
 ]
 
-const COMING: Record<Exclude<Page, 'pulse'>, { when: string; title: string; line: string; points: string[] }> = {
-  learn: {
-    when: 'Opens week 3',
-    title: 'Learn by building',
-    line: 'Ten-minute lessons: a meme, a simple meaning, a small animation, a quick game, then one real piece of your wardrobe app.',
-    points: ['How AI sees photos', 'Embeddings', 'Vector databases', 'RAG', 'LangGraph agents', 'Your own MCP server'],
-  },
-  cert: {
-    when: 'Opens week 4',
-    title: 'Architect exam prep',
-    line: 'A study plan for each exam area, real scenario questions with simple answers, and a score that shows when you are ready.',
-    points: ['Agent design', 'Tools and MCP', 'Claude Code', 'Prompts and output', 'Context and reliability'],
-  },
-  speak: {
-    when: 'Opens week 3',
-    title: 'Speak with confidence',
-    line: 'Paste a voice-memo transcript. Get scores, a cleaner version of what you said, and one drill for tomorrow.',
-    points: ['Filler hunt', 'Point first', '30-second pitch', 'Progress chart'],
-  },
-  focus: {
-    when: 'Later',
-    title: 'Train your focus',
-    line: 'Short brain games. Play one round instead of scrolling.',
-    points: ['Schulte grid', 'Memory chain', 'Reading sprint', 'Daily streak'],
-  },
+const PAGE_VIEWS = {
+  learn: lazy(() => import('./pages/Learn')),
+  cert: lazy(() => import('./pages/Cert')),
+  speak: lazy(() => import('./pages/Speak')),
+  focus: lazy(() => import('./pages/Focus')),
 }
 
 function useReducedMotion() {
@@ -335,22 +315,24 @@ function Hero({ issue, onOpen, reduced, days, onDay }: {
   )
 }
 
-/* ---------------------------------------------------------- Coming pages */
+/* ---------------------------------------------------------- QR code: open this page on your phone */
 
-function Coming({ page }: { page: Exclude<Page, 'pulse'> }) {
-  const c = COMING[page]
-  const p = PAGES.find((x) => x.id === page)!
+function PhoneQR() {
+  const [svg, setSvg] = useState('')
+  useEffect(() => {
+    import('qrcode-generator').then(({ default: qrcode }) => {
+      const qr = qrcode(0, 'M')
+      qr.addData(location.origin + location.pathname)
+      qr.make()
+      setSvg(qr.createSvgTag({ cellSize: 3, margin: 0, scalable: true }))
+    })
+  }, [])
+  if (!svg) return null
   return (
-    <main className="coming" style={{ '--bg': p.bg, '--ink': p.ink } as React.CSSProperties}>
-      <p className="coming-when">{c.when}</p>
-      <h1 className="coming-title">{c.title}</h1>
-      <p className="coming-line">{c.line}</p>
-      <ul className="stickers">
-        {c.points.map((pt, i) => (
-          <li key={pt} style={{ '--i': i, '--r': `${((i * 37) % 9) - 4}deg` } as React.CSSProperties}>{pt}</li>
-        ))}
-      </ul>
-    </main>
+    <div className="qr">
+      <span dangerouslySetInnerHTML={{ __html: svg }} aria-label="QR code for this page" role="img" />
+      <p>Scan with your phone camera, then Share → Add to Home Screen.</p>
+    </div>
   )
 }
 
@@ -360,6 +342,18 @@ export default function App() {
   const reduced = useReducedMotion()
   const [page, setPage] = useState<Page>(() => (location.hash.slice(1) as Page) || 'pulse')
   const [menu, setMenu] = useState(false)
+
+  // follow #learn / #cert links and the phone's back button
+  useEffect(() => {
+    const onHash = () => {
+      const h = location.hash.slice(1)
+      setPage((['learn', 'cert', 'speak', 'focus'].includes(h) ? h : 'pulse') as Page)
+      scrollTo(0, 0)
+    }
+    addEventListener('hashchange', onHash)
+    addEventListener('popstate', onHash)
+    return () => { removeEventListener('hashchange', onHash); removeEventListener('popstate', onHash) }
+  }, [])
   const [issue, setIssue] = useState<Issue | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [days, setDays] = useState<string[]>([])
@@ -408,7 +402,7 @@ export default function App() {
   const go = (p: Page) => {
     setPage(p)
     setMenu(false)
-    history.replaceState(null, '', p === 'pulse' ? location.pathname : `#${p}`)
+    history.pushState(null, '', p === 'pulse' ? location.pathname + location.search : `#${p}`)
     scrollTo(0, 0)
   }
 
@@ -433,7 +427,11 @@ export default function App() {
       <Menu open={menu} page={page} onPick={go} onClose={() => setMenu(false)} />
 
       {page !== 'pulse' ? (
-        <Coming page={page} />
+        <SafeZone>
+          <Suspense fallback={<main className="state" aria-busy="true"><span className="shuffle"><i /><i /><i /></span>Opening</main>}>
+            {(() => { const View = PAGE_VIEWS[page]; return <View /> })()}
+          </Suspense>
+        </SafeZone>
       ) : error ? (
         <main className="state">
           <h1>Today's news did not load</h1>
@@ -457,6 +455,7 @@ export default function App() {
             <footer className="foot" data-bg="#3B0A24" data-ink="#FFF3F8">
               <p className="foot-big">See you<br />tomorrow.</p>
               <p>Collected from lab blogs, Hacker News, Show HN, Product Hunt, GitHub, Hugging Face, dev.to, Lobsters, Bluesky, research papers and YouTube. Explained in simple words by Claude. Edition {issue.date}.</p>
+              <PhoneQR />
             </footer>
           </main>
         </>
