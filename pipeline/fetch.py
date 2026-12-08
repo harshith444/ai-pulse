@@ -1,0 +1,436 @@
+"""AI Pulse daily pipeline.
+
+Fetches free AI news sources, ranks them, asks Claude Haiku to explain each
+story in simple English, and writes public/data/latest.json plus a dated archive.
+
+Runs with the Python standard library only. Set ANTHROPIC_API_KEY to enable
+AI summaries; without it, the pipeline still works using source text and any
+hand-written notes in pipeline/editorial.json.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import html
+import json
+import math
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "public" / "data"
+ARCHIVE = DATA / "archive"
+EDITORIAL = Path(__file__).resolve().parent / "editorial.json"
+UA = "ai-pulse-reader/1.0 (personal news dashboard)"
+NOW = dt.datetime.now(dt.timezone.utc)
+MODEL = os.environ.get("PULSE_MODEL", "claude-haiku-5-5")
+
+LAB_FEEDS = {
+    "OpenAI": "https://openai.com/news/rss.xml",
+    "Google": "https://blog.google/technology/ai/rss/",
+    "Google DeepMind": "https://deepmind.google/blog/rss.xml",
+    "Hugging Face": "https://huggingface.co/blog/feed.xml",
+    "Microsoft Research": "https://www.microsoft.com/en-us/research/feed/",
+    "NVIDIA": "https://blogs.nvidia.com/feed/",
+    "Simon Willison": "https://simonwillison.net/atom/everything/",
+    "The Decoder": "https://the-decoder.com/feed/",
+}
+
+YOUTUBE = {
+    "Two Minute Papers": "UCbfYPyITQ-7l4upoX8nvctg",
+    "AI Explained": "UCNJ1Ymd5yFuUPtn21xtRbbw",
+    "Yannic Kilcher": "UCZHmQk67mSJgfCCTn7xBfew",
+    "Fireship": "UCsBjURrPoezykLs9EqgamOA",
+    "Matthew Berman": "UCawZsQWqfGSbCI5yjkdVkTA",
+    "Anthropic": "UCrDwWp7EBBv4NwvScIpBDOA",
+    "Google DeepMind": "UCP7jMXSY2xbc3KCAE0MHQ-A",
+    "OpenAI": "UCXZCJLdBC09xxGZ6gcdrc6A",
+}
+
+SUBREDDITS = ["LocalLLaMA", "MachineLearning", "ClaudeAI", "OpenAI", "singularity"]
+
+AI_WORDS = re.compile(
+    r"\b(ai|llm|llms|gpt|claude|gemini|openai|anthropic|deepmind|llama|mistral|qwen|deepseek|"
+    r"agent|agents|agentic|rag|mcp|model|models|transformer|diffusion|neural|inference|"
+    r"fine-tun\w*|embedding\w*|vector|copilot|chatgpt|sora|gemma|hugging ?face|reasoning|"
+    r"multimodal|benchmark|token\w*|prompt\w*|machine learning|deep learning)\b",
+    re.I,
+)
+
+LABS = [
+    ("anthropic", re.compile(r"\b(anthropic|claude)\b", re.I)),
+    ("openai", re.compile(r"\b(openai|gpt[-\s]?\d|chatgpt|sora|codex|o\d-)\b", re.I)),
+    ("google", re.compile(r"\b(google|gemini|deepmind|gemma|veo|notebooklm)\b", re.I)),
+    ("meta", re.compile(r"\b(meta|llama)\b", re.I)),
+    ("open", re.compile(r"\b(deepseek|qwen|mistral|kimi|glm|open[- ]source|open[- ]weight|hugging ?face|ollama|olmo)\b", re.I)),
+]
+
+
+# ---------------------------------------------------------------- helpers
+
+def get(url: str, timeout: int = 20, headers: dict | None = None) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def get_json(url: str, **kw):
+    return json.loads(get(url, **kw))
+
+
+def clean(text: str | None, limit: int = 400) -> str:
+    if not text:
+        return ""
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:limit].rsplit(" ", 1)[0] + "…" if len(text) > limit else text
+
+
+def parse_date(s: str | None) -> dt.datetime | None:
+    if not s:
+        return None
+    s = s.strip()
+    for fmt in ("%a, %d %b %Y %H:%M:%S %z", "%a, %d %b %Y %H:%M:%S %Z", "%Y-%m-%dT%H:%M:%S%z",
+                "%Y-%m-%dT%H:%M:%S.%f%z", "%Y-%m-%d"):
+        try:
+            d = dt.datetime.strptime(s.replace("Z", "+00:00"), fmt)
+            return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            continue
+    try:
+        return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def hours_old(d: dt.datetime | None) -> float:
+    return 48.0 if d is None else max(0.0, (NOW - d).total_seconds() / 3600)
+
+
+def lab_of(text: str) -> str:
+    for name, rx in LABS:
+        if rx.search(text):
+            return name
+    return "other"
+
+
+def item(**kw) -> dict:
+    kw.setdefault("summary", "")
+    kw["lab"] = kw.get("lab") or lab_of(f"{kw['title']} {kw.get('summary', '')}")
+    kw["id"] = hashlib.sha1(kw["url"].encode()).hexdigest()[:10]
+    return kw
+
+
+# ---------------------------------------------------------------- sources
+
+def rss(url: str, source: str, kind: str, max_age_h: float = 96) -> list[dict]:
+    root = ET.fromstring(get(url))
+    ns = {"a": "http://www.w3.org/2005/Atom", "media": "http://search.yahoo.com/mrss/",
+          "yt": "http://www.youtube.com/xml/schemas/2015"}
+    out = []
+    for it in root.iter("item"):
+        d = parse_date(it.findtext("pubDate"))
+        if hours_old(d) > max_age_h:
+            continue
+        out.append(item(title=clean(it.findtext("title"), 200), url=(it.findtext("link") or "").strip(),
+                        summary=clean(it.findtext("description")), source=source, kind=kind,
+                        published=d.isoformat() if d else None, signal=60))
+    for e in root.findall("a:entry", ns):
+        d = parse_date(e.findtext("a:published", namespaces=ns) or e.findtext("a:updated", namespaces=ns))
+        if hours_old(d) > max_age_h:
+            continue
+        link = e.find("a:link", ns)
+        vid = e.findtext("yt:videoId", namespaces=ns)
+        desc = e.find("media:group/media:description", ns)
+        views = e.find("media:group/media:community/media:statistics", ns)
+        out.append(item(title=clean(e.findtext("a:title", namespaces=ns), 200),
+                        url=link.get("href") if link is not None else "",
+                        summary=clean(desc.text if desc is not None else e.findtext("a:summary", namespaces=ns)),
+                        source=source, kind=kind, published=d.isoformat() if d else None,
+                        videoId=vid, views=int(views.get("views", 0)) if views is not None else 0,
+                        signal=40))
+    return out
+
+
+def lab_blogs() -> list[dict]:
+    out = []
+    for name, url in LAB_FEEDS.items():
+        try:
+            items = rss(url, name, "lab")
+            out += [i for i in items if name in ("OpenAI", "Google DeepMind", "Hugging Face", "The Decoder") or AI_WORDS.search(i["title"] + i["summary"])]
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! {name}: {e}", file=sys.stderr)
+    return out
+
+
+def hacker_news() -> list[dict]:
+    since = int((NOW - dt.timedelta(hours=36)).timestamp())
+    url = ("https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=100"
+           f"&numericFilters=created_at_i>{since},points>40")
+    out = []
+    for h in get_json(url)["hits"]:
+        title = h.get("title") or ""
+        if not AI_WORDS.search(title):
+            continue
+        link = h.get("url") or f"https://news.ycombinator.com/item?id={h['objectID']}"
+        out.append(item(title=title, url=link, source="Hacker News", kind="community",
+                        published=h.get("created_at"), signal=min(100, h.get("points", 0) / 6),
+                        points=h.get("points", 0), comments=h.get("num_comments", 0),
+                        discussion=f"https://news.ycombinator.com/item?id={h['objectID']}"))
+    return out
+
+
+def reddit() -> list[dict]:
+    out = []
+    for sub in SUBREDDITS:
+        try:
+            data = get_json(f"https://www.reddit.com/r/{sub}/top.json?t=day&limit=8")
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! reddit/{sub}: {e}", file=sys.stderr)
+            continue
+        for c in data["data"]["children"]:
+            p = c["data"]
+            if p.get("stickied") or p.get("over_18"):
+                continue
+            out.append(item(title=clean(p["title"], 200), url="https://www.reddit.com" + p["permalink"],
+                            summary=clean(p.get("selftext"), 300), source=f"r/{sub}", kind="community",
+                            published=dt.datetime.fromtimestamp(p["created_utc"], dt.timezone.utc).isoformat(),
+                            signal=min(100, p.get("score", 0) / 15), points=p.get("score", 0),
+                            comments=p.get("num_comments", 0)))
+    return out
+
+
+def github_repos() -> list[dict]:
+    """Young repos gaining stars fast: stars per day since creation."""
+    token = os.environ.get("GITHUB_TOKEN")
+    headers = {"Accept": "application/vnd.github+json", **({"Authorization": f"Bearer {token}"} if token else {})}
+    since = (NOW - dt.timedelta(days=21)).strftime("%Y-%m-%d")
+    seen, out = set(), []
+    for topic in ("llm", "ai-agents", "mcp", "rag", "generative-ai", "machine-learning"):
+        q = urllib.parse.quote(f"topic:{topic} created:>{since} stars:>150")
+        try:
+            data = get_json(f"https://api.github.com/search/repositories?q={q}&sort=stars&order=desc&per_page=12",
+                            headers=headers)
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! github/{topic}: {e}", file=sys.stderr)
+            continue
+        for r in data.get("items", []):
+            if r["full_name"] in seen or re.search(r"\d{4}$", r["owner"]["login"]) or "free-api" in r["name"]:
+                continue
+            seen.add(r["full_name"])
+            created = parse_date(r["created_at"])
+            days = max(1.0, hours_old(created) / 24)
+            out.append(item(title=r["full_name"], url=r["html_url"], summary=clean(r.get("description"), 240),
+                            source="GitHub", kind="repo", published=r["created_at"],
+                            stars=r["stargazers_count"], starsPerDay=round(r["stargazers_count"] / days),
+                            language=r.get("language"), topics=r.get("topics", [])[:5],
+                            signal=min(100, r["stargazers_count"] / days / 8)))
+    out.sort(key=lambda r: r["starsPerDay"], reverse=True)
+    return out[:14]
+
+
+def hf_models() -> list[dict]:
+    out = []
+    for m in get_json("https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=15"):
+        out.append(item(title=m["id"], url=f"https://huggingface.co/{m['id']}", source="Hugging Face",
+                        kind="model", published=m.get("createdAt"), likes=m.get("likes", 0),
+                        downloads=m.get("downloads", 0), task=m.get("pipeline_tag"),
+                        signal=min(100, (m.get("trendingScore") or 0) / 3), lab="open"))
+    return out
+
+
+def hf_papers() -> list[dict]:
+    out = []
+    for p in get_json("https://huggingface.co/api/daily_papers?limit=30"):
+        paper = p.get("paper", {})
+        out.append(item(title=clean(paper.get("title") or p.get("title"), 220),
+                        url=f"https://huggingface.co/papers/{paper.get('id')}",
+                        summary=clean(paper.get("summary"), 420), source="HF Daily Papers", kind="paper",
+                        published=p.get("publishedAt"), upvotes=paper.get("upvotes", 0),
+                        thumbnail=p.get("thumbnail"), signal=min(100, paper.get("upvotes", 0) * 1.5)))
+    out.sort(key=lambda p: p["upvotes"], reverse=True)
+    return out[:12]
+
+
+def youtube() -> list[dict]:
+    out = []
+    for name, cid in YOUTUBE.items():
+        try:
+            vids = rss(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}", name, "video", max_age_h=24 * 5)
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! youtube/{name}: {e}", file=sys.stderr)
+            continue
+        for v in vids[:3]:
+            if v.get("videoId") and "/shorts/" not in v["url"] and "#shorts" not in v["title"].lower():
+                v["thumbnail"] = f"https://i.ytimg.com/vi/{v['videoId']}/hqdefault.jpg"
+                v["signal"] = min(100, 30 + math.log10(max(10, v.get("views", 0))) * 12)
+                out.append(v)
+    out.sort(key=lambda v: v.get("views", 0), reverse=True)
+    return out[:10]
+
+
+# ---------------------------------------------------------------- ranking
+
+def dedupe(items: list[dict]) -> list[dict]:
+    def key(t: str) -> frozenset:
+        return frozenset(w for w in re.findall(r"[a-z0-9]+", t.lower()) if len(w) > 3)
+
+    kept: list[dict] = []
+    for it in sorted(items, key=lambda i: i["signal"], reverse=True):
+        k, dup = key(it["title"]), None
+        for other in kept:
+            ok = key(other["title"])
+            if it["url"] == other["url"] or (k and ok and len(k & ok) / len(k | ok) > 0.5):
+                dup = other
+                break
+        if dup:
+            dup.setdefault("alsoOn", []).append({"source": it["source"], "url": it["url"]})
+            dup["signal"] = min(100, dup["signal"] + 8)
+        else:
+            kept.append(it)
+    return kept
+
+
+def rank(it: dict) -> float:
+    lab_boost = {"lab": 28, "paper": 0, "repo": 4, "model": 4, "community": 0, "video": -5}[it["kind"]]
+    big = 12 if it["lab"] in ("openai", "anthropic", "google") else 0
+    fresh = max(0, 20 - hours_old(parse_date(it.get("published"))) / 3)
+    return round(it["signal"] + lab_boost + big + fresh, 1)
+
+
+# ---------------------------------------------------------------- Claude
+
+PROMPT = """You are the editor of "AI Pulse", a daily AI news page for one reader: an AI/ML engineer
+whose English is basic and who gets bored by jargon. Write in very simple, short English (like for a
+smart 14 year old). No hype words. Each story below has an id.
+
+For EVERY story return an object with:
+- id (same id)
+- headline: max 9 words, plain words, says what happened
+- summary: 1-2 short sentences, max 30 words total
+- why: one sentence, why an AI engineer should care (or "Skip unless curious" if low value)
+- term: the single hardest word in the story, or null. If present: {"word": "...", "meaning": "max 12 simple words"}
+- tag: one of "Model release", "Tool", "Research", "Agents", "Open source", "Business", "Safety", "Video"
+- importance: 1-10 (10 = everyone in AI is talking about it)
+
+Also return:
+- lede: one sentence (max 22 words) that sums up today in AI, plain and a little fun
+- wordOfDay: {"word", "meaning" (simple, max 15 words), "example" (one sentence using the wardrobe-app idea: an app that picks outfits from your photos)}
+- trends: 3-6 short topic names that are hot today
+
+Return ONLY JSON: {"lede": "...", "wordOfDay": {...}, "trends": [...], "stories": [...]}
+
+Stories:
+"""
+
+
+def enrich_with_claude(items: list[dict]) -> dict | None:
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if not key:
+        return None
+    payload = [{"id": i["id"], "title": i["title"], "source": i["source"], "text": i.get("summary", "")[:300]}
+               for i in items]
+    body = json.dumps({
+        "model": MODEL, "max_tokens": 12000,
+        "messages": [{"role": "user", "content": PROMPT + json.dumps(payload, ensure_ascii=False)}],
+    }).encode()
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
+        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        text = json.loads(r.read())["content"][0]["text"]
+    return json.loads(text[text.index("{"): text.rindex("}") + 1])
+
+
+def apply_enrichment(items: list[dict], data: dict) -> None:
+    by_id = {s["id"]: s for s in data.get("stories", [])}
+    for it in items:
+        s = by_id.get(it["id"])
+        if not s:
+            continue
+        it["raw"] = it.get("summary", "")
+        for k in ("headline", "summary", "why", "term", "tag", "importance"):
+            if s.get(k) is not None:
+                it[k] = s[k]
+
+
+def fallback_tag(it: dict) -> str:
+    return {"repo": "Open source", "model": "Model release", "paper": "Research", "video": "Video"}.get(
+        it["kind"], "Agents" if re.search(r"agent|mcp", it["title"], re.I) else "Tool")
+
+
+# ---------------------------------------------------------------- main
+
+def main() -> None:
+    jobs = {"labs": lab_blogs, "hn": hacker_news, "repos": github_repos,
+            "models": hf_models, "papers": hf_papers, "videos": youtube}
+    results: dict[str, list] = {}
+    with ThreadPoolExecutor(max_workers=7) as pool:
+        futures = {name: pool.submit(fn) for name, fn in jobs.items()}
+        for name, f in futures.items():
+            try:
+                results[name] = f.result()
+            except Exception as e:  # noqa: BLE001
+                print(f"  ! {name} failed: {e}", file=sys.stderr)
+                results[name] = []
+            print(f"  {name:8} {len(results[name])}")
+
+    news = dedupe(results["labs"] + results["hn"])
+    for it in news + results["repos"] + results["models"] + results["papers"] + results["videos"]:
+        it["rank"] = rank(it)
+    news.sort(key=lambda i: i["rank"], reverse=True)
+    news = news[:24]
+
+    to_explain = news + results["repos"][:8] + results["papers"][:6] + results["models"][:6] + results["videos"][:6]
+    extras: dict = {}
+    try:
+        extras = enrich_with_claude(to_explain) or {}
+        if extras:
+            apply_enrichment(to_explain, extras)
+            print("  claude   enriched", len(extras.get("stories", [])))
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! claude: {e}", file=sys.stderr)
+
+    manual = json.loads(EDITORIAL.read_text()) if EDITORIAL.exists() else {}
+    if manual.get("date") == NOW.strftime("%Y-%m-%d"):  # hand-written notes for that day win
+        apply_enrichment(to_explain, manual)
+        for k in ("lede", "wordOfDay", "trends"):
+            extras.setdefault(k, manual.get(k))
+
+    for it in to_explain:
+        it.setdefault("headline", it["title"])
+        it.setdefault("tag", fallback_tag(it))
+        it.setdefault("importance", max(1, min(5, round(it["rank"] / 20))))
+
+    news.sort(key=lambda i: (i.get("importance", 0), i["rank"]), reverse=True)
+    date = NOW.strftime("%Y-%m-%d")
+    issue = {
+        "date": date,
+        "generatedAt": NOW.isoformat(timespec="seconds"),
+        "lede": extras.get("lede") or "Here is what moved in AI today.",
+        "wordOfDay": extras.get("wordOfDay"),
+        "trends": extras.get("trends") or [],
+        "stories": news,
+        "repos": results["repos"],
+        "models": results["models"],
+        "papers": results["papers"],
+        "videos": results["videos"],
+        "counts": {k: len(v) for k, v in results.items()},
+    }
+    ARCHIVE.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(issue, ensure_ascii=False, indent=1)
+    (DATA / "latest.json").write_text(text)
+    (ARCHIVE / f"{date}.json").write_text(text)
+    days = sorted((p.stem for p in ARCHIVE.glob("*.json")), reverse=True)
+    (DATA / "index.json").write_text(json.dumps({"days": days}))
+    print(f"wrote {date}: {len(news)} stories")
+
+
+if __name__ == "__main__":
+    main()
