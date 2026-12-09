@@ -3,5 +3,9 @@
 "A huge context window makes retrieval unnecessary for knowledge-heavy apps.",
 "The transformer architecture debuted in a paper with a famously blunt title.",
 "How does LoRA fine-tune a model without updating most weights?",
-"What does top-k routing do in a mixture-of-experts layer?"
+"What does top-k routing do in a mixture-of-experts layer?",
+"During single-request LLM decoding, what usually limits generation speed?",
+"A lower training loss always means the model will serve users better.",
+"Why do transformers divide attention scores by the square root of the key dimension?",
+"Why is cosine similarity often preferred over raw dot product when comparing embeddings?"
 ]
