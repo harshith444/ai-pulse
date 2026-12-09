@@ -1014,3 +1014,6 @@ dialog::backdrop { background: rgb(59 10 36 / 0.55); backdrop-filter: blur(4px);
 .caught-up { position: absolute; inset: 22vh var(--gut) auto; display: grid; justify-items: center; gap: 0.6rem; text-align: center; font-family: var(--display); font-weight: 800; font-size: var(--s2); }
 .caught-up p { margin: 0; max-width: 24ch; }
 .caught-up .pg-note { font-family: var(--body); font-weight: 400; font-size: var(--s0); max-width: 36ch; }
+
+.bite-ref { align-self: flex-start; font-size: var(--s-1); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; color: inherit; opacity: 0.85; }
+.bite-ref:hover { opacity: 1; }

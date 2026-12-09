@@ -657,7 +657,7 @@ def apply_enrichment(items: list[dict], data: dict) -> None:
 BITES_HISTORY = Path(__file__).resolve().parent / "bites_history.json"
 
 BITES_PROMPT = """You write "Daily bites" for an experienced AI/ML engineer who wants to stay sharp.
-Write 5 quiz cards that test real AI knowledge. They are NOT about today's news.
+Write 10 quiz cards that test real AI knowledge. They are NOT about today's news.
 Mix topics across: ML basics, deep learning, transformers and attention, LLM training and inference
 (tokens, KV cache, quantization, LoRA, RLHF, distillation, mixture of experts), embeddings and vector
 databases, RAG, agents and tool use, MCP, evals, GPUs and hardware, AI history, and math intuition.
@@ -668,7 +668,11 @@ Card types (use at least 3 different types):
   "myth":  a common wrong belief as the hook + "isMyth" (true or false)
   "fact":  a surprising, well-established fact + "big" (short number or word, max 6 characters)
   "how":   how something works + "steps" (exactly 3 steps, max 10 words each)
-Each card: {"type", "hook" (max 14 words), "body" (max 55 words, simple English, explains WHY the answer is right), plus its fields}.
+Each card: {"type", "hook" (max 14 words), "body" (max 60 words, simple English: first state the answer clearly,
+then explain WHY it is right in one or two short sentences), "ref", plus its fields}.
+"ref": {"label": "..."}: the name of ONE well-known source where the reader can learn more, such as the original
+paper title, a textbook topic, or official docs name (e.g. "Attention Is All You Need", "LoRA paper", "Okapi BM25").
+Give only the name, never a URL.
 Only well-established, widely accepted facts. If you are not sure of an exact number, do not use one.
 Do not repeat or closely rephrase any of these earlier hooks:
 """
@@ -685,7 +689,7 @@ def make_bites() -> list[dict]:
     history = json.loads(BITES_HISTORY.read_text()) if BITES_HISTORY.exists() else []
     client = anthropic.Anthropic()
     msg = client.messages.create(
-        model=MODEL, max_tokens=8000, output_config={"effort": "low"},
+        model=MODEL, max_tokens=16000, output_config={"effort": "low"},
         messages=[{"role": "user", "content": BITES_PROMPT + json.dumps(history[-150:], ensure_ascii=False)
                    + '\n\nReturn ONLY JSON: {"bites": [...]}'}],
     )
@@ -700,7 +704,7 @@ def make_bites() -> list[dict]:
 def clean_bites(raw: list, date: str = "") -> list[dict]:
     """Keep only well-formed bites, so a bad one never breaks the page."""
     out = []
-    for i, b in enumerate(raw[:5]):
+    for i, b in enumerate(raw[:10]):
         if not isinstance(b, dict) or not b.get("hook") or not b.get("body"):
             continue
         t = b.get("type")
@@ -714,6 +718,8 @@ def clean_bites(raw: list, date: str = "") -> list[dict]:
         if t not in ("guess", "fact", "how", "myth"):
             continue
         b.pop("storyId", None)
+        ref = b.get("ref")  # keep only a source name; the page turns it into a search link (no invented URLs)
+        b["ref"] = {"label": str(ref.get("label"))[:90]} if isinstance(ref, dict) and ref.get("label") else None
         if t == "guess":  # shuffle so the right answer isn't always first
             import random
             opts = list(b["options"])

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { todaysBites, type Bite, type BiteType } from '../content/bites'
+import { nextBites, unseenCount, type Bite, type BiteType } from '../content/bites'
 import { useMarkDay, useStored } from '../lib/store'
 import { TAG_COLORS, TAG_INK, ago, compact, type Issue, type Item, type Tag } from '../data'
 
@@ -84,6 +84,11 @@ function BiteCard({ bite, pick, setPick, story, onOpen }: {
           {bite.body}
         </p>
       )}
+      {showBody && bite.ref && (
+        <a className="bite-ref" href={bite.ref.url ?? `https://www.google.com/search?q=${encodeURIComponent(bite.ref.label)}`} target="_blank" rel="noreferrer">
+          📖 Learn more: {bite.ref.label}
+        </a>
+      )}
       {showBody && story && (
         <button className="bite-story" onClick={() => onOpen(story)}>From today's news: {story.headline} →</button>
       )}
@@ -94,8 +99,10 @@ function BiteCard({ bite, pick, setPick, story, onOpen }: {
 export function Bites({ issue, onOpen }: { issue: Issue; onOpen: (i: Item) => void }) {
   const [seen, setSeen] = useStored<string[]>('bites-seen', [])
   // snapshot what was seen before this visit, so cards don't vanish while you play
-  const [seenAtStart] = useState(() => new Set(seen))
-  const list = useMemo(() => todaysBites(issue.bites, issue.date, seenAtStart), [issue, seenAtStart])
+  // each round is drawn once from what was unseen at that moment, so cards don't vanish while you play
+  const [seenAtStart, setSeenAtStart] = useState(() => new Set(seen))
+  const list = useMemo(() => nextBites(issue.bites, issue.date, seenAtStart), [issue, seenAtStart])
+  const [rounds, setRounds] = useState(1)
   const [i, setI] = useState(0)
   // a card counts as seen only once you answer it or move past it, not just by loading the page
   const markSeen = (id?: string) => { if (id && !seen.includes(id)) setSeen((s) => [...s, id].slice(-600)) }
@@ -123,7 +130,7 @@ export function Bites({ issue, onOpen }: { issue: Issue; onOpen: (i: Item) => vo
       <div className="bites-head">
         <p className="deck-lede">{issue.lede}</p>
         <h2 id="bites-h" className="chapter">Daily bites</h2>
-        <p className="chapter-note">5 quick AI questions to keep you sharp. Guess first, then see why. New ones every edition, never repeated.</p>
+        <p className="chapter-note">10 AI questions a round to keep you sharp. Guess first, then see why, with a source to read more. Never repeated; play as many rounds as you like.</p>
       </div>
 
       <div
@@ -155,8 +162,13 @@ export function Bites({ issue, onOpen }: { issue: Issue; onOpen: (i: Item) => vo
           <div className="bite bite-done">
             <span className="bite-big">🔥 {streak}</span>
             <p className="bite-hook">{streak > 1 ? `${streak}-day learning streak!` : 'Day 1 of your learning streak!'}</p>
-            <p className="bite-body">You learned 5 new things today. New bites arrive with tomorrow's news.</p>
-            <button className="pill solid" onClick={() => { setI(0); setPicks({}) }}>See them again</button>
+            <p className="bite-body">
+              {rounds > 1 ? `${rounds} rounds, ${rounds * list.length} questions today.` : `You answered ${list.length} questions.`}{' '}
+              {unseenCount(issue.bites, new Set(seen)) > 0 ? `${unseenCount(issue.bites, new Set(seen))} new questions are waiting.` : 'You have seen every question. New ones arrive with the next edition.'}
+            </p>
+            {unseenCount(issue.bites, new Set(seen)) > 0 && (
+              <button className="pill solid" onClick={() => { setSeenAtStart(new Set(seen)); setI(0); setPicks({}); setRounds((r) => r + 1) }}>Play 10 more</button>
+            )}
           </div>
         ) : (
           <BiteCard
