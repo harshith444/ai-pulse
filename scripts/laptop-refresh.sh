@@ -6,6 +6,7 @@
 #      for stories that don't have them yet, plus new daily bites,
 #   3. pushes the edition; GitHub rebuilds the site. The cloud robot then reuses these notes for free.
 # Claude is only allowed to Read and Write files (no shell, no web). Logs: ~/Library/Logs/pulse-refresh.log
+# It runs from its own clone in ~/.pulse/ai-pulse, because macOS blocks background jobs from the Desktop folder.
 
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 # long-lived Claude Code token for unattended runs, kept in the macOS Keychain (made with: claude setup-token)
@@ -61,7 +62,8 @@ PY
 fi
 rm -rf "$WORK"
 
-git add public/data
+date -u +%Y-%m-%dT%H:%M:%S+00:00 > pipeline/laptop_active.txt   # tells the cloud robot: no paid API needed
+git add public/data pipeline/laptop_active.txt
 for f in pipeline/editorial.json pipeline/bites_history.json; do [ -f "$f" ] && git add "$f"; done
 if git diff --cached --quiet; then log "nothing new"; else
   git commit -qm "Laptop edition $(date -u +%F' '%H:%M)" && git pull -q --rebase && git push -q && log "pushed new edition"

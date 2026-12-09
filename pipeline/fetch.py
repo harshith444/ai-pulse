@@ -772,6 +772,24 @@ def dedupe_by_topic(stories: list[dict]) -> list[dict]:
     return kept
 
 
+LAPTOP_STAMP = Path(__file__).resolve().parent / "laptop_active.txt"
+
+
+def ai_mode() -> str:
+    """off: no paid API (laptop is active, or evening run). lite: Mac idle 36h+, morning run, top 12 only. full: forced."""
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        return "off"
+    if os.environ.get("PULSE_AI") in ("full", "lite", "off"):
+        return os.environ["PULSE_AI"]
+    try:
+        last = dt.datetime.fromisoformat(LAPTOP_STAMP.read_text().strip())
+        if (NOW - last).total_seconds() < 36 * 3600:
+            return "off"  # the laptop wrote summaries recently and will do it again
+    except (OSError, ValueError):
+        pass
+    return "lite" if NOW.hour < 6 else "off"  # only the morning cloud run (00:30 UTC) spends money
+
+
 def summary_cache(days: int = 3) -> dict[str, dict]:
     """id -> summary fields from recent editions, so a story is only ever explained once."""
     keys = ("headline", "summary", "brief", "bullets", "idea", "why", "term", "tag", "importance")
@@ -840,15 +858,20 @@ def main() -> None:
             ensure_ascii=False, indent=1))
 
     to_explain = news + results["repos"][:8] + results["papers"][:6] + results["models"][:6] + results["videos"][:6] + results["builds"]
+    # Who writes summaries? The laptop (your Claude subscription) first. Paid Haiku only as a small backup.
+    mode = ai_mode()
+    print(f"  ai mode  {mode}")
     # reuse summaries already written in the last few days: only new stories cost money
     cache = summary_cache()
     reused = [it for it in to_explain if it["id"] in cache]
     apply_enrichment(reused, {"stories": [cache[it["id"]] for it in reused]})
     fresh = [it for it in to_explain if it["id"] not in cache]
     print(f"  cache    {len(reused)} reused, {len(fresh)} new to explain")
+    if mode == "lite":  # Mac idle for a while: explain only the top new news, keep it cheap
+        fresh = sorted([it for it in fresh if it in news], key=lambda i: i["rank"], reverse=True)[:12]
     extras: dict = {}
     try:
-        extras = (enrich_with_claude(fresh) if fresh else None) or {}
+        extras = (enrich_with_claude(fresh) if fresh and mode != "off" else None) or {}
         if extras:
             apply_enrichment(fresh, extras)
             print("  claude   enriched", len(extras.get("stories", [])))
@@ -859,7 +882,7 @@ def main() -> None:
         for k in ("lede", "wordOfDay", "trends"):
             extras.setdefault(k, prev.get(k))
     try:
-        extras["bites"] = make_bites() or extras.get("bites") or []
+        extras["bites"] = (make_bites() if mode != "off" else []) or extras.get("bites") or prev.get("bites") or []
     except Exception as e:  # noqa: BLE001
         print(f"  ! bites: {e}", file=sys.stderr)
 

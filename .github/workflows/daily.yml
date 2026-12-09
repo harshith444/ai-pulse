@@ -5,6 +5,11 @@ on:
     - cron: '30 0 * * *'   # 6:00 AM India time
     - cron: '30 12 * * *'  # 6:00 PM India time
   workflow_dispatch:       # "Run workflow" button on GitHub
+    inputs:
+      ai:
+        description: "Paid Haiku summaries: leave empty for automatic, or full / lite / off"
+        required: false
+        default: ""
   push:
     branches: [main]
 
@@ -34,6 +39,7 @@ jobs:
         run: python pipeline/fetch.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PULSE_AI: ${{ inputs.ai }}   # optional manual override: full / lite / off
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}   # optional: X posts, capped at $1.50/month
 
