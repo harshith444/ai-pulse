@@ -1,0 +1,7 @@
+[
+"Why does KV caching speed up autoregressive decoding so much?",
+"A huge context window makes retrieval unnecessary for knowledge-heavy apps.",
+"The transformer architecture debuted in a paper with a famously blunt title.",
+"How does LoRA fine-tune a model without updating most weights?",
+"What does top-k routing do in a mixture-of-experts layer?"
+]
