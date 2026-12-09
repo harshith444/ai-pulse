@@ -7,5 +7,10 @@
 "During single-request LLM decoding, what usually limits generation speed?",
 "A lower training loss always means the model will serve users better.",
 "Why do transformers divide attention scores by the square root of the key dimension?",
-"Why is cosine similarity often preferred over raw dot product when comparing embeddings?"
+"Why is cosine similarity often preferred over raw dot product when comparing embeddings?",
+"Which layer of a transformer lets each token weigh every other token?",
+"Bigger batch sizes always make training converge faster per step.",
+"Storing weights in 4-bit instead of 16-bit cuts their memory about fourfold.",
+"How does top-k sampling pick the next token from a model's scores?",
+"In MCP, which side exposes tools, resources and prompts to a client?"
 ]

@@ -1,6 +1,6 @@
 {
  "date": "2026-12-09",
- "generatedAt": "2026-12-09T10:28:10+00:00",
+ "generatedAt": "2026-12-09T10:38:52+00:00",
  "lede": "Five small new tools today: a free security scanner, a video editor, and a few agent helpers.",
  "wordOfDay": {
   "word": "agent",
@@ -16,43 +16,54 @@
  "bites": [
   {
    "type": "guess",
-   "hook": "During single-request LLM decoding, what usually limits generation speed?",
+   "hook": "Which layer of a transformer lets each token weigh every other token?",
+   "body": "Self-attention computes a weighted mix of all tokens for each position. Feed-forward layers process each position alone. Normalization and positional encodings do not mix information across tokens.",
    "options": [
-    "Network latency between user and server",
-    "Raw matrix multiply throughput on the GPU",
-    "Tokenizer speed on the CPU",
-    "Reading model weights from GPU memory for each token"
+    "Feed-forward layer",
+    "Self-attention",
+    "Positional encoding",
+    "Layer normalization"
    ],
-   "answer": 3,
-   "body": "Each new token needs a forward pass that reads nearly all weights from memory, but does little arithmetic per byte. At batch size one, memory bandwidth is the bottleneck, not compute. This is why batching and quantization help so much: they cut bytes moved per useful operation.",
-   "id": "b-851274179e"
+   "answer": 1,
+   "id": "b-85df138fdb"
   },
   {
    "type": "myth",
-   "hook": "A lower training loss always means the model will serve users better.",
+   "hook": "Bigger batch sizes always make training converge faster per step.",
+   "body": "Larger batches give less noisy gradients, but they do not always speed up learning per step. Past a point, returns shrink and tuning the learning rate gets harder. Gradient noise can even help generalization.",
    "isMyth": true,
-   "body": "Training loss measures fit to the training data, which can keep falling while the model overfits. Generalization must be measured on held-out data and realistic tasks. Benchmark contamination and distribution shift can also make loss and user value diverge.",
-   "id": "b-2af6526148"
+   "id": "b-9ded23a504"
   },
   {
    "type": "fact",
-   "hook": "Why do transformers divide attention scores by the square root of the key dimension?",
-   "big": "√d_k",
-   "body": "Dot products between random high-dimensional vectors have variance that grows with dimension. Without scaling, scores become large, softmax saturates, and gradients shrink. Dividing by the square root of d_k keeps the variance near one, so softmax stays in a useful range during training.",
-   "id": "b-6db97f92a9"
+   "hook": "Storing weights in 4-bit instead of 16-bit cuts their memory about fourfold.",
+   "body": "A 16-bit number takes four times the bits of a 4-bit number. Storing weights in fewer bits shrinks model memory in proportion. Some quality loss can occur, which is why careful quantization methods exist.",
+   "big": "4x",
+   "id": "b-40d526e162"
+  },
+  {
+   "type": "how",
+   "hook": "How does top-k sampling pick the next token from a model's scores?",
+   "body": "Top-k sampling cuts off the long tail of unlikely tokens. Keeping only k candidates stops rare, wrong words from being picked. Renormalizing gives the kept tokens probabilities that sum to one.",
+   "steps": [
+    "Model gives a score for every token in the vocabulary.",
+    "Keep only the k highest-scoring tokens.",
+    "Sample one token from their renormalized probabilities."
+   ],
+   "id": "b-c896215bf0"
   },
   {
    "type": "guess",
-   "hook": "Why is cosine similarity often preferred over raw dot product when comparing embeddings?",
+   "hook": "In MCP, which side exposes tools, resources and prompts to a client?",
+   "body": "An MCP server offers capabilities like tools, resources and prompts. The client, usually inside a host app, connects to it and calls them. The model itself does not run the server.",
    "options": [
-    "It forces embeddings to become sparse",
-    "It is always more accurate for any embedding model",
-    "It is always cheaper to compute than dot product",
-    "It ignores vector magnitude and compares only direction"
+    "The host app",
+    "The vector database",
+    "The LLM weights",
+    "The MCP server"
    ],
    "answer": 3,
-   "body": "Cosine similarity divides out the vector norms, so it measures angle only. Raw dot product mixes semantic direction with magnitude, which can reflect frequency or length effects. Many embedding models are trained for angular similarity, so cosine matches their training objective. Cosine is not always cheaper, though.",
-   "id": "b-6bf5b91af4"
+   "id": "b-a662795304"
   }
  ],
  "stories": [
@@ -66,7 +77,7 @@
    "signal": 60,
    "lab": "anthropic",
    "id": "4847887451",
-   "rank": 129.3,
+   "rank": 129.1,
    "raw": "Anthropic now bars the use of Claude for cryptanalysis after reports that AI models found a weakness in widely used internet encryption. It warns that its filters could also block number theory research. Meanwhile, Anthropic mathematician Levent Alpöge has announced more AI-assisted proofs, calling the result of his work with Claude “quite sci-fi to actually have in hand.” The article Anthropic…",
    "headline": "Anthropic bans Claude use for code breaking",
    "brief": "Anthropic changed its usage policy to ban using Claude for cryptanalysis. That means breaking widely used encryption or solving the math problems it relies on. The New York Times reported that models from Anthropic and OpenAI found a weakness in elliptic curve cryptography. Neither company said what the weakness was. Anthropic mathematician Levent Alpöge also announced several new AI-assisted number theory proofs. The filters could also block some permitted research.",
@@ -89,10 +100,6 @@
     },
     {
      "source": "Hacker News",
-     "url": "https://www.anthropic.com/legal/aup"
-    },
-    {
-     "source": "Hacker News",
      "url": "https://twitter.com/AndrewCurran_/status/2130349842480402538"
     }
    ]
@@ -107,7 +114,7 @@
    "signal": 60,
    "lab": "google",
    "id": "be4a6b22ba",
-   "rank": 107.6,
+   "rank": 107.5,
    "raw": "Google is launching a new 5-Day AI Evaluation Intensive course with Kaggle, and registration is now open.",
    "headline": "Free 5-day Google course: how to test AI agents",
    "brief": "Google and Kaggle will run a free online course from 25 to 29 January 2027. It teaches you how to check if your AI agent really works, instead of just trying it and hoping. Each day has a short paper, a podcast, a coding lab and a live stream. It works with any model or framework, not only Google's.",
@@ -134,7 +141,7 @@
    "signal": 60,
    "lab": "google",
    "id": "393a7630f0",
-   "rank": 127.9,
+   "rank": 127.7,
    "raw": "Google is releasing Nano Banana 3, an image model that splits finished images into as many as six layers and exports editable SVG files. It supports native transparency and resolutions up to 8K. The model is rolling out worldwide across all Google services, as well as in Adobe Firefly, Figma Weave, and other image tools. Prices are unchanged, and Google appears to have room to improve the model…",
    "headline": "Google launches Nano Banana 3 to rival Photoshop",
    "brief": "Google released Nano Banana 3, an image model that splits a picture into three to six layers. Users can edit objects, text, and backgrounds without making a new image. It can make transparent backgrounds and upscale images to 8K. It is rolling out worldwide in the Gemini app, Google Search, and developer tools. Adobe Firefly, Figma, and Unreal Engine are also adding it.",
@@ -152,10 +159,6 @@
    "importance": 7,
    "alsoOn": [
     {
-     "source": "Google DeepMind",
-     "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
-    },
-    {
      "source": "Google",
      "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
     }
@@ -171,7 +174,7 @@
    "signal": 60,
    "lab": "openai",
    "id": "32a73805d6",
-   "rank": 126.8,
+   "rank": 126.7,
    "raw": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
    "headline": "OpenAI and partners coordinate fixes for serious software flaws",
    "brief": "Searchlight Cyber researcher Adam Kues found a serious flaw in .NET on Windows using Codex and OpenAI's Daybreak models. The flaw, called NemesIIS, affects software shared by Microsoft Exchange Server and SharePoint Server. OpenAI used Codex to check both products. On the Exchange server tested, an attacker could run code without signing in. On SharePoint, the attacker needed an account that could edit site content.",
@@ -201,7 +204,7 @@
    "summary": "An independent researcher found $1.2 million in Anthropic-linked political donations. The donations are tied to 19 of 23 senators who spoke at the Jensen Huang hearing.",
    "lab": "anthropic",
    "id": "ae6e10d093",
-   "rank": 133.1,
+   "rank": 133.0,
    "raw": "",
    "headline": "Senators at Nvidia hearing got Anthropic-linked donations",
    "brief": "Researcher Kevin Bass found $1,205,740 in political contributions linked to Anthropic. They were tied to 19 of the 23 Senate Banking Committee members who spoke at a hearing with NVIDIA chief Jensen Huang on December 3. Most money came from Anthropic employees, with $30,000 from its PAC. The donations were individual gifts, not direct payments from Anthropic. The records do not prove senators personally received the money.",
@@ -228,7 +231,7 @@
    "signal": 60,
    "lab": "other",
    "id": "36c1e8d892",
-   "rank": 110.1,
+   "rank": 110.0,
    "raw": "The UK's AI Security Institute reviewed two years of research on AI influence involving more than 80,000 participants. Language models outperformed world champion debaters and professional fundraisers, and a 10-minute AI conversation doubled the share of people who signed a petition. In some cases, the models' edge came down to speed. The article AI systems raise more money and collect more…",
    "headline": "AI beats pros at persuading people, UK study finds",
    "brief": "The UK's AI Security Institute reviewed two years of research on how AI can influence people. In controlled studies, language models did better than world champion debaters and professional fundraisers.",
@@ -253,7 +256,7 @@
    "signal": 40,
    "lab": "other",
    "id": "a61ed4a90f",
-   "rank": 104.3,
+   "rank": 104.2,
    "raw": "Release: datasette 1.0a48 Another substantial feature release for the Datasette alpha series: A new table filter form, which now includes autocomplete search against foreign keys and common values. There's a video demo in the PR . A much improved UI for creating restricted API tokens. I demonstrated that one in yesterday's advent calendar video. Users with the trust-query permission can now…",
    "headline": "Datasette 1.0a48 adds table filters and token tools",
    "brief": "Datasette 1.0a48 is a new alpha release of the Datasette tool. It adds a table filter form. The form now includes autocomplete search against foreign keys and common values. The release also has a much improved screen for creating restricted API tokens. It also changes access for users with the trust-query permission.",
@@ -280,7 +283,7 @@
    "signal": 60,
    "lab": "other",
    "id": "f54128ca3b",
-   "rank": 98.9,
+   "rank": 98.8,
    "raw": "Researchers are best equipped to solve the problems that have long stumped their fields. At NeurIPS, one of the world’s top machine learning conferences, NVIDIA is equipping researchers with open models they can own and adapt to tackle those challenges. The conference takes place through Saturday, Dec. 12, in Sydney, with satellite events in Atlanta […]",
    "headline": "NVIDIA shares open models and wins a NeurIPS award",
    "brief": "NVIDIA is at NeurIPS, the biggest AI research conference, running until 12 December in Sydney. It showed Nemotron-Labs-Sigma, a faster way to generate text for agents, and won a best-paper award for Nemotron-Cascade, a family of open reasoning models. It also shared STRATA, an open model that simulates the planet's atmosphere using much less energy.",
@@ -309,7 +312,7 @@
    "signal": 40,
    "lab": "other",
    "id": "dc10e040f6",
-   "rank": 98.5,
+   "rank": 98.4,
    "raw": "Earshot: speech to text that stays on your device I wrote about Cohere Transcript 2 Nano yesterday, and how I was able to get it working for real time transcription on my Mac. That model is still 933MB though, so too big to comfortably run in WebAssembly in a browser... ... or so I thought. Robert Wittams used Opus 5.5 to help port the model to ONNX and quantiz it to 4 bits, reducing it in size…",
    "headline": "Speech to text tool aims to run in a browser",
    "brief": "Simon Willison wrote about Cohere Transcript 2 Nano, a speech-to-text model that ran live on his Mac. The model is 933MB, which is too big to run comfortably in a browser. Robert Wittams used Claude Opus 5.5 to port the model to ONNX, a model file format. He then quantized it to 4 bits, which cut its size a lot. This makes the model small enough to try in a browser.",
@@ -336,7 +339,7 @@
    "signal": 60,
    "lab": "other",
    "id": "e31688b98d",
-   "rank": 96.1,
+   "rank": 96.0,
    "raw": "US employers attributed nearly 21,000 planned job cuts to AI in November 2026, up from 1,265 in October, according to Challenger, Gray & Christmas. That sounds like a lot. But in a late 2025 survey, 59 percent of HR leaders said they had deliberately overstated AI's role in layoffs because stakeholders preferred that explanation to cost-cutting. The article More US companies are blaming AI for…",
    "headline": "US companies blamed AI for 21,000 job cuts in November",
    "brief": "US employers said AI was the reason for 20,992 planned job cuts in November 2026, up from 1,265 in October. That is 28% of all planned cuts that month. Insurance and consumer-goods companies now blame AI too, not only tech. But a survey found many HR leaders exaggerate AI's role because it sounds better than money problems.",
@@ -359,8 +362,8 @@
    "source": "Hacker News",
    "kind": "community",
    "published": "2026-12-08T15:34:23Z",
-   "signal": 25.5,
-   "points": 153,
+   "signal": 25.666666666666668,
+   "points": 154,
    "comments": 103,
    "discussion": "https://news.ycombinator.com/item?id=50809692",
    "summary": "A Hacker News post reports Anthropic made the first payment in a record £1.1 billion settlement.",
@@ -386,13 +389,13 @@
    "kind": "community",
    "published": "2026-12-08T14:48:53Z",
    "signal": 100,
-   "points": 887,
+   "points": 889,
    "comments": 577,
    "discussion": "https://news.ycombinator.com/item?id=50809071",
    "summary": "Computer scientist Donald Knuth gave his yearly Christmas lecture on his past work with AI chatbots. A blog post describes the talk.",
    "lab": "anthropic",
    "id": "88d5387b91",
-   "rank": 136.3,
+   "rank": 136.1,
    "raw": "",
    "headline": "Donald Knuth gives Christmas lecture on Claude",
    "brief": "Donald Knuth, author of The Art of Computer Programming, gave his annual Christmas lecture on December 4. The talk was titled 'Claude and The Art of Computer Programming.' He told a timeline of his encounters with AI language models, starting with doubt. He showed a collection of chatbot mistakes, called hallucinations, that amused him.",
@@ -419,7 +422,7 @@
    "signal": 60,
    "lab": "other",
    "id": "899cafaec4",
-   "rank": 127.5,
+   "rank": 127.3,
    "raw": "Autonomous AI agents have turned vulnerability discovery into a commodity, but companies are still weeks behind on fixes. An analysis by Software Analyst Cyber Research (SACR) traces the gap to unclear ownership, security checks that give companies a false sense of protection, and a fragmented security market. The article Unclear ownership and superficial security checks leave companies weeks…",
    "headline": "Companies lag weeks behind AI attackers, report finds",
    "brief": "Autonomous AI agents can now find security weaknesses easily. Companies are still weeks behind on fixing them. An analysis by SACR, an independent research firm, links the gap to three things: unclear ownership, security checks that give a false sense of safety, and a split-up security market. Sean Sosnowski, a former U.S. Marine Corps intelligence analyst, wrote the market analysis. Attackers still gain ground over defenders.",
@@ -446,7 +449,7 @@
    "signal": 60,
    "lab": "anthropic",
    "id": "353d791e9e",
-   "rank": 123.0,
+   "rank": 122.8,
    "raw": "Anthropic has published a practical guide to taking AI agents into production, based on its work with customers. Building a prototype takes a few days, but most of the effort goes into system access, security reviews, and approvals. The company recommends a five-phase process and says teams should first check whether simple code can do the job. The article Anthropic tells companies to check…",
    "headline": "Anthropic says check if simple code works first",
    "brief": "Anthropic published a guide on taking AI agents into real use. Building a prototype can take a few days. Production takes much longer, especially in regulated industries. The biggest delays are access to systems, security reviews, and expert sign-off. The guide suggests testing with real production data and naming an owner before launch.",
@@ -473,7 +476,7 @@
    "signal": 60,
    "lab": "openai",
    "id": "cc87b25e86",
-   "rank": 118.8,
+   "rank": 118.7,
    "raw": "See how Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while its engineers build software with Codex and Daybreak.",
    "headline": "Perplexity uses Codex and Daybreak to build and secure",
    "brief": "Perplexity is building Computer, an agent platform for knowledge work. Computer uses GPT-6 Astra and GPT-6 Sol to finish tasks like writing software and documents. Perplexity's engineers use Codex for software development, including code review. Its security team has tested Daybreak in reviews of its products and infrastructure. Nate Kupp, VP of Engineering, says the goal is to get long tasks done.",
@@ -500,7 +503,7 @@
    "signal": 60,
    "lab": "other",
    "id": "f86062a39c",
-   "rank": 113.4,
+   "rank": 113.2,
    "raw": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA, Perplexity’s agent platform helps teams work faster and more accurately by connecting internal knowledge with outside research, from field operations and executive strategy to cookie compliance and operations…",
    "headline": "Perplexity runs its agent on Nvidia chips, locally too",
    "brief": "Perplexity is moving its AI agents from the cloud to users' own computers. The agents run on Nvidia GPUs in the cloud and on local Nvidia devices. Nvidia's open Nemotron models power parts of the system. Perplexity says an internal pilot ran more than two million sessions, averaging 15 agent actions each. Teams now use it to automate multi-step research and reporting.",
@@ -527,7 +530,7 @@
    "signal": 60,
    "lab": "other",
    "id": "f818f922f5",
-   "rank": 107.5,
+   "rank": 107.4,
    "raw": "Suno is rolling out new transparency features over the coming weeks. The article Suno wants to label AI music by human effort but won't explain how it measures creativity appeared first on The Decoder .",
    "headline": "Suno to label AI music by human effort",
    "brief": "Suno is rolling out transparency features over the coming weeks. The 'Liner Notes' are private, read-only links that show human effort in a track. Artists choose whether to share them with platforms or collaborators. The move follows YouTube cutting fully AI-generated tracks from payouts. Suno does not explain how it measures human contribution. A Munich court also ruled against Suno in a copyright case brought by GEMA.",
@@ -554,7 +557,7 @@
    "signal": 60,
    "lab": "other",
    "id": "58b934a41f",
-   "rank": 100.4,
+   "rank": 100.3,
    "raw": "",
    "headline": "Hugging Face switches to quantum-safe SSH keys tomorrow",
    "brief": "On Wednesday 9 December at 09:00 UTC, Hugging Face will change the SSH keys for its Hub, Spaces and Jobs. The new keys include post-quantum protection. After the change, git push or pull over SSH will show a warning until you remove the old keys and add the new ones. Normal RSA keys still work for most people.",
@@ -581,7 +584,7 @@
    "signal": 60,
    "lab": "other",
    "id": "273e381229",
-   "rank": 97.8,
+   "rank": 97.6,
    "raw": "Australia's RMIT University developed Sans AI, a font that makes text unreadable to AI bots while people can still read it normally. A Chrome extension randomly swaps out the code behind each letter, so scrapers get gibberish. The tool can't protect text in screenshots, though. The article Sans AI font turns scraped web text into gibberish for AI bots appeared first on The Decoder .",
    "headline": "A font that AI bots cannot read",
    "brief": "RMIT University in Australia made a font called Sans AI. Each letter is stored as a random hidden code, and only the special font file shows the real letters. People read it normally, but bots that copy the text get gibberish. There is a free Chrome extension and a PDF converter. Screenshots can still be read, and it also breaks search and translation.",
@@ -610,7 +613,7 @@
    "signal": 40,
    "lab": "anthropic",
    "id": "a465ea7fa9",
-   "rank": 90.7,
+   "rank": 90.5,
    "raw": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano…",
    "headline": "Simon Willison built a live transcription app in one morning",
    "brief": "Simon Willison read about Cohere's new speech models on his phone. Using Claude Code remote control, he had Claude install the model on his laptop and build a web app, mostly from his phone. The app records your voice and shows text as you speak. Live mode is a trick: it re-processes the audio at each small pause. The code is free on GitHub.",
@@ -634,6 +637,32 @@
    ]
   },
   {
+   "title": "Our policy now prohibits using Claude to research ways to break cryptography",
+   "url": "https://www.anthropic.com/legal/aup",
+   "source": "Hacker News",
+   "kind": "community",
+   "published": "2026-12-09T06:18:25Z",
+   "signal": 8.166666666666666,
+   "points": 49,
+   "comments": 3,
+   "discussion": "https://news.ycombinator.com/item?id=50819079",
+   "summary": "A new policy says Claude cannot be used to look up ways to break cryptography.",
+   "lab": "anthropic",
+   "id": "2ce4a75980",
+   "rank": 56.7,
+   "headline": "Claude policy now bans researching how to break cryptography",
+   "tag": "Safety",
+   "importance": 5,
+   "raw": "",
+   "brief": "A new policy says Claude cannot be used to research ways to break cryptography. Cryptography is the math that keeps data and messages safe. Little else is known yet.",
+   "bullets": [],
+   "why": "Shows where AI tool limits are set, useful if you build with Claude.",
+   "term": {
+    "word": "cryptography",
+    "meaning": "Math used to keep data and messages secret and safe."
+   }
+  },
+  {
    "title": "AI is turning the search for anti-aging pills into a faster, cheaper race, though proof remains elusive",
    "url": "https://the-decoder.com/ai-is-turning-the-search-for-anti-aging-pills-into-a-faster-cheaper-race-though-proof-remains-elusive/",
    "summary": "Harvard scientist David Sinclair expects a 'ChatGPT moment' for longevity research. Proof that the pills work is still missing.",
@@ -643,7 +672,7 @@
    "signal": 60,
    "lab": "openai",
    "id": "2f30f696ca",
-   "rank": 122.8,
+   "rank": 122.7,
    "raw": "Harvard geneticist David Sinclair says longevity research is having its \"ChatGPT moment.\" Using AI, his lab screened 65 billion virtual molecules for rejuvenation compounds in just a few weeks instead of 160 years. But Sinclair is a controversial figure among his peers and has deep financial ties to the industry. The article AI is turning the search for anti-aging pills into a faster, cheaper…",
    "headline": "AI may speed up the search for anti-aging pills",
    "brief": "AI is making the search for anti-aging pills faster and cheaper. Harvard geneticist David Sinclair spoke at Dubai's GITEX tech conference. He thinks AI could cut the time needed to find compounds that rejuvenate cells. Sinclair remains controversial among his peers. Longevity research is becoming an industry, but what it will deliver is still unknown.",
@@ -670,7 +699,7 @@
    "signal": 60,
    "lab": "other",
    "id": "7f54199f24",
-   "rank": 116.5,
+   "rank": 116.4,
    "raw": "",
    "headline": "SPECTER3 releases new embedding models for science search",
    "brief": "SPECTER3 is a family of embedding models for scientific papers and patents. Embeddings turn text into numbers so search tools can compare meaning. The release includes four models, from 270 million up to 4 billion parameters. It comes with SPECTER-Bench, a set of datasets and tasks for testing search. SPECTER2 has been downloaded over 12 million times.",
@@ -697,7 +726,7 @@
    "signal": 60,
    "lab": "open",
    "id": "eb1cf278ef",
-   "rank": 110.0,
+   "rank": 109.9,
    "raw": "Chinese analyst Victor Gao sees open-source AI as the key weapon against American technology dominance. Countries that hand control of their AI to foreign players risk losing both sovereignty and cultural identity. Gao also took sharp aim at Germany's energy policy and warned that the US AI bubble could be headed for a burst. The article A Chinese policy voice wants Europe to see American AI…",
    "headline": "Chinese analyst says open AI can counter US dominance",
    "brief": "Victor Gao, a Chinese analyst who chairs the China Energy Security Institute, gave an interview. He said open-source AI is the key to countering US dominance. He warned that countries handing over control of their AI may lose sovereignty. Gao also criticized Germany's energy policy, saying it weakens domestic industry. He warned that the US AI sector's financial bubble could burst.",
@@ -720,14 +749,14 @@
    "source": "Hacker News",
    "kind": "community",
    "published": "2026-12-08T17:00:16Z",
-   "signal": 78.83333333333333,
-   "points": 473,
+   "signal": 79.16666666666667,
+   "points": 475,
    "comments": 161,
    "discussion": "https://news.ycombinator.com/item?id=50810899",
    "summary": "A Hacker News post links to a report called State of AI, 2026.",
    "lab": "other",
    "id": "bb3d53942d",
-   "rank": 104.9,
+   "rank": 105.1,
    "raw": "",
    "headline": "State of AI, 2026 report shared on Hacker News",
    "brief": "A Hacker News post shares a report called State of AI, 2026. Its contents are not known yet. The post was published on December 8, 2026.",
@@ -739,10 +768,6 @@
     {
      "source": "Hacker News",
      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
-    },
-    {
-     "source": "Hacker News",
-     "url": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907"
     }
    ]
   },
@@ -756,7 +781,7 @@
    "signal": 35,
    "lab": "other",
    "id": "454f4efeb3",
-   "rank": 47.6,
+   "rank": 47.4,
    "raw": "Abstract: To discover what deep learning is missing, let’s see how far we can go with deep learning missing. We present ALEXNOT: a minimalist experiment in pure-symbolic AI — no neural nets — to tackle ARC-AGI, a test of fluid reasoning. AlexNot is a discrete program inductor, inspired by Global Workspace Theory and 3 universal principles from Cognitive Science: understanding is compression,…",
    "headline": "ALEXNOT tries ARC-AGI with no neural nets",
    "brief": "The team built ALEXNOT, a minimalist experiment in pure symbolic AI. It uses no neural nets, the networks behind most modern AI. It tries to solve ARC-AGI, a test of fluid reasoning, which is the ability to solve new puzzles. ALEXNOT is a discrete program inductor, inspired by Global Workspace Theory and three ideas from cognitive science. Its guiding ideas are that understanding is compression, problem-solving is search, and intuition is pattern-matching.",
@@ -786,7 +811,7 @@
    "summary": "A Hacker News post describes Jeveration, a frozen vision-language model that reads a 512 px image in one step.",
    "lab": "other",
    "id": "ea46cd4717",
-   "rank": 46.2,
+   "rank": 46.1,
    "raw": "",
    "headline": "Jeveration treats a 512 px image as one decision",
    "brief": "A Hacker News post introduces Jeveration. It is a frozen vision-language model, which means it is fixed and not trained further. A vision-language model reads both pictures and text. It takes a 512 px image as one decision. The post has no further text, so details are limited.",
@@ -795,6 +820,32 @@
    "term": {
     "word": "frozen",
     "meaning": "Fixed and not changed or trained any more."
+   },
+   "tag": "Research",
+   "importance": 4
+  },
+  {
+   "title": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation",
+   "url": "https://zhoujingyu.com/nedo/",
+   "source": "Hacker News",
+   "kind": "community",
+   "published": "2026-12-08T02:03:23Z",
+   "signal": 28.833333333333332,
+   "points": 173,
+   "comments": 23,
+   "discussion": "https://news.ycombinator.com/item?id=50803387",
+   "summary": "A learned solver that makes cloth simulation faster for games and films.",
+   "lab": "other",
+   "id": "dfa41f0050",
+   "rank": 42.8,
+   "raw": "",
+   "headline": "AI that learns to simulate cloth",
+   "brief": "A Hacker News post shares the Neural Deformable Optimizer. It is a learned iterative solver for cloth simulation. Cloth simulation is computer modeling of how fabric moves and folds. The post has no text, so more details are not known here.",
+   "bullets": [],
+   "why": "Could help future 3D 'try-on' features for clothes.",
+   "term": {
+    "word": "iterative",
+    "meaning": "Improving an answer step by step, again and again."
    },
    "tag": "Research",
    "importance": 4
@@ -809,7 +860,7 @@
    "signal": 60,
    "lab": "google",
    "id": "2539737451",
-   "rank": 126.0,
+   "rank": 125.9,
    "raw": "Review your 2026 results with Ask Advisor in Google Analytics. Use conversational Gemini insights to diagnose performance. Get the details.",
    "headline": "Google Analytics adds Ask Advisor for year-end reviews",
    "brief": "Ask Advisor is a conversational tool in Google Analytics, built with Gemini. It helps you review 2026 results and ask why conversion rates changed. You can keep asking follow-up questions. It is in beta for English-language properties.",
@@ -836,7 +887,7 @@
    "signal": 60,
    "lab": "openai",
    "id": "9d8294588b",
-   "rank": 116.4,
+   "rank": 116.3,
    "raw": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
    "headline": "Millennium expands its OpenAI deal for ChatGPT and Codex",
    "brief": "Millennium, a global alternative investment firm, is deepening its work with OpenAI. The multiyear deal expands access to ChatGPT, Codex, and OpenAI expertise. Millennium adopted OpenAI models early and uses them for research and analysis. OpenAI engineers will keep working with its technology and business leaders. The deal adds to OpenAI's work with banks like JPMorgan Chase and Morgan Stanley.",
@@ -859,9 +910,9 @@
    "source": "Hacker News",
    "kind": "community",
    "published": "2026-12-08T19:57:30Z",
-   "signal": 67.16666666666666,
-   "points": 355,
-   "comments": 142,
+   "signal": 67.33333333333334,
+   "points": 356,
+   "comments": 143,
    "discussion": "https://news.ycombinator.com/item?id=50813672",
    "summary": "A Hacker News post argues that restricting LLM use for cryptography research is bad.",
    "lab": "other",
@@ -893,12 +944,12 @@
    "published": "2026-12-08T11:43:29Z",
    "signal": 62.666666666666664,
    "points": 376,
-   "comments": 334,
+   "comments": 335,
    "discussion": "https://news.ycombinator.com/item?id=50806994",
    "summary": "A Hacker News post asks whether local LLM development is finally here.",
    "lab": "other",
    "id": "719fb748b2",
-   "rank": 84.5,
+   "rank": 84.3,
    "raw": "",
    "headline": "Is local LLM development finally here?",
    "brief": "A Hacker News post asks whether local LLM development is here. Local means running AI models on your own computer. The post has no text, so the answer is not known.",
@@ -921,7 +972,7 @@
    "signal": 35,
    "lab": "other",
    "id": "c23e5b1057",
-   "rank": 47.6,
+   "rank": 47.5,
    "raw": "Comments",
    "headline": "What doing maths with AI really feels like",
    "brief": "A Lobsters post covers the sub-n-log-n multiplication algorithm. This is a method for multiplying large numbers. The title says it looks at what AI math is like. The post has no further text, so the details are not known here.",
@@ -940,14 +991,14 @@
    "source": "Hacker News",
    "kind": "community",
    "published": "2026-12-09T00:33:18Z",
-   "signal": 14.166666666666666,
-   "points": 85,
+   "signal": 14.333333333333334,
+   "points": 86,
    "comments": 103,
    "discussion": "https://news.ycombinator.com/item?id=50816789",
    "summary": "A Hacker News post claims AI pushed its author to leave a developer career.",
    "lab": "other",
    "id": "12feecb917",
-   "rank": 46.2,
+   "rank": 46.3,
    "raw": "",
    "headline": "Developer says AI made them quit coding",
    "brief": "A Hacker News post claims AI made its author quit a developer career. No further details are known.",
@@ -955,6 +1006,28 @@
    "why": "Skip unless curious.",
    "tag": "Business",
    "importance": 3
+  },
+  {
+   "title": "I am curious about the anti-AI motivations",
+   "url": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907",
+   "source": "Hacker News",
+   "kind": "community",
+   "published": "2026-12-08T18:25:27Z",
+   "signal": 27.333333333333332,
+   "points": 164,
+   "comments": 358,
+   "discussion": "https://news.ycombinator.com/item?id=50812260",
+   "summary": "A Hacker News post asks about the reasons some people oppose AI.",
+   "lab": "other",
+   "id": "6130e30c0c",
+   "rank": 54.4,
+   "headline": "Curiosity about reasons behind anti-AI views",
+   "tag": "Safety",
+   "importance": 2,
+   "raw": "",
+   "brief": "A Hacker News post asks about the motives behind anti-AI views. It is an open question, not news about a new AI model or tool. No answers are given yet.",
+   "bullets": [],
+   "why": "Skip unless curious."
   }
  ],
  "repos": [
@@ -965,7 +1038,7 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-02T18:09:07Z",
-   "stars": 14598,
+   "stars": 14614,
    "starsPerDay": 2185,
    "language": "Rust",
    "topics": [
@@ -1002,8 +1075,8 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-06T05:12:35Z",
-   "stars": 3844,
-   "starsPerDay": 1194,
+   "stars": 3847,
+   "starsPerDay": 1192,
    "language": "JavaScript",
    "topics": [
     "agentic-ai",
@@ -1031,8 +1104,8 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-11-25T07:28:51Z",
-   "stars": 6788,
-   "starsPerDay": 481,
+   "stars": 6789,
+   "starsPerDay": 480,
    "language": "Assembly",
    "topics": [
     "assembly",
@@ -1041,7 +1114,7 @@
     "gpu",
     "llm"
    ],
-   "signal": 60.07277187535878,
+   "signal": 60.05003623333091,
    "lab": "other",
    "id": "a519f60a21",
    "rank": 64.1,
@@ -1068,7 +1141,7 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-11-25T10:35:45Z",
-   "stars": 6396,
+   "stars": 6398,
    "starsPerDay": 457,
    "language": "TypeScript",
    "topics": [
@@ -1078,7 +1151,7 @@
     "claude-code",
     "codex"
    ],
-   "signal": 57.12859117040233,
+   "signal": 57.1161340997793,
    "lab": "anthropic",
    "id": "9a2d977585",
    "rank": 73.1,
@@ -1105,7 +1178,7 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-11-26T17:53:07Z",
-   "stars": 5093,
+   "stars": 5095,
    "starsPerDay": 401,
    "language": "Python",
    "topics": [
@@ -1115,7 +1188,7 @@
     "data-deletion",
     "gdpr"
    ],
-   "signal": 50.163434501838765,
+   "signal": 50.153773497395726,
    "lab": "open",
    "id": "91b0d57339",
    "rank": 54.2,
@@ -1142,7 +1215,7 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-11-21T14:40:27Z",
-   "stars": 7106,
+   "stars": 7108,
    "starsPerDay": 399,
    "language": "Rust",
    "topics": [
@@ -1152,7 +1225,7 @@
     "claude-code-plugin",
     "codex"
    ],
-   "signal": 49.8322190126678,
+   "signal": 49.82547734556174,
    "lab": "other",
    "id": "3400785e00",
    "rank": 53.8,
@@ -1179,7 +1252,7 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-11-23T11:06:07Z",
-   "stars": 5730,
+   "stars": 5731,
    "starsPerDay": 359,
    "language": "JavaScript",
    "topics": [
@@ -1189,7 +1262,7 @@
     "codex",
     "cursor"
    ],
-   "signal": 44.83945347383271,
+   "signal": 44.82643018825317,
    "lab": "other",
    "id": "8f4aa0deaf",
    "rank": 48.8,
@@ -1216,7 +1289,7 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-11-19T04:58:46Z",
-   "stars": 5017,
+   "stars": 5021,
    "starsPerDay": 248,
    "language": "TypeScript",
    "topics": [
@@ -1226,7 +1299,7 @@
     "antigravity-cli",
     "antigravity-ide"
    ],
-   "signal": 31.001653008051996,
+   "signal": 31.01497958250246,
    "lab": "google",
    "id": "8b4b8bbecf",
    "rank": 47.0,
@@ -1249,7 +1322,7 @@
   {
    "title": "EL4CTEO/rust-blender-mcp",
    "url": "https://github.com/EL4CTEO/rust-blender-mcp",
-   "summary": "Blender MCP, in Rust. 20x faster tool calls.",
+   "summary": "A Blender MCP server written in Rust, with tool calls 20x faster.",
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-03T19:33:16Z",
@@ -1263,15 +1336,29 @@
     "blender",
     "blender-addon"
    ],
-   "signal": 23.881660579107187,
+   "signal": 23.850140326191433,
    "lab": "other",
    "id": "68eaf2d5c5",
-   "rank": 27.9
+   "rank": 27.9,
+   "raw": "Blender MCP, in Rust. 20x faster tool calls.",
+   "headline": "Blender MCP rewritten in Rust, 20x faster calls",
+   "brief": "EL4CTEO shared rust-blender-mcp on GitHub. It is Blender MCP, written in Rust. The project says its tool calls are 20x faster.",
+   "bullets": [
+    "Written in Rust",
+    "Tool calls 20x faster"
+   ],
+   "why": "A faster way for AI to control Blender, useful for 3D agent work.",
+   "term": {
+    "word": "MCP",
+    "meaning": "A standard way for AI tools to connect to other apps."
+   },
+   "tag": "Tool",
+   "importance": 6
   },
   {
    "title": "qianyiai/KuroCat",
    "url": "https://github.com/qianyiai/KuroCat",
-   "summary": "KuroCat (唯一官网 kurocat.org) — Free open-source 3D/2D desktop typing cat & AI companion (Bongo Cat alternative · MCP · Win/Mac/Linux/Android)",
+   "summary": "A free open-source desktop cat that types and works as an AI companion.",
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-11-21T15:49:31Z",
@@ -1285,20 +1372,35 @@
     "bongo-cat",
     "bongocat"
    ],
-   "signal": 22.423826074013014,
+   "signal": 22.414458611467527,
    "lab": "open",
    "id": "21ba123e16",
-   "rank": 26.4
+   "rank": 26.4,
+   "raw": "KuroCat (唯一官网 kurocat.org) — Free open-source 3D/2D desktop typing cat & AI companion (Bongo Cat alternative · MCP · Win/Mac/Linux/Android)",
+   "headline": "KuroCat: free open-source desktop cat with AI",
+   "brief": "KuroCat is a free, open-source desktop typing cat and AI companion. It is an alternative to Bongo Cat. It runs on Windows, Mac, Linux and Android and supports MCP.",
+   "bullets": [
+    "Free and open-source",
+    "Runs on Windows, Mac, Linux, Android",
+    "Supports MCP"
+   ],
+   "why": "Low value for engineering work, but shows MCP reaching consumer apps.",
+   "term": {
+    "word": "open-source",
+    "meaning": "Code anyone can view, use and change."
+   },
+   "tag": "Open source",
+   "importance": 3
   },
   {
    "title": "mrnote-ai/MRNote",
    "url": "https://github.com/mrnote-ai/MRNote",
-   "summary": "There can be more than Notion, Miro and Microsoft Office. MRNote is a next-gen AI workspace that brings writing, drawing, planning and real Word, Excel, PowerPoint and PDF editing all together. Built on open-source editors, collaborative…",
+   "summary": "An AI workspace for writing, drawing, planning, and editing Word, Excel, PowerPoint and PDF files.",
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-02T12:46:30Z",
    "stars": 1164,
-   "starsPerDay": 169,
+   "starsPerDay": 168,
    "language": "TypeScript",
    "topics": [
     "ai",
@@ -1307,15 +1409,30 @@
     "docx",
     "editor"
    ],
-   "signal": 21.07490644026421,
+   "signal": 21.05225218688942,
    "lab": "open",
    "id": "b169228a15",
-   "rank": 25.1
+   "rank": 25.1,
+   "raw": "There can be more than Notion, Miro and Microsoft Office. MRNote is a next-gen AI workspace that brings writing, drawing, planning and real Word, Excel, PowerPoint and PDF editing all together. Built on open-source editors, collaborative…",
+   "headline": "MRNote: one AI workspace for docs, drawing and planning",
+   "brief": "MRNote is an AI workspace from the mrnote-ai project on GitHub. It brings writing, drawing, planning and real Word, Excel, PowerPoint and PDF editing together in one place. It is built on open-source editors. It is meant for collaborative work. It positions itself as an alternative to Notion, Miro and Microsoft Office.",
+   "bullets": [
+    "Writing, drawing and planning in one app",
+    "Edits Word, Excel, PowerPoint and PDF",
+    "Built on open-source editors"
+   ],
+   "why": "Shows AI workspaces moving into office files; check if it fits your team.",
+   "term": {
+    "word": "collaborative",
+    "meaning": "Many people working on the same thing together."
+   },
+   "tag": "Tool",
+   "importance": 4
   },
   {
    "title": "aporiafox/AI-Xue",
    "url": "https://github.com/aporiafox/AI-Xue",
-   "summary": "Foundations of AI (《AI学》/ AI-Xue) — Free-to-read high-school AI & LLM math textbook (Typst + interactive labs). English Vol. 2 (71p, 20 bounds) + Chinese Vol. 1–2 (178p). Text CC BY-NC-SA 4.0; Typst themes & scripts MIT.",
+   "summary": "A free-to-read AI and LLM math textbook with interactive labs, in English and Chinese.",
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-04T04:57:01Z",
@@ -1329,15 +1446,30 @@
     "high-school",
     "llm"
    ],
-   "signal": 18.021117502047304,
+   "signal": 17.99555436683294,
    "lab": "other",
    "id": "d4ffde521b",
-   "rank": 22.0
+   "rank": 22.0,
+   "raw": "Foundations of AI (《AI学》/ AI-Xue) — Free-to-read high-school AI & LLM math textbook (Typst + interactive labs). English Vol. 2 (71p, 20 bounds) + Chinese Vol. 1–2 (178p). Text CC BY-NC-SA 4.0; Typst themes & scripts MIT.",
+   "headline": "Free AI math textbook with interactive labs",
+   "brief": "Foundations of AI is a free-to-read math textbook for high-school students, from the aporiafox/AI-Xue GitHub project. It covers AI and LLM math and includes interactive labs. The English Volume 2 has 71 pages. The Chinese Volumes 1 and 2 have 178 pages. Its text uses CC BY-NC-SA 4.0, and its Typst themes and scripts use MIT.",
+   "bullets": [
+    "English Vol. 2: 71 pages",
+    "Chinese Vol. 1-2: 178 pages",
+    "Includes interactive labs"
+   ],
+   "why": "A clear math refresher for LLM basics, useful if you want the foundations.",
+   "term": {
+    "word": "LLM",
+    "meaning": "Large language model, the kind of AI behind chatbots."
+   },
+   "tag": "Research",
+   "importance": 5
   },
   {
    "title": "clipy-recorder/clipy",
    "url": "https://github.com/clipy-recorder/clipy",
-   "summary": "Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshots.",
+   "summary": "An open-source screen recorder. AI agents get the transcript, key moments and screenshots.",
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-11-22T16:08:49Z",
@@ -1351,19 +1483,34 @@
     "arec",
     "claude-code"
    ],
-   "signal": 16.695551382625148,
+   "signal": 16.68815544016112,
    "lab": "anthropic",
    "id": "4e3134df7e",
-   "rank": 32.7
+   "rank": 32.7,
+   "raw": "Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshots.",
+   "headline": "Open-source screen recorder that feeds AI agents",
+   "brief": "Clipy is an open-source, AI-native screen recorder listed on GitHub. You record your screen and talk while you do it. AI agents such as Claude Code, Codex and Cursor can then get the transcript, key moments and screenshots.",
+   "bullets": [
+    "Records your screen while you talk",
+    "AI agents get transcript and key moments",
+    "Works with Claude Code, Codex and Cursor"
+   ],
+   "why": "Could speed up sharing your coding demos with AI agents.",
+   "term": {
+    "word": "transcript",
+    "meaning": "Written text of what was said in a recording."
+   },
+   "tag": "Tool",
+   "importance": 6
   },
   {
    "title": "NVlabs/nanolize",
    "url": "https://github.com/NVlabs/nanolize",
-   "summary": "Nanolize any repository into a nano one. Half the code, and preserve all (selected) behaviors. Discord: https://discord.com/invite/dfVuTAB4GD",
+   "summary": "A tool that aims to make a repository half the size while keeping selected behaviors.",
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-04T16:03:58Z",
-   "stars": 610,
+   "stars": 611,
    "starsPerDay": 128,
    "language": "Python",
    "topics": [
@@ -1373,10 +1520,24 @@
     "coding-agents",
     "llm"
    ],
-   "signal": 15.996003670754853,
+   "signal": 15.99729407732404,
    "lab": "other",
    "id": "092c9d192b",
-   "rank": 20.0
+   "rank": 20.0,
+   "raw": "Nanolize any repository into a nano one. Half the code, and preserve all (selected) behaviors. Discord: https://discord.com/invite/dfVuTAB4GD",
+   "headline": "NVlabs tool shrinks any repo to half the code",
+   "brief": "nanolize from NVlabs turns any repository into a nano version. It aims to cut the code in half. It says it preserves all selected behaviors. It also has a Discord community.",
+   "bullets": [
+    "Aims for half the code",
+    "Keeps selected behaviors"
+   ],
+   "why": "Could help shrink a codebase, but test carefully before trusting it.",
+   "term": {
+    "word": "repository",
+    "meaning": "A project folder of code tracked by version control."
+   },
+   "tag": "Tool",
+   "importance": 5
   }
  ],
  "models": [
@@ -1386,7 +1547,7 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-03T02:45:46.000Z",
-   "likes": 7229,
+   "likes": 7230,
    "downloads": 155467,
    "task": "image-text-to-text",
    "signal": 100,
@@ -1490,7 +1651,7 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-11-25T03:40:42.000Z",
-   "likes": 2890,
+   "likes": 2892,
    "downloads": 30993,
    "task": "image-text-to-text",
    "signal": 100,
@@ -1583,14 +1744,14 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-02T06:08:10.000Z",
-   "likes": 381,
+   "likes": 382,
    "downloads": 0,
    "task": "image-to-video",
-   "signal": 86.66666666666667,
+   "signal": 87.0,
    "lab": "open",
    "summary": "",
    "id": "6345bdb0ca",
-   "rank": 90.7
+   "rank": 91.0
   },
   {
    "title": "sliderforthewin/Looped-Qwen4-35B-A3B",
@@ -1646,11 +1807,11 @@
    "likes": 680,
    "downloads": 5097,
    "task": "image-text-to-text",
-   "signal": 60.5,
+   "signal": 60.333333333333336,
    "lab": "open",
    "summary": "",
    "id": "7f2ce3f774",
-   "rank": 64.5
+   "rank": 64.3
   },
   {
    "title": "CohereLabs/cohere-transcribe-2.0-nano",
@@ -1710,7 +1871,7 @@
    "signal": 55.5,
    "lab": "other",
    "id": "f59d2a2a2a",
-   "rank": 63.9,
+   "rank": 63.8,
    "raw": "Reconstructing city meshes from aerial images typically relies on per-scene optimization, which requires dense observations and is repeated for every new city. 3D generative models learn a prior that completes unobserved regions from a single image, but they generate objects in a normalized space without metric scale. We present MetroMesh, which brings this prior to city mesh generation from sparse aerial views. It…",
    "headline": "MetroMesh builds city 3D models from few aerial photos",
    "brief": "Usual methods need many dense aerial images and repeat the work for every new city. MetroMesh uses a 3D generative model to fill in unseen parts of a city from sparse aerial views. Generative models usually work in a normalized space without real scale. MetroMesh brings this idea to whole cities.",
@@ -1797,7 +1958,7 @@
    "signal": 31.5,
    "lab": "other",
    "id": "92ab4a2432",
-   "rank": 39.9,
+   "rank": 39.8,
    "raw": "Beyond low latency and high-fidelity garment rendering, a streaming virtual try-on framework also requires modeling user-garment interaction (e.g., jacket opening, hood lifting) to better reflect how people try on clothes in practice. In this work, we present WearAct, a streaming, high-quality, and interactive try-on framework. First, we develop an efficient pipeline that constructs training triplets consisting of a…",
    "headline": "WearAct streams interactive video virtual try-on",
    "brief": "Virtual try-on needs low delay and sharp clothing. WearAct adds user actions such as opening a jacket or lifting a hood. It is a streaming try-on system for video. The authors build training data from sets of three linked examples. It aims to show how people really try on clothes.",
@@ -1844,9 +2005,38 @@
    "importance": 5
   },
   {
+   "title": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure",
+   "url": "https://huggingface.co/papers/2612.11567",
+   "summary": "A paper proposes Armil, a way to check AI that improves its own infrastructure.",
+   "source": "HF Daily Papers",
+   "kind": "paper",
+   "published": "2026-12-06T19:00:00.000Z",
+   "upvotes": 20,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11567.png",
+   "signal": 30.0,
+   "lab": "other",
+   "id": "cbbf4da31c",
+   "rank": 30.0,
+   "raw": "Large language models can now optimize the kernels and runtimes that execute them, enabling an optimizer to accelerate its own infrastructure across rounds. Yet when a model runs on and inherits its own modifications, gating promotions solely by aggregate metrics admits silent numerical errors that corrupt the baseline and lock out later repairs. We introduce Armil, a system for verifiable recursive self-improvement…",
+   "headline": "Armil checks AI self-improvements for silent errors",
+   "brief": "Large language models can now optimize the kernels and runtimes they run on. The paper says that judging changes only by aggregate metrics can let silent numerical errors slip in. These errors can corrupt the baseline and block later repairs. The authors introduce Armil, a system for verifiable recursive self-improvement.",
+   "bullets": [
+    "LLMs can now optimize their own kernels and runtimes",
+    "Aggregate metrics can hide silent numerical errors",
+    "Armil is built for verifiable self-improvement"
+   ],
+   "why": "Shows why AI self-optimization needs checks beyond average scores.",
+   "term": {
+    "word": "kernels",
+    "meaning": "Small pieces of code that run heavy math on hardware."
+   },
+   "tag": "Research",
+   "importance": 7
+  },
+  {
    "title": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
    "url": "https://huggingface.co/papers/2612.13675",
-   "summary": "As agents built on foundation models take on complex interactive tasks, getting more supervision out of a limited number of environment interactions has become important for reinforcement learning (RL) of such agents. Auxiliary environment-prediction methods often train the agent to reconstruct the next textual observation, so their targets carry redundant feedback and cover only one transition of a long-horizon…",
+   "summary": "A paper proposes OSCP, a way to get more learning from few agent interactions.",
    "source": "HF Daily Papers",
    "kind": "paper",
    "published": "2026-12-07T19:00:00.000Z",
@@ -1855,26 +2045,26 @@
    "signal": 25.5,
    "lab": "other",
    "id": "528abcb63e",
-   "rank": 33.9
-  },
-  {
-   "title": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure",
-   "url": "https://huggingface.co/papers/2612.11567",
-   "summary": "Large language models can now optimize the kernels and runtimes that execute them, enabling an optimizer to accelerate its own infrastructure across rounds. Yet when a model runs on and inherits its own modifications, gating promotions solely by aggregate metrics admits silent numerical errors that corrupt the baseline and lock out later repairs. We introduce Armil, a system for verifiable recursive self-improvement…",
-   "source": "HF Daily Papers",
-   "kind": "paper",
-   "published": "2026-12-06T19:00:00.000Z",
-   "upvotes": 17,
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11567.png",
-   "signal": 25.5,
-   "lab": "other",
-   "id": "cbbf4da31c",
-   "rank": 25.5
+   "rank": 33.8,
+   "raw": "As agents built on foundation models take on complex interactive tasks, getting more supervision out of a limited number of environment interactions has become important for reinforcement learning (RL) of such agents. Auxiliary environment-prediction methods often train the agent to reconstruct the next textual observation, so their targets carry redundant feedback and cover only one transition of a long-horizon…",
+   "headline": "OSCP: better training signals for RL agents",
+   "brief": "Agents built on foundation models now handle complex interactive tasks. Reinforcement learning for them needs more supervision from a limited number of environment interactions. Older auxiliary methods rebuild the next text observation, so their targets carry redundant feedback. The paper's OSCP method aims to get more out of each interaction.",
+   "bullets": [
+    "Older methods repeat feedback in their targets",
+    "OSCP aims for more from few interactions"
+   ],
+   "why": "Shows a training idea for AI agents that may cut the data needed.",
+   "term": {
+    "word": "auxiliary",
+    "meaning": "Extra training goal added to help the main one."
+   },
+   "tag": "Research",
+   "importance": 6
   },
   {
    "title": "RiboLoop: A parameter-efficient and interpretable RNA foundation Model",
    "url": "https://huggingface.co/papers/2612.12434",
-   "summary": "RNA language models learn from unlabeled sequences to predict RNA structure, interactions, and function. However, how these different types of biological information emerge during computation remains unclear. Here, we introduce RiboLoop, a family of RNA foundation models that repeatedly apply shared Transformer layers, enabling greater computational depth without additional parameters while allowing representations…",
+   "summary": "A biology model that reuses shared Transformer layers for depth without extra parameters.",
    "source": "HF Daily Papers",
    "kind": "paper",
    "published": "2026-12-07T19:00:00.000Z",
@@ -1883,12 +2073,26 @@
    "signal": 22.5,
    "lab": "other",
    "id": "8b560a012b",
-   "rank": 30.9
+   "rank": 30.8,
+   "raw": "RNA language models learn from unlabeled sequences to predict RNA structure, interactions, and function. However, how these different types of biological information emerge during computation remains unclear. Here, we introduce RiboLoop, a family of RNA foundation models that repeatedly apply shared Transformer layers, enabling greater computational depth without additional parameters while allowing representations…",
+   "headline": "RiboLoop: RNA model reuses layers for more depth",
+   "brief": "RNA language models learn from unlabeled sequences to predict structure, interactions and function. The paper introduces RiboLoop, a family of RNA foundation models. It repeatedly applies shared Transformer layers, which adds computing depth without extra parameters. The paper looks at how biological information forms during computation, which is still unclear.",
+   "bullets": [
+    "Reuses shared Transformer layers",
+    "Adds depth without extra parameters"
+   ],
+   "why": "Shows parameter reuse, an idea you can apply to small models.",
+   "term": {
+    "word": "RNA",
+    "meaning": "A molecule that carries genetic instructions in cells."
+   },
+   "tag": "Research",
+   "importance": 5
   },
   {
    "title": "FireAnt: Frugal Inference and Resource-Efficient Agent for On-device Phone Control",
    "url": "https://huggingface.co/papers/2612.06285",
-   "summary": "Most work on autonomous phone control treats efficiency as a question of agent design alone: shrink or speed up the policy while leaving the environment it acts in - almost always a real, GUI-first application, driven through screenshots and a vision-language backbone - untouched. This default is not incidental: public benchmarks that control include the controlling of real apps don't offer workarounds when those…",
+   "summary": "A paper on FireAnt, an efficient phone-control agent that runs on the device itself.",
    "source": "HF Daily Papers",
    "kind": "paper",
    "published": "2026-12-06T19:00:00.000Z",
@@ -1897,12 +2101,27 @@
    "signal": 21.0,
    "lab": "other",
    "id": "642413a7ad",
-   "rank": 21.0
+   "rank": 21.0,
+   "raw": "Most work on autonomous phone control treats efficiency as a question of agent design alone: shrink or speed up the policy while leaving the environment it acts in - almost always a real, GUI-first application, driven through screenshots and a vision-language backbone - untouched. This default is not incidental: public benchmarks that control include the controlling of real apps don't offer workarounds when those…",
+   "headline": "FireAnt: a cheap, efficient agent for phone control",
+   "brief": "Most work on autonomous phone control makes the agent itself smaller or faster. Those agents usually drive real apps through screenshots and vision-language backbones. The paper introduces FireAnt, a frugal, resource-efficient agent for on-device phone control. It aims to make phone control cheaper to run.",
+   "bullets": [
+    "Most work shrinks only the agent",
+    "Phone agents use screenshots and vision models",
+    "FireAnt targets cheaper on-device control"
+   ],
+   "why": "Shows a cost-saving angle for on-device agents, not only smaller models.",
+   "term": {
+    "word": "vision-language",
+    "meaning": "Model that understands both images and text."
+   },
+   "tag": "Agents",
+   "importance": 6
   },
   {
    "title": "What Memory Do World Models Need?",
    "url": "https://huggingface.co/papers/2612.13504",
-   "summary": "Interactive video world models must preserve a scene's appearance and spatial layout on revisits. This requires earlier visual information, but retaining the growing history is increasingly costly. To reduce this cost, learned memory compression condenses long-range context into compact states but can lose fine detail and spatial consistency. Training-free history selection retains detailed observations, yet may…",
+   "summary": "A paper asks what memory interactive video world models need to keep scenes consistent.",
    "source": "HF Daily Papers",
    "kind": "paper",
    "published": "2026-12-07T19:00:00.000Z",
@@ -1911,12 +2130,27 @@
    "signal": 21.0,
    "lab": "other",
    "id": "7a8defba72",
-   "rank": 29.4
+   "rank": 29.3,
+   "raw": "Interactive video world models must preserve a scene's appearance and spatial layout on revisits. This requires earlier visual information, but retaining the growing history is increasingly costly. To reduce this cost, learned memory compression condenses long-range context into compact states but can lose fine detail and spatial consistency. Training-free history selection retains detailed observations, yet may…",
+   "headline": "Which memory do video world models really need?",
+   "brief": "Interactive video world models must keep a scene's look and layout when revisited. That needs earlier visual information, but keeping all history is costly. Learned memory compression saves space but can lose fine detail and spatial consistency. Training-free history selection keeps detailed observations.",
+   "bullets": [
+    "Keeping full history is costly",
+    "Compression can lose detail",
+    "History selection keeps detail"
+   ],
+   "why": "Shows the memory trade-off in video models, relevant if you build generators.",
+   "term": {
+    "word": "compression",
+    "meaning": "Making data smaller while keeping its main meaning."
+   },
+   "tag": "Research",
+   "importance": 5
   },
   {
    "title": "DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer",
    "url": "https://huggingface.co/papers/2612.12225",
-   "summary": "Despite recent progress in on-device image generation, supporting diverse generation and editing tasks while maintaining high visual quality remains challenging. We introduce DreamLite2, a compact Diffusion Transformer (DiT) that unifies text-to-image generation with instruction-guided single- and multi-image editing on mobile devices. DreamLite2 features a 0.39B-parameter hybrid DiT backbone that combines linear…",
+   "summary": "A compact image model that generates and edits images on mobile devices.",
    "source": "HF Daily Papers",
    "kind": "paper",
    "published": "2026-12-07T19:00:00.000Z",
@@ -1925,7 +2159,22 @@
    "signal": 19.5,
    "lab": "other",
    "id": "1ece27b2ab",
-   "rank": 27.9
+   "rank": 27.8,
+   "raw": "Despite recent progress in on-device image generation, supporting diverse generation and editing tasks while maintaining high visual quality remains challenging. We introduce DreamLite2, a compact Diffusion Transformer (DiT) that unifies text-to-image generation with instruction-guided single- and multi-image editing on mobile devices. DreamLite2 features a 0.39B-parameter hybrid DiT backbone that combines linear…",
+   "headline": "DreamLite2: small model makes and edits images on phones",
+   "brief": "DreamLite2 is a compact Diffusion Transformer for image work on mobile devices. It handles text-to-image generation and instruction-guided editing of one or more images. It has a 0.39B-parameter hybrid DiT backbone that combines linear attention with other parts.",
+   "bullets": [
+    "Runs on mobile devices",
+    "0.39B-parameter hybrid backbone",
+    "Edits one or many images from instructions"
+   ],
+   "why": "Shows small on-device image models are getting practical for apps.",
+   "term": {
+    "word": "Diffusion Transformer",
+    "meaning": "Image model that builds pictures by removing noise step by step."
+   },
+   "tag": "Research",
+   "importance": 6
   }
  ],
  "videos": [
@@ -1937,7 +2186,7 @@
    "kind": "video",
    "published": "2026-12-04T16:48:06+00:00",
    "videoId": "jB7dhzsucMs",
-   "views": 1335937,
+   "views": 1336271,
    "signal": 100,
    "lab": "open",
    "id": "ae6da43ccf",
@@ -1967,12 +2216,12 @@
    "kind": "video",
    "published": "2026-12-07T20:21:17+00:00",
    "videoId": "ICptdNWO4S0",
-   "views": 945060,
+   "views": 947207,
    "signal": 100,
    "lab": "other",
    "id": "b9c24688bf",
    "thumbnail": "https://i.ytimg.com/vi/ICptdNWO4S0/hqdefault.jpg",
-   "rank": 104.5,
+   "rank": 104.4,
    "raw": "Start a free 14-day CodeRabbit Triage trial, no credit card required: https://coderabbit.link/fireship-013 Taylor Otwell spent 15 years defending PHP, then rebuilt Laravel in Rust in 2 months. Let's dive in. Want more Fireship? 🗞️ Newsletter: https://bytes.dev 🧠 Courses: https://fireship.dev",
    "headline": "Laravel creator rebuilds his framework in Rust",
    "brief": "Taylor Otwell spent 15 years defending PHP, a popular programming language for websites. Then he rebuilt Laravel, his well-known web framework, in Rust in two months. Rust is a fast language that many developers like. The Fireship video covers this big change. It shows how a long-time PHP fan moved his life's work to a new language.",
@@ -1997,12 +2246,12 @@
    "kind": "video",
    "published": "2026-12-08T14:23:44+00:00",
    "videoId": "9cAkSBXcPUk",
-   "views": 235305,
-   "signal": 94.45957386725999,
+   "views": 236911,
+   "signal": 94.49502271069395,
    "lab": "open",
    "id": "3daf081ee6",
    "thumbnail": "https://i.ytimg.com/vi/9cAkSBXcPUk/hqdefault.jpg",
-   "rank": 113.4,
+   "rank": 113.3,
    "raw": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 Qwen 4 35B is available here: https://huggingface.co/Qwen/Qwen4-35B-A3B Sources: https://x.com/jurlycat/status/2129401253717533047 https://x.com/witcheer/status/2128798970592030934 https://x.com/analogalok/status/2128823743585902893 https://x.com/loktar00/status/2128699741164777781…",
    "headline": "Viral posts claim a free AI beats paid plans",
    "brief": "A video shows Qwen 4 35B, an AI model you can get from Hugging Face. Several social media posts claim it makes paid AI subscriptions look bad. These posts are not confirmed. The video links to the model page and a GPU cloud service from Lambda. Check the claims yourself before you believe them.",
@@ -2023,12 +2272,12 @@
    "kind": "video",
    "published": "2026-12-08T16:56:53+00:00",
    "videoId": "Np09kWcQXzU",
-   "views": 170468,
-   "signal": 92.77971439036511,
+   "views": 171348,
+   "signal": 92.80654847572815,
    "lab": "google",
    "id": "ac2a038703",
    "thumbnail": "https://i.ytimg.com/vi/Np09kWcQXzU/hqdefault.jpg",
-   "rank": 125.8,
+   "rank": 125.6,
    "raw": "Nano Banana 3 moves beyond one-shot image generation to give you hands-on control over your visuals. Instead of starting over with every turn, the model understands the individual parts of your image, so you can isolate, move, or resize elements while keeping the rest of your picture consistent, using a simple tap, movement, scribble, or prompt. Nano Banana 3 is rolling out globally across Google…",
    "headline": "Nano Banana 3 lets you edit parts of images",
    "brief": "Google DeepMind released Nano Banana 3, an image tool. It goes beyond making one image at a time. The model understands the separate parts of your picture. You can isolate, move, or resize an element while the rest stays the same. You can use a tap, a movement, a scribble, or a text prompt. It is rolling out globally across Google products.",
@@ -2053,12 +2302,12 @@
    "kind": "video",
    "published": "2026-12-07T15:40:40+00:00",
    "videoId": "S402tNrNeg4",
-   "views": 116325,
-   "signal": 90.78807673446366,
+   "views": 116395,
+   "signal": 90.79121189582324,
    "lab": "anthropic",
    "id": "0deced105b",
    "thumbnail": "https://i.ytimg.com/vi/S402tNrNeg4/hqdefault.jpg",
-   "rank": 103.6,
+   "rank": 103.4,
    "raw": "Frontier models are now being paused at the discretion of the NSA, while labs debate the best mechanisms for ensuring humans control the future. From Anthropic’s proposal and Dario’s new essay, to OpenAI’s bold move and TheInformation leaks. Plus, of course, the internal model results that say how unpredictable the near future might be...…",
    "headline": "NSA steps in as US takes AI risk seriously",
    "brief": "A video says frontier AI models, the most advanced ones, can now be paused at the discretion of the NSA, the US spy agency. Labs are debating how humans can keep control of future AI. The video covers ideas from Anthropic and OpenAI, plus a new essay from Dario Amodei. It also says internal model results show the near future could be hard to predict.",
@@ -2088,7 +2337,7 @@
    "lab": "openai",
    "id": "ed45b1a911",
    "thumbnail": "https://i.ytimg.com/vi/5dsbNngehvs/hqdefault.jpg",
-   "rank": 122.2,
+   "rank": 122.0,
    "raw": "Just listed 🏡: ChatGPT for Real Estate. Here’s what our new Real Estate Agent plugin and partner plugins can help you do: - Build personalized home search sites - Draft buyer follow-ups with Cloze and Follow Up Boss - Virtually stage rooms with Pedra and QuickStage - Build closing checklists from Docusign and BoldTrail BackOffice - Create marketing materials with Adobe and Canva Take busywork off…",
    "headline": "OpenAI launches ChatGPT for Real Estate plugins",
    "brief": "OpenAI launched a Real Estate Agent plugin and partner plugins for ChatGPT. They can build personalized home search sites and draft buyer follow-ups. They can also make closing checklists and create marketing materials. Partners named include Cloze, Follow Up Boss, Pedra, QuickStage, Docusign, BoldTrail BackOffice, Adobe, and Canva.",
@@ -2113,12 +2362,12 @@
    "kind": "video",
    "published": "2026-12-09T04:33:20+00:00",
    "videoId": "FKAAgghZliI",
-   "views": 28286,
-   "signal": 83.41885844445682,
+   "views": 28618,
+   "signal": 83.47967135211476,
    "lab": "open",
    "id": "3f871e5935",
    "thumbnail": "https://i.ytimg.com/vi/FKAAgghZliI/hqdefault.jpg",
-   "rank": 113.7
+   "rank": 113.6
   },
   {
    "title": "How Sierra used Codex to test 100+ pull requests",
@@ -2133,7 +2382,7 @@
    "lab": "openai",
    "id": "e00d251b26",
    "thumbnail": "https://i.ytimg.com/vi/xs5EmF0Wg_g/hqdefault.jpg",
-   "rank": 113.2
+   "rank": 113.1
   }
  ],
  "builds": [
@@ -2150,7 +2399,7 @@
    "signal": 100,
    "lab": "anthropic",
    "id": "73ed329b3f",
-   "rank": 124.1,
+   "rank": 124.0,
    "raw": "A lightweight Linear alternative for you and Claude Code",
    "headline": "Frostbyte",
    "brief": "Frostbyte is a lightweight alternative to Linear, a tool for planning work. It is made for you and Claude Code, a coding agent from Anthropic. It was shared on Show HN, where makers post new projects.",
@@ -2164,28 +2413,31 @@
    "importance": 5
   },
   {
-   "title": "Fencer Intel",
-   "url": "https://www.producthunt.com/products/fencer-intel",
-   "summary": "Fencer Intel is a free tool. It looks for security holes in the outside code your project uses.",
+   "title": "ForeverLink",
+   "url": "https://www.producthunt.com/products/foreverlink",
+   "summary": "ForeverLink is an MCP server for World of Warcraft characters. It lets AI tools connect to your character.",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-07T16:24:10-08:00",
+   "published": "2026-12-08T12:46:17-08:00",
    "signal": 45,
    "lab": "other",
-   "id": "c5b6423722",
-   "rank": 57.7,
-   "raw": "Find exploited vulnerabilities in your dependencies, free",
-   "headline": "Fencer Intel finds known security holes in your libraries",
-   "brief": "Fencer Intel is a free tool for developers. It checks the outside code your project depends on. It looks for security holes that attackers are already using.",
-   "bullets": [],
-   "idea": "You could run it on one of your side projects to see if any library needs an update.",
-   "why": "Outside libraries often carry security holes, and this helps you find them fast.",
+   "id": "cadd32801a",
+   "rank": 73.9,
+   "raw": "The MCP for your World of Warcraft character",
+   "headline": "ForeverLink connects AI to World of Warcraft characters",
+   "brief": "ForeverLink is a product on Product Hunt. It is described as an MCP for a World of Warcraft character. MCP is a standard way for AI apps to connect to outside tools. The product page gives few other details.",
+   "bullets": [
+    "Built as an MCP for World of Warcraft characters",
+    "Listed on Product Hunt today"
+   ],
+   "idea": "You could build a small MCP server for a game or app you already use, to test how AI tools connect to it.",
+   "why": "It shows how people are using MCP to link AI to everyday apps.",
    "term": {
-    "word": "vulnerabilities",
-    "meaning": "Weak spots in code that bad people can attack."
+    "word": "MCP",
+    "meaning": "A standard way for AI apps to connect to outside tools and data."
    },
    "tag": "Tool",
-   "importance": 6
+   "importance": 4
   },
   {
    "title": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
@@ -2224,7 +2476,7 @@
    "signal": 66,
    "lab": "open",
    "id": "2f413a6045",
-   "rank": 75.9,
+   "rank": 75.8,
    "raw": "Nowadays there are a lot of tools to help teams check the quality of the code they are building, and...",
    "headline": "Who tests the tests?",
    "brief": "A dev.to post introduces an open source tool that checks the quality of tests. Many tools now help teams check their code. This tool looks at the tests themselves.",
@@ -2251,7 +2503,7 @@
    "signal": 81.5,
    "lab": "other",
    "id": "5f2a21e981",
-   "rank": 104.2,
+   "rank": 104.0,
    "raw": "A Gmail client for multiple accounts and AI agents",
    "headline": "Minimail: one inbox for many accounts",
    "brief": "Minimail is a Gmail client that works with multiple accounts. It also supports AI agents. It was shared on Show HN, where makers post new projects.",
@@ -2269,24 +2521,31 @@
    "importance": 3
   },
   {
-   "title": "Motionmallow",
-   "url": "https://www.producthunt.com/products/motionmallow",
-   "summary": "Motionmallow is a video editing tool. It does the editing work for you automatically.",
+   "title": "Typist",
+   "url": "https://www.producthunt.com/products/typist-3",
+   "summary": "A voice keyboard that types Hinglish the way people text.",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-06T05:13:00-08:00",
+   "published": "2026-12-07T19:56:32-08:00",
    "signal": 45,
    "lab": "other",
-   "id": "8a0e8d3984",
-   "rank": 45,
-   "raw": "The video editor that does the editing for you",
-   "headline": "Motionmallow is a video editor that edits for you",
-   "brief": "Motionmallow is a video editor that does the editing work for you. The product page describes it as doing the editing automatically. No other details are known from this listing.",
-   "bullets": [],
-   "idea": "You could compare its automatic cuts with your own edits to learn how it picks scenes.",
-   "why": "Skip unless curious.",
-   "tag": "Video",
-   "importance": 4
+   "id": "0b880bbde2",
+   "rank": 60.4,
+   "headline": "Typist: voice keyboard for typing Hinglish like texts",
+   "tag": "Tool",
+   "importance": 5,
+   "raw": "Voice keyboard that types Hinglish the way you text",
+   "brief": "Typist is a voice keyboard listed on Product Hunt. It types Hinglish the way you text.",
+   "bullets": [
+    "Works as a voice keyboard",
+    "Types Hinglish the way you text"
+   ],
+   "idea": "You could build voice input for your own language mix, like Hinglish, in your apps.",
+   "why": "A small, fun example of voice typing for mixed-language users.",
+   "term": {
+    "word": "Hinglish",
+    "meaning": "A mix of Hindi and English, written in English letters."
+   }
   },
   {
    "title": "harness-hub/harness-leaderboard",
@@ -2321,7 +2580,7 @@
    "signal": 46,
    "lab": "other",
    "id": "e1b48218a5",
-   "rank": 70.3,
+   "rank": 70.2,
    "raw": "When I started working on a utility-based Android application, I thought the biggest challenge would...",
    "headline": "Lessons from building Cometflow, an Android app",
    "brief": "A dev.to post shares lessons from building Cometflow, a utility Android app. The author thought the hardest part would be something else.",
@@ -2362,28 +2621,27 @@
    "importance": 5
   },
   {
-   "title": "hivemon",
-   "url": "https://www.producthunt.com/products/hivemon",
-   "summary": "hivemon is an agentic process monitor for your terminal. It is a tool that acts on its own.",
+   "title": "Career Visibility Report by Trove",
+   "url": "https://www.producthunt.com/products/career-visibility-report-by-trove",
+   "summary": "A free Product Hunt tool that shows what AI tells people about you.",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-07T10:13:31-08:00",
+   "published": "2026-12-08T07:24:01-08:00",
    "signal": 45,
    "lab": "other",
-   "id": "65c7792cdb",
-   "rank": 52.8,
-   "raw": "An agentic process monitor for your terminal",
-   "headline": "hivemon is an AI tool that watches your terminal",
-   "brief": "hivemon is a tool for your terminal, the text window where you run commands. It is described as an agentic process monitor, meaning it can act on its own to watch running programs. No other details are known from this listing.",
-   "bullets": [],
-   "idea": "You could try it while running a long training job to see how it reports problems.",
-   "why": "Agent-style monitoring tools can help you spot stuck or failing jobs faster.",
-   "term": {
-    "word": "agentic",
-    "meaning": "Able to act on its own to finish a task."
-   },
-   "tag": "Agents",
-   "importance": 5
+   "id": "73cd910843",
+   "rank": 69.6,
+   "headline": "Free report shows what AI says about you",
+   "tag": "Business",
+   "importance": 4,
+   "raw": "See what AI tells people about you for free",
+   "brief": "Career Visibility Report by Trove is listed on Product Hunt. It is free. It shows what AI tells people about you. Pricing and method are not clear yet.",
+   "bullets": [
+    "Free to use",
+    "Shows what AI says about your career"
+   ],
+   "idea": "You could check how AI describes your own profile before applying for jobs.",
+   "why": "Shows how AI systems may describe your public career, which matters for job search."
   },
   {
    "title": "MiniMaxAI/minimax-h3-image",
@@ -2418,7 +2676,7 @@
    "signal": 36,
    "lab": "other",
    "id": "818964cfed",
-   "rank": 60.4,
+   "rank": 60.2,
    "raw": "The HTML report had two green steps. I had written exactly one test. Both numbers were correct. The...",
    "headline": "One test showed two passing steps in report",
    "brief": "A developer wrote exactly one test. Their HTML report showed two green steps. Both numbers were correct, which raised a question: what should the report count?",
@@ -2445,7 +2703,7 @@
    "signal": 38.0,
    "lab": "other",
    "id": "f360d274b5",
-   "rank": 38.2,
+   "rank": 38.1,
    "raw": "",
    "headline": "Cut agent costs with typed outputs",
    "brief": "A developer shared a tool called Jev on Show HN. It is said to cut the cost of AI agents without hurting how well they work.",
@@ -2456,23 +2714,32 @@
    "importance": 5
   },
   {
-   "title": "GrowDesk",
-   "url": "https://www.producthunt.com/products/growdesk",
-   "summary": "GrowDesk shows what ChatGPT says about your business. It also helps you fix what it finds.",
+   "title": "Nano Banana 3",
+   "url": "https://www.producthunt.com/products/nano-banana-3-6",
+   "summary": "Google's image model makes 8K output, with transparency and layers.",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-07T11:11:36-08:00",
+   "published": "2026-12-08T09:04:50-08:00",
    "signal": 45,
-   "lab": "openai",
-   "id": "df649605f0",
-   "rank": 65.6,
-   "raw": "See what ChatGPT says about your business, then fix it",
-   "headline": "GrowDesk shows what ChatGPT says about your business",
-   "brief": "GrowDesk checks what ChatGPT says about a business. It then helps the owner fix the answers. No other details are known from this listing.",
-   "bullets": [],
-   "why": "Skip unless curious.",
-   "tag": "Business",
-   "importance": 3
+   "lab": "google",
+   "id": "a1cfeb7e1d",
+   "rank": 82.9,
+   "headline": "Google's Nano Banana 3 image model: 8K, layers",
+   "tag": "Model release",
+   "importance": 7,
+   "raw": "Google's image model with 8K output, transparency and layers",
+   "brief": "Nano Banana 3 is an image model from Google, listed on Product Hunt. It can make 8K output. It also supports transparency and layers, which helps when editing parts of a picture separately. Speed and price are not stated yet.",
+   "bullets": [
+    "Outputs 8K images",
+    "Supports transparency",
+    "Supports layers"
+   ],
+   "idea": "You could test its layered 8K output in your own image project.",
+   "why": "Layers and transparency could make image editing easier in your own apps.",
+   "term": {
+    "word": "transparency",
+    "meaning": "Parts of an image that can be see-through."
+   }
   },
   {
    "title": "kandinskylab/Kandinsky-ImageSR-2.0-Demo",
@@ -2507,7 +2774,7 @@
    "signal": 32,
    "lab": "other",
    "id": "4a4b727cb1",
-   "rank": 55.1,
+   "rank": 55.0,
    "raw": "On a local model, our agent filled gaps in silence and called its \"I can't\" tool once in 28 runs. What made it say so: facts returned by tools.",
    "headline": "Agent rarely admitted it could not do tasks",
    "brief": "A developer ran a local AI agent, a program that works on its own. The agent filled gaps in silence instead of admitting limits. It used its 'I can't' tool once in 28 runs. Facts returned by tools were what made it say so.",
@@ -2538,7 +2805,7 @@
    "signal": 33.5,
    "lab": "other",
    "id": "dfe5f958f6",
-   "rank": 56.5,
+   "rank": 56.3,
    "raw": "",
    "headline": "Small 2B model checks grammar in many languages",
    "brief": "A developer trained a small language model with 2 billion parameters. Parameters are the settings a model learns. It is built to check grammar in several languages.",
@@ -2557,28 +2824,31 @@
    "importance": 4
   },
   {
-   "title": "Doan",
-   "url": "https://www.producthunt.com/products/doan",
-   "summary": "Doan lets you design screens with your coding agent. This happens before the agent writes any code.",
+   "title": "StatsRaven",
+   "url": "https://www.producthunt.com/products/statsraven",
+   "summary": "A Product Hunt tool: analytics you host yourself and can talk to.",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-08T04:46:42-08:00",
+   "published": "2026-12-07T04:08:41-08:00",
    "signal": 45,
    "lab": "other",
-   "id": "a8bc9a6657",
-   "rank": 67.6,
-   "raw": "Design screens with your coding agent before it writes code",
-   "headline": "Doan lets you design screens before your agent codes",
-   "brief": "Doan is a tool for designing app screens with a coding agent. The design happens before the agent writes any code. No other details are known from this listing.",
-   "bullets": [],
-   "idea": "You could sketch a wardrobe app screen in Doan first, then have your coding agent build it.",
-   "why": "Designing first may save you from rewriting code when the screen plan changes.",
+   "id": "53c4ce3187",
+   "rank": 47.8,
+   "headline": "StatsRaven: self-hosted analytics you can talk to",
+   "tag": "Tool",
+   "importance": 5,
+   "raw": "Self-hosted analytics you can talk to",
+   "brief": "StatsRaven is a Product Hunt tool for analytics. You run it on your own server, which is what self-hosted means. You can talk to it to get your data. No prices are given yet.",
+   "bullets": [
+    "Runs on your own server",
+    "You can talk to your data"
+   ],
+   "idea": "You could add talk-to-your-data analytics to a side project.",
+   "why": "Shows a plain-speech way to query analytics, handy for dashboards.",
    "term": {
-    "word": "coding agent",
-    "meaning": "An AI helper that writes computer code for you."
-   },
-   "tag": "Agents",
-   "importance": 5
+    "word": "self-hosted",
+    "meaning": "Run on your own server, not a company's cloud."
+   }
   },
   {
    "title": "waitinghere/Krea2T-Revamped",
@@ -2613,7 +2883,7 @@
    "signal": 29,
    "lab": "openai",
    "id": "3f78a562a1",
-   "rank": 56.6,
+   "rank": 56.5,
    "raw": "GMI Cloud's inference API speaks the OpenAI chat completions format, so you can already point...",
    "headline": "New GMI Cloud package works with LlamaIndex",
    "brief": "A developer wrote llama-index-llms-gmicloud, a package for LlamaIndex. GMI Cloud's inference API uses the OpenAI chat completions format. This means existing code made for that format can point to GMI Cloud. The package sets better default settings.",
@@ -2643,7 +2913,7 @@
    "signal": 32.0,
    "lab": "open",
    "id": "6723c7f8f9",
-   "rank": 54.9,
+   "rank": 54.8,
    "raw": "Open-source, zero-auth MCP callback server in Go",
    "headline": "Callhome is a free Go server for MCP callbacks",
    "brief": "Callhome is an open-source project shared on Show HN. It is a callback server written in Go. A callback server receives a message back from another program. It is zero-auth, which means it needs no login. It works with MCP.",
@@ -2662,30 +2932,23 @@
    "importance": 6
   },
   {
-   "title": "ForeverLink",
-   "url": "https://www.producthunt.com/products/foreverlink",
-   "summary": "ForeverLink is an MCP server for World of Warcraft characters. It lets AI tools connect to your character.",
+   "title": "Motionmallow",
+   "url": "https://www.producthunt.com/products/motionmallow",
+   "summary": "Motionmallow is a video editing tool. It does the editing work for you automatically.",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-08T12:46:17-08:00",
+   "published": "2026-12-06T05:13:00-08:00",
    "signal": 45,
    "lab": "other",
-   "id": "cadd32801a",
-   "rank": 74.0,
-   "raw": "The MCP for your World of Warcraft character",
-   "headline": "ForeverLink connects AI to World of Warcraft characters",
-   "brief": "ForeverLink is a product on Product Hunt. It is described as an MCP for a World of Warcraft character. MCP is a standard way for AI apps to connect to outside tools. The product page gives few other details.",
-   "bullets": [
-    "Built as an MCP for World of Warcraft characters",
-    "Listed on Product Hunt today"
-   ],
-   "idea": "You could build a small MCP server for a game or app you already use, to test how AI tools connect to it.",
-   "why": "It shows how people are using MCP to link AI to everyday apps.",
-   "term": {
-    "word": "MCP",
-    "meaning": "A standard way for AI apps to connect to outside tools and data."
-   },
-   "tag": "Tool",
+   "id": "8a0e8d3984",
+   "rank": 45,
+   "raw": "The video editor that does the editing for you",
+   "headline": "Motionmallow is a video editor that edits for you",
+   "brief": "Motionmallow is a video editor that does the editing work for you. The product page describes it as doing the editing automatically. No other details are known from this listing.",
+   "bullets": [],
+   "idea": "You could compare its automatic cuts with your own edits to learn how it picks scenes.",
+   "why": "Skip unless curious.",
+   "tag": "Video",
    "importance": 4
   }
  ],
@@ -2851,6 +3114,24 @@
    "id": "454c37f689"
   },
   {
+   "title": "One writing assignment for an intro class that worked very well this semester: in-class 40",
+   "url": "https://bsky.app/profile/tedunderwood.com/post/3n47b2zwsis2b",
+   "summary": "One writing assignment for an intro class that worked very well this semester: in-class 400 word essay that I graded and responded to, followed by an expansion/revision done at home with AI critique/feedback encouraged.\n\nThe goal was to complicate the argument, but still sound like yourself.",
+   "source": "Bluesky",
+   "kind": "post",
+   "published": "2026-12-09T01:55:48.109000+00:00",
+   "author": "Ted Underwood",
+   "handle": "tedunderwood.com",
+   "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:565ebob5f6hw33hjdkxty6qj/bafkreics7dmvbnyn5hjc634kbx3il4pslrusu63g7ge26m5e3jrgrr45ju",
+   "likes": 82,
+   "reposts": 6,
+   "link": null,
+   "image": null,
+   "signal": 30.5,
+   "lab": "other",
+   "id": "17d1ab198a"
+  },
+  {
    "title": "This is the biggest open question about LLM mathematics in my view. Could a Claude whose k",
    "url": "https://bsky.app/profile/colin-fraser.net/post/3n46bz6u62k2r",
    "summary": "This is the biggest open question about LLM mathematics in my view. Could a Claude whose knowledge cutoff was 1860 pursue the theory of infinite cardinalities in the face of the merciless ridicule of the mathematical establishment? Would it have written off Cantor as a crank?",
@@ -2867,24 +3148,6 @@
    "signal": 30.5,
    "lab": "other",
    "id": "3d160a691b"
-  },
-  {
-   "title": "One writing assignment for an intro class that worked very well this semester: in-class 40",
-   "url": "https://bsky.app/profile/tedunderwood.com/post/3n47b2zwsis2b",
-   "summary": "One writing assignment for an intro class that worked very well this semester: in-class 400 word essay that I graded and responded to, followed by an expansion/revision done at home with AI critique/feedback encouraged.\n\nThe goal was to complicate the argument, but still sound like yourself.",
-   "source": "Bluesky",
-   "kind": "post",
-   "published": "2026-12-09T01:55:48.109000+00:00",
-   "author": "Ted Underwood",
-   "handle": "tedunderwood.com",
-   "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:565ebob5f6hw33hjdkxty6qj/bafkreics7dmvbnyn5hjc634kbx3il4pslrusu63g7ge26m5e3jrgrr45ju",
-   "likes": 81,
-   "reposts": 6,
-   "link": null,
-   "image": null,
-   "signal": 30.25,
-   "lab": "other",
-   "id": "17d1ab198a"
   },
   {
    "title": "I have been asking various AIs to make a shader (a procedurally generated program using ma",
@@ -2927,6 +3190,24 @@
    "id": "6654282cf4"
   },
   {
+   "title": "I will say I found that it is not the mere presence of “not X but Y” constructions that Pa",
+   "url": "https://bsky.app/profile/colin-fraser.net/post/3n46um7jklk2r",
+   "summary": "I will say I found that it is not the mere presence of “not X but Y” constructions that Pangram flags.\n\n1. There appear to be strong near-universal “human” tells that veto AI tells for Pangram.\n\n2. It’s a lot more about the specific choices of X and Y than it is about the construct itself.",
+   "source": "Bluesky",
+   "kind": "post",
+   "published": "2026-12-08T22:12:45.758000+00:00",
+   "author": "Colin",
+   "handle": "colin-fraser.net",
+   "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:6rdthm3ihpqfd7vn2q2ktjrz/bafkreich5nw7tb63vjj2r4uohk5pk753lvru2b53s4qaqvszfzwc5oeq7q",
+   "likes": 34,
+   "reposts": 1,
+   "link": null,
+   "image": null,
+   "signal": 18.5,
+   "lab": "other",
+   "id": "c77750712c"
+  },
+  {
    "title": "If you're experimenting with using agents to make slides, a few pieces of advice:\n1. Don't",
    "url": "https://bsky.app/profile/natolambert.bsky.social/post/3n464p7hy2a2k",
    "summary": "If you're experimenting with using agents to make slides, a few pieces of advice:\n1. Don't lock yourself into one model's ecosystem (e.g. just claude artifacts)\n2. Use/fork existing software for markdown based slides, no need to vibe code from scratch\ntry my tool: github.com/natolambert/...",
@@ -2947,24 +3228,6 @@
    "signal": 18.25,
    "lab": "other",
    "id": "14d0a3e731"
-  },
-  {
-   "title": "Charting out the prompts that do and don’t get rejected by Claude until a beautiful proof ",
-   "url": "https://bsky.app/profile/colin-fraser.net/post/3n46xhx4mfc2r",
-   "summary": "Charting out the prompts that do and don’t get rejected by Claude until a beautiful proof of P=NP materializes in the negative space",
-   "source": "Bluesky",
-   "kind": "post",
-   "published": "2026-12-08T23:04:03.954000+00:00",
-   "author": "Colin",
-   "handle": "colin-fraser.net",
-   "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:6rdthm3ihpqfd7vn2q2ktjrz/bafkreich5nw7tb63vjj2r4uohk5pk753lvru2b53s4qaqvszfzwc5oeq7q",
-   "likes": 33,
-   "reposts": 0,
-   "link": null,
-   "image": null,
-   "signal": 18.25,
-   "lab": "other",
-   "id": "37d179e5ec"
   },
   {
    "title": "I've been working on a lecture this fall for intro to AI or intro to RL courses, to build ",
@@ -3008,7 +3271,7 @@
   }
  ],
  "counts": {
-  "labs": 26,
+  "labs": 25,
   "hn": 18,
   "lobsters": 3,
   "repos": 14,
