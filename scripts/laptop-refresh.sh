@@ -50,7 +50,10 @@ pathlib.Path("pipeline/editorial.json").write_text(json.dumps(notes, ensure_asci
 PY
     python3 pipeline/fetch.py --reapply
   else
-    log "Claude wrote no notes; keeping plain summaries"
+    log "Claude wrote no notes (is Claude Code logged in? run: claude, then /login). Nothing pushed."
+    git checkout -q -- public/data pipeline 2>/dev/null
+    rm -rf "$WORK"
+    exit 0
   fi
 fi
 rm -rf "$WORK"
