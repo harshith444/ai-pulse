@@ -8,6 +8,9 @@
 # Claude is only allowed to Read and Write files (no shell, no web). Logs: ~/Library/Logs/pulse-refresh.log
 
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+# long-lived Claude Code token for unattended runs, kept in the macOS Keychain (made with: claude setup-token)
+TOKEN="$(security find-generic-password -s pulse-claude-token -w 2>/dev/null)"
+[ -n "$TOKEN" ] && export CLAUDE_CODE_OAUTH_TOKEN="$TOKEN"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 STAMP="$HOME/.pulse-refresh-last"
 LOCK="/tmp/pulse-refresh.lock"
@@ -50,7 +53,7 @@ pathlib.Path("pipeline/editorial.json").write_text(json.dumps(notes, ensure_asci
 PY
     python3 pipeline/fetch.py --reapply
   else
-    log "Claude wrote no notes (is Claude Code logged in? run: claude, then /login). Nothing pushed."
+    log "Claude wrote no notes (token missing or expired? see setup steps in this file). Nothing pushed."
     git checkout -q -- public/data pipeline 2>/dev/null
     rm -rf "$WORK"
     exit 0
