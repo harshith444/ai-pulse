@@ -12,5 +12,10 @@
 "Bigger batch sizes always make training converge faster per step.",
 "Storing weights in 4-bit instead of 16-bit cuts their memory about fourfold.",
 "How does top-k sampling pick the next token from a model's scores?",
-"In MCP, which side exposes tools, resources and prompts to a client?"
+"In MCP, which side exposes tools, resources and prompts to a client?",
+"Why do we split data into train, validation and test sets?",
+"A mixture-of-experts model runs all its parameters for every token.",
+"Most vector databases return approximate, not exact, nearest neighbors.",
+"How does a RAG pipeline answer a question?",
+"An LLM agent calls a tool. What must happen next?"
 ]

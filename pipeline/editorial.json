@@ -1,247 +1,181 @@
 {
  "stories": [
   {
-   "id": "2ce4a75980",
-   "headline": "Claude policy now bans researching how to break cryptography",
-   "summary": "A new policy says Claude cannot be used to look up ways to break cryptography.",
-   "brief": "A new policy says Claude cannot be used to research ways to break cryptography. Cryptography is the math that keeps data and messages safe. Little else is known yet.",
+   "id": "a8bc9a6657",
+   "headline": "Doan lets you design screens before coding",
+   "summary": "Doan lets you design screens with your coding agent. You do this before the agent writes any code.",
+   "brief": "Doan lets you design screens with your coding agent before it writes any code. It is listed as a new product on Product Hunt.",
    "bullets": [],
-   "idea": null,
-   "why": "Shows where AI tool limits are set, useful if you build with Claude.",
-   "term": {
-    "word": "cryptography",
-    "meaning": "Math used to keep data and messages secret and safe."
-   },
-   "tag": "Safety",
-   "importance": 5
-  },
-  {
-   "id": "6130e30c0c",
-   "headline": "Curiosity about reasons behind anti-AI views",
-   "summary": "A Hacker News post asks about the reasons some people oppose AI.",
-   "brief": "A Hacker News post asks about the motives behind anti-AI views. It is an open question, not news about a new AI model or tool. No answers are given yet.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
+   "idea": "You could sketch your app screens first, then let your coding agent build them.",
+   "why": "Shows a way to plan screens before an agent writes code, which can save rework.",
    "term": null,
-   "tag": "Safety",
-   "importance": 2
-  },
-  {
-   "id": "0b880bbde2",
-   "headline": "Typist: voice keyboard for typing Hinglish like texts",
-   "summary": "A voice keyboard that types Hinglish the way people text.",
-   "brief": "Typist is a voice keyboard listed on Product Hunt. It types Hinglish the way you text.",
-   "bullets": [
-    "Works as a voice keyboard",
-    "Types Hinglish the way you text"
-   ],
-   "idea": "You could build voice input for your own language mix, like Hinglish, in your apps.",
-   "why": "A small, fun example of voice typing for mixed-language users.",
-   "term": {
-    "word": "Hinglish",
-    "meaning": "A mix of Hindi and English, written in English letters."
-   },
    "tag": "Tool",
+   "importance": 6
+  },
+  {
+   "id": "648b2a3795",
+   "headline": "Canva's Cora AI agent builds whole projects",
+   "summary": "Canva's AI agent Cora builds whole projects. The projects stay fully editable.",
+   "brief": "Cora is an AI agent from Canva. It builds whole projects, and you can fully edit the results.",
+   "bullets": [],
+   "idea": "You could have an agent draft a full design project, then edit every part by hand.",
+   "why": "Shows AI agents doing whole multi-part jobs, not just single answers.",
+   "term": null,
+   "tag": "Agents",
    "importance": 5
   },
   {
-   "id": "73cd910843",
-   "headline": "Free report shows what AI says about you",
-   "summary": "A free Product Hunt tool that shows what AI tells people about you.",
-   "brief": "Career Visibility Report by Trove is listed on Product Hunt. It is free. It shows what AI tells people about you. Pricing and method are not clear yet.",
-   "bullets": [
-    "Free to use",
-    "Shows what AI says about your career"
-   ],
-   "idea": "You could check how AI describes your own profile before applying for jobs.",
-   "why": "Shows how AI systems may describe your public career, which matters for job search.",
+   "id": "f82a9dfd10",
+   "headline": "MailManager uses AI to file Gmail and Outlook mail",
+   "summary": "MailManager is a tool that files your old and new email using AI. It works with Gmail and Outlook.",
+   "brief": "MailManager uses AI to file both old and new mail. It works in Gmail and Outlook.",
+   "bullets": [],
+   "idea": "You could let an AI tool sort your inbox, then check how well it files your mail.",
+   "why": "Shows a practical AI tool for a common daily problem, email overload.",
    "term": null,
-   "tag": "Business",
+   "tag": "Tool",
    "importance": 4
   },
   {
-   "id": "a1cfeb7e1d",
-   "headline": "Google's Nano Banana 3 image model: 8K, layers",
-   "summary": "Google's image model makes 8K output, with transparency and layers.",
-   "brief": "Nano Banana 3 is an image model from Google, listed on Product Hunt. It can make 8K output. It also supports transparency and layers, which helps when editing parts of a picture separately. Speed and price are not stated yet.",
-   "bullets": [
-    "Outputs 8K images",
-    "Supports transparency",
-    "Supports layers"
-   ],
-   "idea": "You could test its layered 8K output in your own image project.",
-   "why": "Layers and transparency could make image editing easier in your own apps.",
-   "term": {
-    "word": "transparency",
-    "meaning": "Parts of an image that can be see-through."
-   },
-   "tag": "Model release",
-   "importance": 7
-  },
-  {
-   "id": "53c4ce3187",
-   "headline": "StatsRaven: self-hosted analytics you can talk to",
-   "summary": "A Product Hunt tool: analytics you host yourself and can talk to.",
-   "brief": "StatsRaven is a Product Hunt tool for analytics. You run it on your own server, which is what self-hosted means. You can talk to it to get your data. No prices are given yet.",
-   "bullets": [
-    "Runs on your own server",
-    "You can talk to your data"
-   ],
-   "idea": "You could add talk-to-your-data analytics to a side project.",
-   "why": "Shows a plain-speech way to query analytics, handy for dashboards.",
-   "term": {
-    "word": "self-hosted",
-    "meaning": "Run on your own server, not a company's cloud."
-   },
-   "tag": "Tool",
-   "importance": 5
-  },
-  {
    "id": "68eaf2d5c5",
-   "headline": "Blender MCP rewritten in Rust, 20x faster calls",
-   "summary": "A Blender MCP server written in Rust, with tool calls 20x faster.",
-   "brief": "EL4CTEO shared rust-blender-mcp on GitHub. It is Blender MCP, written in Rust. The project says its tool calls are 20x faster.",
-   "bullets": [
-    "Written in Rust",
-    "Tool calls 20x faster"
-   ],
+   "headline": "Blender MCP built in Rust, 20x faster tool calls",
+   "summary": "A GitHub project offers Blender MCP written in Rust. Its tool calls are 20 times faster.",
+   "brief": "This GitHub project is Blender MCP written in Rust. It claims tool calls run 20x faster.",
+   "bullets": [],
    "idea": null,
-   "why": "A faster way for AI to control Blender, useful for 3D agent work.",
+   "why": "Shows how MCP tools can be made faster, useful if you connect AI to 3D apps.",
    "term": {
     "word": "MCP",
-    "meaning": "A standard way for AI tools to connect to other apps."
+    "meaning": "Standard way for AI apps to use outside tools."
    },
    "tag": "Tool",
    "importance": 6
   },
   {
    "id": "21ba123e16",
-   "headline": "KuroCat: free open-source desktop cat with AI",
-   "summary": "A free open-source desktop cat that types and works as an AI companion.",
-   "brief": "KuroCat is a free, open-source desktop typing cat and AI companion. It is an alternative to Bongo Cat. It runs on Windows, Mac, Linux and Android and supports MCP.",
+   "headline": "Free open-source desktop cat app with AI, KuroCat",
+   "summary": "KuroCat is a free, open-source desktop app. It is a typing cat with an AI companion, and it runs on Windows, Mac, Linux and Android.",
+   "brief": "KuroCat is a free, open-source 3D or 2D desktop typing cat with an AI companion feature. It is an alternative to Bongo Cat. It supports MCP and runs on Windows, Mac, Linux and Android.",
    "bullets": [
-    "Free and open-source",
-    "Runs on Windows, Mac, Linux, Android",
-    "Supports MCP"
+    "Free and open-source desktop app",
+    "Works as a typing cat and AI companion",
+    "Runs on Windows, Mac, Linux and Android"
    ],
    "idea": null,
-   "why": "Low value for engineering work, but shows MCP reaching consumer apps.",
-   "term": {
-    "word": "open-source",
-    "meaning": "Code anyone can view, use and change."
-   },
-   "tag": "Open source",
+   "why": "Skip unless curious.",
+   "term": null,
+   "tag": "Tool",
    "importance": 3
   },
   {
    "id": "b169228a15",
-   "headline": "MRNote: one AI workspace for docs, drawing and planning",
-   "summary": "An AI workspace for writing, drawing, planning, and editing Word, Excel, PowerPoint and PDF files.",
-   "brief": "MRNote is an AI workspace from the mrnote-ai project on GitHub. It brings writing, drawing, planning and real Word, Excel, PowerPoint and PDF editing together in one place. It is built on open-source editors. It is meant for collaborative work. It positions itself as an alternative to Notion, Miro and Microsoft Office.",
+   "headline": "MRNote: AI workspace for writing, drawing, planning",
+   "summary": "MRNote is an AI workspace for writing, drawing and planning. It also edits Word, Excel, PowerPoint and PDF files.",
+   "brief": "MRNote is a next-gen AI workspace. It brings writing, drawing and planning together. It also edits real Word, Excel, PowerPoint and PDF files, and is built on open-source editors.",
    "bullets": [
-    "Writing, drawing and planning in one app",
-    "Edits Word, Excel, PowerPoint and PDF",
+    "Writing, drawing and planning in one place",
+    "Edits Word, Excel, PowerPoint and PDF files",
     "Built on open-source editors"
    ],
    "idea": null,
-   "why": "Shows AI workspaces moving into office files; check if it fits your team.",
+   "why": "Shows AI workspaces bundling office tools, but it is not a big engineering step.",
    "term": {
-    "word": "collaborative",
-    "meaning": "Many people working on the same thing together."
+    "word": "open-source",
+    "meaning": "Code that anyone can view, use and change."
    },
    "tag": "Tool",
    "importance": 4
   },
   {
    "id": "d4ffde521b",
-   "headline": "Free AI math textbook with interactive labs",
-   "summary": "A free-to-read AI and LLM math textbook with interactive labs, in English and Chinese.",
-   "brief": "Foundations of AI is a free-to-read math textbook for high-school students, from the aporiafox/AI-Xue GitHub project. It covers AI and LLM math and includes interactive labs. The English Volume 2 has 71 pages. The Chinese Volumes 1 and 2 have 178 pages. Its text uses CC BY-NC-SA 4.0, and its Typst themes and scripts use MIT.",
+   "headline": "Free AI and LLM math textbook with interactive labs",
+   "summary": "A free-to-read math textbook for AI and LLMs, aimed at high school students. It includes interactive labs.",
+   "brief": "AI-Xue is a free-to-read textbook on the math behind AI and LLMs. It is written at high-school level and comes with interactive labs. The English Volume 2 has 71 pages, and Chinese Volumes 1 and 2 have 178 pages together. The text is under CC BY-NC-SA 4.0, and the Typst themes and scripts are under MIT.",
    "bullets": [
-    "English Vol. 2: 71 pages",
-    "Chinese Vol. 1-2: 178 pages",
-    "Includes interactive labs"
+    "Free to read, high-school level",
+    "English Volume 2 has 71 pages",
+    "Chinese Volumes 1 and 2 have 178 pages"
    ],
    "idea": null,
-   "why": "A clear math refresher for LLM basics, useful if you want the foundations.",
+   "why": "Good for a quick refresher on the math behind LLMs.",
    "term": {
     "word": "LLM",
-    "meaning": "Large language model, the kind of AI behind chatbots."
+    "meaning": "Large AI model trained on lots of text."
    },
    "tag": "Research",
    "importance": 5
   },
   {
    "id": "4e3134df7e",
-   "headline": "Open-source screen recorder that feeds AI agents",
-   "summary": "An open-source screen recorder. AI agents get the transcript, key moments and screenshots.",
-   "brief": "Clipy is an open-source, AI-native screen recorder listed on GitHub. You record your screen and talk while you do it. AI agents such as Claude Code, Codex and Cursor can then get the transcript, key moments and screenshots.",
+   "headline": "Open-source screen recorder feeds AI coding agents",
+   "summary": "Clipy is an open-source screen recorder built for AI. AI agents like Claude Code, Codex and Cursor can read its transcript and screenshots.",
+   "brief": "Clipy records your screen while you talk. AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshots. The project is open source.",
    "bullets": [
     "Records your screen while you talk",
-    "AI agents get transcript and key moments",
-    "Works with Claude Code, Codex and Cursor"
+    "Gives agents a transcript and key moments",
+    "Open source"
    ],
    "idea": null,
-   "why": "Could speed up sharing your coding demos with AI agents.",
+   "why": "Shows a practical way to give coding agents context from your screen.",
    "term": {
     "word": "transcript",
-    "meaning": "Written text of what was said in a recording."
+    "meaning": "Written text of what was said."
    },
    "tag": "Tool",
    "importance": 6
   },
   {
    "id": "092c9d192b",
-   "headline": "NVlabs tool shrinks any repo to half the code",
-   "summary": "A tool that aims to make a repository half the size while keeping selected behaviors.",
-   "brief": "nanolize from NVlabs turns any repository into a nano version. It aims to cut the code in half. It says it preserves all selected behaviors. It also has a Discord community.",
+   "headline": "Nanolize tool cuts a code repository in half",
+   "summary": "Nanolize turns any code repository into a smaller version with half the code. It keeps the selected behaviors.",
+   "brief": "Nanolize is a GitHub project that shrinks code. It aims to make any repository half the size while keeping the selected behaviors.",
    "bullets": [
-    "Aims for half the code",
-    "Keeps selected behaviors"
+    "Output has half the code",
+    "Keeps all selected behaviors"
    ],
    "idea": null,
-   "why": "Could help shrink a codebase, but test carefully before trusting it.",
+   "why": "Skip unless curious.",
    "term": {
     "word": "repository",
-    "meaning": "A project folder of code tracked by version control."
+    "meaning": "Folder that holds all files of a code project."
    },
    "tag": "Tool",
-   "importance": 5
+   "importance": 4
   },
   {
    "id": "cbbf4da31c",
-   "headline": "Armil checks AI self-improvements for silent errors",
-   "summary": "A paper proposes Armil, a way to check AI that improves its own infrastructure.",
-   "brief": "Large language models can now optimize the kernels and runtimes they run on. The paper says that judging changes only by aggregate metrics can let silent numerical errors slip in. These errors can corrupt the baseline and block later repairs. The authors introduce Armil, a system for verifiable recursive self-improvement.",
+   "headline": "Armil lets AI improve its own infrastructure, verifiably",
+   "summary": "A paper introduces Armil, a system where AI verifiably improves the software that runs it. It aims to catch silent numerical errors.",
+   "brief": "Large language models can now tune the kernels and runtimes that run them. The paper says judging changes only by overall metrics can let silent numerical errors corrupt the baseline. It introduces Armil, a system for verifiable recursive self-improvement.",
    "bullets": [
-    "LLMs can now optimize their own kernels and runtimes",
+    "LLMs can now optimize the software that runs them",
     "Aggregate metrics can hide silent numerical errors",
     "Armil is built for verifiable self-improvement"
    ],
    "idea": null,
-   "why": "Shows why AI self-optimization needs checks beyond average scores.",
+   "why": "Shows AI tuning its own infrastructure, which needs careful checks.",
    "term": {
     "word": "kernels",
-    "meaning": "Small pieces of code that run heavy math on hardware."
+    "meaning": "Small programs that run math on the hardware."
    },
    "tag": "Research",
    "importance": 7
   },
   {
    "id": "528abcb63e",
-   "headline": "OSCP: better training signals for RL agents",
-   "summary": "A paper proposes OSCP, a way to get more learning from few agent interactions.",
-   "brief": "Agents built on foundation models now handle complex interactive tasks. Reinforcement learning for them needs more supervision from a limited number of environment interactions. Older auxiliary methods rebuild the next text observation, so their targets carry redundant feedback. The paper's OSCP method aims to get more out of each interaction.",
+   "headline": "OSCP offers a new way to train AI agents",
+   "summary": "A research paper proposes OSCP to get more training signal from limited agent interactions.",
+   "brief": "Agents built on foundation models need strong training signal from limited environment interactions. Older methods train the agent to rebuild the next text observation, which often gives repeated feedback. This paper proposes OSCP, a method that predicts ordered state changes.",
    "bullets": [
-    "Older methods repeat feedback in their targets",
-    "OSCP aims for more from few interactions"
+    "Targets reinforcement learning for AI agents",
+    "Older methods often give redundant feedback",
+    "Older methods cover only one step of long tasks"
    ],
    "idea": null,
-   "why": "Shows a training idea for AI agents that may cut the data needed.",
+   "why": "Useful if you train agents with reinforcement learning.",
    "term": {
-    "word": "auxiliary",
-    "meaning": "Extra training goal added to help the main one."
+    "word": "reinforcement learning",
+    "meaning": "Training by rewarding good actions and penalizing bad ones."
    },
    "tag": "Research",
    "importance": 6
@@ -249,74 +183,75 @@
   {
    "id": "8b560a012b",
    "headline": "RiboLoop: RNA model reuses layers for more depth",
-   "summary": "A biology model that reuses shared Transformer layers for depth without extra parameters.",
-   "brief": "RNA language models learn from unlabeled sequences to predict structure, interactions and function. The paper introduces RiboLoop, a family of RNA foundation models. It repeatedly applies shared Transformer layers, which adds computing depth without extra parameters. The paper looks at how biological information forms during computation, which is still unclear.",
+   "summary": "RiboLoop is a family of RNA foundation models. It reuses the same Transformer layers repeatedly to add depth without extra parameters.",
+   "brief": "RNA language models learn from unlabeled sequences to predict RNA structure, interactions and function. Researchers say it is unclear how this biological information forms during computation. The paper introduces RiboLoop, which repeatedly applies shared Transformer layers for more depth without extra parameters.",
    "bullets": [
-    "Reuses shared Transformer layers",
-    "Adds depth without extra parameters"
+    "Repeats shared Transformer layers for more depth",
+    "Adds no extra parameters",
+    "Aimed at predicting RNA structure and function"
    ],
    "idea": null,
-   "why": "Shows parameter reuse, an idea you can apply to small models.",
+   "why": "The layer-reuse idea is useful, though the main use is biology.",
    "term": {
-    "word": "RNA",
-    "meaning": "A molecule that carries genetic instructions in cells."
+    "word": "parameters",
+    "meaning": "Numbers inside a model that it learns during training."
    },
    "tag": "Research",
    "importance": 5
   },
   {
    "id": "642413a7ad",
-   "headline": "FireAnt: a cheap, efficient agent for phone control",
-   "summary": "A paper on FireAnt, an efficient phone-control agent that runs on the device itself.",
-   "brief": "Most work on autonomous phone control makes the agent itself smaller or faster. Those agents usually drive real apps through screenshots and vision-language backbones. The paper introduces FireAnt, a frugal, resource-efficient agent for on-device phone control. It aims to make phone control cheaper to run.",
+   "headline": "FireAnt aims to make phone-control agents more efficient",
+   "summary": "A research paper presents FireAnt, a resource-efficient AI agent that controls phones on the device.",
+   "brief": "Most work on phone-control agents only makes the agent smaller or faster. It leaves the real app it controls unchanged, and those apps are often driven through screenshots. The paper introduces FireAnt, a frugal and resource-efficient on-device agent.",
    "bullets": [
-    "Most work shrinks only the agent",
-    "Phone agents use screenshots and vision models",
-    "FireAnt targets cheaper on-device control"
+    "Targets phone control on the device itself",
+    "Most work only shrinks or speeds up the agent",
+    "Real apps are often driven by screenshots"
    ],
    "idea": null,
-   "why": "Shows a cost-saving angle for on-device agents, not only smaller models.",
+   "why": "Useful if you build agents that control phones or apps.",
    "term": {
     "word": "vision-language",
-    "meaning": "Model that understands both images and text."
+    "meaning": "AI that understands both images and text."
    },
    "tag": "Agents",
    "importance": 6
   },
   {
    "id": "7a8defba72",
-   "headline": "Which memory do video world models really need?",
-   "summary": "A paper asks what memory interactive video world models need to keep scenes consistent.",
-   "brief": "Interactive video world models must keep a scene's look and layout when revisited. That needs earlier visual information, but keeping all history is costly. Learned memory compression saves space but can lose fine detail and spatial consistency. Training-free history selection keeps detailed observations.",
+   "headline": "Study asks how video world models should remember scenes",
+   "summary": "A research paper asks how interactive video world models can remember a scene on revisits. Keeping the growing history is increasingly costly.",
+   "brief": "Interactive video world models must keep a scene's look and layout when the view returns. That needs earlier visual memory, but a growing history is costly to store. Memory compression saves space but can lose fine detail. Training-free history selection keeps detailed observations.",
    "bullets": [
-    "Keeping full history is costly",
-    "Compression can lose detail",
-    "History selection keeps detail"
+    "Video world models must remember scene layout",
+    "Storing full history is increasingly costly",
+    "Compression can lose fine detail"
    ],
    "idea": null,
-   "why": "Shows the memory trade-off in video models, relevant if you build generators.",
+   "why": "Skip unless curious.",
    "term": {
-    "word": "compression",
-    "meaning": "Making data smaller while keeping its main meaning."
+    "word": "world models",
+    "meaning": "AI that predicts how a scene will change."
    },
-   "tag": "Research",
-   "importance": 5
+   "tag": "Video",
+   "importance": 6
   },
   {
    "id": "1ece27b2ab",
-   "headline": "DreamLite2: small model makes and edits images on phones",
-   "summary": "A compact image model that generates and edits images on mobile devices.",
-   "brief": "DreamLite2 is a compact Diffusion Transformer for image work on mobile devices. It handles text-to-image generation and instruction-guided editing of one or more images. It has a 0.39B-parameter hybrid DiT backbone that combines linear attention with other parts.",
+   "headline": "DreamLite2 makes and edits images on phones",
+   "summary": "DreamLite2 is a compact model that creates and edits images on mobile devices. It handles text-to-image and instruction-based editing.",
+   "brief": "Making high-quality images on phones is still hard, the paper says. DreamLite2 is a compact Diffusion Transformer, a type of image model. It handles text-to-image generation and editing with one or more images on mobile devices. Its hybrid backbone has 0.39 billion parameters.",
    "bullets": [
-    "Runs on mobile devices",
-    "0.39B-parameter hybrid backbone",
-    "Edits one or many images from instructions"
+    "Generates and edits images on mobile devices",
+    "Uses a 0.39 billion parameter hybrid backbone",
+    "One model covers text-to-image and multi-image editing"
    ],
    "idea": null,
-   "why": "Shows small on-device image models are getting practical for apps.",
+   "why": "Shows image models shrinking enough to run on phones, which matters for vision work.",
    "term": {
     "word": "Diffusion Transformer",
-    "meaning": "Image model that builds pictures by removing noise step by step."
+    "meaning": "Image model that makes pictures by cleaning up noise step by step."
    },
    "tag": "Research",
    "importance": 6
@@ -325,49 +260,49 @@
  "bites": [
   {
    "type": "guess",
-   "hook": "Which layer of a transformer lets each token weigh every other token?",
-   "body": "Self-attention computes a weighted mix of all tokens for each position. Feed-forward layers process each position alone. Normalization and positional encodings do not mix information across tokens.",
+   "hook": "Why do we split data into train, validation and test sets?",
+   "body": "Validation and test data are never used to update the weights. Scoring on unseen data shows whether the model generalizes, not just memorizes the training examples.",
    "options": [
-    "Feed-forward layer",
-    "Self-attention",
-    "Layer normalization",
-    "Positional encoding"
+    "To make training run faster",
+    "To measure how well the model generalizes",
+    "To reduce the number of parameters",
+    "To remove noisy labels"
    ],
    "answer": 1
   },
   {
    "type": "myth",
-   "hook": "Bigger batch sizes always make training converge faster per step.",
-   "body": "Larger batches give less noisy gradients, but they do not always speed up learning per step. Past a point, returns shrink and tuning the learning rate gets harder. Gradient noise can even help generalization.",
+   "hook": "A mixture-of-experts model runs all its parameters for every token.",
+   "body": "A router picks only a few experts for each token. Most parameters stay idle for that token, so compute per token is far lower than the total parameter count suggests.",
    "isMyth": true
   },
   {
    "type": "fact",
-   "hook": "Storing weights in 4-bit instead of 16-bit cuts their memory about fourfold.",
-   "body": "A 16-bit number takes four times the bits of a 4-bit number. Storing weights in fewer bits shrinks model memory in proportion. Some quality loss can occur, which is why careful quantization methods exist.",
-   "big": "4x"
+   "hook": "Most vector databases return approximate, not exact, nearest neighbors.",
+   "body": "Exact search compares a query with every stored vector, which is slow at large scale. Approximate indexes such as HNSW skip most comparisons and accept a small loss in recall.",
+   "big": "Approx"
   },
   {
    "type": "how",
-   "hook": "How does top-k sampling pick the next token from a model's scores?",
-   "body": "Top-k sampling cuts off the long tail of unlikely tokens. Keeping only k candidates stops rare, wrong words from being picked. Renormalizing gives the kept tokens probabilities that sum to one.",
+   "hook": "How does a RAG pipeline answer a question?",
+   "body": "The model only sees what is in its prompt, so retrieval supplies fresh or private facts. Answers can cite the retrieved chunks, which makes them easier to check.",
    "steps": [
-    "Model gives a score for every token in the vocabulary.",
-    "Keep only the k highest-scoring tokens.",
-    "Sample one token from their renormalized probabilities."
+    "Embed the question and search a vector index for chunks.",
+    "Insert the top retrieved chunks into the model's prompt.",
+    "The model writes an answer grounded in that context."
    ]
   },
   {
    "type": "guess",
-   "hook": "In MCP, which side exposes tools, resources and prompts to a client?",
-   "body": "An MCP server offers capabilities like tools, resources and prompts. The client, usually inside a host app, connects to it and calls them. The model itself does not run the server.",
+   "hook": "An LLM agent calls a tool. What must happen next?",
+   "body": "The model cannot see a tool's output unless it is added to the conversation. Once the result is in context, the model reads it and decides its next step or final answer.",
    "options": [
-    "The host app",
-    "The MCP server",
-    "The LLM weights",
-    "The vector database"
+    "The tool result goes back into the model's context",
+    "The model is retrained on the tool output",
+    "The tool output is saved as new weights",
+    "The GPU is reset before the answer"
    ],
-   "answer": 1
+   "answer": 0
   }
  ],
  "date": "2026-12-09"
