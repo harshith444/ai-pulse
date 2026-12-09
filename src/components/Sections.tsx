@@ -97,11 +97,8 @@ export function Bites({ issue, onOpen }: { issue: Issue; onOpen: (i: Item) => vo
   const [seenAtStart] = useState(() => new Set(seen))
   const list = useMemo(() => todaysBites(issue.bites, issue.date, seenAtStart), [issue, seenAtStart])
   const [i, setI] = useState(0)
-  useEffect(() => {
-    const id = list[i]?.id
-    if (id && !seen.includes(id)) setSeen((s) => [...s, id].slice(-600))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [i, list])
+  // a card counts as seen only once you answer it or move past it, not just by loading the page
+  const markSeen = (id?: string) => { if (id && !seen.includes(id)) setSeen((s) => [...s, id].slice(-600)) }
   const [picks, setPicks] = useState<Record<string, number | boolean>>({})
   const { streak, mark } = useMarkDay('bites-days')
   const touch = useRef<number | null>(null)
@@ -110,6 +107,7 @@ export function Bites({ issue, onOpen }: { issue: Issue; onOpen: (i: Item) => vo
   const stories = useMemo(() => new Map([...issue.stories, ...issue.repos, ...(issue.builds ?? [])].map((s) => [s.id, s])), [issue])
 
   const go = (n: number) => {
+    if (n > i) markSeen(list[i]?.id)
     const next = Math.max(0, Math.min(list.length, n))
     if (next === list.length) mark()
     setI(next)
@@ -165,7 +163,7 @@ export function Bites({ issue, onOpen }: { issue: Issue; onOpen: (i: Item) => vo
             key={list[i].id}
             bite={list[i]}
             pick={picks[list[i].id]}
-            setPick={(v) => setPicks((p) => ({ ...p, [list[i].id]: v }))}
+            setPick={(v) => { markSeen(list[i].id); setPicks((p) => ({ ...p, [list[i].id]: v })) }}
             story={list[i].storyId ? stories.get(list[i].storyId!) : undefined}
             onOpen={onOpen}
           />

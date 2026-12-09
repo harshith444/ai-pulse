@@ -144,13 +144,13 @@ def add_item(item: NewItem, authorization: str | None = Header(None)):
 # run:  uvicorn wardrobe_api:app --port 8001`
 
 const CODE_MCP = `# wardrobe_mcp.py: an MCP server that wraps the REST API above
-# pip install "mcp[cli]" httpx
+# pip install "mcp[cli]" httpx      (official MCP Python SDK, version 2)
 import httpx
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 API = "http://localhost:8001"
 HEADERS = {"Authorization": "Bearer dev-key-change-me"}
-mcp = FastMCP("wardrobe")
+mcp = MCPServer("wardrobe")
 
 @mcp.tool()
 def search_items(color: str | None = None) -> list[dict]:
@@ -300,12 +300,12 @@ export default function LessonMCP({ onClose, onDone, done }: { onClose: () => vo
 
       <div className="step">
         <span className="step-n">5 · Build it: the REST API</span>
-        <Code code={CODE_API} label="wardrobe_api.py" />
+        <Code code={CODE_API} label="wardrobe_api.py (tested)" />
       </div>
 
       <div className="step">
         <span className="step-n">6 · Build it: the MCP server</span>
-        <Code code={CODE_MCP} label="wardrobe_mcp.py" />
+        <Code code={CODE_MCP} label="wardrobe_mcp.py (tested with mcp 2.3)" />
         <p className="pg-note">The function name becomes the tool name. The docstring becomes the description Claude reads, so write it clearly. The type hints become the input schema.</p>
       </div>
 

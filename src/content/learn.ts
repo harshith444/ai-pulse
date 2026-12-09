@@ -17,7 +17,7 @@ export const LEVELS: Level[] = [
   { n: 6, title: 'Do these go together?', simple: 'Teach a model which items match.', piece: 'Shirt + jeans match score', topics: ['Compatibility', 'Siamese nets', 'Polyvore'], open: false },
   { n: 7, title: 'RAG: look it up, then answer', simple: 'AI answers using your own data.', piece: 'Suggestions from your own closet', topics: ['RAG', 'Retrieval', 'Prompts'], open: false },
   { n: 8, title: 'Agents with LangGraph', simple: 'AI that plans steps: weather → mood → outfit.', piece: 'The stylist agent', topics: ['LangChain', 'LangGraph', 'Tools'], open: false },
-  { n: 9, title: 'Build an MCP server', simple: 'REST APIs, MCP, and how they connect. With real code.', piece: 'wardrobe-mcp: Claude can search your closet', topics: ['REST', 'MCP', 'FastMCP'], open: true },
+  { n: 9, title: 'Build an MCP server', simple: 'REST APIs, MCP, and how they connect. With real code.', piece: 'wardrobe-mcp: Claude can search your closet', topics: ['REST', 'MCP', 'Python SDK'], open: true },
   { n: 10, title: 'Ship the app', simple: 'Phone app for you and your friends.', piece: 'The wardrobe app, live', topics: ['Evals', 'Feedback loops', 'Expo'], open: false },
 ]
 
