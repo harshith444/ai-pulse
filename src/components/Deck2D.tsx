@@ -70,7 +70,7 @@ export default function Deck2D({ items, onSelect }: { items: Item[]; onSelect: (
           >
             <span className="fan-top">
               <span className="fan-rank">{i + 1}</span>
-              <span className="fan-tag">{item.tag}</span>
+              <span className="fan-tag">{item.isNew ? 'New · ' : ''}{item.tag}</span>
             </span>
             <span className="fan-headline">{item.headline}</span>
             <span className="fan-foot">{item.source}</span>

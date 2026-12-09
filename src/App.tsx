@@ -9,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const Deck3D = lazy(() => import('./components/Deck3D'))
 import Deck2D from './components/Deck2D'
+import { useStored } from './lib/store'
 
 /** If any part of the page throws, show a small note (or a fallback) instead of a blank screen. */
 class SafeZone extends Component<{ fallback?: ReactNode; children: ReactNode }, { broken: boolean }> {
@@ -301,7 +302,13 @@ function Hero({ issue, onOpen, reduced, days, onDay }: {
         {weekday.split('').map((c, i) => <span key={i}>{c}</span>)}
       </p>
       <div className="hero-cards">
-        {use3D ? (
+        {issue.stories.length === 0 ? (
+          <div className="caught-up">
+            <span className="bite-big">✓</span>
+            <p>You've read every top story in this edition.</p>
+            <p className="pg-note">New stories arrive at 6 AM and 6 PM. Meanwhile: daily bites and games below.</p>
+          </div>
+        ) : use3D ? (
           <SafeZone fallback={<Deck2D items={issue.stories} onSelect={onOpen} />}>
             <Suspense fallback={null}>
               <Deck3D items={issue.stories} onSelect={onOpen} reduced={reduced} active={visible} onLost={() => setUse3D(false)} />
@@ -383,6 +390,25 @@ export default function App() {
   const [open, setOpen] = useState<Item | null>(null)
   const [video, setVideo] = useState<Item | null>(null)
 
+  // stories you opened are remembered (on this phone only) and hidden, so every edition feels fresh
+  const [readMap, setReadMap] = useStored<Record<string, string>>('read', {})
+  const [showRead, setShowRead] = useState(false)
+  const [lastVisit] = useState(() => localStorage.getItem('pulse:last-visit'))
+  useEffect(() => {
+    localStorage.setItem('pulse:last-visit', new Date().toISOString())
+    const cutoff = new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10)
+    setReadMap((m) => Object.fromEntries(Object.entries(m).filter(([, d]) => d >= cutoff)))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const markRead = (id: string) => setReadMap((m) => (m[id] ? m : { ...m, [id]: new Date().toISOString().slice(0, 10) }))
+  const view = useMemo<Issue | null>(() => {
+    if (!issue) return null
+    const fresh = (list: Item[] = []) =>
+      list.filter((i) => showRead || !readMap[i.id]).map((i) => ({ ...i, isNew: !!(lastVisit && i.published && i.published > lastVisit) }))
+    return { ...issue, stories: fresh(issue.stories), builds: fresh(issue.builds), repos: fresh(issue.repos), papers: fresh(issue.papers), videos: fresh(issue.videos), voices: fresh(issue.voices) }
+  }, [issue, readMap, showRead, lastVisit])
+  const readToday = issue ? issue.stories.filter((s) => readMap[s.id]).length : 0
+
   useEffect(() => {
     loadIssue().then(setIssue).catch((e) => setError(String(e.message ?? e)))
     loadDays().then(setDays)
@@ -429,7 +455,7 @@ export default function App() {
     scrollTo(0, 0)
   }
 
-  const openItem = (i: Item) => (i.kind === 'video' && i.videoId ? setVideo(i) : setOpen(i))
+  const openItem = (i: Item) => { markRead(i.id); if (i.kind === 'video' && i.videoId) setVideo(i); else setOpen(i) }
   const pickDay = (d: string) => {
     setIssue(null)
     scrollTo(0, 0)
@@ -466,20 +492,20 @@ export default function App() {
           <p>{error}. Check your connection, then reload.</p>
           <button className="pill solid" onClick={() => location.reload()}>Reload</button>
         </main>
-      ) : !issue ? (
+      ) : !issue || !view ? (
         <main className="state" aria-busy="true"><span className="shuffle"><i /><i /><i /></span>Shuffling today's deck</main>
       ) : (
         <>
-          <SafeZone><Hero issue={issue} onOpen={openItem} reduced={reduced} days={days} onDay={pickDay} /></SafeZone>
+          <SafeZone><Hero issue={view} onOpen={openItem} reduced={reduced} days={days} onDay={pickDay} /></SafeZone>
           <main>
             <SafeZone><Bites issue={issue} onOpen={openItem} /></SafeZone>
-            <SafeZone><Builders builds={issue.builds ?? []} onOpen={openItem} /></SafeZone>
-            <SafeZone><Voices posts={issue.voices ?? []} /></SafeZone>
+            <SafeZone><Builders builds={view.builds ?? []} onOpen={openItem} /></SafeZone>
+            <SafeZone><Voices posts={view.voices ?? []} onSeen={markRead} /></SafeZone>
             <SafeZone><WordOfDay word={issue.wordOfDay} /></SafeZone>
-            <SafeZone><Videos videos={issue.videos} onPlay={openItem} /></SafeZone>
-            <SafeZone><RepoRace repos={issue.repos} onOpen={openItem} /></SafeZone>
-            <SafeZone><Lab models={issue.models} papers={issue.papers} onOpen={openItem} /></SafeZone>
-            <SafeZone><AllNews stories={issue.stories} onOpen={openItem} /></SafeZone>
+            <SafeZone><Videos videos={view.videos} onPlay={openItem} /></SafeZone>
+            <SafeZone><RepoRace repos={view.repos} onOpen={openItem} /></SafeZone>
+            <SafeZone><Lab models={view.models} papers={view.papers} onOpen={openItem} /></SafeZone>
+            <SafeZone><AllNews stories={view.stories} onOpen={openItem} readToday={readToday} showRead={showRead} onToggleRead={() => setShowRead(!showRead)} /></SafeZone>
             <footer className="foot" data-bg="#3B0A24" data-ink="#FFF3F8">
               <p className="foot-big">See you<br />tomorrow.</p>
               <p>Collected from lab blogs, Hacker News, Show HN, Product Hunt, GitHub, Hugging Face, dev.to, Lobsters, Bluesky, research papers and YouTube. Explained in simple words by Claude. Edition {issue.date}.</p>

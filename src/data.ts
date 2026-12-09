@@ -24,6 +24,7 @@ export interface Item {
   published?: string | null
   summary?: string
   brief?: string
+  isNew?: boolean
   idea?: string | null
   author?: string
   handle?: string

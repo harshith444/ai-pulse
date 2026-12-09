@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { loadIssue, type Item } from '../data'
 import { shuffle, useMarkDay, useStored } from '../lib/store'
+import { CardPairs, MemoryJournal, NBack, WordRecall } from './MemoryGames'
 import './pages.css'
 
-type Game = 'grid' | 'stroop' | 'sprint' | 'memory' | 'breathe'
+type Game = 'grid' | 'stroop' | 'sprint' | 'memory' | 'breathe' | 'journal' | 'pairs' | 'nback' | 'recall'
 
 /* ---------------------------------------------------------- Schulte grid: tap 1 → 25 in order */
 
@@ -290,7 +291,8 @@ export default function Focus() {
     return { key, label: d.toLocaleDateString('en', { weekday: 'narrow' }), on: days.includes(key) }
   })
   const urge = () => {
-    setGame((['grid', 'stroop', 'sprint', 'memory', 'breathe'] as Game[])[Math.floor(Math.random() * 5)])
+    const all: Game[] = ['grid', 'stroop', 'sprint', 'memory', 'breathe', 'pairs', 'nback', 'recall']
+    setGame(all[Math.floor(Math.random() * all.length)])
     setTimeout(() => document.getElementById('play')?.scrollIntoView({ behavior: 'smooth' }), 50)
   }
 
@@ -299,8 +301,8 @@ export default function Focus() {
       <header className="pg-hero focus-hero">
         <div>
           <p className="pg-kicker">Five minutes of focus</p>
-          <h1 className="pg-title">Train your<br />attention.</h1>
-          <p className="pg-lead">Short games that build focus. When you feel the pull to scroll, play one round instead.</p>
+          <h1 className="pg-title">Sharpen your<br />mind.</h1>
+          <p className="pg-lead">Short games for memory and focus. Stress makes you forget meetings and details; a few minutes a day trains it back. When you feel the pull to scroll, play one round instead.</p>
           <button className="pill solid big urge" onClick={urge}>I feel like scrolling → give me one round</button>
         </div>
         <div className="streak">
@@ -313,11 +315,19 @@ export default function Focus() {
       </header>
 
       <section className="pg-section" id="play">
-        <div className="chips game-tabs" role="group" aria-label="Choose a game">
+        <p className="game-group">Memory: remember people, times and details</p>
+        <div className="chips game-tabs" role="group" aria-label="Memory games">
+          <button aria-pressed={game === 'journal'} onClick={() => setGame('journal')}>Memory journal</button>
+          <button aria-pressed={game === 'pairs'} onClick={() => setGame('pairs')}>Card pairs</button>
+          <button aria-pressed={game === 'nback'} onClick={() => setGame('nback')}>2-back</button>
+          <button aria-pressed={game === 'recall'} onClick={() => setGame('recall')}>Word recall</button>
+          <button aria-pressed={game === 'memory'} onClick={() => setGame('memory')}>Memory chain</button>
+        </div>
+        <p className="game-group">Attention: stay focused, stop drifting</p>
+        <div className="chips game-tabs" role="group" aria-label="Attention games">
           <button aria-pressed={game === 'grid'} onClick={() => setGame('grid')}>Number grid</button>
           <button aria-pressed={game === 'stroop'} onClick={() => setGame('stroop')}>Color trap</button>
           <button aria-pressed={game === 'sprint'} onClick={() => setGame('sprint')}>Reading sprint</button>
-          <button aria-pressed={game === 'memory'} onClick={() => setGame('memory')}>Memory chain</button>
           <button aria-pressed={game === 'breathe'} onClick={() => setGame('breathe')}>1-minute breathing</button>
         </div>
         {game === 'grid' && (
@@ -329,6 +339,10 @@ export default function Focus() {
           </>
         )}
         {game === 'stroop' && <ColorTrap onWin={mark} />}
+        {game === 'journal' && <MemoryJournal onWin={mark} />}
+        {game === 'pairs' && <CardPairs onWin={mark} />}
+        {game === 'nback' && <NBack onWin={mark} />}
+        {game === 'recall' && <WordRecall onWin={mark} />}
         {game === 'sprint' && <ReadingSprint onWin={mark} />}
         {game === 'memory' && <Memory onWin={mark} />}
         {game === 'breathe' && <Breathe onWin={mark} />}

@@ -1005,3 +1005,12 @@ dialog::backdrop { background: rgb(59 10 36 / 0.55); backdrop-filter: blur(4px);
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   .tape-track { animation: none; }
 }
+
+/* ---------------------------------------------------------- read tracking */
+
+.new-tag { display: inline-block; margin-right: 0.45rem; padding: 0.05rem 0.45rem; border-radius: 6px; background: var(--rani); color: var(--blush); font-size: 0.7rem; font-weight: 800; vertical-align: 0.15em; }
+.read-note { margin: 1.5rem 0 0; font-weight: 700; }
+.link-btn.inline { margin: 0; font-weight: 700; }
+.caught-up { position: absolute; inset: 22vh var(--gut) auto; display: grid; justify-items: center; gap: 0.6rem; text-align: center; font-family: var(--display); font-weight: 800; font-size: var(--s2); }
+.caught-up p { margin: 0; max-width: 24ch; }
+.caught-up .pg-note { font-family: var(--body); font-weight: 400; font-size: var(--s0); max-width: 36ch; }

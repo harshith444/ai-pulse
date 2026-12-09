@@ -107,16 +107,19 @@ export const EVERGREEN: Bite[] = [
   },
 ]
 
-/** Pick today's bites: the day's news bites first, then fill to 5 from the timeless bank (rotates daily). */
-export function todaysBites(news: Bite[] | undefined, date: string): Bite[] {
+/**
+ * Pick the bites to show: new AI-knowledge cards from the robot first, then the timeless bank.
+ * Anything already seen on this phone is skipped, so cards never repeat.
+ */
+export function todaysBites(fresh: Bite[] | undefined, date: string, seen: Set<string>): Bite[] {
   const day = Math.floor(new Date(`${date}T12:00:00Z`).getTime() / 86400000)
-  const fromNews = (news ?? []).slice(0, 3)
-  const need = 5 - fromNews.length
-  const start = (day * 2) % EVERGREEN.length
-  const evergreen = Array.from({ length: need }, (_, k) => EVERGREEN[(start + k) % EVERGREEN.length])
-  // mix so the first card is a guess when we have one: curiosity first
-  const all = [...fromNews, ...evergreen]
-  const firstGuess = all.findIndex((b) => b.type === 'guess')
-  if (firstGuess > 0) all.unshift(...all.splice(firstGuess, 1))
-  return all
+  const pick = (fresh ?? []).filter((b) => !seen.has(b.id)).slice(0, 5)
+  const rotated = [...EVERGREEN.slice((day * 2) % EVERGREEN.length), ...EVERGREEN.slice(0, (day * 2) % EVERGREEN.length)]
+  for (const b of rotated) {
+    if (pick.length >= 5) break
+    if (!seen.has(b.id)) pick.push(b)
+  }
+  const firstGuess = pick.findIndex((b) => b.type === 'guess')
+  if (firstGuess > 0) pick.unshift(...pick.splice(firstGuess, 1))
+  return pick
 }

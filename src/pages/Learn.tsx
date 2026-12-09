@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { CODE, GLOSSARY, KMEANS_STEPS, LEVELS, MEANING, MEME, QUIZ, TASK_STEPS, type Term } from '../content/learn'
 import { daysBetween, today, useMarkDay, useStored } from '../lib/store'
 import { loadIssue } from '../data'
+import LessonMCP from './LessonMCP'
 import './pages.css'
 
 /* ---------------------------------------------------------- k-means on a photo, in the browser */
@@ -341,7 +342,7 @@ export default function Learn() {
       <section className="metro" aria-label="Your learning path">
         <ol className="metro-line">
           {LEVELS.map((l) => {
-            const state = done.includes(l.n) ? 'done' : l.open && l.n <= unlocked ? 'now' : 'soon'
+            const state = done.includes(l.n) ? 'done' : l.open ? 'now' : 'soon'
             return (
               <li key={l.n} className={`stop ${state}`} style={{ '--i': l.n } as React.CSSProperties}>
                 <button onClick={() => l.open && setOpen(l.n)} disabled={!l.open} data-cursor={l.open ? 'Open' : undefined}>
@@ -420,6 +421,14 @@ export default function Learn() {
             )}
           </div>
         </article>
+      )}
+
+      {open === 9 && (
+        <LessonMCP
+          onClose={() => setOpen(null)}
+          done={done.includes(9)}
+          onDone={() => { mark(); setDone((d) => [...new Set([...d, 9])]) }}
+        />
       )}
 
       <section className="pg-split">

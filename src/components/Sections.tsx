@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { todaysBites, type Bite, type BiteType } from '../content/bites'
-import { useMarkDay } from '../lib/store'
+import { useMarkDay, useStored } from '../lib/store'
 import { TAG_COLORS, TAG_INK, ago, compact, type Issue, type Item, type Tag } from '../data'
 
 const tagVars = (tag: Tag) =>
@@ -92,12 +92,21 @@ function BiteCard({ bite, pick, setPick, story, onOpen }: {
 }
 
 export function Bites({ issue, onOpen }: { issue: Issue; onOpen: (i: Item) => void }) {
-  const list = useMemo(() => todaysBites(issue.bites, issue.date), [issue])
+  const [seen, setSeen] = useStored<string[]>('bites-seen', [])
+  // snapshot what was seen before this visit, so cards don't vanish while you play
+  const [seenAtStart] = useState(() => new Set(seen))
+  const list = useMemo(() => todaysBites(issue.bites, issue.date, seenAtStart), [issue, seenAtStart])
   const [i, setI] = useState(0)
+  useEffect(() => {
+    const id = list[i]?.id
+    if (id && !seen.includes(id)) setSeen((s) => [...s, id].slice(-600))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [i, list])
   const [picks, setPicks] = useState<Record<string, number | boolean>>({})
   const { streak, mark } = useMarkDay('bites-days')
   const touch = useRef<number | null>(null)
   const done = i >= list.length
+  const empty = list.length === 0
   const stories = useMemo(() => new Map([...issue.stories, ...issue.repos, ...(issue.builds ?? [])].map((s) => [s.id, s])), [issue])
 
   const go = (n: number) => {
@@ -116,12 +125,12 @@ export function Bites({ issue, onOpen }: { issue: Issue; onOpen: (i: Item) => vo
       <div className="bites-head">
         <p className="deck-lede">{issue.lede}</p>
         <h2 id="bites-h" className="chapter">Daily bites</h2>
-        <p className="chapter-note">5 tiny cards, 1 minute. Guess first, then see the answer. Tap the right side for the next card.</p>
+        <p className="chapter-note">5 quick AI questions to keep you sharp. Guess first, then see why. New ones every edition, never repeated.</p>
       </div>
 
       <div
         className="bite-stage"
-        onClick={done ? undefined : onCardClick}
+        onClick={done || empty ? undefined : onCardClick}
         onPointerDown={(e) => { touch.current = e.clientX }}
         onPointerUp={(e) => {
           if (touch.current === null) return
@@ -138,7 +147,13 @@ export function Bites({ issue, onOpen }: { issue: Issue; onOpen: (i: Item) => vo
         <div className="bite-progress" aria-hidden>
           {list.map((b, n) => <i key={b.id} className={n < i ? 'full' : n === i ? 'now' : ''} />)}
         </div>
-        {done ? (
+        {empty ? (
+          <div className="bite bite-done">
+            <span className="bite-big">✓</span>
+            <p className="bite-hook">You've seen every bite for now.</p>
+            <p className="bite-body">New AI questions arrive with the next edition at 6 AM or 6 PM.</p>
+          </div>
+        ) : done ? (
           <div className="bite bite-done">
             <span className="bite-big">🔥 {streak}</span>
             <p className="bite-hook">{streak > 1 ? `${streak}-day learning streak!` : 'Day 1 of your learning streak!'}</p>
@@ -155,7 +170,7 @@ export function Bites({ issue, onOpen }: { issue: Issue; onOpen: (i: Item) => vo
             onOpen={onOpen}
           />
         )}
-        {!done && (
+        {!done && !empty && (
           <div className="bite-nav">
             <button className="pill" onClick={() => go(i - 1)} disabled={i === 0}>Back</button>
             <span>{i + 1} / {list.length}</span>
@@ -230,7 +245,7 @@ export function Builders({ builds, onOpen }: { builds: Item[]; onOpen: (i: Item)
 
 /* ---------------------------------------------------------- Voices */
 
-export function Voices({ posts }: { posts: Item[] }) {
+export function Voices({ posts, onSeen }: { posts: Item[]; onSeen: (id: string) => void }) {
   if (!posts.length) return null
   return (
     <section className="voices" data-bg="#B9A4FF" data-ink="#3B0A24" aria-labelledby="voices-h">
@@ -241,7 +256,7 @@ export function Voices({ posts }: { posts: Item[] }) {
       <ul className="voice-wall">
         {posts.map((p) => (
           <li key={p.id}>
-            <a className="voice" href={p.url} target="_blank" rel="noreferrer" data-cursor="Open">
+            <a className="voice" href={p.url} target="_blank" rel="noreferrer" data-cursor="Open" onClick={() => onSeen(p.id)}>
               <span className="voice-who">
                 {p.avatar ? <img src={p.avatar} alt="" loading="lazy" /> : <span className="voice-dot" />}
                 <span>
@@ -401,12 +416,18 @@ export function Lab({ models, papers, onOpen }: { models: Item[]; papers: Item[]
 
 /* ---------------------------------------------------------- Everything else */
 
-export function AllNews({ stories, onOpen }: { stories: Item[]; onOpen: (i: Item) => void }) {
+export function AllNews({ stories, onOpen, readToday, showRead, onToggleRead }: {
+  stories: Item[]
+  onOpen: (i: Item) => void
+  readToday: number
+  showRead: boolean
+  onToggleRead: () => void
+}) {
   const rest = stories.slice(7) // the hero cards show the top stories
   const tags = useMemo(() => [...new Set(rest.map((s) => s.tag))], [rest])
   const [filter, setFilter] = useState<Tag | null>(null)
   const shown = filter ? rest.filter((s) => s.tag === filter) : rest
-  if (!rest.length) return null
+  if (!rest.length && !readToday) return null
   return (
     <section className="rest" data-bg="#FFF3F8" data-ink="#3B0A24" aria-labelledby="rest-h">
       <div className="section-head">
@@ -426,7 +447,7 @@ export function AllNews({ stories, onOpen }: { stories: Item[]; onOpen: (i: Item
             <button className="rest-row" onClick={() => onOpen(s)} data-cursor="Read">
               <span className="rest-tag">{s.tag}</span>
               <span className="rest-text">
-                <span className="rest-headline">{s.headline}</span>
+                <span className="rest-headline">{s.isNew && <span className="new-tag">New</span>}{s.headline}</span>
                 {s.summary && s.summary !== s.title && <span className="rest-summary">{s.summary}</span>}
               </span>
               <span className="rest-src">{s.source}</span>
@@ -434,6 +455,12 @@ export function AllNews({ stories, onOpen }: { stories: Item[]; onOpen: (i: Item
           </li>
         ))}
       </ul>
+      {readToday > 0 && (
+        <p className="read-note">
+          ✓ You've read {readToday} {readToday === 1 ? 'story' : 'stories'} from this edition{showRead ? '' : ', so they are hidden'}.{' '}
+          <button className="link-btn inline" onClick={onToggleRead}>{showRead ? 'Hide them again' : 'Show them'}</button>
+        </p>
+      )}
     </section>
   )
 }

@@ -25,3 +25,5 @@ dist-ssr
 __pycache__/
 .DS_Store
 dev-dist/
+pipeline/.laptop
+pipeline/.laptop.err

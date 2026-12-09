@@ -1,0 +1,64 @@
+#!/bin/bash
+# Pulse laptop refresh: runs in the background when the Mac is on.
+# Waits 5 minutes after it starts, then (at most once every 3 hours):
+#   1. fetches the news with your GitHub login (no rate limits),
+#   2. asks your own Claude Code (subscription, not the paid API) to write simple-English notes
+#      for stories that don't have them yet, plus new daily bites,
+#   3. pushes the edition; GitHub rebuilds the site. The cloud robot then reuses these notes for free.
+# Claude is only allowed to Read and Write files (no shell, no web). Logs: ~/Library/Logs/pulse-refresh.log
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+STAMP="$HOME/.pulse-refresh-last"
+LOCK="/tmp/pulse-refresh.lock"
+WORK="$REPO/pipeline/.laptop"
+MIN_GAP=$((3 * 3600))
+
+log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*"; }
+
+mkdir "$LOCK" 2>/dev/null || { log "already running, skip"; exit 0; }
+trap 'rmdir "$LOCK" 2>/dev/null' EXIT
+
+[ -z "$PULSE_NO_WAIT" ] && sleep 300                      # let the laptop settle after waking
+
+last=$(cat "$STAMP" 2>/dev/null || echo 0)
+now=$(date +%s)
+if [ $((now - last)) -lt $MIN_GAP ] && [ -z "$PULSE_FORCE" ]; then log "refreshed recently, skip"; exit 0; fi
+curl -sf -o /dev/null --max-time 5 https://api.github.com || { log "offline, skip"; exit 0; }
+
+# hard stop after 4 minutes, whatever happens
+( sleep 240; log "time limit reached, stopping"; pkill -P $$ 2>/dev/null ) & WATCHDOG=$!
+
+cd "$REPO" || exit 1
+git pull -q --rebase || { log "git pull failed"; exit 1; }
+
+log "fetching news"
+GITHUB_TOKEN="$(gh auth token 2>/dev/null)" ANTHROPIC_API_KEY= python3 pipeline/fetch.py >/dev/null 2>>"$WORK.err" || { log "fetch failed"; exit 1; }
+
+mkdir -p "$WORK"
+python3 pipeline/fetch.py --laptop-todo="$WORK"
+if [ "$(python3 -c "import json;print(len(json.load(open('$WORK/todo.json'))))")" != "0" ]; then
+  log "asking Claude for notes"
+  (cd "$WORK" && claude -p "Read instructions.md and todo.json in this folder. Follow the instructions exactly and write the result as pure JSON to notes.json in this folder: {\"stories\": [...], \"bites\": [...]}. Do nothing else." \
+      --model haiku --allowedTools "Read" "Write" --max-turns 8 >/dev/null 2>>"$WORK.err")
+  if [ -s "$WORK/notes.json" ]; then
+    python3 - "$WORK/notes.json" <<'PY'
+import json, sys, datetime, pathlib
+notes = json.loads(pathlib.Path(sys.argv[1]).read_text())
+notes["date"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+pathlib.Path("pipeline/editorial.json").write_text(json.dumps(notes, ensure_ascii=False, indent=1))
+PY
+    python3 pipeline/fetch.py --reapply
+  else
+    log "Claude wrote no notes; keeping plain summaries"
+  fi
+fi
+rm -rf "$WORK"
+
+git add public/data
+for f in pipeline/editorial.json pipeline/bites_history.json; do [ -f "$f" ] && git add "$f"; done
+if git diff --cached --quiet; then log "nothing new"; else
+  git commit -qm "Laptop edition $(date -u +%F' '%H:%M)" && git pull -q --rebase && git push -q && log "pushed new edition"
+fi
+date +%s > "$STAMP"
+kill $WATCHDOG 2>/dev/null

@@ -567,20 +567,15 @@ For EVERY story return an object with:
 - why: one sentence, why an AI engineer should care (or "Skip unless curious" if low value)
 - term: the single hardest word in the story, or null. If present: {"word": "...", "meaning": "max 12 simple words"}
 - tag: one of "Model release", "Tool", "Research", "Agents", "Open source", "Business", "Safety", "Video"
-- importance: 1-10 (10 = everyone in AI is talking about it)
+- importance: 1-10 = how NEW and USEFUL this is for a working AI engineer.
+  High (7-10): new models or tools they can use today, surprising research results, practical techniques,
+  clever things people built, real numbers (benchmarks, costs, speed). Low (1-4): generic business, funding,
+  policy, opinion, hype, or anything they have likely already seen. Be strict: most stories are 4-6.
 
 Also return:
 - lede: one sentence (max 22 words) that sums up today in AI, plain and a little fun
 - wordOfDay: {"word", "meaning" (simple, max 15 words), "example" (one sentence using the wardrobe-app idea: an app that picks outfits from your photos)}
 - trends: 3-6 short topic names that are hot today
-- bites: exactly 3 tiny learning cards that make the reader curious, each linked to one of today's stories.
-  Mix the types. Each is {"type", "hook", "body", "storyId", plus the fields for its type}:
-    "guess": a question + "options" (3 short answers) + "answer" (index of the right one)
-    "fact":  a surprising fact + "big" (a short number or word to show huge, max 6 characters)
-    "how":   how something in the story works + "steps" (exactly 3 steps, max 10 words each)
-    "myth":  a common wrong belief as the hook + "isMyth" (true or false)
-  hook: max 12 words, makes you want to know more. body: max 45 words, simple English, explains the answer.
-  Only use facts from the stories or very well-known basics. If unsure of a number, do not use a number.
 
 Rules you must follow:
 - Use only facts that are in the story's own title and text. Never invent numbers, names, dates or quotes.
@@ -594,7 +589,7 @@ Rules you must follow:
 - Keep every id exactly as given. Return one object per story, in any order.
 - Plain English: short sentences, everyday words, explain any technical word in brackets the first time.
 
-Return ONLY valid JSON, no markdown fences: {"lede": "...", "wordOfDay": {...}, "trends": [...], "bites": [...], "stories": [...]}
+Return ONLY valid JSON, no markdown fences: {"lede": "...", "wordOfDay": {...}, "trends": [...], "stories": [...]}
 
 Stories:
 """
@@ -639,7 +634,7 @@ def enrich_with_claude(items: list[dict], size: int = 20) -> dict | None:
         if not res:
             continue
         merged["stories"] += res.get("stories", [])
-        for k in ("lede", "wordOfDay", "trends", "bites"):
+        for k in ("lede", "wordOfDay", "trends"):
             if res.get(k) and k not in merged:
                 merged[k] = res[k]
     ok = sum(1 for r in results if r)
@@ -659,10 +654,53 @@ def apply_enrichment(items: list[dict], data: dict) -> None:
                 it[k] = s[k]
 
 
-def clean_bites(raw: list, date: str) -> list[dict]:
+BITES_HISTORY = Path(__file__).resolve().parent / "bites_history.json"
+
+BITES_PROMPT = """You write "Daily bites" for an experienced AI/ML engineer who wants to stay sharp.
+Write 5 quiz cards that test real AI knowledge. They are NOT about today's news.
+Mix topics across: ML basics, deep learning, transformers and attention, LLM training and inference
+(tokens, KV cache, quantization, LoRA, RLHF, distillation, mixture of experts), embeddings and vector
+databases, RAG, agents and tool use, MCP, evals, GPUs and hardware, AI history, and math intuition.
+Difficulty: medium to hard, the kind of question an interviewer asks. Not childish, not trivia.
+
+Card types (use at least 3 different types):
+  "guess": a question + "options" (3 or 4 short answers) + "answer" (index of the right one)
+  "myth":  a common wrong belief as the hook + "isMyth" (true or false)
+  "fact":  a surprising, well-established fact + "big" (short number or word, max 6 characters)
+  "how":   how something works + "steps" (exactly 3 steps, max 10 words each)
+Each card: {"type", "hook" (max 14 words), "body" (max 55 words, simple English, explains WHY the answer is right), plus its fields}.
+Only well-established, widely accepted facts. If you are not sure of an exact number, do not use one.
+Do not repeat or closely rephrase any of these earlier hooks:
+"""
+
+
+def make_bites() -> list[dict]:
+    """5 general AI-knowledge cards from Claude Haiku, never repeating earlier ones."""
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        return []
+    try:
+        import anthropic
+    except ImportError:
+        return []
+    history = json.loads(BITES_HISTORY.read_text()) if BITES_HISTORY.exists() else []
+    client = anthropic.Anthropic()
+    msg = client.messages.create(
+        model=MODEL, max_tokens=8000, output_config={"effort": "low"},
+        messages=[{"role": "user", "content": BITES_PROMPT + json.dumps(history[-150:], ensure_ascii=False)
+                   + '\n\nReturn ONLY JSON: {"bites": [...]}'}],
+    )
+    text = "".join(b.text for b in msg.content if b.type == "text")
+    bites = clean_bites(json.loads(text[text.index("{"): text.rindex("}") + 1]).get("bites", []))
+    BITES_HISTORY.write_text(json.dumps((history + [b["hook"] for b in bites])[-300:], ensure_ascii=False, indent=0))
+    u = msg.usage
+    print(f"  bites    {len(bites)} new, about ${u.input_tokens * 0.10 / 1e6 + u.output_tokens * 0.50 / 1e6:.3f}")
+    return bites
+
+
+def clean_bites(raw: list, date: str = "") -> list[dict]:
     """Keep only well-formed bites, so a bad one never breaks the page."""
     out = []
-    for i, b in enumerate(raw[:3]):
+    for i, b in enumerate(raw[:5]):
         if not isinstance(b, dict) or not b.get("hook") or not b.get("body"):
             continue
         t = b.get("type")
@@ -675,7 +713,8 @@ def clean_bites(raw: list, date: str) -> list[dict]:
             continue
         if t not in ("guess", "fact", "how", "myth"):
             continue
-        out.append({**b, "id": f"n-{date}-{i}"})
+        b.pop("storyId", None)
+        out.append({**b, "id": "b-" + hashlib.sha1(b["hook"].encode()).hexdigest()[:10]})
     return out
 
 
@@ -696,6 +735,23 @@ TAG_RULES = [
     ("Research", r"paper|research|study|benchmark|math|algorithm|neurips|arxiv"),
     ("Open source", r"open.source|github|repo"),
 ]
+
+
+def summary_cache(days: int = 3) -> dict[str, dict]:
+    """id -> summary fields from recent editions, so a story is only ever explained once."""
+    keys = ("headline", "summary", "brief", "bullets", "idea", "why", "term", "tag", "importance")
+    cache: dict[str, dict] = {}
+    files = sorted(ARCHIVE.glob("*.json"), reverse=True)[:days]
+    for f in reversed(files):  # newest wins
+        try:
+            issue = json.loads(f.read_text())
+        except Exception:  # noqa: BLE001
+            continue
+        for k in ("stories", "repos", "papers", "models", "videos", "builds"):
+            for it in issue.get(k, []):
+                if it.get("why") and it.get("brief"):
+                    cache[it["id"]] = {"id": it["id"], **{x: it[x] for x in keys if x in it}}
+    return cache
 
 
 def fallback_tag(it: dict) -> str:
@@ -749,14 +805,28 @@ def main() -> None:
             ensure_ascii=False, indent=1))
 
     to_explain = news + results["repos"][:8] + results["papers"][:6] + results["models"][:6] + results["videos"][:6] + results["builds"]
+    # reuse summaries already written in the last few days: only new stories cost money
+    cache = summary_cache()
+    reused = [it for it in to_explain if it["id"] in cache]
+    apply_enrichment(reused, {"stories": [cache[it["id"]] for it in reused]})
+    fresh = [it for it in to_explain if it["id"] not in cache]
+    print(f"  cache    {len(reused)} reused, {len(fresh)} new to explain")
     extras: dict = {}
     try:
-        extras = enrich_with_claude(to_explain) or {}
+        extras = (enrich_with_claude(fresh) if fresh else None) or {}
         if extras:
-            apply_enrichment(to_explain, extras)
+            apply_enrichment(fresh, extras)
             print("  claude   enriched", len(extras.get("stories", [])))
     except Exception as e:  # noqa: BLE001
         print(f"  ! claude: {e}", file=sys.stderr)
+    prev = json.loads((DATA / "latest.json").read_text()) if (DATA / "latest.json").exists() else {}
+    if prev.get("date") == NOW.strftime("%Y-%m-%d"):  # nothing new this run: keep this morning's lede and word
+        for k in ("lede", "wordOfDay", "trends"):
+            extras.setdefault(k, prev.get(k))
+    try:
+        extras["bites"] = make_bites() or extras.get("bites") or []
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! bites: {e}", file=sys.stderr)
 
     manual = json.loads(EDITORIAL.read_text()) if EDITORIAL.exists() else {}
     if manual.get("date") == NOW.strftime("%Y-%m-%d"):  # hand-written notes for that day win
@@ -784,7 +854,7 @@ def main() -> None:
         "lede": extras.get("lede") or (f"Top story: {news[0].get('headline') or news[0]['title']}." if news else "Here is what moved in AI today."),
         "wordOfDay": extras.get("wordOfDay"),
         "trends": extras.get("trends") or [],
-        "bites": clean_bites(extras.get("bites") or [], NOW.strftime("%Y-%m-%d")),
+        "bites": extras.get("bites") or [],
         "stories": news,
         "repos": results["repos"],
         "models": results["models"],
@@ -815,6 +885,8 @@ def reapply() -> None:
             issue[k] = manual[k]
     if manual.get("bites"):
         issue["bites"] = clean_bites(manual["bites"], issue["date"])
+        history = json.loads(BITES_HISTORY.read_text()) if BITES_HISTORY.exists() else []
+        BITES_HISTORY.write_text(json.dumps((history + [b["hook"] for b in issue["bites"]])[-300:], ensure_ascii=False, indent=0))
     issue["stories"].sort(key=lambda i: (i.get("importance", 0), i["rank"]), reverse=True)
     text = json.dumps(issue, ensure_ascii=False, indent=1)
     (DATA / "latest.json").write_text(text)
@@ -822,5 +894,23 @@ def reapply() -> None:
     print("re-applied notes to", issue["date"])
 
 
+def laptop_todo(folder: str) -> None:
+    """Write the items that still need simple-English notes, plus the instructions, for Claude Code on the laptop."""
+    issue = json.loads((DATA / "latest.json").read_text())
+    todo = [{"id": i["id"], "title": i["title"], "source": i["source"], "text": (i.get("brief") or i.get("summary") or "")[:1500]}
+            for k in ("stories", "builds", "repos", "papers") for i in issue.get(k, []) if not i.get("why")]
+    history = json.loads(BITES_HISTORY.read_text()) if BITES_HISTORY.exists() else []
+    out = Path(folder)
+    (out / "todo.json").write_text(json.dumps(todo, ensure_ascii=False, indent=1))
+    (out / "instructions.md").write_text(
+        PROMPT.replace("Return ONLY valid JSON", "Do not return lede, wordOfDay or trends. Return ONLY valid JSON")
+        + "\n(The stories are in todo.json.)\n\nALSO add a top-level \"bites\" list: " + BITES_PROMPT
+        + json.dumps(history[-150:], ensure_ascii=False))
+    print(f"laptop todo: {len(todo)} items need notes")
+
+
 if __name__ == "__main__":
+    if any(a.startswith("--laptop-todo=") for a in sys.argv):
+        laptop_todo(next(a.split("=", 1)[1] for a in sys.argv if a.startswith("--laptop-todo=")))
+        sys.exit(0)
     reapply() if "--reapply" in sys.argv else main()  # also: --date=YYYY-MM-DD to backfill a past day
