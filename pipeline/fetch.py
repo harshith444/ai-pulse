@@ -714,6 +714,12 @@ def clean_bites(raw: list, date: str = "") -> list[dict]:
         if t not in ("guess", "fact", "how", "myth"):
             continue
         b.pop("storyId", None)
+        if t == "guess":  # shuffle so the right answer isn't always first
+            import random
+            opts = list(b["options"])
+            right = opts[b["answer"]]
+            random.shuffle(opts)
+            b["options"], b["answer"] = opts, opts.index(right)
         out.append({**b, "id": "b-" + hashlib.sha1(b["hook"].encode()).hexdigest()[:10]})
     return out
 
@@ -735,6 +741,35 @@ TAG_RULES = [
     ("Research", r"paper|research|study|benchmark|math|algorithm|neurips|arxiv"),
     ("Open source", r"open.source|github|repo"),
 ]
+
+
+COMMON_NAMES = {"AI", "The", "A", "An", "New", "Google", "OpenAI", "Anthropic", "Claude", "Meta", "Microsoft",
+                "Nvidia", "NVIDIA", "Apple", "Amazon", "GPT", "LLM", "How", "Why", "What", "Show", "HN", "US"}
+
+
+def dedupe_by_topic(stories: list[dict]) -> list[dict]:
+    """Second pass after summaries: merge stories about the same named thing (e.g. 3 posts about 'Nano Banana 3')."""
+    def names(it: dict) -> set[str]:
+        text = f"{it.get('headline', '')} {it['title']}"
+        return {w for w in re.findall(r"[A-Z][A-Za-z0-9.-]+|\d+(?:\.\d+)?", text) if w not in COMMON_NAMES}
+    def words(it: dict) -> set[str]:
+        stop = {"with", "from", "that", "this", "their", "about", "into", "over", "more", "than", "using", "uses", "new"}
+        return {w for w in re.findall(r"[a-z0-9]+", it.get("headline", it["title"]).lower()) if len(w) > 3 and w not in stop}
+
+    def same(a: dict, b: dict) -> bool:
+        if len(names(a) & names(b)) >= 2:
+            return True
+        wa, wb = words(a), words(b)
+        return bool(wa and wb) and len(wa & wb) / len(wa | wb) >= 0.4
+
+    kept: list[dict] = []
+    for it in stories:  # already sorted best-first
+        twin = next((k for k in kept if same(it, k)), None)
+        if twin:
+            twin.setdefault("alsoOn", []).append({"source": it["source"], "url": it["url"]})
+        else:
+            kept.append(it)
+    return kept
 
 
 def summary_cache(days: int = 3) -> dict[str, dict]:
@@ -845,6 +880,10 @@ def main() -> None:
         it.setdefault("importance", max(1, min(5, round(it["rank"] / 20))))
 
     news.sort(key=lambda i: (i.get("importance", 0), i["rank"]), reverse=True)
+    before = len(news)
+    news = dedupe_by_topic(news)
+    if before != len(news):
+        print(f"  dedupe   merged {before - len(news)} same-topic stories")
     for it in news:
         it.pop("text", None)
     date = NOW.strftime("%Y-%m-%d")
