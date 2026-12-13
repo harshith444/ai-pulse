@@ -17,5 +17,15 @@
 "A mixture-of-experts model runs all its parameters for every token.",
 "Most vector databases return approximate, not exact, nearest neighbors.",
 "How does a RAG pipeline answer a question?",
-"An LLM agent calls a tool. What must happen next?"
+"An LLM agent calls a tool. What must happen next?",
+"Which loss trains a reward model on pairs of human-preferred and rejected answers?",
+"Gradient checkpointing changes the gradients, so it trades accuracy for memory.",
+"AlexNet's 2012 ImageNet breakthrough depended on an unusual hardware choice. What was it?",
+"How does speculative decoding speed up generation without changing the output distribution?",
+"Quantizing a language model to 8-bit always noticeably hurts its answer quality.",
+"Doubling a transformer's context length roughly multiplies self-attention compute by how much?",
+"What is data contamination when evaluating a language model on a benchmark?",
+"How does reciprocal rank fusion merge several ranked retrieval lists into one?",
+"Which 2013 model popularized dense word vectors and the king-queen analogy trick?",
+"What happens when you raise the sampling temperature of an LLM well above 1?"
 ]
