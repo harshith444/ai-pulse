@@ -27,5 +27,15 @@
 "What is data contamination when evaluating a language model on a benchmark?",
 "How does reciprocal rank fusion merge several ranked retrieval lists into one?",
 "Which 2013 model popularized dense word vectors and the king-queen analogy trick?",
-"What happens when you raise the sampling temperature of an LLM well above 1?"
+"What happens when you raise the sampling temperature of an LLM well above 1?",
+"BatchNorm uses the current batch's statistics at inference time too.",
+"Rotary position embeddings (RoPE) inject position by rotating which vectors?",
+"How does byte pair encoding build its subword vocabulary?",
+"bfloat16 has only 16 bits, yet its range matches a much wider format.",
+"Direct Preference Optimization removes which stage from standard RLHF pipelines?",
+"Layer normalization normalizes each example across its features, not across the batch.",
+"With softmax and cross-entropy, what is the gradient on the logits?",
+"A single-layer perceptron cannot represent XOR. Which 1969 book proved this?",
+"How does backpropagation compute gradients for every weight in a network?",
+"Which method picks retrieved chunks that are relevant yet mutually diverse?"
 ]
