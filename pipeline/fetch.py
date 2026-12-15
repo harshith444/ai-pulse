@@ -793,7 +793,8 @@ def ai_mode() -> str:
             return "off"  # the laptop wrote summaries recently and will do it again
     except (OSError, ValueError):
         pass
-    return "lite" if NOW.hour < 6 else "off"  # only the morning cloud run (00:30 UTC) spends money
+    # only the morning cloud run (planned 00:30 UTC) spends money. GitHub can start it hours late, so allow until noon.
+    return "lite" if NOW.hour < 12 else "off"
 
 
 def summary_cache(days: int = 3) -> dict[str, dict]:
@@ -967,6 +968,8 @@ def laptop_todo(folder: str) -> None:
     issue = json.loads((DATA / "latest.json").read_text())
     todo = [{"id": i["id"], "title": i["title"], "source": i["source"], "text": (i.get("brief") or i.get("summary") or "")[:1500]}
             for k in ("stories", "builds", "repos", "papers") for i in issue.get(k, []) if not i.get("why")]
+    total = len(todo)
+    todo = todo[:15]  # best stories first; a small batch finishes in about 2 minutes, the next run does the rest
     history = json.loads(BITES_HISTORY.read_text()) if BITES_HISTORY.exists() else []
     out = Path(folder)
     (out / "todo.json").write_text(json.dumps(todo, ensure_ascii=False, indent=1))
@@ -974,7 +977,7 @@ def laptop_todo(folder: str) -> None:
         PROMPT.replace("Return ONLY valid JSON", "Do not return lede, wordOfDay or trends. Return ONLY valid JSON")
         + "\n(The stories are in todo.json.)\n\nALSO add a top-level \"bites\" list: " + BITES_PROMPT
         + json.dumps(history[-150:], ensure_ascii=False))
-    print(f"laptop todo: {len(todo)} items need notes")
+    print(f"laptop todo: {len(todo)} of {total} items that need notes")
 
 
 if __name__ == "__main__":
