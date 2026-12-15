@@ -173,7 +173,7 @@ export default function Speak() {
       <header className="pg-hero">
         <p className="pg-kicker">Your English coach</p>
         <h1 className="pg-title">Say it<br />clearly.</h1>
-        <p className="pg-lead">Speak for 30 seconds. You get scores, your filler words highlighted, and one tip to fix next time. It all runs on your phone.</p>
+        <p className="pg-lead">Speak for 30 seconds. You get scores, your filler words highlighted, and one tip to fix next time. Your text and scores stay on your phone. The mic uses your browser's speech-to-text, which may send the audio to the browser maker (Chrome uses Google).</p>
       </header>
 
       <section className="pg-section speak-main">
