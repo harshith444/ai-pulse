@@ -37,5 +37,15 @@
 "With softmax and cross-entropy, what is the gradient on the logits?",
 "A single-layer perceptron cannot represent XOR. Which 1969 book proved this?",
 "How does backpropagation compute gradients for every weight in a network?",
-"Which method picks retrieved chunks that are relevant yet mutually diverse?"
+"Which method picks retrieved chunks that are relevant yet mutually diverse?",
+"FlashAttention gives exact attention, not an approximation. Why is it faster?",
+"Setting temperature to 0 makes LLM output fully reproducible.",
+"Compute-optimal training needs far more data than many large models used.",
+"Mixed-precision training uses 16-bit math yet keeps model accuracy.",
+"A B-tree index is the standard way to find nearest vectors.",
+"Which metric scores ranked retrieval and rewards hits at rank 1?",
+"Which 1986 paper helped popularize backpropagation for multilayer networks?",
+"Diffusion models start from something that looks like pure static.",
+"More CPU cores train neural networks as fast as a GPU.",
+"Why does dropout help models generalize better?"
 ]
