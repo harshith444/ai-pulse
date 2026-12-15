@@ -32,7 +32,8 @@ trap '[ -n "$WATCHDOG" ] && kill "$WATCHDOG" 2>/dev/null; rmdir "$LOCK" 2>/dev/n
 last=$(cat "$STAMP" 2>/dev/null || echo 0)
 now=$(date +%s)
 if [ $((now - last)) -lt $MIN_GAP ] && [ -z "$PULSE_FORCE" ]; then log "refreshed recently, skip"; exit 0; fi
-curl -sf -o /dev/null --max-time 5 https://api.github.com || { log "offline, skip"; exit 0; }
+# any answer means online; api.github.com is no good here, it returns 403 when its hourly limit is used up
+curl -s -o /dev/null --max-time 10 https://github.com || { log "offline, skip"; exit 0; }
 
 # hard stop after 4 minutes, whatever happens
 ( sleep 240; log "time limit reached, stopping"; pkill -P $$ 2>/dev/null ) & WATCHDOG=$!
