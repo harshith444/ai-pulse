@@ -47,5 +47,15 @@
 "Which 1986 paper helped popularize backpropagation for multilayer networks?",
 "Diffusion models start from something that looks like pure static.",
 "More CPU cores train neural networks as fast as a GPU.",
-"Why does dropout help models generalize better?"
+"Why does dropout help models generalize better?",
+"Adam keeps running averages of which two quantities for each weight?",
+"Self-attention cost grows linearly with sequence length, so long inputs stay cheap.",
+"The original Transformer base model used how many attention heads?",
+"How does gradient clipping stop exploding gradients?",
+"Which normalization layer is widely used in modern LLMs instead of LayerNorm?",
+"Accuracy is a good metric when one class is very rare.",
+"What does pass@k measure in code generation evaluations?",
+"How does beam search pick one output from many candidates?",
+"The sigmoid's largest possible derivative is a value that slows deep training.",
+"Which parallelism places different layers of one model on different GPUs?"
 ]
