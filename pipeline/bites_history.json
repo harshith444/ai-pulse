@@ -57,5 +57,15 @@
 "What does pass@k measure in code generation evaluations?",
 "How does beam search pick one output from many candidates?",
 "The sigmoid's largest possible derivative is a value that slows deep training.",
-"Which parallelism places different layers of one model on different GPUs?"
+"Which parallelism places different layers of one model on different GPUs?",
+"What does continuous batching let an LLM server do?",
+"In knowledge distillation, what does the student learn from?",
+"Adam with an L2 penalty is the same as AdamW.",
+"Cross-entropy and log loss are two different loss functions.",
+"Float16's largest finite value is surprisingly small.",
+"The perceptron, an early neural model, dates to which year?",
+"How does the reparameterization trick let gradients flow through sampling?",
+"How does gradient accumulation mimic a bigger batch?",
+"What is the job of a causal mask in decoder self-attention?",
+"What does NVLink mainly give you in a multi-GPU server?"
 ]
