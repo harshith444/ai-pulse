@@ -67,5 +67,15 @@
 "How does the reparameterization trick let gradients flow through sampling?",
 "How does gradient accumulation mimic a bigger batch?",
 "What is the job of a causal mask in decoder self-attention?",
-"What does NVLink mainly give you in a multi-GPU server?"
+"What does NVLink mainly give you in a multi-GPU server?",
+"Which index builds layered proximity graphs for fast approximate nearest-neighbor search?",
+"How does a ReAct-style agent alternate reasoning with tool use?",
+"A higher score on a public leaderboard means the model will work best for my product.",
+"A chess computer defeated the reigning world champion in a full match in what year?",
+"Is the prefill phase of LLM inference usually compute-bound or memory-bound?",
+"Adding more GPUs always makes a single request return its answer faster.",
+"Why does nearest-neighbor search degrade in very high-dimensional spaces?",
+"How does contrastive training teach an embedding model to place matching pairs close?",
+"What perplexity value would mean a language model predicts every next token perfectly?",
+"Bigger embedding dimensions always give better retrieval quality."
 ]
