@@ -77,5 +77,15 @@
 "Why does nearest-neighbor search degrade in very high-dimensional spaces?",
 "How does contrastive training teach an embedding model to place matching pairs close?",
 "What perplexity value would mean a language model predicts every next token perfectly?",
-"Bigger embedding dimensions always give better retrieval quality."
+"Bigger embedding dimensions always give better retrieval quality.",
+"Why do LLM training runs usually start with a very low learning rate?",
+"A smaller learning rate always makes training more stable.",
+"Roughly how many labeled images are in ImageNet's ILSVRC 2012 training set?",
+"How does loss scaling keep small fp16 gradients from vanishing?",
+"Why add a cross-encoder reranker after a fast vector search?",
+"Why are tensor cores faster than regular CUDA cores for matmul?",
+"A model with more parameters always costs more to run per token.",
+"Adam, a widely used optimizer, first appeared in which year?",
+"How does early stopping pick which model checkpoint to keep?",
+"Why does DPO training still keep a frozen reference model around?"
 ]
