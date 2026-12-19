@@ -87,5 +87,15 @@
 "A model with more parameters always costs more to run per token.",
 "Adam, a widely used optimizer, first appeared in which year?",
 "How does early stopping pick which model checkpoint to keep?",
-"Why does DPO training still keep a frozen reference model around?"
+"Why does DPO training still keep a frozen reference model around?",
+"Why does a transformer need positional encodings at all?",
+"Keeping dropout switched on at inference makes predictions more accurate.",
+"Fine-tuning is the best way to give a model fresh company documents.",
+"A common default for Adam's second-moment decay rate is this value.",
+"Float32 stores this many explicit mantissa bits per number.",
+"How does greedy decoding pick each next token?",
+"How does data parallel training use several GPUs for one model?",
+"What changes inside a model when you use in-context learning?",
+"Quantization only saves memory and never makes inference faster.",
+"Why do RAG pipelines often overlap neighboring text chunks?"
 ]
