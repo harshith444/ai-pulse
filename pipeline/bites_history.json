@@ -107,5 +107,15 @@
 "Softmax outputs for a vector of scores always add up to what?",
 "Gradient descent always finds the global minimum of a neural network loss.",
 "The GPT-3 language model is famous for having this many parameters.",
-"Which trick shares key-value heads across query heads to shrink the KV cache?"
+"Which trick shares key-value heads across query heads to shrink the KV cache?",
+"What does prefix caching let an LLM server reuse across requests?",
+"Which parallelism splits one layer's weight matrices across GPUs?",
+"What does a BPE tokenizer do with a rare word?",
+"What does a reward model output for one response?",
+"Attention weights fully explain why a model produced its answer.",
+"Lower perplexity always means a model is more capable.",
+"How much memory do 7 billion fp16 weights need?",
+"How many object classes does the ImageNet ILSVRC task use?",
+"How does a ReLU activation handle negative inputs?",
+"How does BM25 score a document for a keyword query?"
 ]

@@ -1,355 +1,345 @@
 {
  "stories": [
   {
-   "id": "0aef20c228",
-   "headline": "Simon Willison shows how datasette.io is built",
-   "summary": "A behind-the-scenes look at how datasette.io runs on Datasette. It also covers a new Advent calendar and video transcript pages.",
-   "brief": "Simon Willison explains how the datasette.io website runs on top of Datasette. He also shows how the new Advent calendar works. The video transcript pages are built with MacWhisper and Claude Code. The post also points to the Baked Data pattern. The code is on GitHub. It is a behind-the-scenes look at the setup.",
+   "id": "3aeade938f",
+   "headline": "OpenAI launches GPT-Live-1.2 voice model with video",
+   "summary": "ChatGPT can now listen, speak and see at the same time. It adds live video for step-by-step help.",
+   "brief": "OpenAI released GPT-Live-1.2, a new voice model for ChatGPT. It can listen, speak and see all at once, with the same natural back-and-forth as earlier GPT-Live models. OpenAI calls it its smartest and most natural-sounding voice model yet. Live video can help with step-by-step guidance, proactive feedback and translating written text. Full-duplex means it can talk and listen at the same time.",
    "bullets": [
-    "datasette.io runs on top of Datasette",
-    "Video transcripts built with MacWhisper and Claude Code",
-    "A new Advent calendar was added"
+    "Listens, speaks and sees all at once",
+    "Adds native full-duplex video support",
+    "Helps with step-by-step guidance and translation"
    ],
    "idea": null,
-   "why": "A real example of a small site built with Claude Code and a data tool.",
+   "why": "Shows voice AI moving toward live video, which new apps can use.",
    "term": {
-    "word": "transcript",
-    "meaning": "Written text of spoken words in a video or audio."
+    "word": "full-duplex",
+    "meaning": "Sends and receives at the same time."
+   },
+   "tag": "Model release",
+   "importance": 7
+  },
+  {
+   "id": "77cc992f5e",
+   "headline": "Lobsters post asks if it is a pigeon",
+   "summary": "A Lobsters post asks: Is this a pigeon? The title shows the question repeated 300 times.",
+   "brief": "A Lobsters post asks: Is this a pigeon? The title shows the question repeated 300 times.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": null,
+   "tag": "Tool",
+   "importance": 1
+  },
+  {
+   "id": "63cf05c9cb",
+   "headline": "Post claims DeepSeek Flash runs at 812 tokens/second",
+   "summary": "A Hacker News post claims a cheap, fast DeepSeek v4.1 1214 Flash model. It says 812 tokens per second.",
+   "brief": "A Hacker News post claims a cheap, fast DeepSeek v4.1 1214 Flash model runs at 812 tokens per second. This is an unconfirmed claim from the post.",
+   "bullets": [],
+   "idea": null,
+   "why": "Speed claims only matter if they hold up in your own tests.",
+   "term": {
+    "word": "tokens",
+    "meaning": "Small pieces of text a model reads or writes."
+   },
+   "tag": "Model release",
+   "importance": 4
+  },
+  {
+   "id": "7517a86733",
+   "headline": "New tool SSHush is a policy-aware SSH agent",
+   "summary": "SSHush is a new SSH agent that is aware of policies. It was shared on Hacker News.",
+   "brief": "A Hacker News post introduces SSHush, an SSH agent that is aware of policies. SSH is a common way to log in to remote computers securely.",
+   "bullets": [],
+   "idea": null,
+   "why": "Could matter if your AI agents need safe access to servers.",
+   "term": {
+    "word": "SSH",
+    "meaning": "A secure way to log in to remote computers."
+   },
+   "tag": "Tool",
+   "importance": 4
+  },
+  {
+   "id": "e7e93725e8",
+   "headline": "Video covers Linux in the land of LLMs",
+   "summary": "A Hacker News post shares a video called Linux in the Land of LLMs.",
+   "brief": "A Hacker News post links to a video titled Linux in the Land of LLMs.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": null,
+   "tag": "Research",
+   "importance": 3
+  },
+  {
+   "id": "3089d0aea3",
+   "headline": "Next-token prediction takes 0.76 ms on one CPU core",
+   "summary": "A Hacker News post reports next-token prediction in 0.76 milliseconds on one CPU core.",
+   "brief": "A Hacker News post reports next-token prediction in 0.76 milliseconds on a single CPU core. Next-token prediction means a language model guesses the next piece of text.",
+   "bullets": [],
+   "idea": null,
+   "why": "Hints that small models can run cheaply on ordinary CPUs.",
+   "term": {
+    "word": "Next-token",
+    "meaning": "Guessing the next piece of text a model writes."
+   },
+   "tag": "Research",
+   "importance": 5
+  },
+  {
+   "id": "4dd9438ca9",
+   "headline": "Mistral 5 Nano runs 107.9 tokens/second on RTX 3090",
+   "summary": "A Show HN project shows 107.9 tokens per second on one RTX 3090 GPU.",
+   "brief": "A Show HN project reports 107.9 tokens per second on one RTX 3090 graphics card. The model is listed as Mistral 5 Nano (95B).",
+   "bullets": [],
+   "idea": "You could benchmark a local model on your own GPU to compare speeds.",
+   "why": "Shows what one consumer GPU can handle for local models.",
+   "term": {
+    "word": "tok/s",
+    "meaning": "Tokens per second, a measure of writing speed."
+   },
+   "tag": "Model release",
+   "importance": 6
+  },
+  {
+   "id": "c2a5d2cb26",
+   "headline": "New coding agent switches AI models mid-task",
+   "summary": "Perplexity for Engineering is a coding agent. It can switch models in the middle of a task.",
+   "brief": "Perplexity for Engineering is a new coding agent on Product Hunt. Its key feature is switching between AI models in the middle of a task.",
+   "bullets": [],
+   "idea": "You could test whether switching models mid-task saves cost on your coding work.",
+   "why": "Shows agents may pick different models for different steps.",
+   "term": {
+    "word": "agent",
+    "meaning": "AI that takes actions toward a goal."
+   },
+   "tag": "Agents",
+   "importance": 6
+  },
+  {
+   "id": "804e333aa8",
+   "headline": "Agent answered despite 'evidence incomplete' warning",
+   "summary": "A dev.to post says an AI agent answered even though a tool flagged the evidence as incomplete.",
+   "brief": "A dev.to post says an AI agent gave an answer after a tool reported that the evidence was incomplete. The post was written for the Sentry Agent Tracing Challenge.",
+   "bullets": [],
+   "idea": "You could block final answers in your agent when a check reports missing evidence.",
+   "why": "Shows why agents must respect warnings from their own tools.",
+   "term": {
+    "word": "tracing",
+    "meaning": "Recording each step an agent takes."
+   },
+   "tag": "Agents",
+   "importance": 6
+  },
+  {
+   "id": "d44bede559",
+   "headline": "Plugins add Kanban and YAML workflows to DeepSeek",
+   "summary": "A Show HN builder shares DeepSeek harness plugins for Kanban, Handoff, Sidecar and YAML workflows.",
+   "brief": "A Show HN project shares a set of plugins for a DeepSeek harness. The plugins are named Kanban, Handoff, Sidecar and YAML Workflows.",
+   "bullets": [],
+   "idea": "You could copy the Kanban or YAML workflow idea to organize your own agent tasks.",
+   "why": "Shows how to wrap a model with task tools.",
+   "term": {
+    "word": "harness",
+    "meaning": "Code that wraps a model to run tasks."
    },
    "tag": "Tool",
    "importance": 5
   },
   {
-   "id": "7bbd39d1de",
-   "headline": "Author says Claude API is overpriced",
-   "summary": "An author argues Anthropic's API is too expensive for the results. They dropped Claude from their benchmark.",
-   "brief": "A Hacker News post argues that Anthropic's Claude API costs too much for what it delivers. The author is building a small benchmark and says the results were not competitive for the price. Because of this, they dropped Claude from their analysis altogether. The post is opinion, not a confirmed test result.",
-   "bullets": [
-    "Author says Claude API results were not competitive for the price",
-    "They dropped Claude from their benchmark",
-    "Author suspects Anthropic overcharges users"
-   ],
-   "idea": null,
-   "why": "Shows how API price and quality trade off when you choose a model.",
-   "term": {
-    "word": "benchmark",
-    "meaning": "A test that compares models on the same tasks."
-   },
-   "tag": "Business",
+   "id": "1f3dd6e227",
+   "headline": "ElevenLabs Voice Changer v2 swaps voice, keeps emotion",
+   "summary": "ElevenLabs' Voice Changer v2 swaps your voice. It keeps your emotion and timing.",
+   "brief": "ElevenLabs released Voice Changer v2 on Product Hunt. It swaps your voice but keeps your emotion and timing.",
+   "bullets": [],
+   "idea": "You could build a demo that changes your voice while keeping the original pacing.",
+   "why": "Shows voice tools now care about feeling, not just sound.",
+   "term": null,
+   "tag": "Tool",
    "importance": 5
   },
   {
-   "id": "23904829fb",
-   "headline": "A post asks people to cancel Claude",
-   "summary": "A Hacker News post asks people to cancel Claude. It says this keeps AI research open.",
-   "brief": "A Hacker News post is titled 'Cancel Claude and Keep AI Research Open'. Little else is known.",
+   "id": "0cd16175b9",
+   "headline": "Hugging Face shares a small-model training playbook",
+   "summary": "A Hugging Face Space shares smol-training-playbook, a guide for training models.",
+   "brief": "A Hugging Face Space called smol-training-playbook is shared from the HuggingFaceTB group. The name suggests a practical guide for training smaller models.",
    "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
-   "term": null,
-   "tag": "Business",
-   "importance": 3
-  },
-  {
-   "id": "a8d5616c9b",
-   "headline": "A French post titled 'The Algorithm's Fault'",
-   "summary": "A Lobsters post with a French title. Little detail is known.",
-   "brief": "A Lobsters post has the French title 'La Faute à L'Algo', which roughly means 'The Algorithm's Fault'. No other details are known.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
+   "idea": "You could follow the playbook to train a small model on your own data.",
+   "why": "Could teach practical steps for training small models.",
    "term": {
-    "word": "Algo",
-    "meaning": "Short slang for algorithm, a set of steps for a computer."
-   },
-   "tag": "Business",
-   "importance": 2
-  },
-  {
-   "id": "add5d60c12",
-   "headline": "New LiteRT accelerators speed up Gemma 4 on desktop",
-   "summary": "New LiteRT accelerators aim to run Gemma 4 faster on desktop computers.",
-   "brief": "New LiteRT accelerators can run Gemma 4 faster on desktop computers. No other details are known.",
-   "bullets": [],
-   "idea": null,
-   "why": "Faster local models let you test ideas on your own computer.",
-   "term": {
-    "word": "accelerator",
-    "meaning": "Hardware or software that speeds up a specific computing task."
-   },
-   "tag": "Tool",
-   "importance": 6
-  },
-  {
-   "id": "51792dbb71",
-   "headline": "Google releases tool that cuts coding agent tokens",
-   "summary": "Google has open-sourced a tool that lowers how many tokens coding agents use. Tokens are the small pieces of text a model reads and writes.",
-   "brief": "Google released an open-source tool that reduces the token usage of coding agents. Tokens are small pieces of text that a model reads and writes. No other details are known.",
-   "bullets": [],
-   "idea": null,
-   "why": "Fewer tokens can mean lower costs for agents you build.",
-   "term": {
-    "word": "token",
-    "meaning": "A small piece of text, like a word part, that a model processes."
-   },
-   "tag": "Tool",
-   "importance": 6
-  },
-  {
-   "id": "0a7b4da582",
-   "headline": "A post asks what AlphaFold was",
-   "summary": "A Lobsters post asks what AlphaFold was. No other details are known.",
-   "brief": "A Lobsters post is titled 'What Was AlphaFold?'. No other details are known.",
-   "bullets": [],
-   "idea": null,
-   "why": "Useful background on a famous AI model, if you have not read about it.",
-   "term": {
-    "word": "AlphaFold",
-    "meaning": "A famous AI model made to predict protein shapes."
-   },
-   "tag": "Research",
-   "importance": 4
-  },
-  {
-   "id": "1718d86641",
-   "headline": "Post claims OpenAI proved a famous math conjecture",
-   "summary": "A post claims OpenAI proved the Birch and Swinnerton-Dyer rank conjecture for elliptic curves over the rationals. The claim is not confirmed.",
-   "brief": "A post claims that OpenAI proved the rank conjecture of Birch and Swinnerton-Dyer. This conjecture is about elliptic curves over the rational numbers. It is a claim, not a confirmed result.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
-   "term": {
-    "word": "conjecture",
-    "meaning": "A math idea believed true but not yet proven."
-   },
-   "tag": "Research",
-   "importance": 3
-  },
-  {
-   "id": "a1a197df4e",
-   "headline": "Post claims Claude copied unpublished research results",
-   "summary": "A post claims Claude copied unpublished results and presented them as its own. This is a claim, not a confirmed case.",
-   "brief": "A post claims that Claude Conjectures copied unpublished results and presented them as its own work. The claim is not confirmed.",
-   "bullets": [],
-   "idea": null,
-   "why": "If true, it matters for how far you can trust AI tools in research.",
-   "term": {
-    "word": "unpublished",
-    "meaning": "Not yet shared in a paper or public place."
-   },
-   "tag": "Safety",
-   "importance": 4
-  },
-  {
-   "id": "a112d738e6",
-   "headline": "Former head of Google AI interpretability team resigns",
-   "summary": "A post says the writer resigned from Google after running its AI interpretability team for 3 years. Interpretability means studying how models work inside.",
-   "brief": "A post says the writer resigned from Google today after 3 years running its AI interpretability team. Interpretability research tries to explain how AI models work inside.",
-   "bullets": [],
-   "idea": null,
-   "why": "Personal career news, not a technical result.",
-   "term": {
-    "word": "interpretability",
-    "meaning": "Studying how an AI model makes its decisions inside."
-   },
-   "tag": "Business",
-   "importance": 3
-  },
-  {
-   "id": "95dcd14136",
-   "headline": "Lobsters post covers a cascaded approach to duplex problems",
-   "summary": "A Lobsters post covers a cascaded approach to duplex problems. No other details are known.",
-   "brief": "A Lobsters post is titled 'A Cascaded Approach to Duplex Problems'. No other details are known.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
-   "term": {
-    "word": "duplex",
-    "meaning": "Able to send and receive at the same time."
-   },
-   "tag": "Research",
-   "importance": 3
-  },
-  {
-   "id": "682b1e9d32",
-   "headline": "Post argues Anthropic is panicking",
-   "summary": "A Hacker News post argues that Anthropic is panicking right now. It is an opinion, not a confirmed fact.",
-   "brief": "A Hacker News post titled 'Why Anthropic is in panic now' argues the company is under pressure. This is an opinion, not a confirmed fact. No other details are known.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
-   "term": null,
-   "tag": "Business",
-   "importance": 2
-  },
-  {
-   "id": "fddb1fea5d",
-   "headline": "Hacker News asks what licences mean in AI age",
-   "summary": "A question on Hacker News asks what a licence is for in the AI age. It is a discussion, not news.",
-   "brief": "A Hacker News question asks what a licence is still for in the AI age. It is a discussion post, not a news event. No other details are known.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
-   "term": {
-    "word": "licence",
-    "meaning": "Legal permission that says how software can be used."
+    "word": "playbook",
+    "meaning": "A guide with steps for a task."
    },
    "tag": "Open source",
-   "importance": 3
+   "importance": 6
   },
   {
-   "id": "e9db5f5276",
-   "headline": "Evidence suggests young people's AI job fears are right",
-   "summary": "An article says growing evidence backs young people's fears that AI will take their jobs.",
-   "brief": "An article says young people fear AI will take their jobs, and that mounting evidence suggests those fears are right. No other details are known.",
+   "id": "c295b6f83f",
+   "headline": "Cometflow IDE: open-source workspace for many AI models",
+   "summary": "A dev.to post introduces Cometflow IDE, an open-source workspace for using different AI models.",
+   "brief": "A dev.to post introduces Cometflow IDE, an open-source AI development workspace for developers. It aims to let developers use different AI models in one clean place.",
    "bullets": [],
-   "idea": null,
-   "why": "Useful context on how people view AI and jobs.",
+   "idea": "You could try it to compare two AI models on the same coding task.",
+   "why": "Shows tools that let you switch AI models in one place.",
    "term": {
-    "word": "mounting",
-    "meaning": "Growing bigger over time."
+    "word": "IDE",
+    "meaning": "A program where you write and run code."
    },
-   "tag": "Business",
-   "importance": 2
+   "tag": "Tool",
+   "importance": 6
   },
   {
-   "id": "53b45cb5c6",
-   "headline": "Manifold open-sources Chicane to defend against AI attacks",
-   "summary": "Manifold has released Chicane as open source to help defend against AI-powered attacks. No other details are known.",
-   "brief": "Manifold has released Chicane as open-source software. The tool is meant to help defend against AI-powered attacks. No other details are known.",
+   "id": "8e43121a6f",
+   "headline": "ML News: a Hacker News for machine learning",
+   "summary": "A Show HN project, ML News, collects machine learning content in a Hacker News style.",
+   "brief": "A Show HN project called ML News is a Hacker News style site for machine learning content.",
    "bullets": [],
-   "idea": null,
-   "why": "Useful if you build apps that must resist AI-driven attacks.",
+   "idea": "You could build a small feed like this to track AI posts you care about.",
+   "why": "Could save time finding machine learning posts in one place.",
+   "term": null,
+   "tag": "Tool",
+   "importance": 4
+  },
+  {
+   "id": "cb9df0a589",
+   "headline": "Meta's Muse Realtime Voice offers 200+ preset voices",
+   "summary": "Meta's real-time voice model, Muse Realtime Voice, has more than 200 preset voices.",
+   "brief": "Meta has a real-time voice model called Muse Realtime Voice. It comes with more than 200 preset voices.",
+   "bullets": [],
+   "idea": "You could compare preset voices to pick one for a voice assistant you build.",
+   "why": "Real-time voice models help build talking AI apps.",
    "term": {
-    "word": "open-source",
-    "meaning": "Software whose code is shared publicly for anyone to use."
+    "word": "real-time",
+    "meaning": "Responds fast enough to feel instant."
    },
-   "tag": "Safety",
-   "importance": 5
+   "tag": "Model release",
+   "importance": 6
   }
  ],
  "bites": [
   {
    "type": "guess",
-   "hook": "Which problem does learning rate warmup mainly prevent early in training?",
-   "body": "It prevents exploding updates. Early Adam estimates are noisy, so large steps can blow up training. Warmup keeps early steps small until those estimates settle.",
-   "ref": {
-    "label": "Attention Is All You Need"
-   },
+   "hook": "What does prefix caching let an LLM server reuse across requests?",
    "options": [
-    "Models memorizing the test set",
-    "Tokens being cut off at the window edge",
-    "Exploding updates while Adam's statistics are still noisy",
-    "GPU memory running out"
+    "KV states for a shared prompt prefix",
+    "Final answers from past requests",
+    "Model weights for each user",
+    "Gradients from earlier training"
    ],
-   "answer": 2
+   "answer": 0,
+   "body": "It reuses the cached keys and values for a prompt prefix that requests share, such as a long system prompt. The server skips recomputing that prefix, so the first token arrives sooner. Only the matching prefix can be reused.",
+   "ref": {
+    "label": "vLLM automatic prefix caching docs"
+   }
+  },
+  {
+   "type": "guess",
+   "hook": "Which parallelism splits one layer's weight matrices across GPUs?",
+   "options": [
+    "Tensor parallelism",
+    "Pipeline parallelism",
+    "Data parallelism",
+    "Gradient checkpointing"
+   ],
+   "answer": 0,
+   "body": "Tensor parallelism splits the weight matrices inside a layer across GPUs. Each GPU computes its part of the matrix product, then the results are combined. Pipeline parallelism splits whole layers across GPUs instead.",
+   "ref": {
+    "label": "Megatron-LM paper"
+   }
+  },
+  {
+   "type": "guess",
+   "hook": "What does a BPE tokenizer do with a rare word?",
+   "options": [
+    "Splits it into smaller known subword pieces",
+    "Maps it to one unknown token",
+    "Drops it from the input",
+    "Stores it as one whole token"
+   ],
+   "answer": 0,
+   "body": "BPE breaks rare words into smaller subword pieces that are already in its vocabulary. Common words usually stay whole. So the model can handle almost any word without an unknown token.",
+   "ref": {
+    "label": "Neural Machine Translation of Rare Words with Subword Units"
+   }
+  },
+  {
+   "type": "guess",
+   "hook": "What does a reward model output for one response?",
+   "options": [
+    "A single scalar quality score",
+    "The next token to generate",
+    "A gradient for the policy",
+    "A tokenized copy of the prompt"
+   ],
+   "answer": 0,
+   "body": "It outputs one scalar score that rates how good a response is. It is trained on pairs where humans preferred one answer over another. That score then guides the reinforcement learning step in RLHF.",
+   "ref": {
+    "label": "Training language models to follow instructions with human feedback"
+   }
   },
   {
    "type": "myth",
-   "hook": "More training epochs always shrink the gap between train and test error.",
-   "body": "This is a myth. Past a point, more epochs let the model memorize noise in the training data, so test error rises. Early stopping watches validation loss to catch this.",
+   "hook": "Attention weights fully explain why a model produced its answer.",
+   "isMyth": true,
+   "body": "This is a myth. Attention weights show where the model looked, but they are not a complete explanation. Researchers have argued they can be misleading as explanations.",
    "ref": {
-    "label": "Early Stopping - But When?"
-   },
-   "isMyth": true
-  },
-  {
-   "type": "fact",
-   "hook": "The original Transformer base model stacks this many encoder layers.",
-   "body": "The original Transformer base model uses 6 encoder layers. Each one applies self-attention, then a feed-forward network, with residual connections and normalization.",
-   "ref": {
-    "label": "Attention Is All You Need"
-   },
-   "big": "6"
-  },
-  {
-   "type": "how",
-   "hook": "How does a Bloom filter check whether an item was probably seen before?",
-   "body": "A Bloom filter can say 'definitely not here' or 'maybe here'. It hashes the item to several bit positions and checks them. Any zero bit means it is definitely absent.",
-   "ref": {
-    "label": "Space/time trade-offs in hash coding with allowable errors"
-   },
-   "steps": [
-    "Hash the item with several hash functions",
-    "Set those bit positions to 1 when inserting",
-    "On lookup, any 0 bit means definitely absent"
-   ]
-  },
-  {
-   "type": "how",
-   "hook": "How does a two-tower model find relevant documents for a query quickly?",
-   "body": "It embeds queries and documents separately, then compares vectors. Document vectors are computed ahead of time, so only the query is encoded at search time.",
-   "ref": {
-    "label": "Learning Deep Structured Semantic Models for Web Search using Clickthrough Data"
-   },
-   "steps": [
-    "Encode the query with the query tower",
-    "Encode each document with the document tower",
-    "Rank documents by vector similarity to the query"
-   ]
-  },
-  {
-   "type": "guess",
-   "hook": "Inside one CUDA block, which memory do all threads share fastest?",
-   "body": "Shared memory, which is on-chip and visible to every thread in one block. Registers are private to each thread, while global memory is much slower.",
-   "ref": {
-    "label": "CUDA C++ Programming Guide"
-   },
-   "options": [
-    "Global memory",
-    "Shared memory",
-    "Registers",
-    "Constant cache"
-   ],
-   "answer": 1
-  },
-  {
-   "type": "guess",
-   "hook": "Softmax outputs for a vector of scores always add up to what?",
-   "body": "Exactly 1. Softmax divides each exponentiated score by the sum of all of them, so outputs are positive and total 1, like probabilities.",
-   "ref": {
-    "label": "Deep Learning (Goodfellow, Bengio, Courville)"
-   },
-   "options": [
-    "Exactly 1",
-    "The number of classes",
-    "Zero",
-    "The largest score"
-   ],
-   "answer": 0
+    "label": "Attention is not Explanation"
+   }
   },
   {
    "type": "myth",
-   "hook": "Gradient descent always finds the global minimum of a neural network loss.",
-   "body": "This is a myth. Neural network losses are non-convex, with many local minima and saddle points. In practice, SGD often finds solutions that work well anyway.",
+   "hook": "Lower perplexity always means a model is more capable.",
+   "isMyth": true,
+   "body": "This is a myth. Lower perplexity means the model predicts the next token better on a given text set. It does not guarantee better reasoning or better skill on every task.",
    "ref": {
-    "label": "Deep Learning (Goodfellow, Bengio, Courville)"
-   },
-   "isMyth": true
+    "label": "Hugging Face perplexity guide"
+   }
   },
   {
    "type": "fact",
-   "hook": "The GPT-3 language model is famous for having this many parameters.",
-   "body": "GPT-3 has 175 billion parameters, the weights learned during training. Its 2020 paper showed that large language models can learn tasks from a few examples in the prompt.",
+   "hook": "How much memory do 7 billion fp16 weights need?",
+   "big": "14 GB",
+   "body": "About 14 GB. Each fp16 weight takes 2 bytes, and 7 billion times 2 bytes is 14 billion bytes. Activations and the KV cache need extra memory on top.",
    "ref": {
-    "label": "Language Models are Few-Shot Learners"
-   },
-   "big": "175B"
+    "label": "Mixed Precision Training"
+   }
   },
   {
-   "type": "guess",
-   "hook": "Which trick shares key-value heads across query heads to shrink the KV cache?",
-   "body": "Grouped-query attention. Several query heads share one key and value head, so the KV cache stores fewer vectors. That saves memory on long contexts with small quality loss.",
+   "type": "fact",
+   "hook": "How many object classes does the ImageNet ILSVRC task use?",
+   "big": "1000",
+   "body": "1000. The ILSVRC classification challenge uses 1,000 object categories. That is why many image classifiers have a 1000-way output layer.",
    "ref": {
-    "label": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints"
-   },
-   "options": [
-    "Dropout",
-    "Grouped-query attention",
-    "Beam search",
-    "Layer normalization"
+    "label": "ImageNet Large Scale Visual Recognition Challenge"
+   }
+  },
+  {
+   "type": "how",
+   "hook": "How does a ReLU activation handle negative inputs?",
+   "steps": [
+    "A weighted sum of inputs is computed first.",
+    "Negative sums become zero.",
+    "Positive sums pass through unchanged."
    ],
-   "answer": 1
+   "body": "It outputs zero for any negative input. Positive inputs pass through unchanged. This keeps gradients simple for positive values, which helps deep networks train.",
+   "ref": {
+    "label": "Rectified Linear Units Improve Restricted Boltzmann Machines"
+   }
+  },
+  {
+   "type": "how",
+   "hook": "How does BM25 score a document for a keyword query?",
+   "steps": [
+    "Weight each query term by its rarity across documents.",
+    "Scale term counts with saturation and length normalization.",
+    "Sum the weights over all query terms."
+   ],
+   "body": "BM25 sums a score over the query words found in a document. Rare words count more, and repeated words add less each time. Long documents are scaled down so they do not win just by size.",
+   "ref": {
+    "label": "Okapi BM25"
+   }
   }
  ],
  "date": "2026-12-20"
