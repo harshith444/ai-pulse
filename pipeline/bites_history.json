@@ -97,5 +97,15 @@
 "How does data parallel training use several GPUs for one model?",
 "What changes inside a model when you use in-context learning?",
 "Quantization only saves memory and never makes inference faster.",
-"Why do RAG pipelines often overlap neighboring text chunks?"
+"Why do RAG pipelines often overlap neighboring text chunks?",
+"Which problem does learning rate warmup mainly prevent early in training?",
+"More training epochs always shrink the gap between train and test error.",
+"The original Transformer base model stacks this many encoder layers.",
+"How does a Bloom filter check whether an item was probably seen before?",
+"How does a two-tower model find relevant documents for a query quickly?",
+"Inside one CUDA block, which memory do all threads share fastest?",
+"Softmax outputs for a vector of scores always add up to what?",
+"Gradient descent always finds the global minimum of a neural network loss.",
+"The GPT-3 language model is famous for having this many parameters.",
+"Which trick shares key-value heads across query heads to shrink the KV cache?"
 ]

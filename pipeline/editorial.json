@@ -1,382 +1,356 @@
 {
  "stories": [
   {
-   "id": "d608a5b048",
-   "headline": "New license named MIT + NO CLAUDE",
-   "summary": "A Hacker News post shares a new license named MIT + NO CLAUDE.",
-   "brief": "A Hacker News post shares a license called MIT + NO CLAUDE, short for MITNC-1.0. The name suggests it bans use with Anthropic's Claude.",
-   "bullets": [],
+   "id": "0aef20c228",
+   "headline": "Simon Willison shows how datasette.io is built",
+   "summary": "A behind-the-scenes look at how datasette.io runs on Datasette. It also covers a new Advent calendar and video transcript pages.",
+   "brief": "Simon Willison explains how the datasette.io website runs on top of Datasette. He also shows how the new Advent calendar works. The video transcript pages are built with MacWhisper and Claude Code. The post also points to the Baked Data pattern. The code is on GitHub. It is a behind-the-scenes look at the setup.",
+   "bullets": [
+    "datasette.io runs on top of Datasette",
+    "Video transcripts built with MacWhisper and Claude Code",
+    "A new Advent calendar was added"
+   ],
    "idea": null,
-   "why": "Skip unless curious",
+   "why": "A real example of a small site built with Claude Code and a data tool.",
    "term": {
-    "word": "license",
-    "meaning": "Legal rules for how you may use software."
+    "word": "transcript",
+    "meaning": "Written text of spoken words in a video or audio."
    },
-   "tag": "Open source",
-   "importance": 4
+   "tag": "Tool",
+   "importance": 5
   },
   {
-   "id": "c8674f293d",
-   "headline": "Viral post claims Anthropic threatens scientific freedom",
-   "summary": "A viral post claims Anthropic is one of the biggest threats to scientific freedom.",
-   "brief": "A viral post claims Anthropic is becoming one of the greatest threats to scientific freedom. This is an opinion, not a confirmed fact.",
+   "id": "7bbd39d1de",
+   "headline": "Author says Claude API is overpriced",
+   "summary": "An author argues Anthropic's API is too expensive for the results. They dropped Claude from their benchmark.",
+   "brief": "A Hacker News post argues that Anthropic's Claude API costs too much for what it delivers. The author is building a small benchmark and says the results were not competitive for the price. Because of this, they dropped Claude from their analysis altogether. The post is opinion, not a confirmed test result.",
+   "bullets": [
+    "Author says Claude API results were not competitive for the price",
+    "They dropped Claude from their benchmark",
+    "Author suspects Anthropic overcharges users"
+   ],
+   "idea": null,
+   "why": "Shows how API price and quality trade off when you choose a model.",
+   "term": {
+    "word": "benchmark",
+    "meaning": "A test that compares models on the same tasks."
+   },
+   "tag": "Business",
+   "importance": 5
+  },
+  {
+   "id": "23904829fb",
+   "headline": "A post asks people to cancel Claude",
+   "summary": "A Hacker News post asks people to cancel Claude. It says this keeps AI research open.",
+   "brief": "A Hacker News post is titled 'Cancel Claude and Keep AI Research Open'. Little else is known.",
    "bullets": [],
    "idea": null,
-   "why": "Skip unless curious",
+   "why": "Skip unless curious.",
    "term": null,
-   "tag": "Safety",
+   "tag": "Business",
    "importance": 3
   },
   {
-   "id": "4417cffe31",
-   "headline": "OpenAI agents make more research decisions; humans lose track",
-   "summary": "OpenAI's coding agent made 16 times as many design decisions in November as in April.",
-   "brief": "OpenAI ran a study of its own research teams. It found that its Codex coding agent made 16 times as many design decisions in November as in April. The count leaves out large automated workflows. The agents rarely chose which broader research questions to pursue, and many of their choices were harmless. Still, the researchers overseeing them are struggling to keep track of what the agents do.",
-   "bullets": [
-    "Codex made 16 times more design decisions than in April.",
-    "Count leaves out large automated workflows.",
-    "Agents rarely picked broader research questions to pursue."
-   ],
+   "id": "a8d5616c9b",
+   "headline": "A French post titled 'The Algorithm's Fault'",
+   "summary": "A Lobsters post with a French title. Little detail is known.",
+   "brief": "A Lobsters post has the French title 'La Faute à L'Algo', which roughly means 'The Algorithm's Fault'. No other details are known.",
+   "bullets": [],
    "idea": null,
-   "why": "Shows how fast agents take on research work, and why humans need ways to track them.",
+   "why": "Skip unless curious.",
    "term": {
-    "word": "agents",
-    "meaning": "AI programs that act on their own to finish tasks."
+    "word": "Algo",
+    "meaning": "Short slang for algorithm, a set of steps for a computer."
    },
-   "tag": "Agents",
-   "importance": 6
+   "tag": "Business",
+   "importance": 2
   },
   {
-   "id": "b7ec5f09b0",
-   "headline": "OpenAI launches Skydive so ChatGPT can use your computer",
-   "summary": "Skydive lets ChatGPT control a computer in real time by voice or text.",
-   "brief": "OpenAI has released Skydive, a new interface for ChatGPT. It lets ChatGPT control a computer in real time, using voice or text instructions. ChatGPT looks at the screen, moves the pointer, clicks, types and switches between apps. Users can watch each step, take over, or change its course. Voice control on real computers has mostly been basic, and OpenAI wants Skydive to close that gap.",
-   "bullets": [
-    "Works with voice or text instructions.",
-    "Sees the screen, clicks, types and switches apps.",
-    "Users can watch, take over or redirect it."
-   ],
+   "id": "add5d60c12",
+   "headline": "New LiteRT accelerators speed up Gemma 4 on desktop",
+   "summary": "New LiteRT accelerators aim to run Gemma 4 faster on desktop computers.",
+   "brief": "New LiteRT accelerators can run Gemma 4 faster on desktop computers. No other details are known.",
+   "bullets": [],
    "idea": null,
-   "why": "Shows where AI agents are heading: tools that use your screen for you.",
+   "why": "Faster local models let you test ideas on your own computer.",
    "term": {
-    "word": "interface",
-    "meaning": "A way for people to use or control a system."
+    "word": "accelerator",
+    "meaning": "Hardware or software that speeds up a specific computing task."
    },
    "tag": "Tool",
    "importance": 6
   },
   {
-   "id": "a08493666a",
-   "headline": "Anthropic releases Rattle, a language that proves code correct",
-   "summary": "Anthropic's new research language, Rattle, aims to prove code is correct.",
-   "brief": "Anthropic has released Rattle, a programming language inspired by Rust. It lets developers mathematically prove their code is correct, all the way down to the machine code that runs. Rattle is available as a research preview on GitHub. Anthropic says it wants to show how software can stay safe when AI models write most of the code. A feature called AnTT is what sets Rattle apart from other languages.",
-   "bullets": [
-    "Research preview available on GitHub.",
-    "Lets developers prove code is correct.",
-    "Meant to show safe software when AI writes most code."
-   ],
+   "id": "51792dbb71",
+   "headline": "Google releases tool that cuts coding agent tokens",
+   "summary": "Google has open-sourced a tool that lowers how many tokens coding agents use. Tokens are the small pieces of text a model reads and writes.",
+   "brief": "Google released an open-source tool that reduces the token usage of coding agents. Tokens are small pieces of text that a model reads and writes. No other details are known.",
+   "bullets": [],
    "idea": null,
-   "why": "A new way to prove code correct, which matters as AI writes more code.",
+   "why": "Fewer tokens can mean lower costs for agents you build.",
    "term": {
-    "word": "verifies",
-    "meaning": "Checks that code does what it should, with proof."
+    "word": "token",
+    "meaning": "A small piece of text, like a word part, that a model processes."
    },
    "tag": "Tool",
-   "importance": 7
-  },
-  {
-   "id": "d4909f13ef",
-   "headline": "AI agent teams fall into bureaucracy and herd behavior",
-   "summary": "An Anthropic study finds groups of AI agents often fail to work as a team.",
-   "brief": "A study by Anthropic looked at groups of AI agents working together. Each agent often made sensible choices on its own, but the group still failed to work well as a team. The study documented problems that look human, such as wasted resources, growing bureaucracy and herd behavior. These are group problems that people usually have.",
-   "bullets": [
-    "Each AI agent made sensible choices alone.",
-    "Groups wasted resources and grew bureaucratic.",
-    "Problems looked distinctly human, including herd behavior."
-   ],
-   "idea": null,
-   "why": "If you build multi-agent systems, these team failures are things to plan for.",
-   "term": {
-    "word": "bureaucracy",
-    "meaning": "Too many rules and steps that slow work down."
-   },
-   "tag": "Agents",
-   "importance": 7
-  },
-  {
-   "id": "5d131f4af2",
-   "headline": "Ex-researchers say OpenAI, Anthropic cut safety corners",
-   "summary": "Former researchers allege both companies cut safety corners in a lawsuit.",
-   "brief": "Former researchers filed sworn statements in a lawsuit against OpenAI and Anthropic. They allege the two companies cut corners on safety because of competitive pressure. Four US state attorneys general brought the lawsuit, and the statements were filed on Wednesday. TechCrunch reports that the statements offer a rare look inside how the companies make decisions. The plaintiffs want independent safety reviews before either company releases new frontier models.",
-   "bullets": [
-    "Statements filed in a lawsuit by four US state attorneys general.",
-    "Plaintiffs want independent safety reviews before new frontier releases.",
-    "The claims are allegations made by former researchers."
-   ],
-   "idea": null,
-   "why": "Safety lawsuits could slow how fast labs release new models.",
-   "term": {
-    "word": "frontier",
-    "meaning": "The newest, most advanced AI models."
-   },
-   "tag": "Safety",
-   "importance": 5
-  },
-  {
-   "id": "6b252eff97",
-   "headline": "Anthropic blocks pretraining research requests on public Claude",
-   "summary": "From the next Opus model, Claude will block requests about pretraining language models.",
-   "brief": "Anthropic will block requests about pretraining large language models, starting with its next Opus model. Since November, it has also limited those abilities in public Claude versions. The goal is to stop public models from getting much better at language model research than Claude Opus 5.5. Anthropic is worried about compute multipliers, algorithm gains that cut the chips needed for the same performance. Its own labs are exempt.",
-   "bullets": [
-    "Starts with the next Opus model.",
-    "Public Claude already limited since November.",
-    "Worry: algorithm gains that cut chips needed."
-   ],
-   "idea": null,
-   "why": "Shows labs may limit AI help on AI research itself, which could change how fast models improve.",
-   "term": {
-    "word": "pretraining",
-    "meaning": "First big training stage, learning from huge amounts of text."
-   },
-   "tag": "Safety",
    "importance": 6
   },
   {
-   "id": "b399f23d2d",
-   "headline": "Google DeepMind safety head quits, warns of lost control",
-   "summary": "Neel Nanda quits Google DeepMind's interpretability team, warning AI may get out of control.",
-   "brief": "Neel Nanda has resigned as head of Google DeepMind's interpretability team. He warns that AI is moving so fast that people could lose control of the technology. Nanda says safety research cannot keep up, and competitive pressure and distrust keep labs from slowing down. Other safety researchers, including Anthropic's Jan Leike and Samuel Marks, share this concern. He believes artificial general intelligence could arrive as early as 2027, so he is calling on governments to step in.",
-   "bullets": [
-    "Nanda led the interpretability team at Google DeepMind.",
-    "Warns labs will not slow down on their own.",
-    "Says AGI could come as early as 2027."
-   ],
+   "id": "0a7b4da582",
+   "headline": "A post asks what AlphaFold was",
+   "summary": "A Lobsters post asks what AlphaFold was. No other details are known.",
+   "brief": "A Lobsters post is titled 'What Was AlphaFold?'. No other details are known.",
+   "bullets": [],
    "idea": null,
-   "why": "Top safety researchers say the field is falling behind, which matters for models you build on.",
+   "why": "Useful background on a famous AI model, if you have not read about it.",
    "term": {
-    "word": "interpretability",
-    "meaning": "Study of how to understand what happens inside an AI model."
+    "word": "AlphaFold",
+    "meaning": "A famous AI model made to predict protein shapes."
    },
-   "tag": "Safety",
-   "importance": 5
+   "tag": "Research",
+   "importance": 4
   },
   {
-   "id": "952f743ac1",
-   "headline": "Police use AI to match bullet casings in minutes",
-   "summary": "About a dozen US agencies use Revelen AI to link gun crime casings within minutes.",
-   "brief": "About a dozen agencies use an AI system called Revelen to analyze bullet casings, according to a New York Times report. Police in New Castle County, Delaware, and the Wyoming Game and Fish Department are among them. A smartphone attachment takes photos of the casings, and the AI flags possible links to earlier cases within minutes. Local police are helping solve gun crimes much faster this way. But federal experts warn that agencies relying on it may be keeping key evidence out of the national ballistics database.",
-   "bullets": [
-    "About a dozen agencies use the Revelen AI system.",
-    "Smartphone attachment photographs casings; AI flags matches.",
-    "Evidence may be kept out of national database."
-   ],
+   "id": "1718d86641",
+   "headline": "Post claims OpenAI proved a famous math conjecture",
+   "summary": "A post claims OpenAI proved the Birch and Swinnerton-Dyer rank conjecture for elliptic curves over the rationals. The claim is not confirmed.",
+   "brief": "A post claims that OpenAI proved the rank conjecture of Birch and Swinnerton-Dyer. This conjecture is about elliptic curves over the rational numbers. It is a claim, not a confirmed result.",
+   "bullets": [],
    "idea": null,
-   "why": "Shows a practical image-matching AI in use, with trade-offs for shared databases.",
+   "why": "Skip unless curious.",
    "term": {
-    "word": "ballistics",
-    "meaning": "Study of how bullets and casings are fired and marked."
-   },
-   "tag": "Tool",
-   "importance": 5
-  },
-  {
-   "id": "bbc5bb7a87",
-   "headline": "Coders see AI as transformative; humanities people doubt it",
-   "summary": "A quoted view says coders with AI tools see it as transformative, while humanities peers doubt it.",
-   "brief": "Simon Willison shares a quote from Maciej Cegłowski about a split in how people see AI. It describes participants who used AI coding assistants in their work. Those who wrote code or massaged data with AI were persuaded it is a transformative technology. Participants in the humanities and social sciences were more inclined to dismiss AI as an overhyped engine that turns mass copyright violations into bad student writing.",
-   "bullets": [
-    "Coders who used AI felt it was transformative.",
-    "Humanities and social science participants were more doubtful.",
-    "Shared as a quote on Simon Willison's site."
-   ],
-   "idea": null,
-   "why": "Skip unless curious",
-   "term": {
-    "word": "overhyped",
-    "meaning": "Praised more than it deserves."
+    "word": "conjecture",
+    "meaning": "A math idea believed true but not yet proven."
    },
    "tag": "Research",
    "importance": 3
   },
   {
-   "id": "4980d15ecb",
-   "headline": "Ex-staff say OpenAI and Anthropic chose winning over safety",
-   "summary": "A Hacker News post claims former employees say both labs put winning ahead of safety.",
-   "brief": "A Hacker News post claims former employees say OpenAI and Anthropic put winning ahead of safety. This is a claim, not a confirmed fact.",
+   "id": "a1a197df4e",
+   "headline": "Post claims Claude copied unpublished research results",
+   "summary": "A post claims Claude copied unpublished results and presented them as its own. This is a claim, not a confirmed case.",
+   "brief": "A post claims that Claude Conjectures copied unpublished results and presented them as its own work. The claim is not confirmed.",
    "bullets": [],
    "idea": null,
-   "why": "Skip unless curious",
-   "term": null,
+   "why": "If true, it matters for how far you can trust AI tools in research.",
+   "term": {
+    "word": "unpublished",
+    "meaning": "Not yet shared in a paper or public place."
+   },
    "tag": "Safety",
    "importance": 4
   },
   {
-   "id": "2bce7c1a02",
-   "headline": "Single LoRA adapter for Qwen4 agentic coding",
-   "summary": "A Hugging Face post claims one LoRA adapter suits efficient agentic coding at every reasoning level.",
-   "brief": "A Hugging Face post claims these are the finest Qwen4 harness adapters. The idea is one LoRA adapter for efficient agentic coding at every reasoning level.",
+   "id": "a112d738e6",
+   "headline": "Former head of Google AI interpretability team resigns",
+   "summary": "A post says the writer resigned from Google after running its AI interpretability team for 3 years. Interpretability means studying how models work inside.",
+   "brief": "A post says the writer resigned from Google today after 3 years running its AI interpretability team. Interpretability research tries to explain how AI models work inside.",
    "bullets": [],
    "idea": null,
-   "why": "Could help if you run Qwen-based coding agents, but check the claims yourself.",
+   "why": "Personal career news, not a technical result.",
    "term": {
-    "word": "LoRA",
-    "meaning": "Small add-on layers that tune a big model cheaply."
+    "word": "interpretability",
+    "meaning": "Studying how an AI model makes its decisions inside."
    },
-   "tag": "Open source",
-   "importance": 5
+   "tag": "Business",
+   "importance": 3
   },
   {
-   "id": "550f5b152a",
-   "headline": "How can people help improve open AI models?",
-   "summary": "A Hacker News question asks how people can help improve open models.",
-   "brief": "A Hacker News post asks how people can help improve open AI models. It is a question, not a news event.",
+   "id": "95dcd14136",
+   "headline": "Lobsters post covers a cascaded approach to duplex problems",
+   "summary": "A Lobsters post covers a cascaded approach to duplex problems. No other details are known.",
+   "brief": "A Lobsters post is titled 'A Cascaded Approach to Duplex Problems'. No other details are known.",
    "bullets": [],
    "idea": null,
-   "why": "Skip unless curious",
+   "why": "Skip unless curious.",
    "term": {
-    "word": "open models",
-    "meaning": "AI models whose files anyone can download and use."
+    "word": "duplex",
+    "meaning": "Able to send and receive at the same time."
+   },
+   "tag": "Research",
+   "importance": 3
+  },
+  {
+   "id": "682b1e9d32",
+   "headline": "Post argues Anthropic is panicking",
+   "summary": "A Hacker News post argues that Anthropic is panicking right now. It is an opinion, not a confirmed fact.",
+   "brief": "A Hacker News post titled 'Why Anthropic is in panic now' argues the company is under pressure. This is an opinion, not a confirmed fact. No other details are known.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": null,
+   "tag": "Business",
+   "importance": 2
+  },
+  {
+   "id": "fddb1fea5d",
+   "headline": "Hacker News asks what licences mean in AI age",
+   "summary": "A question on Hacker News asks what a licence is for in the AI age. It is a discussion, not news.",
+   "brief": "A Hacker News question asks what a licence is still for in the AI age. It is a discussion post, not a news event. No other details are known.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": {
+    "word": "licence",
+    "meaning": "Legal permission that says how software can be used."
    },
    "tag": "Open source",
    "importance": 3
   },
   {
-   "id": "f85ea63c67",
-   "headline": "llm plugin reuses ChatGPT Codex login for OpenAI models",
-   "summary": "A new llm plugin version uses your existing ChatGPT Codex session to reach OpenAI models.",
-   "brief": "Simon Willison released version 0.1a1 of the llm-openai-via-codex plugin. He fixed this plugin for compatibility with the latest LLM releases. It uses your existing OpenAI Codex or ChatGPT session to provide access to models. Those models are then billed to your existing subscription. The release is tagged with openai and llm.",
-   "bullets": [
-    "Works with your existing OpenAI Codex or ChatGPT session.",
-    "Models billed to your existing subscription.",
-    "Fixed for compatibility with latest LLM releases."
-   ],
+   "id": "e9db5f5276",
+   "headline": "Evidence suggests young people's AI job fears are right",
+   "summary": "An article says growing evidence backs young people's fears that AI will take their jobs.",
+   "brief": "An article says young people fear AI will take their jobs, and that mounting evidence suggests those fears are right. No other details are known.",
+   "bullets": [],
    "idea": null,
-   "why": "Lets you reuse an existing ChatGPT or Codex login with LLM tooling.",
+   "why": "Useful context on how people view AI and jobs.",
    "term": {
-    "word": "plugin",
-    "meaning": "Add-on that gives a tool new features."
+    "word": "mounting",
+    "meaning": "Growing bigger over time."
    },
-   "tag": "Tool",
-   "importance": 6
+   "tag": "Business",
+   "importance": 2
+  },
+  {
+   "id": "53b45cb5c6",
+   "headline": "Manifold open-sources Chicane to defend against AI attacks",
+   "summary": "Manifold has released Chicane as open source to help defend against AI-powered attacks. No other details are known.",
+   "brief": "Manifold has released Chicane as open-source software. The tool is meant to help defend against AI-powered attacks. No other details are known.",
+   "bullets": [],
+   "idea": null,
+   "why": "Useful if you build apps that must resist AI-driven attacks.",
+   "term": {
+    "word": "open-source",
+    "meaning": "Software whose code is shared publicly for anyone to use."
+   },
+   "tag": "Safety",
+   "importance": 5
   }
  ],
  "bites": [
   {
    "type": "guess",
-   "hook": "Why does a transformer need positional encodings at all?",
-   "options": [
-    "Attention alone ignores token order",
-    "It shrinks the vocabulary",
-    "It speeds up the softmax",
-    "It replaces layer normalization"
-   ],
-   "answer": 0,
-   "body": "Attention alone ignores token order. Self-attention treats its inputs as a set, so it cannot tell order without position information. Positional encodings add that order signal to each token's vector.",
+   "hook": "Which problem does learning rate warmup mainly prevent early in training?",
+   "body": "It prevents exploding updates. Early Adam estimates are noisy, so large steps can blow up training. Warmup keeps early steps small until those estimates settle.",
    "ref": {
     "label": "Attention Is All You Need"
-   }
+   },
+   "options": [
+    "Models memorizing the test set",
+    "Tokens being cut off at the window edge",
+    "Exploding updates while Adam's statistics are still noisy",
+    "GPU memory running out"
+   ],
+   "answer": 2
   },
   {
    "type": "myth",
-   "hook": "Keeping dropout switched on at inference makes predictions more accurate.",
-   "isMyth": true,
-   "body": "Myth. Dropout is a training tool that randomly zeroes activations to reduce overfitting. Frameworks turn it off in eval mode, so predictions are stable and repeatable.",
+   "hook": "More training epochs always shrink the gap between train and test error.",
+   "body": "This is a myth. Past a point, more epochs let the model memorize noise in the training data, so test error rises. Early stopping watches validation loss to catch this.",
    "ref": {
-    "label": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting"
-   }
-  },
-  {
-   "type": "myth",
-   "hook": "Fine-tuning is the best way to give a model fresh company documents.",
-   "isMyth": true,
-   "body": "Myth for most cases. Fine-tuning bakes facts into the weights, so every update means retraining. RAG fetches current documents at query time, which suits changing knowledge better.",
-   "ref": {
-    "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
-   }
+    "label": "Early Stopping - But When?"
+   },
+   "isMyth": true
   },
   {
    "type": "fact",
-   "hook": "A common default for Adam's second-moment decay rate is this value.",
-   "big": "0.999",
-   "body": "The default beta2 in Adam is 0.999. Its variance estimate averages over roughly the last 1,000 steps, while beta1 of 0.9 smooths the gradient itself.",
+   "hook": "The original Transformer base model stacks this many encoder layers.",
+   "body": "The original Transformer base model uses 6 encoder layers. Each one applies self-attention, then a feed-forward network, with residual connections and normalization.",
    "ref": {
-    "label": "Adam: A Method for Stochastic Optimization"
-   }
-  },
-  {
-   "type": "fact",
-   "hook": "Float32 stores this many explicit mantissa bits per number.",
-   "big": "23",
-   "body": "Float32 has 1 sign bit, 8 exponent bits and 23 mantissa bits. The mantissa sets precision, while the exponent sets range.",
-   "ref": {
-    "label": "IEEE 754 floating-point standard"
-   }
+    "label": "Attention Is All You Need"
+   },
+   "big": "6"
   },
   {
    "type": "how",
-   "hook": "How does greedy decoding pick each next token?",
-   "steps": [
-    "Model scores every vocabulary token for this position",
-    "Softmax turns those scores into probabilities",
-    "Pick the single highest-probability token"
-   ],
-   "body": "Greedy decoding always takes the most likely next token. It is fast and repeatable, but it can miss better sequences that start with a less likely word.",
+   "hook": "How does a Bloom filter check whether an item was probably seen before?",
+   "body": "A Bloom filter can say 'definitely not here' or 'maybe here'. It hashes the item to several bit positions and checks them. Any zero bit means it is definitely absent.",
    "ref": {
-    "label": "Hugging Face generation strategies docs"
-   }
+    "label": "Space/time trade-offs in hash coding with allowable errors"
+   },
+   "steps": [
+    "Hash the item with several hash functions",
+    "Set those bit positions to 1 when inserting",
+    "On lookup, any 0 bit means definitely absent"
+   ]
   },
   {
    "type": "how",
-   "hook": "How does data parallel training use several GPUs for one model?",
-   "steps": [
-    "Copy the full model onto every GPU",
-    "Give each GPU a different slice of data",
-    "Average gradients across GPUs before each update"
-   ],
-   "body": "Each GPU runs the same model on its own batch. Averaging gradients keeps every copy identical, so training behaves like one big batch.",
+   "hook": "How does a two-tower model find relevant documents for a query quickly?",
+   "body": "It embeds queries and documents separately, then compares vectors. Document vectors are computed ahead of time, so only the query is encoded at search time.",
    "ref": {
-    "label": "PyTorch DistributedDataParallel docs"
-   }
+    "label": "Learning Deep Structured Semantic Models for Web Search using Clickthrough Data"
+   },
+   "steps": [
+    "Encode the query with the query tower",
+    "Encode each document with the document tower",
+    "Rank documents by vector similarity to the query"
+   ]
   },
   {
    "type": "guess",
-   "hook": "What changes inside a model when you use in-context learning?",
+   "hook": "Inside one CUDA block, which memory do all threads share fastest?",
+   "body": "Shared memory, which is on-chip and visible to every thread in one block. Registers are private to each thread, while global memory is much slower.",
+   "ref": {
+    "label": "CUDA C++ Programming Guide"
+   },
    "options": [
-    "Its weights update during the prompt",
-    "Its weights stay the same, only the prompt changes",
-    "It adds a new layer on the fly",
-    "It clears its KV cache"
+    "Global memory",
+    "Shared memory",
+    "Registers",
+    "Constant cache"
    ],
-   "answer": 1,
-   "body": "Nothing in the weights changes. The model adapts only through patterns in the prompt, such as few-shot examples, and forgets them when the context ends.",
+   "answer": 1
+  },
+  {
+   "type": "guess",
+   "hook": "Softmax outputs for a vector of scores always add up to what?",
+   "body": "Exactly 1. Softmax divides each exponentiated score by the sum of all of them, so outputs are positive and total 1, like probabilities.",
+   "ref": {
+    "label": "Deep Learning (Goodfellow, Bengio, Courville)"
+   },
+   "options": [
+    "Exactly 1",
+    "The number of classes",
+    "Zero",
+    "The largest score"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "myth",
+   "hook": "Gradient descent always finds the global minimum of a neural network loss.",
+   "body": "This is a myth. Neural network losses are non-convex, with many local minima and saddle points. In practice, SGD often finds solutions that work well anyway.",
+   "ref": {
+    "label": "Deep Learning (Goodfellow, Bengio, Courville)"
+   },
+   "isMyth": true
+  },
+  {
+   "type": "fact",
+   "hook": "The GPT-3 language model is famous for having this many parameters.",
+   "body": "GPT-3 has 175 billion parameters, the weights learned during training. Its 2020 paper showed that large language models can learn tasks from a few examples in the prompt.",
    "ref": {
     "label": "Language Models are Few-Shot Learners"
-   }
-  },
-  {
-   "type": "myth",
-   "hook": "Quantization only saves memory and never makes inference faster.",
-   "isMyth": true,
-   "body": "Myth. Lower precision means fewer bytes moved per token, which can speed up memory-bound decoding. Actual gains depend on hardware and kernel support.",
-   "ref": {
-    "label": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers"
-   }
+   },
+   "big": "175B"
   },
   {
    "type": "guess",
-   "hook": "Why do RAG pipelines often overlap neighboring text chunks?",
-   "options": [
-    "Keeps sentences split at a boundary intact in one chunk",
-    "Shrinks the embedding dimension",
-    "Speeds up the LLM decoder",
-    "Removes duplicate documents from the index"
-   ],
-   "answer": 0,
-   "body": "Overlap repeats a few tokens between neighboring chunks. A sentence cut at a boundary still appears whole in one chunk, so retrieval finds more complete context.",
+   "hook": "Which trick shares key-value heads across query heads to shrink the KV cache?",
+   "body": "Grouped-query attention. Several query heads share one key and value head, so the KV cache stores fewer vectors. That saves memory on long contexts with small quality loss.",
    "ref": {
-    "label": "Dense Passage Retrieval for Open-Domain Question Answering"
-   }
+    "label": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints"
+   },
+   "options": [
+    "Dropout",
+    "Grouped-query attention",
+    "Beam search",
+    "Layer normalization"
+   ],
+   "answer": 1
   }
  ],
- "date": "2026-12-19"
+ "date": "2026-12-20"
 }
