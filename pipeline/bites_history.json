@@ -117,5 +117,15 @@
 "How much memory do 7 billion fp16 weights need?",
 "How many object classes does the ImageNet ILSVRC task use?",
 "How does a ReLU activation handle negative inputs?",
-"How does BM25 score a document for a keyword query?"
+"How does BM25 score a document for a keyword query?",
+"Which model dimension does not change the size of the KV cache?",
+"Precision and recall must always add up to one.",
+"Standard attention's score matrix grows with the square of sequence length.",
+"How does a cross-encoder reranker score a query and document?",
+"Why do transformer blocks wrap each sublayer in a residual connection?",
+"More training data always fixes problems caused by noisy labels.",
+"Ring all-reduce sends about twice the gradient size per GPU, whatever the GPU count.",
+"How does paged KV-cache allocation save GPU memory during serving?",
+"Count the trainable parameters in one LoRA update to a d-by-k matrix.",
+"Which sampling rule keeps tokens until their probabilities reach a threshold p?"
 ]
