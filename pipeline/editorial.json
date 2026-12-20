@@ -1,355 +1,388 @@
 {
  "stories": [
   {
-   "id": "a70539d6d2",
-   "headline": "Tarry: a personal assistant that runs on your PC",
-   "summary": "Tarry is a personal assistant. It runs the AI on your own PC.",
-   "brief": "Tarry is a personal assistant listed on Product Hunt. It runs the AI on your own PC.",
+   "id": "293a93e689",
+   "headline": "Hacker News post about blocking Anthropic traffic",
+   "summary": "A Hacker News post is about blocking Anthropic traffic from websites. Few details are known.",
+   "brief": "A Hacker News post is titled 'Block Anthropic traffic from your websites'. Few details are known.",
    "bullets": [],
-   "idea": "You could try running a small AI model on your own PC to build a private helper.",
-   "why": "Shows a trend of AI tools that run on your own computer.",
-   "term": {
-    "word": "assistant",
-    "meaning": "a helper program that does tasks for you"
-   },
-   "tag": "Tool",
-   "importance": 5
-  },
-  {
-   "id": "3b0c7a7f88",
-   "headline": "Hue lets you test AI agents in fake apps",
-   "summary": "Hue gives you simulated Gmail and Slack. You can test your AI agent there.",
-   "brief": "Hue is a tool listed on Product Hunt. It lets you test your AI agent in simulated Gmail, Slack and more apps.",
-   "bullets": [],
-   "idea": "You could test a small agent you built inside simulated email and chat apps before real use.",
-   "why": "Useful if you build agents that act inside email or chat apps.",
-   "term": {
-    "word": "simulated",
-    "meaning": "copied to act like the real thing"
-   },
-   "tag": "Tool",
-   "importance": 6
-  },
-  {
-   "id": "6cb8d2b56a",
-   "headline": "Aureum says you can talk to satellites",
-   "summary": "Aureum lets you talk to satellites. It tracks what is happening on Earth.",
-   "brief": "Aureum is a product listed on Product Hunt. Its pitch says you can talk to satellites. It also says you can track what is really happening on Earth.",
-   "bullets": [],
-   "idea": "You could build a small dashboard that tracks satellite data for a project of your own.",
-   "why": "Skip unless curious; the text does not show how it uses AI.",
-   "term": {
-    "word": "satellites",
-    "meaning": "machines that orbit Earth and send back data"
-   },
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": null,
    "tag": "Tool",
    "importance": 3
   },
   {
-   "id": "5d1d6da614",
-   "headline": "Developer builds ScamShell to check for scams",
-   "summary": "A dev.to writer built ScamShell after their parents kept asking about scams.",
-   "brief": "A writer on dev.to built ScamShell after their parents kept asking if things were scams. The app was made for the OpenClaw Challenge, Round 2. ScamShell is meant to check for scams.",
-   "bullets": [],
-   "idea": "You could build a small checker that flags suspicious messages for people in your family.",
-   "why": "Shows a simple app built to solve a real everyday problem.",
+   "id": "98a33bfa89",
+   "headline": "Lenders push OpenAI for shorter, three-year loans",
+   "summary": "Lenders want OpenAI to repay loans in three years, not five. The Financial Times reports doubts about OpenAI's creditworthiness.",
+   "brief": "Lenders are asking for tougher terms on new financing for OpenAI. In talks, they want loans due in three years instead of the usual five. Private lenders also want OpenAI to repay its debts in full by the time its leases expire. The Financial Times reports this, citing people familiar with the matter. The demands reflect growing doubts about OpenAI's creditworthiness.",
+   "bullets": [
+    "Lenders want loans due in three years, not five.",
+    "Private lenders want all debts repaid when leases expire.",
+    "The report cites growing doubts about OpenAI's creditworthiness."
+   ],
+   "idea": null,
+   "why": "Shows it is getting harder for big AI labs to borrow money.",
    "term": {
-    "word": "OpenClaw",
-    "meaning": "name of the contest this app was built for"
+    "word": "creditworthiness",
+    "meaning": "how likely a borrower is to pay back debt"
    },
-   "tag": "Tool",
-   "importance": 5
+   "tag": "Business",
+   "importance": 3
   },
   {
-   "id": "af7dffea43",
-   "headline": "Team says its ML agent topped OpenAI's MLE-bench",
-   "summary": "A team says its ML engineer agent beat OpenAI's MLE-bench. The claim is not confirmed.",
-   "brief": "A team on Show HN says it built an ML engineer agent. It claims the agent topped OpenAI's MLE-bench. This claim is not confirmed.",
-   "bullets": [],
-   "idea": "You could run your own agent on MLE-bench to compare how it does against this claim.",
-   "why": "Shows agents doing machine learning work on their own, if the claim holds.",
+   "id": "ae49519a1f",
+   "headline": "OpenAI's AI wrote fast chip code in 28 hours",
+   "summary": "OpenAI says its models wrote fast code for new Etched chip hardware in 28 hours. The code reached 97 percent of the estimated speed limit.",
+   "brief": "OpenAI says its AI models built a compute kernel, a small program that runs math on a chip. The kernel was for the Kimi K3 language model, and the work took 28 hours. The models worked with Etched hardware documents that were not part of their training data. According to OpenAI, the code reached 97 percent of the estimated performance ceiling for that one operation. The result shows AI can help write fast low-level chip code.",
+   "bullets": [
+    "Built a compute kernel for Kimi K3 in 28 hours.",
+    "Used Etched hardware documents not in training data.",
+    "Reached 97 percent of the estimated performance ceiling."
+   ],
+   "idea": null,
+   "why": "Shows AI may speed up writing fast code for new chips.",
    "term": {
-    "word": "agent",
-    "meaning": "AI program that acts on its own to finish tasks"
+    "word": "kernel",
+    "meaning": "a small program that runs heavy math on a chip"
+   },
+   "tag": "Research",
+   "importance": 7
+  },
+  {
+   "id": "bad503d490",
+   "headline": "Single AI agent often matches a team of agents",
+   "summary": "A new study finds one well-optimized agent usually does as well as many agents. It also costs less money.",
+   "brief": "Many teams use multi-agent systems, where several AI agents split up work and check each other. A new study finds that a well-optimized single agent usually does just as well. It also costs less money. Each agent in a team starts with a fresh context window, which is the text space the model reads. The finding suggests you may not need a whole team of agents for your setup.",
+   "bullets": [
+    "Multi-agent systems split tasks across several AI agents.",
+    "A well-optimized single agent usually does just as well.",
+    "The single agent costs less money."
+   ],
+   "idea": null,
+   "why": "Test one well-tuned agent before building a whole team.",
+   "term": {
+    "word": "context window",
+    "meaning": "how much text a model can read at once"
    },
    "tag": "Agents",
    "importance": 7
   },
   {
-   "id": "e951dc8237",
-   "headline": "New Lakonik pi-H3 demo appears on Hugging Face",
-   "summary": "A new demo called pi-H3 is listed on Hugging Face Spaces.",
-   "brief": "A new demo named Lakonik/pi-H3 is listed on Hugging Face Spaces.",
-   "bullets": [],
-   "idea": "You could open the demo and test whether it fits a project you are working on.",
-   "why": "Skip unless curious; there are no details yet.",
-   "term": null,
-   "tag": "Tool",
-   "importance": 3
+   "id": "983c357237",
+   "headline": "OpenAI claims AI solved famous 60-year math problem",
+   "summary": "OpenAI says an internal AI model proposed a solution to the Birch and Swinnerton-Dyer conjecture. The proof is not yet peer-reviewed.",
+   "brief": "OpenAI claims one of its internal AI models has solved another Millennium Prize Problem. The problem is the Birch and Swinnerton-Dyer conjecture, a math puzzle that has been open for more than 60 years. The Clay Mathematics Institute offers $1 million for each of these seven problems. OpenAI has posted two versions of the proof on GitHub. One is a formal version in Lean, and the other is a natural-language proof that has not been peer-reviewed yet.",
+   "bullets": [
+    "Claims to solve a Millennium Prize Problem.",
+    "The problem has been open for more than 60 years.",
+    "Proof posted on GitHub, not yet peer-reviewed."
+   ],
+   "idea": null,
+   "why": "A big claim, so wait for mathematicians to check the proof.",
+   "term": {
+    "word": "conjecture",
+    "meaning": "a math idea believed true but not yet proven"
+   },
+   "tag": "Research",
+   "importance": 6
   },
   {
-   "id": "852ae734f4",
-   "headline": "A tamper-evident log failed on release day",
-   "summary": "A dev.to writer found their tamper-evident log was not tamper-evident. Release day exposed it.",
-   "brief": "A dev.to writer says their tamper-evident log was not actually tamper-evident. Release day caught the problem.",
-   "bullets": [],
-   "idea": "You could test your own logs by changing one record and checking whether the change shows up.",
-   "why": "Shows that a security feature can fail in real use.",
+   "id": "12605614ca",
+   "headline": "Simple AI agents find software logic bugs better",
+   "summary": "Anthropic researchers found simple AI agents beat complex analysis tools at spotting logic bugs. The agents found several unknown bugs.",
+   "brief": "In an internal study, Anthropic security researchers tested simple AI agents. The agents handily beat complex analysis tools at spotting logic bugs in software. The team used this plain approach to find several unknown bugs. They found them in macOS, Linux, the Rust compiler, and Caliptra, an open-source security component for chips. Not all of these bugs are security vulnerabilities.",
+   "bullets": [
+    "Simple agents beat complex tools at finding logic bugs.",
+    "Found unknown bugs in macOS, Linux and the Rust compiler.",
+    "Not all of the bugs are security vulnerabilities."
+   ],
+   "idea": null,
+   "why": "Simple agent setups may beat fancy tools for code checks.",
    "term": {
-    "word": "tamper-evident",
-    "meaning": "shows clearly if someone changed the data"
+    "word": "Caliptra",
+    "meaning": "an open-source security part for computer chips"
+   },
+   "tag": "Agents",
+   "importance": 7
+  },
+  {
+   "id": "69a43d6304",
+   "headline": "Nadella says AI favors attackers over defenders",
+   "summary": "Microsoft CEO Satya Nadella warns AI is tipping cyber power toward attackers. He urges AI labs to focus on defense.",
+   "brief": "Microsoft CEO Satya Nadella says AI is tipping the balance of cybersecurity toward attackers. In a LinkedIn post, he said he sees Jamie Dimon's point. Dimon, the JPMorgan CEO, compared paying AI labs for cyber defense to 'buying a fire extinguisher from the arsonists.' AI models are finding security flaws everywhere, and attackers can break systems faster than defenders can fix them.",
+   "bullets": [
+    "Nadella says AI is tipping cyber power to attackers.",
+    "Jamie Dimon compared paying AI labs to buying from arsonists.",
+    "AI models are finding security flaws everywhere, he says."
+   ],
+   "idea": null,
+   "why": "AI will find more security bugs, so defense work matters more.",
+   "term": {
+    "word": "arsonists",
+    "meaning": "people who set fires on purpose"
    },
    "tag": "Safety",
    "importance": 4
   },
   {
-   "id": "28c77ab7fe",
-   "headline": "Live map shows what your AI agents are doing",
-   "summary": "A new Show HN project shows a live map of your AI agents' actions.",
-   "brief": "A Show HN project offers a live map of what your agents are doing.",
-   "bullets": [],
-   "idea": "You could add a live view like this to watch your own agents at work.",
-   "why": "Useful if you run several agents and need to see what they do.",
-   "term": null,
-   "tag": "Tool",
-   "importance": 6
-  },
-  {
-   "id": "f69ebf14e2",
-   "headline": "New Cohere Labs transcription demo on Hugging Face",
-   "summary": "A new transcription demo, cohere-transcribe-2.0, is on Hugging Face Spaces.",
-   "brief": "CohereLabs has a new demo called cohere-transcribe-2.0 on Hugging Face Spaces. The name suggests it turns audio into text.",
-   "bullets": [],
-   "idea": "You could try the demo on your own audio to see if it fits your project.",
-   "why": "Could be useful if you need speech-to-text.",
-   "term": null,
-   "tag": "Tool",
+   "id": "a512cb8a42",
+   "headline": "Tech firms use terms to block independent AI tests",
+   "summary": "Stanford researchers found clauses in 1,538 current terms that could make independent AI testing harder. They studied 30,003 documents.",
+   "brief": "Stanford University researchers reviewed 30,003 current terms of service and licensing agreements from AI and software companies, other tech firms, and providers in other industries. Counting archived copies, they looked at 229,368 versions in all. In 1,538 of the current documents, they found clauses that could make independent quality and safety testing harder or restrict publishing the results.",
+   "bullets": [
+    "30,003 current agreements were reviewed by Stanford researchers.",
+    "1,538 contain clauses that can block independent safety testing.",
+    "Some clauses also restrict publishing test results."
+   ],
+   "idea": null,
+   "why": "Safety tests of AI may be limited by contract terms.",
+   "term": {
+    "word": "clauses",
+    "meaning": "separate rules inside a written contract"
+   },
+   "tag": "Safety",
    "importance": 5
   },
   {
-   "id": "dfe38a7427",
-   "headline": "Writer builds a meeting mode on Android phones",
-   "summary": "A dev.to writer is building a Meeting Mode for Android using Taku OS.",
-   "brief": "A dev.to writer is building a Meeting Mode on Default Android with Taku OS. The writer says most phones already have nearly every feature needed for a focus mode.",
-   "bullets": [],
-   "idea": "You could list the phone features you already have, then add one smart rule for focus time.",
-   "why": "Skip unless curious; mostly a phone feature idea.",
+   "id": "e82d20139a",
+   "headline": "Meta uses your Muse AI chats for Instagram ads",
+   "summary": "Meta will link its Muse AI agent to Instagram and Facebook. Personalized ads may start no earlier than March 31.",
+   "brief": "Meta is connecting its Muse AI agent to Instagram and Facebook to personalize content and ads. A new feature called Interests summarizes your interests and shopping preferences from your conversations. It shares that summary with other profiles on the same Meta account. Meta says it won't share entire chat histories or 'highly personal information.' The company plans to start personalized ads no earlier than March 31.",
+   "bullets": [
+    "Muse summarizes your interests from your chats.",
+    "The summary is shared with other profiles on your account.",
+    "Personalized ads start no earlier than March 31."
+   ],
+   "idea": null,
+   "why": "Shows how AI chat data may be used for ads.",
    "term": {
-    "word": "focus",
-    "meaning": "a phone setting that blocks distractions"
+    "word": "personalized",
+    "meaning": "changed to fit one person's own likes"
    },
-   "tag": "Tool",
+   "tag": "Business",
+   "importance": 3
+  },
+  {
+   "id": "f65b349a04",
+   "headline": "Researcher says AI now goes beyond human abstract thinking",
+   "summary": "Cambridge professor Neil Lawrence says machines can now do almost any abstract deductive thinking humans have done. He calls this somewhat traumatic.",
+   "brief": "AI researcher Neil Lawrence says a machine can now do almost any abstract deductive thinking humans have done. Lawrence is a University of Cambridge professor of machine learning. He says machines are not just matching human ability in abstract reasoning anymore, but going beyond it. He calls this somewhat traumatic. Abstract thinking is only one part of human intelligence, and he says social intelligence is arguably more important.",
+   "bullets": [
+    "Machines now match or beat humans at abstract reasoning.",
+    "Lawrence calls this somewhat traumatic.",
+    "He says social intelligence is arguably more important."
+   ],
+   "idea": null,
+   "why": "Useful context on where AI reasoning is heading.",
+   "term": {
+    "word": "deductive",
+    "meaning": "reasoning from general rules to specific facts"
+   },
+   "tag": "Research",
    "importance": 4
   },
   {
-   "id": "844fcf6c75",
-   "headline": "Interactive map shows who funds whom in AI",
-   "summary": "A Show HN project offers an interactive map of AI funding links.",
-   "brief": "A Show HN project offers an interactive map of who funds whom in the AI boom. The post says the map goes deep.",
-   "bullets": [],
-   "idea": "You could build a similar map of companies in an area you care about.",
-   "why": "Skip unless curious; funding news is low value for building.",
+   "id": "af258b0fd4",
+   "headline": "China's new World AI Cooperation Organization starts work",
+   "summary": "The World AI Cooperation Organization began work in Shanghai with its first full council meeting. About 300 representatives attended.",
+   "brief": "China's World AI Cooperation Organization officially began operations with the first full meeting of its council in Shanghai. Around 300 representatives from founding member countries gathered on December 19, 2026. Chinese Vice Foreign Minister Ma Zhaoxu presided as council chair. According to China's Ministry of Foreign Affairs, delegates adopted documents on how the council and secretariat operate. Those documents also cover how the organization manages its finances.",
+   "bullets": [
+    "The council held its first full meeting in Shanghai.",
+    "About 300 representatives from founding members attended.",
+    "Delegates adopted rules for the council, secretariat and finances."
+   ],
+   "idea": null,
+   "why": "Skip unless curious.",
    "term": {
-    "word": "funding",
-    "meaning": "money given to a company to help it grow"
+    "word": "secretariat",
+    "meaning": "the office that runs an organization day to day"
    },
    "tag": "Business",
    "importance": 2
   },
   {
-   "id": "d0421216fb",
-   "headline": "HeyGen Identity Vault protects you from unauthorized AI avatars",
-   "summary": "HeyGen's Identity Vault aims to protect your likeness from unauthorized AI avatars.",
-   "brief": "HeyGen has a new Product Hunt product called Identity Vault. It is meant to protect your likeness from unauthorized AI avatar creation.",
-   "bullets": [],
-   "idea": "You could learn how avatar tools handle consent before you build one.",
-   "why": "Shows that protecting your likeness is becoming a product need.",
+   "id": "ef6df3da05",
+   "headline": "Writer says AI content is now hard to spot",
+   "summary": "A personal essay says AI images, video, music, and text have almost reached the point where you can't tell them from human work.",
+   "brief": "A writer chatted with a friend about the future of AI art. The writer had been critical of AI art. The friend said that soon, you won't be able to tell. The writer argues that AI images, video, music, and text have almost, or maybe just, reached that point already. Now you may not know if a scene, or a chat partner, is human.",
+   "bullets": [
+    "The writer was once curmudgeonly about AI art.",
+    "A friend predicts AI content will be hard to tell apart soon.",
+    "The writer says that point may already be here."
+   ],
+   "idea": null,
+   "why": "Shows why people now need to check whether content is real.",
    "term": {
-    "word": "likeness",
-    "meaning": "how your look appears in pictures or video"
+    "word": "curmudgeonly",
+    "meaning": "grumpy and stuck in old ways"
    },
    "tag": "Safety",
-   "importance": 5
+   "importance": 4
   },
   {
-   "id": "b3e2e463e3",
-   "headline": "Free open-source voice and screen agent for Mac",
-   "summary": "Freefall is an open-source voice and screen agent for macOS. It works with any model.",
-   "brief": "Freefall is an open-source voice and screen agent for macOS. It works with any AI model. The project calls itself the #1 open-source alternative to OpenAI Skydive.",
-   "bullets": [
-    "Voice and screen agent for macOS",
-    "Works with any AI model",
-    "Open source on GitHub"
-   ],
+   "id": "1c5dad6b84",
+   "headline": "A Lobsters post titled 'Built it, own it'",
+   "summary": "A Lobsters post with the title 'Built it, own it' was shared.",
+   "brief": "A Lobsters post is titled 'Built it, own it'. Little is known about it.",
+   "bullets": [],
    "idea": null,
-   "why": "Useful if you build voice or screen agents and want to see how they are made.",
-   "term": {
-    "word": "alternative",
-    "meaning": "a different product that does the same job"
-   },
-   "tag": "Agents",
-   "importance": 6
-  },
-  {
-   "id": "4b60ae4dfc",
-   "headline": "Bob: tiny 3D tool for AI agents, 1.08 MB",
-   "summary": "Bob is a 1.08 MB file for 3D modeling, lighting and path tracing. It is made for AI agents.",
-   "brief": "Bob is a GitHub project for 3D modeling, lighting and path tracing. It is made for AI agents to use. It is one 1.08 MB file with no dependencies.",
-   "bullets": [
-    "3D modeling, lighting and path tracing",
-    "One 1.08 MB file",
-    "No dependencies"
-   ],
-   "idea": null,
-   "why": "Useful if your agents need to make or light 3D scenes.",
-   "term": {
-    "word": "path tracing",
-    "meaning": "a way to draw light realistically by tracing its paths"
-   },
+   "why": "Skip unless curious.",
+   "term": null,
    "tag": "Tool",
-   "importance": 6
+   "importance": 2
   },
   {
-   "id": "34d40a7d42",
-   "headline": "One command sets up an uncensored AI locally",
-   "summary": "A GitHub project sets up an uncensored AI on your computer or phone with one command.",
-   "brief": "This GitHub project sets up your own uncensored AI on a computer or phone. One command checks your device, picks the best ranked model, and installs and tunes it in Ollama. The project says it is free, offline and private.",
-   "bullets": [
-    "One command sets up everything",
-    "Picks the best ranked model for your device",
-    "Runs in Ollama, offline and private"
-   ],
+   "id": "dfb80b5f59",
+   "headline": "Rozz Games quits industry after ChatGPT clone",
+   "summary": "Rozz Games is quitting the game industry. Someone used ChatGPT to clone one of its games.",
+   "brief": "Rozz Games is quitting the game industry. A post says someone used ChatGPT to clone one of its games.",
+   "bullets": [],
    "idea": null,
-   "why": "Useful for learning how to run local models with Ollama.",
-   "term": {
-    "word": "Ollama",
-    "meaning": "an app that runs AI models on your own computer"
-   },
-   "tag": "Open source",
-   "importance": 6
+   "why": "Shows how fast AI tools can copy simple products.",
+   "term": null,
+   "tag": "Business",
+   "importance": 3
+  },
+  {
+   "id": "8bb62a1bcd",
+   "headline": "Hacker News asks what the future of AI holds",
+   "summary": "A Hacker News thread asks about the future of AI.",
+   "brief": "A Hacker News thread asks what the future of AI will look like. It is a question for discussion, not a news claim.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": null,
+   "tag": "Research",
+   "importance": 2
   }
  ],
  "bites": [
   {
    "type": "guess",
-   "hook": "Which model dimension does not change the size of the KV cache?",
+   "hook": "Training loss falls but validation loss rises. What is the likely cause?",
    "options": [
-    "Sequence length",
-    "Number of layers",
-    "MLP hidden width",
-    "Number of KV heads"
+    "Overfitting",
+    "Underfitting",
+    "Vanishing gradients",
+    "Label smoothing"
    ],
-   "answer": 2,
-   "body": "Answer: MLP hidden width. The cache stores keys and values per layer, per KV head, per token. Sequence length, layers and KV heads all scale it.",
+   "answer": 0,
+   "body": "Overfitting: the model memorizes training examples and stops generalizing. It learns noise in the training data, so performance on new data gets worse.",
    "ref": {
-    "label": "Fast Transformer Decoding: One Write-Head is All You Need"
+    "label": "Deep Learning book, Chapter 5"
    }
   },
   {
    "type": "myth",
-   "hook": "Precision and recall must always add up to one.",
+   "hook": "Stacking more layers always improves a deep network's accuracy.",
    "isMyth": true,
-   "body": "Myth. Precision and recall measure different errors: false alarms and misses. They are separate ratios, so their sum has no fixed value.",
+   "body": "Myth. Very deep plain networks get harder to optimize and can train worse. Residual connections let gradients flow, which is why very deep models work.",
    "ref": {
-    "label": "Precision and recall (information retrieval)"
+    "label": "Deep Residual Learning (ResNet) paper"
    }
   },
   {
    "type": "fact",
-   "hook": "Standard attention's score matrix grows with the square of sequence length.",
-   "big": "n^2",
-   "body": "Each token scores every other token, so an n-by-n matrix appears. Doubling the length quadruples it. FlashAttention computes attention without storing that full matrix.",
+   "hook": "Cross-entropy, used to train LLMs, traces back to a 1948 paper.",
+   "big": "1948",
+   "body": "Claude Shannon published his theory of information in 1948. Entropy, his measure of uncertainty, is the basis of the cross-entropy loss used to train LLMs today.",
+   "ref": {
+    "label": "A Mathematical Theory of Communication"
+   }
+  },
+  {
+   "type": "how",
+   "hook": "How does kernel fusion make GPU code run faster?",
+   "steps": [
+    "Merge several operations into one GPU kernel.",
+    "Keep intermediate results in fast on-chip memory.",
+    "Write only the final result back to slow memory."
+   ],
+   "body": "Fusion removes trips to slow GPU memory between steps. Each operation no longer reads and writes its full result, so the chip spends less time waiting on memory.",
    "ref": {
     "label": "FlashAttention paper"
    }
   },
   {
-   "type": "how",
-   "hook": "How does a cross-encoder reranker score a query and document?",
-   "steps": [
-    "Join query and document into one input",
-    "Run one transformer over the pair",
-    "Output a single relevance score"
+   "type": "guess",
+   "hook": "The Hessian of a loss function describes what property?",
+   "options": [
+    "Curvature of the loss surface",
+    "Average size of the gradient",
+    "The learning rate schedule",
+    "Variance across batches"
    ],
-   "body": "It reads both texts together, so attention compares them directly. This is accurate but slow, so it only reranks a short list.",
+   "answer": 0,
+   "body": "Curvature: how the loss bends around a point. It holds second derivatives, so it shows whether a point looks like a valley, a hill, or a saddle.",
    "ref": {
-    "label": "BERT paper"
+    "label": "Hessian matrix (multivariable calculus)"
    }
   },
   {
    "type": "guess",
-   "hook": "Why do transformer blocks wrap each sublayer in a residual connection?",
+   "hook": "Mixture-of-experts router sends nearly all tokens to one expert. Common fix?",
    "options": [
-    "To keep gradients flowing through deep stacks",
-    "To cut the parameter count",
-    "To turn tokens into embeddings",
-    "To replace the attention layer"
+    "Add an auxiliary load-balancing loss",
+    "Remove the router entirely",
+    "Freeze all the experts",
+    "Use only top-1 routing"
    ],
    "answer": 0,
-   "body": "Answer: keep gradients flowing. The block adds its input back to the sublayer output, giving gradients a direct path. Very deep stacks train more stably this way.",
+   "body": "Add an auxiliary load-balancing loss. It penalizes uneven expert use, so tokens spread across experts. Every expert then learns something useful.",
    "ref": {
-    "label": "Deep Residual Learning for Image Recognition"
+    "label": "Switch Transformers paper"
    }
   },
   {
    "type": "myth",
-   "hook": "More training data always fixes problems caused by noisy labels.",
+   "hook": "Transformers must process tokens one at a time during training too.",
    "isMyth": true,
-   "body": "Myth. Wrong labels teach wrong patterns, and more of them can add more errors. Label quality often matters more than raw volume.",
+   "body": "Myth. In training, all positions run in parallel, and a causal mask hides future tokens. Only generation at inference is sequential, one token per step.",
    "ref": {
-    "label": "Learning with Noisy Labels"
-   }
-  },
-  {
-   "type": "fact",
-   "hook": "Ring all-reduce sends about twice the gradient size per GPU, whatever the GPU count.",
-   "big": "2x",
-   "body": "Each GPU sends roughly 2(N-1)/N times the gradient size. For many GPUs that is close to 2. Communication per GPU stays nearly flat as you scale.",
-   "ref": {
-    "label": "Ring all-reduce algorithm"
+    "label": "Attention Is All You Need"
    }
   },
   {
    "type": "how",
-   "hook": "How does paged KV-cache allocation save GPU memory during serving?",
+   "hook": "How does an LLM-as-judge evaluation produce a score?",
    "steps": [
-    "Split the KV cache into fixed-size blocks",
-    "Give each request blocks as it grows",
-    "Return freed blocks for other requests"
+    "Give the judge a written rubric and the answer.",
+    "The judge model scores the answer against the criteria.",
+    "Check its scores against human graders before trusting them."
    ],
-   "body": "Blocks are allocated on demand, not reserved as one large slab. This cuts wasted memory, so more requests fit on one GPU.",
+   "body": "A separate, usually stronger, model grades outputs against a rubric. Its scores only help after you measure how often it agrees with human graders.",
+   "ref": {
+    "label": "MT-Bench paper (LLM-as-a-judge)"
+   }
+  },
+  {
+   "type": "how",
+   "hook": "How does a model know how to call a tool correctly?",
+   "steps": [
+    "Describe each tool with a name, description, and schema.",
+    "The model reads these definitions as part of its prompt.",
+    "It writes arguments that match the schema exactly."
+   ],
+   "body": "Tools are described in text with a JSON Schema for their inputs. The model does not run code itself; it outputs a structured call that your app executes.",
+   "ref": {
+    "label": "JSON Schema specification"
+   }
+  },
+  {
+   "type": "guess",
+   "hook": "The KV cache grows as generation continues. What does it grow with?",
+   "options": [
+    "Memory per token generated, for every layer",
+    "Compute of the softmax only",
+    "Size of the tokenizer vocabulary",
+    "Number of GPUs in the server"
+   ],
+   "answer": 0,
+   "body": "Memory, not compute. Each new token adds keys and values for every layer, so cache size grows with sequence length and batch size.",
    "ref": {
     "label": "PagedAttention paper (vLLM)"
-   }
-  },
-  {
-   "type": "guess",
-   "hook": "Count the trainable parameters in one LoRA update to a d-by-k matrix.",
-   "options": [
-    "r × (d + k)",
-    "d × k",
-    "r × d × k",
-    "r²"
-   ],
-   "answer": 0,
-   "body": "Answer: r × (d + k). LoRA trains two small matrices, sized d×r and r×k. When r is small, that is far fewer than d×k.",
-   "ref": {
-    "label": "LoRA: Low-Rank Adaptation of Large Language Models"
-   }
-  },
-  {
-   "type": "guess",
-   "hook": "Which sampling rule keeps tokens until their probabilities reach a threshold p?",
-   "options": [
-    "Nucleus (top-p) sampling",
-    "Beam search",
-    "Greedy decoding",
-    "Temperature scaling"
-   ],
-   "answer": 0,
-   "body": "Answer: nucleus sampling, also called top-p. It picks from the smallest group of tokens whose probabilities add up to p. The group size changes at each step.",
-   "ref": {
-    "label": "The Curious Case of Neural Text Degeneration"
    }
   }
  ],

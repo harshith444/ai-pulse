@@ -127,5 +127,15 @@
 "Ring all-reduce sends about twice the gradient size per GPU, whatever the GPU count.",
 "How does paged KV-cache allocation save GPU memory during serving?",
 "Count the trainable parameters in one LoRA update to a d-by-k matrix.",
-"Which sampling rule keeps tokens until their probabilities reach a threshold p?"
+"Which sampling rule keeps tokens until their probabilities reach a threshold p?",
+"Training loss falls but validation loss rises. What is the likely cause?",
+"Stacking more layers always improves a deep network's accuracy.",
+"Cross-entropy, used to train LLMs, traces back to a 1948 paper.",
+"How does kernel fusion make GPU code run faster?",
+"The Hessian of a loss function describes what property?",
+"Mixture-of-experts router sends nearly all tokens to one expert. Common fix?",
+"Transformers must process tokens one at a time during training too.",
+"How does an LLM-as-judge evaluation produce a score?",
+"How does a model know how to call a tool correctly?",
+"The KV cache grows as generation continues. What does it grow with?"
 ]
