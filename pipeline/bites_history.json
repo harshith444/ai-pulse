@@ -137,5 +137,15 @@
 "Transformers must process tokens one at a time during training too.",
 "How does an LLM-as-judge evaluation produce a score?",
 "How does a model know how to call a tool correctly?",
-"The KV cache grows as generation continues. What does it grow with?"
+"The KV cache grows as generation continues. What does it grow with?",
+"Which way does lowering sampling temperature change the next-token distribution?",
+"A model's written chain-of-thought always shows its true reasoning.",
+"GPT-2 small is modest in depth by today's standards.",
+"How does product quantization shrink embedding vectors?",
+"Why should benchmark scores come with error bars?",
+"Feed-forward layers let tokens exchange information with each other.",
+"UTF-8 characters can take this many bytes at most.",
+"How does an inverted index find documents for a keyword?",
+"Which 2014 paper set off the generative adversarial network wave?",
+"Post-training quantization always needs a full retraining run."
 ]
