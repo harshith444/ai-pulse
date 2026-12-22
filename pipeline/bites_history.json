@@ -147,5 +147,15 @@
 "UTF-8 characters can take this many bytes at most.",
 "How does an inverted index find documents for a keyword?",
 "Which 2014 paper set off the generative adversarial network wave?",
-"Post-training quantization always needs a full retraining run."
+"Post-training quantization always needs a full retraining run.",
+"Which gated activation do most modern LLM feed-forward blocks use?",
+"A model's softmax confidence always matches how often it is right.",
+"Which share of a standard transformer block's weights sits in feed-forward layers?",
+"How does temperature scaling fix an overconfident classifier?",
+"Which method shards optimizer states and gradients across data-parallel GPUs?",
+"MoE models need less GPU memory than dense models with equal active parameters.",
+"Which pretraining objective does BERT use instead of next-token prediction?",
+"Roughly how many FLOPs does an m×k by k×n matrix multiply take?",
+"How does a Vision Transformer turn an image into tokens?",
+"Feature scaling is required before training any machine learning model."
 ]
