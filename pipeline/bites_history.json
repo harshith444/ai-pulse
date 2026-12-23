@@ -157,5 +157,15 @@
 "Which pretraining objective does BERT use instead of next-token prediction?",
 "Roughly how many FLOPs does an m×k by k×n matrix multiply take?",
 "How does a Vision Transformer turn an image into tokens?",
-"Feature scaling is required before training any machine learning model."
+"Feature scaling is required before training any machine learning model.",
+"Two embedding vectors point the same way. What is their cosine similarity?",
+"A long context window makes retrieval unnecessary for RAG.",
+"The Transformer architecture first appeared in this year.",
+"How does an embedding model turn a sentence into one vector?",
+"Scaled dot-product attention divides scores by sqrt(d_k). Why?",
+"Add n independent random terms. How does the variance of the sum scale?",
+"Batch size and learning rate can be tuned separately with no effect.",
+"How does ColBERT score a document against a query?",
+"At batch size 1, what usually limits LLM decoding speed on a GPU?",
+"Why do we maximize log-likelihood instead of raw likelihood?"
 ]
