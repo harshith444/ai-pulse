@@ -177,5 +177,15 @@
 "NVIDIA GPUs run threads in fixed groups called warps. Each warp has this many threads.",
 "Linearity of expectation needs the random variables to be independent.",
 "A mixture-of-experts router picks a few experts for each token. How?",
-"Softmax on huge logits can overflow. What is the standard fix?"
+"Softmax on huge logits can overflow. What is the standard fix?",
+"Speculative decoding speeds up generation. What is the core trick?",
+"Gradient checkpointing changes the math, so the trained model is different.",
+"GPT-2 used a byte-level BPE vocabulary of this size.",
+"Cross-validation gives a steadier score than one train-test split. How?",
+"AlexNet's 2012 ImageNet win relied on which hardware?",
+"Which evaluation setup keeps your reported score honest?",
+"In tool use, does the LLM run the tool itself?",
+"Label smoothing changes the training targets. How does it work?",
+"One token always equals one English word.",
+"GPUs keep far more threads in flight than they have cores. Why?"
 ]
