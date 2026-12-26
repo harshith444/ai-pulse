@@ -187,5 +187,15 @@
 "In tool use, does the LLM run the tool itself?",
 "Label smoothing changes the training targets. How does it work?",
 "One token always equals one English word.",
-"GPUs keep far more threads in flight than they have cores. Why?"
+"GPUs keep far more threads in flight than they have cores. Why?",
+"Which part of attention does RoPE change?",
+"In LoRA with rank r, what does r directly control?",
+"In InfoNCE, what role do negative examples play?",
+"Bigger batches always reach the same accuracy in fewer steps.",
+"More attention heads always mean a model is better.",
+"bfloat16 keeps the same exponent width as standard FP32.",
+"Residual connections became famous through a 2015 image model.",
+"LoRA adapters can fold into base weights before serving.",
+"Gradient checkpointing saves memory, but how does it work?",
+"A KV cache lets each new token reuse earlier work."
 ]

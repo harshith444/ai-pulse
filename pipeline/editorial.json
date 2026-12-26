@@ -1,379 +1,391 @@
 {
  "stories": [
   {
-   "id": "3b815b0082",
-   "headline": "Google releases Gemini Helium for cyber defense",
-   "summary": "Google released a new AI model for cyber defense. It is available to all approved accounts in the Fairwind Program.",
-   "brief": "Google has released Gemini Helium for cyber. It is a new AI model for cyber defense. Google says it is now available to all approved accounts in the Fairwind Program. It joins Gemini Neon for cyber and Gemini Titanium, which are built for more complex, in-depth analysis. Google built it on its new Helium model. Google says it handles large-scale security tasks quickly and can coordinate multiple subagents in parallel.",
+   "id": "8544511bf9",
+   "headline": "Open-source FlashCUA lets AI models control computers faster",
+   "summary": "A free toolkit lets open AI models control computers in real time. Carnegie Mellon researchers say it is about twice as fast as OpenAI's Skydive.",
+   "brief": "Researchers at Carnegie Mellon University released FlashCUA, an open-source toolkit. It lets off-the-shelf AI models control a computer in real time, without special training. They report that Qwen4-35B-A3B takes about 100 milliseconds per step on one B300 GPU. That is roughly twice as fast as Skydive, OpenAI's new computer-use agent. The toolkit is open source, so anyone can use it.",
    "bullets": [
-    "Available to all approved accounts in the Fairwind Program.",
-    "Built on Google's new Helium model.",
-    "Can coordinate multiple subagents in parallel."
+    "Open-source system for AI models that control computers",
+    "Qwen4-35B-A3B responds in about 100 milliseconds per step",
+    "Roughly twice as fast as OpenAI's Skydive agent"
    ],
    "idea": null,
-   "why": "Shows how AI models are being built for security work at scale.",
+   "why": "Shows open models can now run computer-control agents quickly.",
    "term": {
-    "word": "subagents",
-    "meaning": "Helper AI programs that each handle one part of a task."
+    "word": "toolkit",
+    "meaning": "A set of tools and code for one job."
    },
-   "tag": "Model release",
+   "tag": "Tool",
+   "importance": 7
+  },
+  {
+   "id": "305b6cba95",
+   "headline": "How your data shapes ChatGPT's web search results",
+   "summary": "OpenAI explains how ChatGPT turns your messages into web search queries. Your location and saved Memory can also shape what it finds.",
+   "brief": "AI is becoming the default way to search the web. OpenAI explains how ChatGPT does this. It turns your latest message and the chat so far into search queries. It also uses your location and, if Memory is on, your saved preferences. Chatbots must also decide which sources to trust.",
+   "bullets": [
+    "ChatGPT builds search queries from your messages",
+    "Your location is used when searching",
+    "Saved Memory preferences also shape results"
+   ],
+   "idea": null,
+   "why": "Shows how personal data changes search results, which matters if you build search features.",
+   "term": {
+    "word": "queries",
+    "meaning": "Search questions sent to a search engine."
+   },
+   "tag": "Tool",
    "importance": 6
   },
   {
-   "id": "d259095bd8",
-   "headline": "Jensen Huang says Nvidia will make frontier AI models",
-   "summary": "In his first interview since reinstatement, Jensen Huang says Nvidia will be a frontier AI model company.",
-   "brief": "In his first interview since reinstatement, Jensen Huang said Nvidia will be a frontier AI model company. The story also says Nvidia will rent, not sell, chips where questions exist.",
-   "bullets": [],
+   "id": "6d578a182c",
+   "headline": "Best AI agents fail nearly a third of tasks",
+   "summary": "A new Google DeepMind benchmark tested 12 AI models in copies of Gmail, Slack and other apps. Even the best model failed nearly a third of tasks.",
+   "brief": "Google DeepMind built a new benchmark, which is a test for AI agents. It puts 12 AI models to work in copies of services like Gmail and Slack. The tasks are everyday ones. In one example, an agent must send an email to reschedule dinner, but the new time is not in the inbox or calendar. Even the best model fails at nearly a third of the tasks.",
+   "bullets": [
+    "12 AI models tested in copies of Gmail and Slack",
+    "Best model fails nearly one third of tasks",
+    "Some tasks need info missing from the inbox or calendar"
+   ],
    "idea": null,
-   "why": "Skip unless curious",
+   "why": "Shows agents still need checks before you trust them with real work.",
    "term": {
-    "word": "frontier",
-    "meaning": "The newest and most advanced AI models."
+    "word": "benchmark",
+    "meaning": "A standard test used to compare AI models."
+   },
+   "tag": "Research",
+   "importance": 6
+  },
+  {
+   "id": "12f54352f7",
+   "headline": "Anthropic's Sholto Douglas says Opus 5.6 is too paranoid",
+   "summary": "Sholto Douglas of Anthropic says Opus 5.6 is the smartest model but too strict about rules. He says this slows the company's internal work.",
+   "brief": "Sholto Douglas, who works at Anthropic, shared a quote about Opus 5.6. He says it is the smartest model available. But he says it is too paranoid about rules, laws and guardrails. He calls this the single greatest thing holding back internal productivity at Anthropic. To get the most from it, you must clear out rules it made for itself and check it is not over-complying.",
+   "bullets": [
+    "Calls Opus 5.6 the smartest model available",
+    "Says it over-follows rules, laws and guardrails",
+    "Advice: regularly clear out rules it creates for itself"
+   ],
+   "idea": null,
+   "why": "If you build with Opus, strict rule-following may slow your results.",
+   "term": {
+    "word": "guardrails",
+    "meaning": "Safety limits that stop an AI from some outputs."
+   },
+   "tag": "Model release",
+   "importance": 5
+  },
+  {
+   "id": "c606270bcd",
+   "headline": "Nvidia agent turns code into editable 3D scenes",
+   "summary": "Nvidia's open-source nano-code2video makes editable 3D scenes from code. In a demo, AI agents built a rally car in Blender.",
+   "brief": "Nvidia released nano-code2video, an open-source agent that makes editable 3D scenes from code. In a rally racing demo, AI agents built a car in Blender down to the chassis. They also simulated tire physics and showed muddy water being wiped off the windshield. Yukang Chen's team paired the agent with the publicly available GPT-6.3 Astra model. Chen writes that the result is on par with the rally scene OpenAI showed for GPT-Ada, a model it has not released yet.",
+   "bullets": [
+    "Builds editable 3D scenes directly from code",
+    "Paired with the publicly available GPT-6.3 Astra model",
+    "Demo result said to match OpenAI's unreleased GPT-Ada"
+   ],
+   "idea": null,
+   "why": "Useful if you want AI to generate or edit 3D content from code.",
+   "term": {
+    "word": "chassis",
+    "meaning": "The main frame that holds a car's body and parts."
+   },
+   "tag": "Agents",
+   "importance": 6
+  },
+  {
+   "id": "3a27f28c63",
+   "headline": "Dutch court orders Meta to stop selling AI glasses",
+   "summary": "A Dutch court ordered Meta to stop selling its AI smart glasses in the Netherlands right away. Starting January 18, 2027, fines of 100,000 euros a day apply.",
+   "brief": "A court in Amsterdam ordered Meta to stop selling its AI smart glasses in the Netherlands right away. Meta can no longer process recordings of people who live in the Netherlands. It also cannot use those recordings to train AI. Starting January 18, 2027, Meta faces fines of €100,000 a day, up to €10 million in total. The two rulings come from lawsuits by the Offlimits and Firewall foundations and the consumer group Consumentenbond.",
+   "bullets": [
+    "Sales in the Netherlands must stop immediately",
+    "No recordings of Dutch residents for AI training",
+    "Fines up to €10 million if Meta does not comply"
+   ],
+   "idea": null,
+   "why": "Shows privacy rules can limit how AI products collect training data.",
+   "term": {
+    "word": "advocacy",
+    "meaning": "Work to protect the rights of ordinary people."
    },
    "tag": "Business",
    "importance": 4
   },
   {
-   "id": "f64d86b78b",
-   "headline": "Anthropic grant applicants must waive similar-research claims",
-   "summary": "Researchers who apply for Anthropic grants give up claims over similar work. Applications are not confidential.",
-   "brief": "Anthropic funds research institutions through its Exploration Grant Program. They test conjectures developed with Claude. Applicants waive any claims arising from similarities between their proposals and the company's independent research. The terms leave Anthropic free to pursue research in any field. Applications are not confidential, even when they include unpublished data and experimental plans. Anthropic's own researchers, outside reviewers, and Claude can evaluate the submissions.",
+   "id": "23b3088b20",
+   "headline": "AI agents struggle to act on meeting videos",
+   "summary": "A new benchmark asks AI agents to watch a meeting and carry out its decisions. Even the best models rarely got everything right, while humans finished most tasks.",
+   "brief": "A new benchmark tests whether AI agents can watch a meeting and act on its decisions alone. After most meetings, someone must write down what was agreed. The agents must do that work on their own. Even the best models rarely got everything right. Humans completed most of the tasks.",
    "bullets": [
-    "Applicants give up claims over similar independent research.",
-    "Applications are not confidential, even unpublished data.",
-    "Anthropic's own researchers, reviewers, and Claude can evaluate submissions."
+    "Agents must carry out meeting decisions without help",
+    "Best models rarely finished every task correctly",
+    "Humans completed most of the same tasks"
    ],
    "idea": null,
-   "why": "If you apply for grants, read the terms before you send your idea.",
+   "why": "Shows meeting-to-action agents are not reliable yet.",
    "term": {
-    "word": "waive",
-    "meaning": "Give up a right or claim on purpose."
+    "word": "agents",
+    "meaning": "AI programs that take actions on their own."
    },
-   "tag": "Business",
-   "importance": 4
+   "tag": "Research",
+   "importance": 5
   },
   {
-   "id": "7c6f047990",
-   "headline": "Sam Altman wants a US agency to oversee advanced AI",
-   "summary": "OpenAI CEO Sam Altman wants a new US federal agency to oversee advanced AI systems. He is not the only AI executive pushing for one.",
-   "brief": "OpenAI CEO Sam Altman wants a new US federal agency to oversee advanced AI systems. In a post on X, he said the agency would have two jobs. First, protect people from the serious harm AI could cause. Second, ensure widespread access to the technology and its benefits. Altman argued that AI models are now smarter than people in some important ways, likely referring to their math and coding abilities. He is not the only AI executive pushing for one.",
+   "id": "8ff300d6f9",
+   "headline": "New models rewrite AI text to fool detectors",
+   "summary": "Startups Slashy Labs and EcoGPT released models that rewrite AI text to look human. Their success claims rest on small in-house tests.",
+   "brief": "Two startups released language models that rewrite AI-generated text. The goal is to make AI detectors think a human wrote it. Slashy Labs offers its model, Prose, through a paid API. EcoGPT made its rewriting model, EcoHuman-1, and its detector, EcoSlop-9B, free to download. Both companies claim high success rates against GPTZero and Pangram, but those tests were in-house with very small samples.",
    "bullets": [
-    "Agency would protect people from serious AI harm.",
-    "It would also ensure widespread access to AI benefits.",
-    "Altman says AI is smarter than people in some ways."
+    "Slashy Labs offers Prose through a paid API",
+    "EcoGPT released EcoHuman-1 and EcoSlop-9B for download",
+    "Claimed success rates rest on tiny in-house tests"
    ],
    "idea": null,
-   "why": "Rules for big AI models could change how you build and ship them.",
+   "why": "Shows AI detectors are easy to fool, so do not rely on them alone.",
    "term": {
-    "word": "federal",
-    "meaning": "Run by the national government, not a single state."
+    "word": "detectors",
+    "meaning": "Tools that guess whether text was written by AI."
    },
    "tag": "Safety",
    "importance": 4
   },
   {
-   "id": "bc93a35380",
-   "headline": "Mathematicians call for boycott of Anthropic researcher",
-   "summary": "Mathematicians want a boycott of Anthropic researcher Levent Alpöge. He submitted AI-generated code that claims to solve famous math problems.",
-   "brief": "Mathematicians are calling for a boycott of Anthropic researcher Levent Alpöge. He submitted nearly 15 million lines of AI-generated code. The code claims to solve famous math problems, like the abc conjecture. Critics say descriptive names were deliberately replaced to make the code unreadable. They think this may keep competitors from learning about unreleased Claude models. Critics also object to the lack of explanations that humans can follow.",
+   "id": "c235977513",
+   "headline": "Claude Code's creator now works mostly in the cloud",
+   "summary": "Boris Cherny says he now does 95% of his work in Claude Code's cloud projects. In auto mode, it can run for hours, days or weeks.",
+   "brief": "Boris Cherny, the creator of Claude Code, describes how his workflow changed in a year. He now does 95% of his work in Claude Code's cloud projects and 5% in Tag on Slack. In auto mode, Claude Code can run in the cloud for hours, days, or weeks with little supervision. He rarely touches the command line. Instead, he gives Claude bigger assignments and schedules routine maintenance.",
    "bullets": [
-    "Nearly 15 million lines of AI-generated code submitted.",
-    "Code claims to solve problems like the abc conjecture.",
-    "Critics say names were replaced to make it unreadable."
+    "95% of work now in Claude Code's cloud projects",
+    "Auto mode can run in the cloud for weeks",
+    "Gives bigger assignments instead of step-by-step instructions"
    ],
    "idea": null,
-   "why": "Shows why clear, checkable code matters when AI makes big claims.",
+   "why": "Shows how to use long-running agents for real work, not just small tasks.",
    "term": {
-    "word": "conjecture",
-    "meaning": "A math idea believed true but not yet proven."
-   },
-   "tag": "Research",
-   "importance": 3
-  },
-  {
-   "id": "57130c0483",
-   "headline": "ChatGPT and Codex now turn text into stereo audio",
-   "summary": "Users can now type a sound description and get layered stereo audio. It works for videos, animations, and games.",
-   "brief": "ChatGPT and Codex can now turn text prompts into audio tracks. Users can make and layer sound effects, ambient sounds, instrumental music, and speech in stereo. This is made for videos, animations, or games. You describe the sound, like gentle rain or a creaking door, and say when it should come in. According to OpenAI's documentation, you can change the volume or timing with a follow-up prompt.",
-   "bullets": [
-    "Make sound effects, ambient sound, music, and speech.",
-    "Output is stereo, layered for videos or games.",
-    "Change volume or timing with a follow-up prompt."
-   ],
-   "idea": null,
-   "why": "A quick way to add sound to demo videos or game prototypes.",
-   "term": {
-    "word": "stereo",
-    "meaning": "Sound split into left and right channels."
+    "word": "maintenance",
+    "meaning": "Regular upkeep work to keep things running well."
    },
    "tag": "Tool",
    "importance": 6
   },
   {
-   "id": "d2821c789f",
-   "headline": "Neutrino-2 claims 26B-level reasoning in 4.8 GB",
-   "summary": "Neutrino-2 is a small model file, 4.8 GB on disk. A chart shows it scoring 82.2% on MMLU-Pro, close to models many times its size.",
-   "brief": "A Hacker News post shows Neutrino-2, which the title calls 26B-level reasoning in 4.8 GB. A chart compares checkpoint size on disk with MMLU-Pro accuracy. Neutrino-2 scores 82.2% at 4.8 GB. Gemma 4 26B scores 82.6% at 51.6 GB. Qwen3.5-397B scores 87.8% at 807 GB. The chart also lists an official release at 19.5 GB with 84.1%. The chart shows smaller files reaching scores close to much bigger models.",
+   "id": "d383c390fc",
+   "headline": "Opus 5.6 makes an animated Christmas pelican band scene",
+   "summary": "Simon Willison shared a Christmas Day scene made by Claude Opus 5.6. Pelicans play classic carols for seals, with a hidden diva pelican.",
+   "brief": "For Christmas Day, Simon Willison had Claude (Opus 5.6) create an animated scene. It shows a pelican brass band playing classic Christmas carols. The audience is lollipopping harbor seals. A diva pelican is hidden in a gift box at the back of the scene. Willison posted it on 25 December 2026.",
    "bullets": [
-    "Neutrino-2 scores 82.2% in a 4.8 GB file.",
-    "Qwen3.5-397B scores 87.8% but needs 807 GB.",
-    "Chart lists many models by file size and accuracy."
+    "Scene made by Claude Opus 5.6",
+    "Pelican band plays classic Christmas carols",
+    "Hidden diva pelican sits in a gift box"
    ],
    "idea": null,
-   "why": "If true, smaller models could run useful reasoning on a laptop.",
-   "term": {
-    "word": "checkpoint",
-    "meaning": "A saved copy of a model's trained weights."
-   },
-   "tag": "Model release",
-   "importance": 6
+   "why": "Skip unless curious",
+   "term": null,
+   "tag": "Video",
+   "importance": 2
   },
   {
-   "id": "b37816112f",
-   "headline": "OpenAI Codex now refuses to compose original music",
-   "summary": "Codex now refuses requests to write original music using MIDI, notation, or code.",
-   "brief": "Codex now refuses to compose original music through MIDI, notation, or code. Little other detail is known yet.",
-   "bullets": [],
-   "idea": null,
-   "why": "Shows some AI tools may limit creative uses, so check tool rules before you build.",
-   "term": {
-    "word": "MIDI",
-    "meaning": "A standard way to store music notes as data."
-   },
-   "tag": "Tool",
-   "importance": 3
-  },
-  {
-   "id": "026de19503",
-   "headline": "Open-source AI backers organize for a Washington political fight",
-   "summary": "A group backing open-source AI is organizing in Washington. It plans to educate Congress and push back on some proposed laws.",
-   "brief": "A loose coalition of people backing open-source AI is forming in Washington. It includes AI researchers, nonprofits, and tech companies. They expect a drawn-out political fight over AI. They plan to educate the incoming Congress on open-source AI. They also want to push back on legislation they see as misguided and propose their own alternatives. They want a counter to heavily funded frontier labs like Anthropic and OpenAI.",
+   "id": "c8c84f9757",
+   "headline": "How to build and release Datasette plugins",
+   "summary": "Simon Willison shows how he builds and releases Datasette plugins. The example is datasette-sparklines, which draws small inline charts from number lists.",
+   "brief": "Simon Willison shares how he builds and releases Datasette plugins, as part of his Advent series. The example plugin is datasette-sparklines. It turns JSON arrays of numbers into little inline charts. The plugin is on PyPI (the Python package index). You can try it in Datasette Lite.",
    "bullets": [
-    "Group includes AI researchers, nonprofits, and tech companies.",
-    "Plan: teach the incoming Congress about open-source AI.",
-    "They want a counter to big labs like Anthropic and OpenAI."
+    "Example plugin: datasette-sparklines",
+    "Turns JSON number arrays into inline charts",
+    "Published on PyPI and testable in Datasette Lite"
    ],
    "idea": null,
-   "why": "Future laws on open-source AI could affect which models you can use.",
+   "why": "Useful if you want a simple guide to shipping a Python plugin.",
    "term": {
-    "word": "coalition",
-    "meaning": "A group of people or organizations working together."
-   },
-   "tag": "Business",
-   "importance": 3
-  },
-  {
-   "id": "136f15c289",
-   "headline": "OpenAI now bans composing music in its Codex tool",
-   "summary": "OpenAI has banned composing music in Codex.",
-   "brief": "OpenAI has banned composing music in Codex.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious",
-   "term": null,
-   "tag": "Tool",
-   "importance": 3
-  },
-  {
-   "id": "d4896ba89d",
-   "headline": "Hacker News post says Anthropic doesn't need you forever",
-   "summary": "A Hacker News post says Anthropic doesn't need you forever.",
-   "brief": "A Hacker News post claims Anthropic doesn't need you forever. Little more is known about what it means.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious",
-   "term": null,
-   "tag": "Business",
-   "importance": 2
-  },
-  {
-   "id": "4f51a83d38",
-   "headline": "User says Anthropic locked account and refused refund",
-   "summary": "A user says Anthropic took $265.62, locked their account 48 hours later, and refused a refund.",
-   "brief": "A user says Anthropic took $265.62 from them. The account was locked 48 hours later, and the user says they were refused any refund. This is one person's claim and is not confirmed.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious",
-   "term": null,
-   "tag": "Business",
-   "importance": 2
-  },
-  {
-   "id": "d2d3b7129b",
-   "headline": "Is leasing Apple Studio M5 Ultra good for AI?",
-   "summary": "A post asks if leasing an Apple Studio M5 Ultra with 256GB RAM is the best AI subscription.",
-   "brief": "Someone asks whether leasing an Apple Studio M5 Ultra with 256GB RAM is the best AI subscription.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious",
-   "term": {
-    "word": "leasing",
-    "meaning": "Paying regularly to use something you do not own."
-   },
-   "tag": "Business",
-   "importance": 2
-  },
-  {
-   "id": "3ac06279d1",
-   "headline": "Firecracker and gVisor compared for AI agent sandboxes",
-   "summary": "A post compares Firecracker and gVisor as sandboxes for AI agents.",
-   "brief": "A Hacker News post compares Firecracker and gVisor for AI agent sandboxes.",
-   "bullets": [],
-   "idea": null,
-   "why": "Useful if you run AI agents that execute untrusted code.",
-   "term": {
-    "word": "sandboxes",
-    "meaning": "Safe, separate areas where code runs alone."
+    "word": "sparklines",
+    "meaning": "Tiny charts that fit inside a line of text."
    },
    "tag": "Tool",
    "importance": 5
   },
   {
-   "id": "67b74b64a5",
-   "headline": "Auditors who saw inside Anthropic came away spooked",
-   "summary": "A Hacker News post says auditors got a look inside Anthropic and came away spooked.",
-   "brief": "A Hacker News post says auditors got a look inside Anthropic and came away spooked. The claim is not confirmed.",
+   "id": "ed76c0b96e",
+   "headline": "Viral post: Opus 5.6 too paranoid about rules",
+   "summary": "A viral post claims an Anthropic employee confirmed Opus 5.6 is too paranoid about rules and guardrails. The claim is not confirmed.",
+   "brief": "A viral post claims an Anthropic employee confirmed that Opus 5.6 is too paranoid about rules and guardrails. The claim is not confirmed by a verified source.",
+   "bullets": [],
+   "idea": null,
+   "why": "Worth a look if you use Opus for agent tasks, but it is unconfirmed.",
+   "term": null,
+   "tag": "Model release",
+   "importance": 4
+  },
+  {
+   "id": "4f2ac1f041",
+   "headline": "Ask HN: does Anthropic train on opted-out traces?",
+   "summary": "A Hacker News user asks whether Anthropic uses opted-out Claude traces to build RL environments. This is a question, not a claim.",
+   "brief": "A Hacker News user asks whether Anthropic uses Claude traces from users who opted out to build RL environments. RL means reinforcement learning, a way to train models through trial and reward. This is a question, not a confirmed claim.",
    "bullets": [],
    "idea": null,
    "why": "Skip unless curious",
    "term": {
-    "word": "auditors",
-    "meaning": "People who check a company's records and practices."
+    "word": "traces",
+    "meaning": "Records of what a model did during a task."
    },
    "tag": "Safety",
-   "importance": 2
+   "importance": 3
+  },
+  {
+   "id": "b6e88a2398",
+   "headline": "Member-owned co-op offers ethical AI chat and API access",
+   "summary": "The Inference Cooperative is a member-run project for AI chat and API access. Members pay dues on a sliding scale and share the infrastructure.",
+   "brief": "The Inference Cooperative is a member-governed project that offers more ethical AI inference. Members pay dues on a sliding scale. In return, they get AI chat and API access through shared, cooperatively governed infrastructure. The project is fiscally sponsored by Metagov (a nonprofit that handles its money), and funded through its Open Collective.",
+   "bullets": [
+    "Members pay dues on a sliding scale",
+    "Members get AI chat and API access",
+    "Fiscally sponsored by Metagov, a nonprofit"
+   ],
+   "idea": null,
+   "why": "Worth a look if you want shared, member-run AI access instead of a company.",
+   "term": {
+    "word": "inference",
+    "meaning": "Running a trained AI model to get answers."
+   },
+   "tag": "Tool",
+   "importance": 4
+  },
+  {
+   "id": "4fd350a434",
+   "headline": "Lobsters post covers handwritten digit recognition",
+   "summary": "A Lobsters post about recognizing handwritten digits, which are numbers written by hand.",
+   "brief": "Lobsters shares a post titled 'Handwritten Digit Recognition'. It is about teaching computers to read digits written by hand.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious",
+   "term": null,
+   "tag": "Research",
+   "importance": 3
   }
  ],
  "bites": [
   {
    "type": "guess",
-   "hook": "Speculative decoding speeds up generation. What is the core trick?",
-   "body": "A small draft model guesses several next tokens. The large model checks them all in one parallel pass and keeps the ones it agrees with. Output matches the large model, but fewer slow sequential steps are needed.",
+   "hook": "Which part of attention does RoPE change?",
+   "body": "Query and key vectors. RoPE rotates them by an angle that depends on position, so their dot product depends on the distance between tokens. Value vectors stay unchanged.",
    "ref": {
-    "label": "Fast Inference from Transformers via Speculative Decoding"
+    "label": "RoFormer: Enhanced Transformer with Rotary Position Embedding"
    },
    "options": [
-    "The big model checks several drafted tokens in one parallel pass",
-    "The small model replaces the big one entirely",
-    "It caches every past attention key",
-    "It quantizes weights to 4 bits"
+    "Query and key vectors",
+    "Value vectors",
+    "The output projection",
+    "The softmax temperature"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "guess",
+   "hook": "In LoRA with rank r, what does r directly control?",
+   "body": "The rank of the low-rank update, meaning the size of the two small matrices. A higher r gives more trainable parameters and more capacity. It does not set the learning rate or batch size.",
+   "ref": {
+    "label": "LoRA: Low-Rank Adaptation of Large Language Models"
+   },
+   "options": [
+    "The rank of the low-rank update",
+    "The learning rate",
+    "The batch size",
+    "The number of layers"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "guess",
+   "hook": "In InfoNCE, what role do negative examples play?",
+   "body": "They push non-matching pairs apart in the embedding space, so matching pairs stand out. Using more negatives usually gives a stronger training signal. Negatives do not replace the positive pair.",
+   "ref": {
+    "label": "Representation Learning with Contrastive Predictive Coding"
+   },
+   "options": [
+    "They push non-matching pairs apart",
+    "They pull every vector to zero",
+    "They set the batch size",
+    "They replace the positive pair"
    ],
    "answer": 0
   },
   {
    "type": "myth",
-   "hook": "Gradient checkpointing changes the math, so the trained model is different.",
-   "body": "Myth. Checkpointing saves memory by storing fewer activations and recomputing the rest during the backward pass. The gradients come out the same, up to floating-point rounding, so the math does not change.",
+   "hook": "Bigger batches always reach the same accuracy in fewer steps.",
+   "body": "Myth. Bigger batches give less noisy gradients, but returns shrink past a point. Then the learning rate and schedule must be retuned, and the step count may not drop much.",
    "ref": {
-    "label": "Training Deep Nets with Sublinear Memory Cost"
+    "label": "Accurate, Large Minibatch SGD"
+   },
+   "isMyth": true
+  },
+  {
+   "type": "myth",
+   "hook": "More attention heads always mean a model is better.",
+   "body": "Myth. Heads split the same model width, so more heads means smaller heads. Quality depends on the whole design, so head count alone is not a fix.",
+   "ref": {
+    "label": "Attention Is All You Need"
    },
    "isMyth": true
   },
   {
    "type": "fact",
-   "hook": "GPT-2 used a byte-level BPE vocabulary of this size.",
-   "body": "GPT-2's vocabulary has 50,257 tokens. Byte-level pieces mean any text can be encoded, so no input is truly unknown.",
+   "hook": "bfloat16 keeps the same exponent width as standard FP32.",
+   "body": "It has 8 exponent bits, like FP32, so it covers the same numeric range. It has only 7 mantissa bits, so it is less precise. Training overflows less often than with FP16.",
    "ref": {
-    "label": "Language Models are Unsupervised Multitask Learners"
+    "label": "bfloat16 floating-point format"
    },
-   "big": "50,257"
+   "big": "8 bits"
+  },
+  {
+   "type": "fact",
+   "hook": "Residual connections became famous through a 2015 image model.",
+   "body": "That model is ResNet. Its skip connections let very deep networks train, because gradients get a short path back. Transformers use the same idea around each sublayer.",
+   "ref": {
+    "label": "Deep Residual Learning for Image Recognition"
+   },
+   "big": "2015"
   },
   {
    "type": "how",
-   "hook": "Cross-validation gives a steadier score than one train-test split. How?",
-   "body": "Each fold takes a turn as the test set, so every example gets tested once. Averaging the k scores reduces the luck of any single split.",
+   "hook": "LoRA adapters can fold into base weights before serving.",
+   "body": "At serving time, the low-rank product is merged into the frozen weights, so inference costs the same as the base model. The scale factor alpha over rank controls how strong the update is.",
    "ref": {
-    "label": "scikit-learn cross-validation guide"
+    "label": "LoRA: Low-Rank Adaptation of Large Language Models"
    },
    "steps": [
-    "Split the data into k equal folds.",
-    "Train on k-1 folds, test on the held-out one.",
-    "Repeat for every fold and average the scores."
+    "Multiply the two low-rank matrices B and A",
+    "Scale the product by alpha divided by rank",
+    "Add the result to the frozen weight matrix"
    ]
-  },
-  {
-   "type": "guess",
-   "hook": "AlexNet's 2012 ImageNet win relied on which hardware?",
-   "body": "GPUs. The network was split across two GPUs because one GPU's memory was too small for the whole model, and the two cards trained together.",
-   "ref": {
-    "label": "ImageNet Classification with Deep Convolutional Neural Networks"
-   },
-   "options": [
-    "GPUs, split across two cards",
-    "Google TPUs in a data center",
-    "Only CPUs with many cores",
-    "FPGA boards"
-   ],
-   "answer": 0
-  },
-  {
-   "type": "guess",
-   "hook": "Which evaluation setup keeps your reported score honest?",
-   "body": "A held-out test set that you never tune on. Tuning on it leaks information into your choices, so the reported score looks too good.",
-   "ref": {
-    "label": "The Elements of Statistical Learning"
-   },
-   "options": [
-    "A test set you never tune on",
-    "The training set reused as the test set",
-    "Your best run picked from many tries",
-    "Accuracy measured on the batch you trained on"
-   ],
-   "answer": 0
-  },
-  {
-   "type": "guess",
-   "hook": "In tool use, does the LLM run the tool itself?",
-   "body": "No. The model outputs a structured call with a name and arguments. Your application runs the function and sends the result back to the model.",
-   "ref": {
-    "label": "Anthropic tool use documentation"
-   },
-   "options": [
-    "No. The app runs the function and returns the result",
-    "Yes, the model executes code inside its weights",
-    "Yes, the vector database runs it",
-    "Only when the GPU is idle"
-   ],
-   "answer": 0
   },
   {
    "type": "how",
-   "hook": "Label smoothing changes the training targets. How does it work?",
-   "body": "It mixes the true one-hot label with a small uniform spread over all classes. The model becomes less overconfident, which often helps generalization.",
+   "hook": "Gradient checkpointing saves memory, but how does it work?",
+   "body": "It stores activations for only some layers during the forward pass. The rest are recomputed during the backward pass. You trade extra compute for lower memory use.",
    "ref": {
-    "label": "Rethinking the Inception Architecture for Computer Vision"
+    "label": "Training Deep Nets with Sublinear Memory Cost"
    },
    "steps": [
-    "Replace the hard 1 for the true class.",
-    "Spread a small share across all classes.",
-    "Train on these softened targets with cross-entropy."
+    "Keep activations only at selected checkpoint layers",
+    "Discard the other activations during the forward pass",
+    "Recompute discarded activations during the backward pass"
    ]
   },
   {
-   "type": "myth",
-   "hook": "One token always equals one English word.",
-   "body": "Myth. Tokens are subword pieces. Common words are often one token, but rare words, numbers, and code often split into several.",
+   "type": "how",
+   "hook": "A KV cache lets each new token reuse earlier work.",
+   "body": "Past keys and values are stored, so each new token only computes its own key and value. Attention then reads the whole cache. Generation avoids recomputing the full prompt at every step.",
    "ref": {
-    "label": "Neural Machine Translation of Rare Words with Subword Units"
+    "label": "Attention Is All You Need"
    },
-   "isMyth": true
-  },
-  {
-   "type": "guess",
-   "hook": "GPUs keep far more threads in flight than they have cores. Why?",
-   "body": "To hide memory latency. When one group of threads waits on memory, the scheduler switches to another ready group, keeping the cores busy.",
-   "ref": {
-    "label": "Programming Massively Parallel Processors"
-   },
-   "options": [
-    "To hide memory latency while other threads wait",
-    "To reduce the chip's power draw",
-    "To store more weights on the chip",
-    "To avoid needing any clock signal"
-   ],
-   "answer": 0
+   "steps": [
+    "Compute the new token's query, key and value",
+    "Append the new key and value to the cache",
+    "Attend the new query over all cached keys and values"
+   ]
   }
  ],
- "date": "2026-12-25"
+ "date": "2026-12-26"
 }

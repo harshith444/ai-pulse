@@ -1,150 +1,277 @@
 {
  "date": "2026-12-26",
- "generatedAt": "2026-12-26T06:25:43+00:00",
+ "generatedAt": "2026-12-26T07:42:49+00:00",
  "lede": "Top story: Google releases Gemini Helium for cyber defense.",
  "wordOfDay": null,
  "trends": [],
  "bites": [
   {
    "type": "guess",
-   "hook": "Speculative decoding speeds up generation. What is the core trick?",
-   "body": "A small draft model guesses several next tokens. The large model checks them all in one parallel pass and keeps the ones it agrees with. Output matches the large model, but fewer slow sequential steps are needed.",
+   "hook": "Which part of attention does RoPE change?",
+   "body": "Query and key vectors. RoPE rotates them by an angle that depends on position, so their dot product depends on the distance between tokens. Value vectors stay unchanged.",
    "ref": {
-    "label": "Fast Inference from Transformers via Speculative Decoding"
+    "label": "RoFormer: Enhanced Transformer with Rotary Position Embedding"
    },
    "options": [
-    "The small model replaces the big one entirely",
-    "It quantizes weights to 4 bits",
-    "The big model checks several drafted tokens in one parallel pass",
-    "It caches every past attention key"
+    "Value vectors",
+    "Query and key vectors",
+    "The softmax temperature",
+    "The output projection"
    ],
-   "answer": 2,
-   "id": "b-36b2975b4a"
+   "answer": 1,
+   "id": "b-0db9799db5"
+  },
+  {
+   "type": "guess",
+   "hook": "In LoRA with rank r, what does r directly control?",
+   "body": "The rank of the low-rank update, meaning the size of the two small matrices. A higher r gives more trainable parameters and more capacity. It does not set the learning rate or batch size.",
+   "ref": {
+    "label": "LoRA: Low-Rank Adaptation of Large Language Models"
+   },
+   "options": [
+    "The rank of the low-rank update",
+    "The batch size",
+    "The learning rate",
+    "The number of layers"
+   ],
+   "answer": 0,
+   "id": "b-71877a4997"
+  },
+  {
+   "type": "guess",
+   "hook": "In InfoNCE, what role do negative examples play?",
+   "body": "They push non-matching pairs apart in the embedding space, so matching pairs stand out. Using more negatives usually gives a stronger training signal. Negatives do not replace the positive pair.",
+   "ref": {
+    "label": "Representation Learning with Contrastive Predictive Coding"
+   },
+   "options": [
+    "They set the batch size",
+    "They push non-matching pairs apart",
+    "They pull every vector to zero",
+    "They replace the positive pair"
+   ],
+   "answer": 1,
+   "id": "b-f39ccfa854"
   },
   {
    "type": "myth",
-   "hook": "Gradient checkpointing changes the math, so the trained model is different.",
-   "body": "Myth. Checkpointing saves memory by storing fewer activations and recomputing the rest during the backward pass. The gradients come out the same, up to floating-point rounding, so the math does not change.",
+   "hook": "Bigger batches always reach the same accuracy in fewer steps.",
+   "body": "Myth. Bigger batches give less noisy gradients, but returns shrink past a point. Then the learning rate and schedule must be retuned, and the step count may not drop much.",
    "ref": {
-    "label": "Training Deep Nets with Sublinear Memory Cost"
+    "label": "Accurate, Large Minibatch SGD"
    },
    "isMyth": true,
-   "id": "b-b177ace774"
+   "id": "b-020e932f6f"
+  },
+  {
+   "type": "myth",
+   "hook": "More attention heads always mean a model is better.",
+   "body": "Myth. Heads split the same model width, so more heads means smaller heads. Quality depends on the whole design, so head count alone is not a fix.",
+   "ref": {
+    "label": "Attention Is All You Need"
+   },
+   "isMyth": true,
+   "id": "b-983b454e28"
   },
   {
    "type": "fact",
-   "hook": "GPT-2 used a byte-level BPE vocabulary of this size.",
-   "body": "GPT-2's vocabulary has 50,257 tokens. Byte-level pieces mean any text can be encoded, so no input is truly unknown.",
+   "hook": "bfloat16 keeps the same exponent width as standard FP32.",
+   "body": "It has 8 exponent bits, like FP32, so it covers the same numeric range. It has only 7 mantissa bits, so it is less precise. Training overflows less often than with FP16.",
    "ref": {
-    "label": "Language Models are Unsupervised Multitask Learners"
+    "label": "bfloat16 floating-point format"
    },
-   "big": "50,257",
-   "id": "b-09340bd6a6"
+   "big": "8 bits",
+   "id": "b-aaff9ff177"
+  },
+  {
+   "type": "fact",
+   "hook": "Residual connections became famous through a 2015 image model.",
+   "body": "That model is ResNet. Its skip connections let very deep networks train, because gradients get a short path back. Transformers use the same idea around each sublayer.",
+   "ref": {
+    "label": "Deep Residual Learning for Image Recognition"
+   },
+   "big": "2015",
+   "id": "b-470a8fe802"
   },
   {
    "type": "how",
-   "hook": "Cross-validation gives a steadier score than one train-test split. How?",
-   "body": "Each fold takes a turn as the test set, so every example gets tested once. Averaging the k scores reduces the luck of any single split.",
+   "hook": "LoRA adapters can fold into base weights before serving.",
+   "body": "At serving time, the low-rank product is merged into the frozen weights, so inference costs the same as the base model. The scale factor alpha over rank controls how strong the update is.",
    "ref": {
-    "label": "scikit-learn cross-validation guide"
+    "label": "LoRA: Low-Rank Adaptation of Large Language Models"
    },
    "steps": [
-    "Split the data into k equal folds.",
-    "Train on k-1 folds, test on the held-out one.",
-    "Repeat for every fold and average the scores."
+    "Multiply the two low-rank matrices B and A",
+    "Scale the product by alpha divided by rank",
+    "Add the result to the frozen weight matrix"
    ],
-   "id": "b-efc6e9d750"
-  },
-  {
-   "type": "guess",
-   "hook": "AlexNet's 2012 ImageNet win relied on which hardware?",
-   "body": "GPUs. The network was split across two GPUs because one GPU's memory was too small for the whole model, and the two cards trained together.",
-   "ref": {
-    "label": "ImageNet Classification with Deep Convolutional Neural Networks"
-   },
-   "options": [
-    "Only CPUs with many cores",
-    "FPGA boards",
-    "Google TPUs in a data center",
-    "GPUs, split across two cards"
-   ],
-   "answer": 3,
-   "id": "b-00045ade5e"
-  },
-  {
-   "type": "guess",
-   "hook": "Which evaluation setup keeps your reported score honest?",
-   "body": "A held-out test set that you never tune on. Tuning on it leaks information into your choices, so the reported score looks too good.",
-   "ref": {
-    "label": "The Elements of Statistical Learning"
-   },
-   "options": [
-    "Accuracy measured on the batch you trained on",
-    "The training set reused as the test set",
-    "Your best run picked from many tries",
-    "A test set you never tune on"
-   ],
-   "answer": 3,
-   "id": "b-b4458dccdf"
-  },
-  {
-   "type": "guess",
-   "hook": "In tool use, does the LLM run the tool itself?",
-   "body": "No. The model outputs a structured call with a name and arguments. Your application runs the function and sends the result back to the model.",
-   "ref": {
-    "label": "Anthropic tool use documentation"
-   },
-   "options": [
-    "Yes, the vector database runs it",
-    "No. The app runs the function and returns the result",
-    "Yes, the model executes code inside its weights",
-    "Only when the GPU is idle"
-   ],
-   "answer": 1,
-   "id": "b-3efbb253d3"
+   "id": "b-f1430cfc3f"
   },
   {
    "type": "how",
-   "hook": "Label smoothing changes the training targets. How does it work?",
-   "body": "It mixes the true one-hot label with a small uniform spread over all classes. The model becomes less overconfident, which often helps generalization.",
+   "hook": "Gradient checkpointing saves memory, but how does it work?",
+   "body": "It stores activations for only some layers during the forward pass. The rest are recomputed during the backward pass. You trade extra compute for lower memory use.",
    "ref": {
-    "label": "Rethinking the Inception Architecture for Computer Vision"
+    "label": "Training Deep Nets with Sublinear Memory Cost"
    },
    "steps": [
-    "Replace the hard 1 for the true class.",
-    "Spread a small share across all classes.",
-    "Train on these softened targets with cross-entropy."
+    "Keep activations only at selected checkpoint layers",
+    "Discard the other activations during the forward pass",
+    "Recompute discarded activations during the backward pass"
    ],
-   "id": "b-c1288fec67"
+   "id": "b-d1c2ffb6bb"
   },
   {
-   "type": "myth",
-   "hook": "One token always equals one English word.",
-   "body": "Myth. Tokens are subword pieces. Common words are often one token, but rare words, numbers, and code often split into several.",
+   "type": "how",
+   "hook": "A KV cache lets each new token reuse earlier work.",
+   "body": "Past keys and values are stored, so each new token only computes its own key and value. Attention then reads the whole cache. Generation avoids recomputing the full prompt at every step.",
    "ref": {
-    "label": "Neural Machine Translation of Rare Words with Subword Units"
+    "label": "Attention Is All You Need"
    },
-   "isMyth": true,
-   "id": "b-3e6582c3c3"
-  },
-  {
-   "type": "guess",
-   "hook": "GPUs keep far more threads in flight than they have cores. Why?",
-   "body": "To hide memory latency. When one group of threads waits on memory, the scheduler switches to another ready group, keeping the cores busy.",
-   "ref": {
-    "label": "Programming Massively Parallel Processors"
-   },
-   "options": [
-    "To hide memory latency while other threads wait",
-    "To avoid needing any clock signal",
-    "To store more weights on the chip",
-    "To reduce the chip's power draw"
+   "steps": [
+    "Compute the new token's query, key and value",
+    "Append the new key and value to the cache",
+    "Attend the new query over all cached keys and values"
    ],
-   "answer": 0,
-   "id": "b-466b56c19a"
+   "id": "b-0e41fd1785"
   }
  ],
  "stories": [
+  {
+   "title": "FlashCUA is a fast, open-source alternative to OpenAI's Skydive for computer use",
+   "url": "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/",
+   "summary": "A free toolkit lets open AI models control computers in real time. Carnegie Mellon researchers say it is about twice as fast as OpenAI's Skydive.",
+   "source": "The Decoder",
+   "kind": "lab",
+   "published": "2026-12-25T19:35:47+00:00",
+   "signal": 60,
+   "lab": "openai",
+   "id": "8544511bf9",
+   "rank": 130.3,
+   "brief": "Researchers at Carnegie Mellon University released FlashCUA, an open-source toolkit. It lets off-the-shelf AI models control a computer in real time, without special training. They report that Qwen4-35B-A3B takes about 100 milliseconds per step on one B300 GPU. That is roughly twice as fast as Skydive, OpenAI's new computer-use agent. The toolkit is open source, so anyone can use it.",
+   "headline": "Open-source FlashCUA lets AI models control computers faster",
+   "tag": "Tool",
+   "importance": 7,
+   "raw": "Researchers at Carnegie Mellon University have unveiled FlashCUA, an open-source toolkit that turns open models into AI agents that can operate a computer in real time without specialized training. With FlashCUA, Qwen4-35B-A3B responds in about 100 milliseconds per step on a single B300 GPU, roughly twice as fast as OpenAI's Skydive. The article FlashCUA is a fast, open-source alternative to…",
+   "bullets": [
+    "Open-source system for AI models that control computers",
+    "Qwen4-35B-A3B responds in about 100 milliseconds per step",
+    "Roughly twice as fast as OpenAI's Skydive agent"
+   ],
+   "why": "Shows open models can now run computer-control agents quickly.",
+   "term": {
+    "word": "toolkit",
+    "meaning": "A set of tools and code for one job."
+   }
+  },
+  {
+   "title": "OpenAI explains how your personal data shapes what ChatGPT finds on the web",
+   "url": "https://the-decoder.com/openai-explains-how-your-personal-data-shapes-what-chatgpt-finds-on-the-web/",
+   "summary": "OpenAI explains how ChatGPT turns your messages into web search queries. Your location and saved Memory can also shape what it finds.",
+   "source": "The Decoder",
+   "kind": "lab",
+   "published": "2026-12-25T14:32:20+00:00",
+   "signal": 60,
+   "lab": "openai",
+   "id": "305b6cba95",
+   "rank": 126.3,
+   "brief": "AI is becoming the default way to search the web. OpenAI explains how ChatGPT does this. It turns your latest message and the chat so far into search queries. It also uses your location and, if Memory is on, your saved preferences. Chatbots must also decide which sources to trust.",
+   "headline": "How your data shapes ChatGPT's web search results",
+   "tag": "Tool",
+   "importance": 6,
+   "raw": "ChatGPT can personalize your search results even if you've turned off Memory. Your location, earlier messages, and even other search engines can all influence which sources it draws on and how it answers your questions. For neutral answers, you'll need to use a temporary chat. The article OpenAI explains how your personal data shapes what ChatGPT finds on the web appeared first on The Decoder .",
+   "bullets": [
+    "ChatGPT builds search queries from your messages",
+    "Your location is used when searching",
+    "Saved Memory preferences also shape results"
+   ],
+   "why": "Shows how personal data changes search results, which matters if you build search features.",
+   "term": {
+    "word": "queries",
+    "meaning": "Search questions sent to a search engine."
+   }
+  },
+  {
+   "title": "Even top AI agents still miss nearly a third of everyday tasks, new Google Deepmind benchmark finds",
+   "url": "https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/",
+   "summary": "A new Google DeepMind benchmark tested 12 AI models in copies of Gmail, Slack and other apps. Even the best model failed nearly a third of tasks.",
+   "source": "The Decoder",
+   "kind": "lab",
+   "published": "2026-12-25T08:00:10+00:00",
+   "signal": 60,
+   "lab": "openai",
+   "id": "6d578a182c",
+   "rank": 121.0,
+   "brief": "Google DeepMind built a new benchmark, which is a test for AI agents. It puts 12 AI models to work in copies of services like Gmail and Slack. The tasks are everyday ones. In one example, an agent must send an email to reschedule dinner, but the new time is not in the inbox or calendar. Even the best model fails at nearly a third of the tasks.",
+   "headline": "Best AI agents fail nearly a third of tasks",
+   "tag": "Research",
+   "importance": 6,
+   "raw": "Google Deepmind's new MultiVerse benchmark tests 12 AI models on everyday tasks in replicas of Gmail, Slack, and 33 other services. GPT-6 Astra leads with a success rate of about 70 percent. But nearly 30 percent of attempts fail because agents don't ask users for missing information. The article Even top AI agents still miss nearly a third of everyday tasks, new Google Deepmind benchmark finds…",
+   "bullets": [
+    "12 AI models tested in copies of Gmail and Slack",
+    "Best model fails nearly one third of tasks",
+    "Some tasks need info missing from the inbox or calendar"
+   ],
+   "why": "Shows agents still need checks before you trust them with real work.",
+   "term": {
+    "word": "benchmark",
+    "meaning": "A standard test used to compare AI models."
+   }
+  },
+  {
+   "title": "Nvidia's open-source nano-code2video agent turns code into editable 3D scenes",
+   "url": "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/",
+   "summary": "Nvidia's open-source nano-code2video makes editable 3D scenes from code. In a demo, AI agents built a rally car in Blender.",
+   "source": "The Decoder",
+   "kind": "lab",
+   "published": "2026-12-25T18:45:28+00:00",
+   "signal": 60,
+   "lab": "open",
+   "id": "c606270bcd",
+   "rank": 117.6,
+   "brief": "Nvidia released nano-code2video, an open-source agent that makes editable 3D scenes from code. In a rally racing demo, AI agents built a car in Blender down to the chassis. They also simulated tire physics and showed muddy water being wiped off the windshield. Yukang Chen's team paired the agent with the publicly available GPT-6.3 Astra model. Chen writes that the result is on par with the rally scene OpenAI showed for GPT-Ada, a model it has not released yet.",
+   "headline": "Nvidia agent turns code into editable 3D scenes",
+   "tag": "Agents",
+   "importance": 6,
+   "raw": "Nvidia's Nanolize team has open-sourced a code-to-video agent called \"nano-code2video\" that creates editable 3D scenes in Blender. A rally racing demo complete with tire physics took 515 agents, 33 hours, and about $4,500 to produce. A new \"nano-skill\" aims to bring down those AI costs. The article Nvidia's open-source nano-code2video agent turns code into editable 3D scenes appeared first on The…",
+   "bullets": [
+    "Builds editable 3D scenes directly from code",
+    "Paired with the publicly available GPT-6.3 Astra model",
+    "Demo result said to match OpenAI's unreleased GPT-Ada"
+   ],
+   "why": "Useful if you want AI to generate or edit 3D content from code.",
+   "term": {
+    "word": "chassis",
+    "meaning": "The main frame that holds a car's body and parts."
+   }
+  },
+  {
+   "title": "How Claude Code's creator Boris Cherny changed the way he works with his own tool",
+   "url": "https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool/",
+   "summary": "Boris Cherny says he now does 95% of his work in Claude Code's cloud projects. In auto mode, it can run for hours, days or weeks.",
+   "source": "The Decoder",
+   "kind": "lab",
+   "published": "2026-12-24T15:01:33+00:00",
+   "signal": 60,
+   "lab": "anthropic",
+   "id": "c235977513",
+   "rank": 107.4,
+   "brief": "Boris Cherny, the creator of Claude Code, describes how his workflow changed in a year. He now does 95% of his work in Claude Code's cloud projects and 5% in Tag on Slack. In auto mode, Claude Code can run in the cloud for hours, days, or weeks with little supervision. He rarely touches the command line. Instead, he gives Claude bigger assignments and schedules routine maintenance.",
+   "headline": "Claude Code's creator now works mostly in the cloud",
+   "tag": "Tool",
+   "importance": 6,
+   "raw": "Claude Code creator Boris Cherny does 95% of his work in the cloud. Instead of spelling out every step, he hands off entire chunks of work to independent sessions running in auto mode. At Anthropic, Claude now handles most code reviews and even approves pull requests. The article How Claude Code's creator Boris Cherny changed the way he works with his own tool appeared first on The Decoder .",
+   "bullets": [
+    "95% of work now in Claude Code's cloud projects",
+    "Auto mode can run in the cloud for weeks",
+    "Gives bigger assignments instead of step-by-step instructions"
+   ],
+   "why": "Shows how to use long-running agents for real work, not just small tasks.",
+   "term": {
+    "word": "maintenance",
+    "meaning": "Regular upkeep work to keep things running well."
+   }
+  },
   {
    "title": "Gemini Helium for cyber is Google's latest AI model for cyber defense",
    "url": "https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/",
@@ -155,7 +282,7 @@
    "signal": 60,
    "lab": "google",
    "id": "3b815b0082",
-   "rank": 105.9,
+   "rank": 104.8,
    "raw": "Google's new AI model for cyber defense, Gemini Helium for cyber, is designed to coordinate multiple subagents in parallel. Google says it patched security vulnerabilities nearly as well as the larger Neon model on CWE-Bench v2 at half the cost. Access is limited to the Fairwind Program. The article Gemini Helium for cyber is Google's latest AI model for cyber defense appeared first on The…",
    "headline": "Google releases Gemini Helium for cyber defense",
    "brief": "Google has released Gemini Helium for cyber. It is a new AI model for cyber defense. Google says it is now available to all approved accounts in the Fairwind Program. It joins Gemini Neon for cyber and Gemini Titanium, which are built for more complex, in-depth analysis. Google built it on its new Helium model. Google says it handles large-scale security tasks quickly and can coordinate multiple subagents in parallel.",
@@ -173,57 +300,9 @@
    "importance": 6
   },
   {
-   "title": "FlashCUA is a fast, open-source alternative to OpenAI's Skydive for computer use",
-   "url": "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/",
-   "summary": "Researchers at Carnegie Mellon University have unveiled FlashCUA, an open-source toolkit that turns open models into AI agents that can operate a computer in real time without specialized training. With FlashCUA, Qwen4-35B-A3B responds in about 100 milliseconds per step on a single B300 GPU, roughly twice as fast as OpenAI's Skydive. The article FlashCUA is a fast, open-source alternative to…",
-   "source": "The Decoder",
-   "kind": "lab",
-   "published": "2026-12-25T19:35:47+00:00",
-   "signal": 60,
-   "lab": "openai",
-   "id": "8544511bf9",
-   "rank": 131.3,
-   "brief": "FlashCUA is an open-source system that lets off-the-shelf AI models control computers in real time without specialized training. Researchers at Carnegie Mellon University have unveiled the toolkit for open vision-language models. They report that Qwen4-35B-A3B responds in about 100 milliseconds per step on a single B300 GPU, roughly twice as fast as Skydive, OpenAI's new computer-use agent .",
-   "headline": "FlashCUA is a fast, open-source alternative to OpenAI's Skydive for computer use",
-   "tag": "Model release",
-   "importance": 5
-  },
-  {
-   "title": "OpenAI explains how your personal data shapes what ChatGPT finds on the web",
-   "url": "https://the-decoder.com/openai-explains-how-your-personal-data-shapes-what-chatgpt-finds-on-the-web/",
-   "summary": "ChatGPT can personalize your search results even if you've turned off Memory. Your location, earlier messages, and even other search engines can all influence which sources it draws on and how it answers your questions. For neutral answers, you'll need to use a temporary chat. The article OpenAI explains how your personal data shapes what ChatGPT finds on the web appeared first on The Decoder .",
-   "source": "The Decoder",
-   "kind": "lab",
-   "published": "2026-12-25T14:32:20+00:00",
-   "signal": 60,
-   "lab": "openai",
-   "id": "305b6cba95",
-   "rank": 127.3,
-   "brief": "Whether you're using Google, Claude, or ChatGPT, AI is becoming the default way to search the web. But giving you a complete answer takes more work than putting together a list of links. Chatbots also have to decide which sources to trust and how to combine what they find. ChatGPT turns your latest message and the conversation so far into one or more search queries. It also factors in your location and, if you've enabled Memory, any preferences it's saved.",
-   "headline": "OpenAI explains how your personal data shapes what ChatGPT finds on the web",
-   "tag": "Tool",
-   "importance": 5
-  },
-  {
-   "title": "Even top AI agents still miss nearly a third of everyday tasks, new Google Deepmind benchmark finds",
-   "url": "https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/",
-   "summary": "Google Deepmind's new MultiVerse benchmark tests 12 AI models on everyday tasks in replicas of Gmail, Slack, and 33 other services. GPT-6 Astra leads with a success rate of about 70 percent. But nearly 30 percent of attempts fail because agents don't ask users for missing information. The article Even top AI agents still miss nearly a third of everyday tasks, new Google Deepmind benchmark finds…",
-   "source": "The Decoder",
-   "kind": "lab",
-   "published": "2026-12-25T08:00:10+00:00",
-   "signal": 60,
-   "lab": "openai",
-   "id": "6d578a182c",
-   "rank": 122.1,
-   "brief": "Even top AI agents still miss nearly a third of everyday tasks, new Google Deepmind benchmark finds GPT-Image-2 prompted by THE DECODER A new benchmark from Google Deepmind puts 12 AI models to work in replicas of Gmail, Slack, and other services. Even the best model fails at nearly a third of the tasks. An AI agent needs to send an email rescheduling dinner plans, but the new time is nowhere to be found in the inbox or on the calendar.",
-   "headline": "Even top AI agents still miss nearly a third of everyday tasks, new Google Deepmind benchmark finds",
-   "tag": "Model release",
-   "importance": 5
-  },
-  {
    "title": "Quoting Sholto Douglas, Anthropic",
    "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
-   "summary": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2 ) - we are making progress, but haven't fixed the issue yet. To get the most out of it, you need to regularly clean out the rules it makes for itself, and get it to check that it isn't…",
+   "summary": "Sholto Douglas of Anthropic says Opus 5.6 is the smartest model but too strict about rules. He says this slows the company's internal work.",
    "source": "Simon Willison",
    "kind": "lab",
    "published": "2026-12-26T05:10:47+00:00",
@@ -232,114 +311,54 @@
    "signal": 40,
    "lab": "anthropic",
    "id": "12f54352f7",
-   "rank": 119.0,
-   "brief": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2 ) - we are making progress, but haven't fixed the issue yet. To get the most out of it, you need to regularly clean out the rules it makes for itself, and get it to check that it isn't over-complying with some random constraint you mentioned in passing.",
-   "headline": "Quoting Sholto Douglas, Anthropic",
-   "tag": "Safety",
-   "importance": 5
-  },
-  {
-   "title": "Nvidia's open-source nano-code2video agent turns code into editable 3D scenes",
-   "url": "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/",
-   "summary": "Nvidia's Nanolize team has open-sourced a code-to-video agent called \"nano-code2video\" that creates editable 3D scenes in Blender. A rally racing demo complete with tire physics took 515 agents, 33 hours, and about $4,500 to produce. A new \"nano-skill\" aims to bring down those AI costs. The article Nvidia's open-source nano-code2video agent turns code into editable 3D scenes appeared first on The…",
-   "source": "The Decoder",
-   "kind": "lab",
-   "published": "2026-12-25T18:45:28+00:00",
-   "signal": 60,
-   "lab": "open",
-   "id": "c606270bcd",
-   "rank": 118.7,
-   "brief": "Nvidia's \"nano-code2video\" generates editable 3D scenes directly from code. For a rally racing demo , AI agents built a car in Blender down to the chassis, simulated tire physics, and even showed muddy water being wiped off the windshield. Yukang Chen's team at Nvidia paired the agent harness with the publicly available GPT-6.3 Astra model. The result is on par with the rally scene OpenAI showed when it unveiled GPT-Ada, a model it hasn't released yet , Chen writes.",
-   "headline": "Nvidia's open-source nano-code2video agent turns code into editable 3D scenes",
-   "tag": "Agents",
-   "importance": 5
-  },
-  {
-   "title": "Dutch court orders Meta to stop selling its AI smart glasses immediately",
-   "url": "https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately/",
-   "summary": "A Dutch court has ordered Meta to immediately stop selling its AI smart glasses and barred the company from processing recordings for AI training. The court found that the glasses' discreet design makes it easier to film people without their knowledge and that Meta is violating the GDPR. Meta faces up to €10 million in penalties if it fails to comply. The article Dutch court orders Meta to stop…",
-   "source": "The Decoder",
-   "kind": "lab",
-   "published": "2026-12-25T14:43:05+00:00",
-   "signal": 60,
-   "lab": "meta",
-   "id": "3a27f28c63",
-   "rank": 115.4,
-   "brief": "A Dutch court has ordered Meta to immediately stop selling its AI smart glasses in the Netherlands. Meta can no longer process recordings of people who live in the Netherlands or use those recordings to train AI, the Amsterdam court said. Starting January 18, 2027, the company faces fines of €100,000 a day for failing to comply, up to a total of €10 million. The two rulings stem from lawsuits brought by the Offlimits and Firewall foundations and the consumer advocacy group Consumentenbond.",
-   "headline": "Dutch court orders Meta to stop selling its AI smart glasses immediately",
-   "tag": "Business",
-   "importance": 5
+   "rank": 118.0,
+   "brief": "Sholto Douglas, who works at Anthropic, shared a quote about Opus 5.6. He says it is the smartest model available. But he says it is too paranoid about rules, laws and guardrails. He calls this the single greatest thing holding back internal productivity at Anthropic. To get the most from it, you must clear out rules it made for itself and check it is not over-complying.",
+   "headline": "Anthropic's Sholto Douglas says Opus 5.6 is too paranoid",
+   "tag": "Model release",
+   "importance": 5,
+   "raw": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2 ) - we are making progress, but haven't fixed the issue yet. To get the most out of it, you need to regularly clean out the rules it makes for itself, and get it to check that it isn't…",
+   "bullets": [
+    "Calls Opus 5.6 the smartest model available",
+    "Says it over-follows rules, laws and guardrails",
+    "Advice: regularly clear out rules it creates for itself"
+   ],
+   "why": "If you build with Opus, strict rule-following may slow your results.",
+   "term": {
+    "word": "guardrails",
+    "meaning": "Safety limits that stop an AI from some outputs."
+   }
   },
   {
    "title": "AI agents still struggle to turn meeting videos into finished file edits, study shows",
    "url": "https://the-decoder.com/ai-agents-still-struggle-to-turn-meeting-videos-into-finished-file-edits-study-shows/",
-   "summary": "Alibaba researchers used Omni-CoWork to test whether AI agents could watch a meeting and make the changes participants discussed to the files on their own. Even the best models failed almost every time, while humans completed most tasks. The researchers say AI agents are still a long way from being reliable enough for everyday office work. The article AI agents still struggle to turn meeting…",
+   "summary": "A new benchmark asks AI agents to watch a meeting and carry out its decisions. Even the best models rarely got everything right, while humans finished most tasks.",
    "source": "The Decoder",
    "kind": "lab",
    "published": "2026-12-25T10:15:53+00:00",
    "signal": 60,
    "lab": "other",
    "id": "23b3088b20",
-   "rank": 111.9,
-   "brief": "AI agents still struggle to turn meeting videos into finished file edits, study shows Nano Banana Pro prompted by THE DECODER A new benchmark asks AI agents to watch a meeting and carry out the decisions on their own. Even the best models rarely got everything right, while humans completed most tasks. After a meeting, someone usually has to write down what everyone agreed on.",
-   "headline": "AI agents still struggle to turn meeting videos into finished file edits, study shows",
-   "tag": "Model release",
-   "importance": 5
-  },
-  {
-   "title": "New text models aim to fool AI detectors into thinking a human wrote the text",
-   "url": "https://the-decoder.com/new-text-models-aim-to-fool-ai-detectors-into-thinking-a-human-wrote-the-text/",
-   "summary": "Slashy Labs and EcoGPT are fueling the AI writing arms race with three new models. Two rewrite AI-generated text to make it sound human. The third tries to catch them in the act. EcoGPT is playing both sides, but neither company's impressive success rates have been independently confirmed. The article New text models aim to fool AI detectors into thinking a human wrote the text appeared first on…",
-   "source": "The Decoder",
-   "kind": "lab",
-   "published": "2026-12-25T09:20:41+00:00",
-   "signal": 60,
-   "lab": "other",
-   "id": "8ff300d6f9",
-   "rank": 111.1,
-   "brief": "Startups Slashy Labs and EcoGPT have released new language models designed to rewrite AI-generated text so detectors mistake it for human writing. Slashy Labs offers Prose through a paid API, while EcoGPT has made both its rewriting model, EcoHuman-1, and its companion detector, EcoSlop-9B, available for public download. Both companies claim high success rates against detectors like GPTZero and Pangram, but those claims rest entirely on in-house tests with very small samples.",
-   "headline": "New text models aim to fool AI detectors into thinking a human wrote the text",
-   "tag": "Business",
-   "importance": 5
-  },
-  {
-   "title": "How Claude Code's creator Boris Cherny changed the way he works with his own tool",
-   "url": "https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool/",
-   "summary": "Claude Code creator Boris Cherny does 95% of his work in the cloud. Instead of spelling out every step, he hands off entire chunks of work to independent sessions running in auto mode. At Anthropic, Claude now handles most code reviews and even approves pull requests. The article How Claude Code's creator Boris Cherny changed the way he works with his own tool appeared first on The Decoder .",
-   "source": "The Decoder",
-   "kind": "lab",
-   "published": "2026-12-24T15:01:33+00:00",
-   "signal": 60,
-   "lab": "anthropic",
-   "id": "c235977513",
-   "rank": 108.5,
-   "brief": "Claude Code creator Boris Cherny describes how much his workflow has changed in a year. Instead of juggling small tasks across sessions on his laptop, he now does 95% of his work in Claude Code's cloud projects and 5% in Tag on Slack. In auto mode, Claude Code can run in the cloud for hours, days, or weeks with little supervision. Cherny rarely touches the command line anymore. Rather than spelling out every step, Cherny gives Claude bigger assignments and schedules routine maintenance.",
-   "headline": "How Claude Code's creator Boris Cherny changed the way he works with his own tool",
-   "tag": "Tool",
-   "importance": 5
-  },
-  {
-   "title": "Pelican brass band Christmas carols",
-   "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
-   "summary": "For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude",
-   "source": "Simon Willison",
-   "kind": "lab",
-   "published": "2026-12-25T15:45:33+00:00",
-   "videoId": null,
-   "views": 0,
-   "signal": 40,
-   "lab": "anthropic",
-   "id": "d383c390fc",
-   "rank": 108.3,
-   "brief": "For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! This is a note by Simon Willison, posted on 25th December 2026 . Sponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
-   "headline": "Pelican brass band Christmas carols",
-   "tag": "Safety",
-   "importance": 5
+   "rank": 110.8,
+   "brief": "A new benchmark tests whether AI agents can watch a meeting and act on its decisions alone. After most meetings, someone must write down what was agreed. The agents must do that work on their own. Even the best models rarely got everything right. Humans completed most of the tasks.",
+   "headline": "AI agents struggle to act on meeting videos",
+   "tag": "Research",
+   "importance": 5,
+   "raw": "Alibaba researchers used Omni-CoWork to test whether AI agents could watch a meeting and make the changes participants discussed to the files on their own. Even the best models failed almost every time, while humans completed most tasks. The researchers say AI agents are still a long way from being reliable enough for everyday office work. The article AI agents still struggle to turn meeting…",
+   "bullets": [
+    "Agents must carry out meeting decisions without help",
+    "Best models rarely finished every task correctly",
+    "Humans completed most of the same tasks"
+   ],
+   "why": "Shows meeting-to-action agents are not reliable yet.",
+   "term": {
+    "word": "agents",
+    "meaning": "AI programs that take actions on their own."
+   }
   },
   {
    "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
    "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
-   "summary": "How I build and release Datasette plugins (Datasette Advent Day 25) My full process for building and shipping a new Datasette plugin, using the datasette-plugin cookiecutter template , GitHub Actions, and a little bit of help from Claude Code. The plugin built in the video is datasette-sparklines , which turns JSON arrays of numbers into little inline charts. It's on PyPI and you can try it in…",
+   "summary": "Simon Willison shows how he builds and releases Datasette plugins. The example is datasette-sparklines, which draws small inline charts from number lists.",
    "source": "Simon Willison",
    "kind": "lab",
    "published": "2026-12-25T11:31:54+00:00",
@@ -348,36 +367,76 @@
    "signal": 40,
    "lab": "anthropic",
    "id": "c8c84f9757",
-   "rank": 104.9,
-   "brief": "The plugin built in the video is datasette-sparklines , which turns JSON arrays of numbers into little inline charts. It's on PyPI and you can try it in Datasette Lite . This is a link post by Simon Willison, posted on 25th December 2026 . Sponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
-   "headline": "How I build and release Datasette plugins (Datasette Advent Day 25)",
-   "tag": "Model release",
-   "importance": 5
-  },
-  {
-   "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
-   "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
-   "source": "Hacker News",
-   "kind": "community",
-   "published": "2026-12-25T19:58:31Z",
-   "signal": 50.666666666666664,
-   "points": 304,
-   "comments": 189,
-   "discussion": "https://news.ycombinator.com/item?id=51053188",
-   "summary": "JavaScript is not available. We’ve detected that JavaScript is disabled in this browser. Please enable JavaScript or switch to a supported browser to continue using x.com.",
-   "lab": "anthropic",
-   "id": "ed76c0b96e",
-   "rank": 94.3,
-   "brief": "JavaScript is not available. We’ve detected that JavaScript is disabled in this browser. Please enable JavaScript or switch to a supported browser to continue using x.com. You can see a list of supported browsers in our Help Center.",
-   "headline": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+   "rank": 103.9,
+   "brief": "Simon Willison shares how he builds and releases Datasette plugins, as part of his Advent series. The example plugin is datasette-sparklines. It turns JSON arrays of numbers into little inline charts. The plugin is on PyPI (the Python package index). You can try it in Datasette Lite.",
+   "headline": "How to build and release Datasette plugins",
    "tag": "Tool",
    "importance": 5,
-   "alsoOn": [
-    {
-     "source": "Hacker News",
-     "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
-    }
-   ]
+   "raw": "How I build and release Datasette plugins (Datasette Advent Day 25) My full process for building and shipping a new Datasette plugin, using the datasette-plugin cookiecutter template , GitHub Actions, and a little bit of help from Claude Code. The plugin built in the video is datasette-sparklines , which turns JSON arrays of numbers into little inline charts. It's on PyPI and you can try it in…",
+   "bullets": [
+    "Example plugin: datasette-sparklines",
+    "Turns JSON number arrays into inline charts",
+    "Published on PyPI and testable in Datasette Lite"
+   ],
+   "why": "Useful if you want a simple guide to shipping a Python plugin.",
+   "term": {
+    "word": "sparklines",
+    "meaning": "Tiny charts that fit inside a line of text."
+   }
+  },
+  {
+   "title": "Dutch court orders Meta to stop selling its AI smart glasses immediately",
+   "url": "https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately/",
+   "summary": "A Dutch court ordered Meta to stop selling its AI smart glasses in the Netherlands right away. Starting January 18, 2027, fines of 100,000 euros a day apply.",
+   "source": "The Decoder",
+   "kind": "lab",
+   "published": "2026-12-25T14:43:05+00:00",
+   "signal": 60,
+   "lab": "meta",
+   "id": "3a27f28c63",
+   "rank": 114.4,
+   "brief": "A court in Amsterdam ordered Meta to stop selling its AI smart glasses in the Netherlands right away. Meta can no longer process recordings of people who live in the Netherlands. It also cannot use those recordings to train AI. Starting January 18, 2027, Meta faces fines of €100,000 a day, up to €10 million in total. The two rulings come from lawsuits by the Offlimits and Firewall foundations and the consumer group Consumentenbond.",
+   "headline": "Dutch court orders Meta to stop selling AI glasses",
+   "tag": "Business",
+   "importance": 4,
+   "raw": "A Dutch court has ordered Meta to immediately stop selling its AI smart glasses and barred the company from processing recordings for AI training. The court found that the glasses' discreet design makes it easier to film people without their knowledge and that Meta is violating the GDPR. Meta faces up to €10 million in penalties if it fails to comply. The article Dutch court orders Meta to stop…",
+   "bullets": [
+    "Sales in the Netherlands must stop immediately",
+    "No recordings of Dutch residents for AI training",
+    "Fines up to €10 million if Meta does not comply"
+   ],
+   "why": "Shows privacy rules can limit how AI products collect training data.",
+   "term": {
+    "word": "advocacy",
+    "meaning": "Work to protect the rights of ordinary people."
+   }
+  },
+  {
+   "title": "New text models aim to fool AI detectors into thinking a human wrote the text",
+   "url": "https://the-decoder.com/new-text-models-aim-to-fool-ai-detectors-into-thinking-a-human-wrote-the-text/",
+   "summary": "Startups Slashy Labs and EcoGPT released models that rewrite AI text to look human. Their success claims rest on small in-house tests.",
+   "source": "The Decoder",
+   "kind": "lab",
+   "published": "2026-12-25T09:20:41+00:00",
+   "signal": 60,
+   "lab": "other",
+   "id": "8ff300d6f9",
+   "rank": 110.1,
+   "brief": "Two startups released language models that rewrite AI-generated text. The goal is to make AI detectors think a human wrote it. Slashy Labs offers its model, Prose, through a paid API. EcoGPT made its rewriting model, EcoHuman-1, and its detector, EcoSlop-9B, free to download. Both companies claim high success rates against GPTZero and Pangram, but those tests were in-house with very small samples.",
+   "headline": "New models rewrite AI text to fool detectors",
+   "tag": "Safety",
+   "importance": 4,
+   "raw": "Slashy Labs and EcoGPT are fueling the AI writing arms race with three new models. Two rewrite AI-generated text to make it sound human. The third tries to catch them in the act. EcoGPT is playing both sides, but neither company's impressive success rates have been independently confirmed. The article New text models aim to fool AI detectors into thinking a human wrote the text appeared first on…",
+   "bullets": [
+    "Slashy Labs offers Prose through a paid API",
+    "EcoGPT released EcoHuman-1 and EcoSlop-9B for download",
+    "Claimed success rates rest on tiny in-house tests"
+   ],
+   "why": "Shows AI detectors are easy to fool, so do not rely on them alone.",
+   "term": {
+    "word": "detectors",
+    "meaning": "Tools that guess whether text was written by AI."
+   }
   },
   {
    "title": "Anthropic requires Claude grant applicants to waive claims over similar independent research",
@@ -389,7 +448,7 @@
    "signal": 60,
    "lab": "anthropic",
    "id": "f64d86b78b",
-   "rank": 105.6,
+   "rank": 104.5,
    "raw": "Anthropic's Exploration Grant Program requires applicants to waive any claim arising from similarities with research the company pursues independently. Nothing in the terms obliges Anthropic to hold back from independent work in any field. The provisions feed into a broader debate over trust that intensified after a recent dispute over an AI-generated proof from OpenAI. The article Anthropic…",
    "headline": "Anthropic grant applicants must waive similar-research claims",
    "brief": "Anthropic funds research institutions through its Exploration Grant Program. They test conjectures developed with Claude. Applicants waive any claims arising from similarities between their proposals and the company's independent research. The terms leave Anthropic free to pursue research in any field. Applications are not confidential, even when they include unpublished data and experimental plans. Anthropic's own researchers, outside reviewers, and Claude can evaluate the submissions.",
@@ -407,22 +466,32 @@
    "importance": 4
   },
   {
-   "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
-   "url": "https://news.ycombinator.com/item?id=51050528",
+   "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+   "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
    "source": "Hacker News",
    "kind": "community",
-   "published": "2026-12-25T15:34:21Z",
-   "signal": 47.833333333333336,
-   "points": 287,
-   "comments": 195,
-   "discussion": "https://news.ycombinator.com/item?id=51050528",
-   "summary": "",
+   "published": "2026-12-25T19:58:31Z",
+   "signal": 56.333333333333336,
+   "points": 338,
+   "comments": 215,
+   "discussion": "https://news.ycombinator.com/item?id=51053188",
+   "summary": "A viral post claims an Anthropic employee confirmed Opus 5.6 is too paranoid about rules and guardrails. The claim is not confirmed.",
    "lab": "anthropic",
-   "id": "4f2ac1f041",
-   "rank": 87.9,
-   "headline": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
-   "tag": "Tool",
-   "importance": 4
+   "id": "ed76c0b96e",
+   "rank": 98.9,
+   "brief": "A viral post claims an Anthropic employee confirmed that Opus 5.6 is too paranoid about rules and guardrails. The claim is not confirmed by a verified source.",
+   "headline": "Viral post: Opus 5.6 too paranoid about rules",
+   "tag": "Model release",
+   "importance": 4,
+   "alsoOn": [
+    {
+     "source": "Hacker News",
+     "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+    }
+   ],
+   "raw": "JavaScript is not available. We’ve detected that JavaScript is disabled in this browser. Please enable JavaScript or switch to a supported browser to continue using x.com.",
+   "bullets": [],
+   "why": "Worth a look if you use Opus for agent tasks, but it is unconfirmed."
   },
   {
    "title": "Inference Cooperative",
@@ -430,33 +499,100 @@
    "source": "Hacker News",
    "kind": "community",
    "published": "2026-12-25T15:49:54Z",
-   "signal": 55.666666666666664,
-   "points": 334,
-   "comments": 118,
+   "signal": 59.166666666666664,
+   "points": 355,
+   "comments": 119,
    "discussion": "https://news.ycombinator.com/item?id=51050669",
-   "summary": "The Inference Cooperative is a member-governed project providing more ethical AI inference.",
+   "summary": "The Inference Cooperative is a member-run project for AI chat and API access. Members pay dues on a sliding scale and share the infrastructure.",
    "lab": "other",
    "id": "b6e88a2398",
-   "rank": 84.0,
-   "brief": "The Inference Cooperative is a member-governed project providing more ethical AI inference. Members pay dues on a sliding scale and, in return, get AI chat and API access through shared, cooperatively governed infrastructure. We are fiscally sponsored by Metagov , a nonprofit, and funded through our Open Collective .",
-   "headline": "Inference Cooperative",
+   "rank": 86.5,
+   "brief": "The Inference Cooperative is a member-governed project that offers more ethical AI inference. Members pay dues on a sliding scale. In return, they get AI chat and API access through shared, cooperatively governed infrastructure. The project is fiscally sponsored by Metagov (a nonprofit that handles its money), and funded through its Open Collective.",
+   "headline": "Member-owned co-op offers ethical AI chat and API access",
    "tag": "Tool",
-   "importance": 4
+   "importance": 4,
+   "raw": "The Inference Cooperative is a member-governed project providing more ethical AI inference.",
+   "bullets": [
+    "Members pay dues on a sliding scale",
+    "Members get AI chat and API access",
+    "Fiscally sponsored by Metagov, a nonprofit"
+   ],
+   "why": "Worth a look if you want shared, member-run AI access instead of a company.",
+   "term": {
+    "word": "inference",
+    "meaning": "Running a trained AI model to get answers."
+   }
+  },
+  {
+   "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+   "url": "https://github.com/openai/codex/issues/70477",
+   "source": "Hacker News",
+   "kind": "community",
+   "published": "2026-12-24T20:02:13Z",
+   "signal": 86.83333333333333,
+   "points": 521,
+   "comments": 231,
+   "discussion": "https://news.ycombinator.com/item?id=51042083",
+   "summary": "Codex now refuses requests to write original music using MIDI, notation, or code.",
+   "lab": "openai",
+   "id": "b37816112f",
+   "rank": 110.3,
+   "raw": "",
+   "headline": "OpenAI Codex now refuses to compose original music",
+   "brief": "Codex now refuses to compose original music through MIDI, notation, or code. Little other detail is known yet.",
+   "bullets": [],
+   "why": "Shows some AI tools may limit creative uses, so check tool rules before you build.",
+   "term": {
+    "word": "MIDI",
+    "meaning": "A standard way to store music notes as data."
+   },
+   "tag": "Tool",
+   "importance": 3
+  },
+  {
+   "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+   "url": "https://news.ycombinator.com/item?id=51050528",
+   "source": "Hacker News",
+   "kind": "community",
+   "published": "2026-12-25T15:34:21Z",
+   "signal": 49.666666666666664,
+   "points": 298,
+   "comments": 203,
+   "discussion": "https://news.ycombinator.com/item?id=51050528",
+   "summary": "A Hacker News user asks whether Anthropic uses opted-out Claude traces to build RL environments. This is a question, not a claim.",
+   "lab": "anthropic",
+   "id": "4f2ac1f041",
+   "rank": 88.8,
+   "headline": "Ask HN: does Anthropic train on opted-out traces?",
+   "tag": "Safety",
+   "importance": 3,
+   "raw": "",
+   "brief": "A Hacker News user asks whether Anthropic uses Claude traces from users who opted out to build RL environments. RL means reinforcement learning, a way to train models through trial and reward. This is a question, not a confirmed claim.",
+   "bullets": [],
+   "why": "Skip unless curious",
+   "term": {
+    "word": "traces",
+    "meaning": "Records of what a model did during a task."
+   }
   },
   {
    "title": "Handwritten Digit Recognition",
    "url": "https://code.jsoftware.com/wiki/Essays/Handwritten_Digit_Recognition",
-   "summary": "Comments",
+   "summary": "A Lobsters post about recognizing handwritten digits, which are numbers written by hand.",
    "source": "Lobsters",
    "kind": "community",
    "published": "2026-12-25T22:51:38-06:00",
    "signal": 35,
    "lab": "other",
    "id": "4fd350a434",
-   "rank": 73.7,
-   "headline": "Handwritten Digit Recognition",
-   "tag": "Tool",
-   "importance": 4
+   "rank": 72.7,
+   "headline": "Lobsters post covers handwritten digit recognition",
+   "tag": "Research",
+   "importance": 3,
+   "raw": "Comments",
+   "brief": "Lobsters shares a post titled 'Handwritten Digit Recognition'. It is about teaching computers to read digits written by hand.",
+   "bullets": [],
+   "why": "Skip unless curious"
   },
   {
    "title": "The Grug Brained AI-Developer: An LLM appendix",
@@ -474,35 +610,9 @@
      "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a"
     }
    ],
-   "rank": 70.8,
+   "rank": 69.8,
    "brief": "grug hear much talk in developer cave about new magic tool: LLM assistant! big brain say \"LLM make you code 10x faster! replace all junior grug!\" grug try github copilot, try cursor, try claude code, try many magic tool because LLM make very easy create LOTS of code very fast! code everywhere! files everywhere! after LLM: junior grug generate 10,000 line bad code, take day when grug forget exact syntax for sort() in new language, LLM help. good!",
    "headline": "The Grug Brained AI-Developer: An LLM appendix",
-   "tag": "Tool",
-   "importance": 4
-  },
-  {
-   "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
-   "url": "https://github.com/openai/codex/issues/70477",
-   "source": "Hacker News",
-   "kind": "community",
-   "published": "2026-12-24T20:02:13Z",
-   "signal": 86.66666666666667,
-   "points": 520,
-   "comments": 231,
-   "discussion": "https://news.ycombinator.com/item?id=51042083",
-   "summary": "Codex now refuses requests to write original music using MIDI, notation, or code.",
-   "lab": "openai",
-   "id": "b37816112f",
-   "rank": 111.2,
-   "raw": "",
-   "headline": "OpenAI Codex now refuses to compose original music",
-   "brief": "Codex now refuses to compose original music through MIDI, notation, or code. Little other detail is known yet.",
-   "bullets": [],
-   "why": "Shows some AI tools may limit creative uses, so check tool rules before you build.",
-   "term": {
-    "word": "MIDI",
-    "meaning": "A standard way to store music notes as data."
-   },
    "tag": "Tool",
    "importance": 3
   },
@@ -512,16 +622,17 @@
    "source": "Hacker News",
    "kind": "community",
    "published": "2026-12-25T23:17:07Z",
-   "signal": 26.833333333333332,
-   "points": 161,
-   "comments": 102,
+   "signal": 28.5,
+   "points": 171,
+   "comments": 106,
    "discussion": "https://news.ycombinator.com/item?id=51054983",
-   "summary": "",
+   "summary": "In a recent study on pretraining and misalignment by Anthropic (Fig.",
    "lab": "other",
    "id": "43bbe3d2f1",
-   "rank": 61.1,
+   "rank": 61.8,
+   "brief": "In a recent study on pretraining and misalignment by Anthropic (Fig.",
    "headline": "Evil Attractor States in LLMs",
-   "tag": "Tool",
+   "tag": "Research",
    "importance": 3
   },
   {
@@ -530,17 +641,42 @@
    "source": "Hacker News",
    "kind": "community",
    "published": "2026-12-25T17:35:19Z",
-   "signal": 10.5,
-   "points": 63,
-   "comments": 3,
+   "signal": 11.0,
+   "points": 66,
+   "comments": 4,
    "discussion": "https://news.ycombinator.com/item?id=51051727",
    "summary": "",
    "lab": "google",
    "id": "52fa28a560",
-   "rank": 52.2,
+   "rank": 51.7,
    "headline": "How Google builds a data center supply chain AI platform with ADK and MCP",
    "tag": "Business",
    "importance": 3
+  },
+  {
+   "title": "Pelican brass band Christmas carols",
+   "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+   "summary": "Simon Willison shared a Christmas Day scene made by Claude Opus 5.6. Pelicans play classic carols for seals, with a hidden diva pelican.",
+   "source": "Simon Willison",
+   "kind": "lab",
+   "published": "2026-12-25T15:45:33+00:00",
+   "videoId": null,
+   "views": 0,
+   "signal": 40,
+   "lab": "anthropic",
+   "id": "d383c390fc",
+   "rank": 107.2,
+   "brief": "For Christmas Day, Simon Willison had Claude (Opus 5.6) create an animated scene. It shows a pelican brass band playing classic Christmas carols. The audience is lollipopping harbor seals. A diva pelican is hidden in a gift box at the back of the scene. Willison posted it on 25 December 2026.",
+   "headline": "Opus 5.6 makes an animated Christmas pelican band scene",
+   "tag": "Video",
+   "importance": 2,
+   "raw": "For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude",
+   "bullets": [
+    "Scene made by Claude Opus 5.6",
+    "Pelican band plays classic Christmas carols",
+    "Hidden diva pelican sits in a gift box"
+   ],
+   "why": "Skip unless curious"
   },
   {
    "title": "Bash is the only tool a coding agent needs",
@@ -548,17 +684,17 @@
    "source": "Hacker News",
    "kind": "community",
    "published": "2026-12-26T00:25:10Z",
-   "signal": 15.5,
-   "points": 93,
-   "comments": 88,
+   "signal": 15.833333333333334,
+   "points": 95,
+   "comments": 91,
    "discussion": "https://news.ycombinator.com/item?id=51055600",
    "summary": "",
    "lab": "other",
    "id": "16fc53a67e",
-   "rank": 50.7,
+   "rank": 50.0,
    "headline": "Bash is the only tool a coding agent needs",
    "tag": "Agents",
-   "importance": 3
+   "importance": 2
   },
   {
    "title": "Anthropic took $265.62, locked my account 48h later, and refused any refund [pdf]",
@@ -573,7 +709,7 @@
    "summary": "A user says Anthropic took $265.62, locked their account 48 hours later, and refused a refund.",
    "lab": "anthropic",
    "id": "4f51a83d38",
-   "rank": 45.1,
+   "rank": 44.1,
    "raw": "",
    "headline": "User says Anthropic locked account and refused refund",
    "brief": "A user says Anthropic took $265.62 from them. The account was locked 48 hours later, and the user says they were refused any refund. This is one person's claim and is not confirmed.",
@@ -595,8 +731,26 @@
    "summary": "",
    "lab": "openai",
    "id": "a0fa93e3b4",
-   "rank": 44.8,
+   "rank": 43.7,
    "headline": "US senator warns Meta, Google, OpenAI, SpaceX against whistleblower retaliation",
+   "tag": "Tool",
+   "importance": 2
+  },
+  {
+   "title": "Iran vows to destroy US AI infrastructure if war resumes",
+   "url": "https://www.foxnews.com/world/iran-vows-destroy-us-artificial-intelligence-infrastructure-war-resumes",
+   "source": "Hacker News",
+   "kind": "community",
+   "published": "2026-12-26T02:32:50Z",
+   "signal": 4.833333333333333,
+   "points": 29,
+   "comments": 31,
+   "discussion": "https://news.ycombinator.com/item?id=51056597",
+   "summary": "",
+   "lab": "other",
+   "id": "618d100c05",
+   "rank": 40.7,
+   "headline": "Iran vows to destroy US AI infrastructure if war resumes",
    "tag": "Tool",
    "importance": 2
   },
@@ -606,14 +760,14 @@
    "source": "Hacker News",
    "kind": "community",
    "published": "2026-12-26T01:23:46Z",
-   "signal": 5.0,
-   "points": 30,
+   "signal": 5.5,
+   "points": 33,
    "comments": 9,
    "discussion": "https://news.ycombinator.com/item?id=51056117",
    "summary": "",
    "lab": "other",
    "id": "a56267cfe1",
-   "rank": 41.0,
+   "rank": 40.4,
    "headline": "SpaceX is training a 3.6T looped model on 220k GB300s",
    "tag": "Model release",
    "importance": 2
@@ -631,8 +785,26 @@
    "summary": "",
    "lab": "other",
    "id": "04e6a0a12f",
-   "rank": 38.4,
+   "rank": 37.4,
    "headline": "AI Is an Anti-Tool",
+   "tag": "Tool",
+   "importance": 2
+  },
+  {
+   "title": "Ask HN: How to use left over tokens of LLM subscriptions",
+   "url": "https://news.ycombinator.com/item?id=51053043",
+   "source": "Hacker News",
+   "kind": "community",
+   "published": "2026-12-25T19:42:37Z",
+   "signal": 5.166666666666667,
+   "points": 31,
+   "comments": 23,
+   "discussion": "https://news.ycombinator.com/item?id=51053043",
+   "summary": "",
+   "lab": "other",
+   "id": "10f1a0bf58",
+   "rank": 35.6,
+   "headline": "Ask HN: How to use left over tokens of LLM subscriptions",
    "tag": "Tool",
    "importance": 2
   },
@@ -649,26 +821,8 @@
    "summary": "",
    "lab": "other",
    "id": "986aedba8b",
-   "rank": 36.5,
+   "rank": 35.4,
    "headline": "Pope Leo's Christmas message: 'Wake-up call' needed on AI",
-   "tag": "Tool",
-   "importance": 2
-  },
-  {
-   "title": "Ask HN: How to use left over tokens of LLM subscriptions",
-   "url": "https://news.ycombinator.com/item?id=51053043",
-   "source": "Hacker News",
-   "kind": "community",
-   "published": "2026-12-25T19:42:37Z",
-   "signal": 4.666666666666667,
-   "points": 28,
-   "comments": 20,
-   "discussion": "https://news.ycombinator.com/item?id=51053043",
-   "summary": "",
-   "lab": "other",
-   "id": "10f1a0bf58",
-   "rank": 36.1,
-   "headline": "Ask HN: How to use left over tokens of LLM subscriptions",
    "tag": "Tool",
    "importance": 2
   },
@@ -685,7 +839,7 @@
    "summary": "",
    "lab": "open",
    "id": "8f6e3795ad",
-   "rank": 34.5,
+   "rank": 33.4,
    "headline": "Mistral Vibe harness update significantly boosts Mistral 5 benchmark scores",
    "tag": "Agents",
    "importance": 2
@@ -703,27 +857,9 @@
    "summary": "",
    "lab": "open",
    "id": "098250aaf3",
-   "rank": 24.3,
+   "rank": 23.2,
    "headline": "Local daily drivers – Qwen 4 35B-A3B and Muse Glimmer 1.5",
    "tag": "Model release",
-   "importance": 1
-  },
-  {
-   "title": "Silicon Valley Is Debating Whether AI Should Rule Us",
-   "url": "https://www.theatlantic.com/technology/2026/12/ai-handover-coevolution/689797/",
-   "source": "Hacker News",
-   "kind": "community",
-   "published": "2026-12-24T18:55:36Z",
-   "signal": 9.333333333333334,
-   "points": 56,
-   "comments": 30,
-   "discussion": "https://news.ycombinator.com/item?id=51041330",
-   "summary": "",
-   "lab": "other",
-   "id": "228bca706a",
-   "rank": 20.9,
-   "headline": "Silicon Valley Is Debating Whether AI Should Rule Us",
-   "tag": "Tool",
    "importance": 1
   }
  ],
@@ -735,8 +871,8 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-15T00:03:35Z",
-   "stars": 43827,
-   "starsPerDay": 3890,
+   "stars": 43890,
+   "starsPerDay": 3878,
    "language": "Python",
    "topics": [
     "ai-agent",
@@ -772,8 +908,8 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-15T09:45:49Z",
-   "stars": 6397,
-   "starsPerDay": 589,
+   "stars": 6406,
+   "starsPerDay": 587,
    "language": "Rust",
    "topics": [
     "claude-code",
@@ -782,10 +918,10 @@
     "computer-use-agent",
     "deepseek"
    ],
-   "signal": 73.62320111106146,
+   "signal": 73.36511068996312,
    "lab": "openai",
    "id": "174d15656c",
-   "rank": 89.6,
+   "rank": 89.4,
    "brief": "Native Rust alternative to OpenAI Skydive (<= 21 MiB) for Linux, macOS & Windows. <6 ms capture, instant takeover, zero telemetry, any model + MCP.",
    "headline": "lymvista/DeskDive",
    "tag": "Open source",
@@ -798,8 +934,8 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-18T20:56:48Z",
-   "stars": 4149,
-   "starsPerDay": 561,
+   "stars": 4168,
+   "starsPerDay": 560,
    "language": "Python",
    "topics": [
     "3d",
@@ -808,10 +944,10 @@
     "cad",
     "llm-tools"
    ],
-   "signal": 70.13103304358513,
+   "signal": 69.94576774488881,
    "lab": "other",
    "id": "4b60ae4dfc",
-   "rank": 74.1,
+   "rank": 73.9,
    "raw": "A 3D modeling, lighting and rendering engine for AI agents. One small file, no dependencies.",
    "headline": "Bob: tiny 3D tool for AI agents, 1.08 MB",
    "brief": "Bob is a GitHub project for 3D modeling, lighting and path tracing. It is made for AI agents to use. It is one 1.08 MB file with no dependencies.",
@@ -835,8 +971,8 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-10T16:25:28Z",
-   "stars": 8715,
-   "starsPerDay": 559,
+   "stars": 8722,
+   "starsPerDay": 558,
    "language": "Python",
    "topics": [
     "abliterated",
@@ -845,10 +981,10 @@
     "llm",
     "local-ai"
    ],
-   "signal": 69.90561727921478,
+   "signal": 69.72221297295262,
    "lab": "open",
    "id": "34d40a7d42",
-   "rank": 73.9,
+   "rank": 73.7,
    "raw": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
    "headline": "One command sets up an uncensored AI locally",
    "brief": "This GitHub project sets up your own uncensored AI on a computer or phone. One command checks your device, picks the best ranked model, and installs and tunes it in Ollama. The project says it is free, offline and private.",
@@ -872,8 +1008,8 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-06T05:12:35Z",
-   "stars": 9472,
-   "starsPerDay": 472,
+   "stars": 9477,
+   "starsPerDay": 471,
    "language": "JavaScript",
    "topics": [
     "agentic-ai",
@@ -882,10 +1018,10 @@
     "edtech",
     "game-based-learning"
    ],
-   "signal": 59.05003733885505,
+   "signal": 58.92386200745901,
    "lab": "other",
    "id": "a8957376c9",
-   "rank": 63.1,
+   "rank": 62.9,
    "raw": "Game-Anything: Play Games. Learn Anything",
    "headline": "Learn any topic by playing a game",
    "brief": "Game-Anything is a new project on GitHub. Its short description says: play games, learn anything. The project page gives only this one idea. It is a learning tool idea, not a new AI model. For AI engineers, it is a light read with little technical detail.",
@@ -901,8 +1037,8 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-10T07:24:56Z",
-   "stars": 5923,
-   "starsPerDay": 371,
+   "stars": 5993,
+   "starsPerDay": 374,
    "language": "TypeScript",
    "topics": [
     "agent-framework",
@@ -911,10 +1047,10 @@
     "mcp",
     "multi-agent"
    ],
-   "signal": 46.39266083291525,
+   "signal": 46.78398404167113,
    "lab": "open",
    "id": "d8ce408c40",
-   "rank": 50.4,
+   "rank": 50.8,
    "headline": "future-agi/omega",
    "tag": "Open source",
    "importance": 3
@@ -927,7 +1063,7 @@
    "kind": "repo",
    "published": "2026-12-19T21:14:14Z",
    "stars": 1810,
-   "starsPerDay": 284,
+   "starsPerDay": 281,
    "language": "TypeScript",
    "topics": [
     "ai-agents",
@@ -936,10 +1072,10 @@
     "knowledge-base",
     "llm"
    ],
-   "signal": 35.445830551159744,
+   "signal": 35.15097423546996,
    "lab": "other",
    "id": "ad5490fa8d",
-   "rank": 39.4,
+   "rank": 39.2,
    "brief": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
    "headline": "Sudhendra/pretrain-index",
    "tag": "Open source",
@@ -952,8 +1088,8 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-14T16:35:31Z",
-   "stars": 2578,
-   "starsPerDay": 223,
+   "stars": 2587,
+   "starsPerDay": 222,
    "language": "TypeScript",
    "topics": [
     "agent-skills",
@@ -962,7 +1098,7 @@
     "claude-code",
     "codex"
    ],
-   "signal": 27.836487391201874,
+   "signal": 27.80506646140052,
    "lab": "anthropic",
    "id": "fd14e5b0bd",
    "rank": 43.8,
@@ -978,8 +1114,8 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-20T16:38:28Z",
-   "stars": 1166,
-   "starsPerDay": 209,
+   "stars": 1168,
+   "starsPerDay": 208,
    "language": "Rust",
    "topics": [
     "adb",
@@ -988,10 +1124,10 @@
     "chatgpt",
     "cli"
    ],
-   "signal": 26.14591840541209,
+   "signal": 25.941599715365218,
    "lab": "openai",
    "id": "bb9c52420a",
-   "rank": 42.1
+   "rank": 41.9
   },
   {
    "title": "stencil-hq/tern",
@@ -1001,7 +1137,7 @@
    "kind": "repo",
    "published": "2026-12-08T23:15:03Z",
    "stars": 3320,
-   "starsPerDay": 192,
+   "starsPerDay": 191,
    "language": "Rust",
    "topics": [
     "ai-agents",
@@ -1010,10 +1146,10 @@
     "gpu-rendering",
     "remote-terminal"
    ],
-   "signal": 23.989716777570916,
+   "signal": 23.915695506476524,
    "lab": "other",
    "id": "70886da8a2",
-   "rank": 28.0
+   "rank": 27.9
   },
   {
    "title": "yushu-ing/MacOverseas",
@@ -1022,8 +1158,8 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-16T07:40:07Z",
-   "stars": 1892,
-   "starsPerDay": 190,
+   "stars": 1895,
+   "starsPerDay": 189,
    "language": "Swift",
    "topics": [
     "appkit",
@@ -1032,10 +1168,10 @@
     "apple-news",
     "apple-silicon"
    ],
-   "signal": 23.772815067980165,
+   "signal": 23.683046980618496,
    "lab": "anthropic",
    "id": "41ab3a822b",
-   "rank": 39.8
+   "rank": 39.7
   },
   {
    "title": "thom-heinrich/piratecontextprotocol",
@@ -1044,7 +1180,7 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-20T12:23:43Z",
-   "stars": 965,
+   "stars": 974,
    "starsPerDay": 168,
    "language": "Python",
    "topics": [
@@ -1054,7 +1190,7 @@
     "hypermedia",
     "llm"
    ],
-   "signal": 20.973177787357525,
+   "signal": 20.973530793451463,
    "lab": "other",
    "id": "838dd5a35c",
    "rank": 25.0
@@ -1066,8 +1202,8 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-17T04:27:51Z",
-   "stars": 1485,
-   "starsPerDay": 164,
+   "stars": 1488,
+   "starsPerDay": 163,
    "language": "Go",
    "topics": [
     "ai-agent",
@@ -1076,7 +1212,7 @@
     "computer-use-agent",
     "desktop-agent"
    ],
-   "signal": 20.439102863856707,
+   "signal": 20.360359146723823,
    "lab": "openai",
    "id": "75dcf071e3",
    "rank": 36.4
@@ -1088,7 +1224,7 @@
    "source": "GitHub",
    "kind": "repo",
    "published": "2026-12-08T11:07:44Z",
-   "stars": 2776,
+   "stars": 2779,
    "starsPerDay": 156,
    "language": "Rust",
    "topics": [
@@ -1098,7 +1234,7 @@
     "claude-code",
     "cli"
    ],
-   "signal": 19.489827337455893,
+   "signal": 19.45239088999299,
    "lab": "other",
    "id": "71afd393c6",
    "rank": 23.5
@@ -1111,7 +1247,7 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-10T21:32:05.000Z",
-   "likes": 1945,
+   "likes": 1950,
    "downloads": 64525,
    "task": "image-text-to-text",
    "signal": 100,
@@ -1129,7 +1265,7 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-16T13:29:19.000Z",
-   "likes": 2788,
+   "likes": 2789,
    "downloads": 47052,
    "task": "image-text-to-text",
    "signal": 100,
@@ -1147,7 +1283,7 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-01T12:44:53.000Z",
-   "likes": 870,
+   "likes": 878,
    "downloads": 9103,
    "task": "text-generation",
    "signal": 100,
@@ -1183,7 +1319,7 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-12T15:40:56.000Z",
-   "likes": 5120,
+   "likes": 5123,
    "downloads": 210061,
    "task": "image-text-to-text",
    "signal": 100,
@@ -1201,7 +1337,7 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-03T02:45:46.000Z",
-   "likes": 11742,
+   "likes": 11748,
    "downloads": 536454,
    "task": "image-text-to-text",
    "signal": 100,
@@ -1227,7 +1363,7 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-18T22:10:22.000Z",
-   "likes": 968,
+   "likes": 970,
    "downloads": 3129709,
    "task": "image-text-to-text",
    "signal": 100,
@@ -1242,7 +1378,7 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-23T13:48:21.000Z",
-   "likes": 450,
+   "likes": 451,
    "downloads": 5666,
    "task": "text-generation",
    "signal": 100,
@@ -1257,7 +1393,7 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-14T20:22:01.000Z",
-   "likes": 1031,
+   "likes": 1032,
    "downloads": 91089,
    "task": "image-to-3d",
    "signal": 100,
@@ -1272,7 +1408,7 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-07-23T07:55:24.000Z",
-   "likes": 17301,
+   "likes": 17308,
    "downloads": 3746539,
    "task": "image-to-video",
    "signal": 100,
@@ -1287,7 +1423,7 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-21T21:54:26.000Z",
-   "likes": 478,
+   "likes": 479,
    "downloads": 737113,
    "task": "image-text-to-text",
    "signal": 100,
@@ -1317,7 +1453,7 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-16T02:51:33.000Z",
-   "likes": 1031,
+   "likes": 1032,
    "downloads": 467677,
    "task": "text-generation",
    "signal": 100,
@@ -1332,14 +1468,14 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-03T04:11:31.000Z",
-   "likes": 4824,
+   "likes": 4826,
    "downloads": 44439967,
    "task": "image-text-to-text",
-   "signal": 88.33333333333333,
+   "signal": 87.33333333333333,
    "lab": "open",
    "summary": "",
    "id": "addad6b83a",
-   "rank": 92.3
+   "rank": 91.3
   },
   {
    "title": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
@@ -1347,14 +1483,14 @@
    "source": "Hugging Face",
    "kind": "model",
    "published": "2026-12-22T16:14:25.000Z",
-   "likes": 334,
+   "likes": 336,
    "downloads": 58433,
    "task": "text-generation",
-   "signal": 86.66666666666667,
+   "signal": 87.0,
    "lab": "open",
    "summary": "",
    "id": "de4fc503b1",
-   "rank": 90.7
+   "rank": 91.0
   }
  ],
  "papers": [
@@ -1365,7 +1501,7 @@
    "source": "HF Daily Papers",
    "kind": "paper",
    "published": "2026-12-23T19:00:00.000Z",
-   "upvotes": 134,
+   "upvotes": 135,
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41291.png",
    "signal": 100,
    "lab": "other",
@@ -1383,7 +1519,7 @@
    "source": "HF Daily Papers",
    "kind": "paper",
    "published": "2026-12-23T19:00:00.000Z",
-   "upvotes": 103,
+   "upvotes": 105,
    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41450.png",
    "signal": 100,
    "lab": "other",
@@ -1481,6 +1617,20 @@
    "rank": 18.0
   },
   {
+   "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+   "url": "https://huggingface.co/papers/2612.40502",
+   "summary": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values…",
+   "source": "HF Daily Papers",
+   "kind": "paper",
+   "published": "2026-12-23T19:00:00.000Z",
+   "upvotes": 11,
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.40502.png",
+   "signal": 16.5,
+   "lab": "meta",
+   "id": "95301c1b13",
+   "rank": 16.5
+  },
+  {
    "title": "Nesterov Policy Optimization",
    "url": "https://huggingface.co/papers/2612.41057",
    "summary": "Reinforcement learning (RL) with verifiable rewards substantially improves the reasoning ability of large language models (LLMs), yet realistic off-policy training, characterized by asynchronous rollouts, policy staleness, and training-inference mismatch, exposes a sharp trade-off between advancing task-specific capability and preserving general capability (measured by perplexity on general pre-training text). In…",
@@ -1495,17 +1645,17 @@
    "rank": 16.5
   },
   {
-   "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
-   "url": "https://huggingface.co/papers/2612.40502",
-   "summary": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values…",
+   "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
+   "url": "https://huggingface.co/papers/2612.40097",
+   "summary": "LLM agents build on prior work, whether resuming their own tasks or collaborating with others. Natural language offers a flexible way to carry working state across stages. Yet even an agent with a perfect understanding of the past must decide what to carry forward before it knows what will matter next. Each handoff selects, compresses, and reorganizes information for the work ahead. Once the original records fall…",
    "source": "HF Daily Papers",
    "kind": "paper",
    "published": "2026-12-23T19:00:00.000Z",
    "upvotes": 10,
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.40502.png",
+   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.40097.png",
    "signal": 15.0,
-   "lab": "meta",
-   "id": "95301c1b13",
+   "lab": "other",
+   "id": "c5749e815f",
    "rank": 15.0
   },
   {
@@ -1520,20 +1670,6 @@
    "signal": 13.5,
    "lab": "other",
    "id": "d144207aa9",
-   "rank": 13.5
-  },
-  {
-   "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
-   "url": "https://huggingface.co/papers/2612.40097",
-   "summary": "LLM agents build on prior work, whether resuming their own tasks or collaborating with others. Natural language offers a flexible way to carry working state across stages. Yet even an agent with a perfect understanding of the past must decide what to carry forward before it knows what will matter next. Each handoff selects, compresses, and reorganizes information for the work ahead. Once the original records fall…",
-   "source": "HF Daily Papers",
-   "kind": "paper",
-   "published": "2026-12-23T19:00:00.000Z",
-   "upvotes": 9,
-   "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.40097.png",
-   "signal": 13.5,
-   "lab": "other",
-   "id": "c5749e815f",
    "rank": 13.5
   },
   {
@@ -1560,7 +1696,7 @@
    "kind": "video",
    "published": "2026-12-22T20:12:56+00:00",
    "videoId": "aPqG5OIbiJo",
-   "views": 2577055,
+   "views": 2580574,
    "signal": 100,
    "lab": "anthropic",
    "id": "f7ff187811",
@@ -1579,7 +1715,7 @@
    "kind": "video",
    "published": "2026-12-21T20:12:46+00:00",
    "videoId": "04MpTEsSTHE",
-   "views": 1949651,
+   "views": 1951053,
    "signal": 100,
    "lab": "anthropic",
    "id": "f4d2d702a3",
@@ -1591,42 +1727,41 @@
    "importance": 5
   },
   {
-   "title": "OpenAI Just Dropped A Million Dollar Math Bombshell",
-   "url": "https://www.youtube.com/watch?v=DUvM458rSL4",
-   "summary": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The paper iis available here: https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf 🙏 We would like to thank our generous Patreon supporters who make Two Minute Papers possible: Adam Bridges, B Shang, Carlos Galarza,…",
-   "source": "Two Minute Papers",
+   "title": "Get the most out of GPT-6.3 Astra",
+   "url": "https://www.youtube.com/watch?v=0R96QvzoPfI",
+   "summary": "GPT‑6.3 Astra can help you work through complex ideas, make sense of information across files, and turn what you describe into something interactive. It’s available in ChatGPT, Codex, and the API. Learn five ways to get more out of GPT‑6.3 Astra in ChatGPT, from talking through an idea to building an interactive website. On Plus, Pro, and eligible Business plans, you get about 3× the included…",
+   "source": "OpenAI",
    "kind": "video",
-   "published": "2026-12-22T17:09:08+00:00",
-   "videoId": "DUvM458rSL4",
-   "views": 119213,
-   "signal": 90.91588340583239,
+   "published": "2026-12-24T17:00:02+00:00",
+   "videoId": "0R96QvzoPfI",
+   "views": 208319,
+   "signal": 93.82474658563389,
    "lab": "openai",
-   "id": "b488a9def3",
-   "thumbnail": "https://i.ytimg.com/vi/DUvM458rSL4/hqdefault.jpg",
-   "rank": 97.9,
-   "brief": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers 📝 The paper iis available here: https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf 🙏 We would like to thank our generous Patreon supporters who make Two Minute Papers possible: Adam Bridges, B Shang, Carlos Galarza,…",
-   "headline": "OpenAI Just Dropped A Million Dollar Math Bombshell",
+   "id": "a411ec0874",
+   "thumbnail": "https://i.ytimg.com/vi/0R96QvzoPfI/hqdefault.jpg",
+   "rank": 109.9,
+   "brief": "GPT‑6.3 Astra can help you work through complex ideas, make sense of information across files, and turn what you describe into something interactive. It’s available in ChatGPT, Codex, and the API. Learn five ways to get more out of GPT‑6.3 Astra in ChatGPT, from talking through an idea to building an interactive website. On Plus, Pro, and eligible Business plans, you get about 3× the included…",
+   "headline": "Get the most out of GPT-6.3 Astra",
    "tag": "Video",
    "importance": 5
   },
   {
-   "title": "Native Position Reindexing for Sparse Attention [Paper Review]",
-   "url": "https://www.youtube.com/watch?v=VkgAyJrsYdA",
-   "summary": "https://arxiv.org/abs/2611.37952 Abstract: Sparse attention typically inherits positional encodings designed for dense attention, despite changing each query's context. Although sparse attention bounds the number of attended keys, these encodings retain large original-sequence distances poorly covered or unseen during training. We argue that positional distances should instead be co-designed with…",
-   "source": "Yannic Kilcher",
+   "title": "Holiday Fireplace with dots",
+   "url": "https://www.youtube.com/watch?v=wEkJ3qe5adM",
+   "summary": "A little company for your last few tasks of the year. Meet your dot in ChatGPT. https://chatgpt.com/get-dot/",
+   "source": "OpenAI",
    "kind": "video",
-   "published": "2026-12-22T20:26:15+00:00",
-   "videoId": "VkgAyJrsYdA",
-   "views": 32432,
-   "signal": 84.1316847761872,
-   "lab": "other",
-   "id": "208739b0e7",
-   "thumbnail": "https://i.ytimg.com/vi/VkgAyJrsYdA/hqdefault.jpg",
-   "rank": 79.1,
-   "brief": "https://arxiv.org/abs/2611.37952 Abstract: Sparse attention typically inherits positional encodings designed for dense attention, despite changing each query's context. Although sparse attention bounds the number of attended keys, these encodings retain large original-sequence distances poorly covered or unseen during training. We argue that positional distances should instead be co-designed with…",
-   "headline": "Native Position Reindexing for Sparse Attention [Paper Review]",
+   "published": "2026-12-23T20:25:21+00:00",
+   "videoId": "wEkJ3qe5adM",
+   "views": 31345,
+   "signal": 83.95401929009974,
+   "lab": "openai",
+   "id": "54c66e3af4",
+   "thumbnail": "https://i.ytimg.com/vi/wEkJ3qe5adM/hqdefault.jpg",
+   "rank": 91.0,
+   "headline": "Holiday Fireplace with dots",
    "tag": "Video",
-   "importance": 4
+   "importance": 5
   }
  ],
  "builds": [
@@ -1649,18 +1784,18 @@
    "importance": 5
   },
   {
-   "title": "Neutrino-2",
-   "url": "https://www.producthunt.com/products/neutrino-2",
-   "summary": "Frontier 26B reasoning in 4.8GB",
+   "title": "HeyMint",
+   "url": "https://www.producthunt.com/products/hey-mint",
+   "summary": "Open-source voice assistant that lives in your Mac's notch",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-24T19:25:06-08:00",
+   "published": "2026-12-24T13:16:34-08:00",
    "signal": 45,
-   "lab": "other",
-   "id": "1cf72133ba",
-   "rank": 63.4,
-   "headline": "Neutrino-2",
-   "tag": "Tool",
+   "lab": "open",
+   "id": "2d725f06b7",
+   "rank": 57.4,
+   "headline": "HeyMint",
+   "tag": "Open source",
    "importance": 3
   },
   {
@@ -1670,7 +1805,7 @@
    "source": "HF Spaces",
    "kind": "build",
    "published": "2026-12-14T08:32:15.000Z",
-   "likes": 1105,
+   "likes": 1110,
    "signal": 100,
    "lab": "other",
    "id": "65342eb83e",
@@ -1691,7 +1826,7 @@
    "signal": 100,
    "lab": "other",
    "id": "ab72545dfb",
-   "rank": 109.0,
+   "rank": 107.9,
    "headline": "My account got suspended, because of my own tool 😢",
    "tag": "Tool",
    "importance": 5
@@ -1715,18 +1850,18 @@
    "importance": 5
   },
   {
-   "title": "HeyMint",
-   "url": "https://www.producthunt.com/products/hey-mint",
-   "summary": "Open-source voice assistant that lives in your Mac's notch",
+   "title": "Sound Generation in ChatGPT and Codex",
+   "url": "https://www.producthunt.com/products/chatgpt",
+   "summary": "Generate realistic sound for games, videos and animations",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-24T13:16:34-08:00",
+   "published": "2026-12-24T02:32:34-08:00",
    "signal": 45,
-   "lab": "open",
-   "id": "2d725f06b7",
-   "rank": 58.5,
-   "headline": "HeyMint",
-   "tag": "Open source",
+   "lab": "openai",
+   "id": "5f1b227203",
+   "rank": 60.9,
+   "headline": "Sound Generation in ChatGPT and Codex",
+   "tag": "Tool",
    "importance": 3
   },
   {
@@ -1757,12 +1892,12 @@
    "source": "dev.to",
    "kind": "build",
    "published": "2026-12-25T11:38:04Z",
-   "likes": 45,
+   "likes": 46,
    "author": "Peter Vivo",
-   "signal": 65,
+   "signal": 66,
    "lab": "other",
    "id": "3d22fc6861",
-   "rank": 90.0,
+   "rank": 89.9,
    "headline": "It Looks Like a Game, But It's an Experiment: Interviewing My Playing Cards",
    "tag": "Tool",
    "importance": 4
@@ -1774,29 +1909,29 @@
    "source": "Show HN",
    "kind": "build",
    "published": "2026-12-25T17:48:18Z",
-   "points": 76,
+   "points": 77,
    "comments": 10,
    "discussion": "https://news.ycombinator.com/item?id=51051890",
    "signal": 100,
    "lab": "open",
    "id": "43919d1760",
-   "rank": 129.9,
+   "rank": 128.9,
    "headline": "Rogue",
    "tag": "Model release",
    "importance": 5
   },
   {
-   "title": "Apps in ElevenCreative",
-   "url": "https://www.producthunt.com/products/elevencreative-by-elevenlabs",
-   "summary": "Turn the creative work you repeat into a one-click tool",
+   "title": "Neutrino-2",
+   "url": "https://www.producthunt.com/products/neutrino-2",
+   "summary": "Frontier 26B reasoning in 4.8GB",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-24T05:52:45-08:00",
+   "published": "2026-12-24T19:25:06-08:00",
    "signal": 45,
    "lab": "other",
-   "id": "586b9164d5",
-   "rank": 52.6,
-   "headline": "Apps in ElevenCreative",
+   "id": "1cf72133ba",
+   "rank": 62.4,
+   "headline": "Neutrino-2",
    "tag": "Tool",
    "importance": 3
   },
@@ -1832,12 +1967,12 @@
    "source": "dev.to",
    "kind": "build",
    "published": "2026-12-25T16:00:00Z",
-   "likes": 20,
+   "likes": 21,
    "author": "Debashish Ghosal",
-   "signal": 40,
+   "signal": 41,
    "lab": "other",
    "id": "61762b0068",
-   "rank": 68.5,
+   "rank": 68.4,
    "headline": "I Trusted My Agent's Reasoning Trace. Then I Compared It to the Tool Calls.",
    "tag": "Agents",
    "importance": 3
@@ -1855,23 +1990,23 @@
    "signal": 93.5,
    "lab": "other",
    "id": "63d5c09d54",
-   "rank": 122.8,
+   "rank": 121.8,
    "headline": "Microsprite",
    "tag": "Agents",
    "importance": 5
   },
   {
-   "title": "Sound Generation in ChatGPT and Codex",
-   "url": "https://www.producthunt.com/products/chatgpt",
-   "summary": "Generate realistic sound for games, videos and animations",
+   "title": "Apps in ElevenCreative",
+   "url": "https://www.producthunt.com/products/elevencreative-by-elevenlabs",
+   "summary": "Turn the creative work you repeat into a one-click tool",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-24T02:32:34-08:00",
+   "published": "2026-12-24T05:52:45-08:00",
    "signal": 45,
-   "lab": "openai",
-   "id": "5f1b227203",
-   "rank": 61.9,
-   "headline": "Sound Generation in ChatGPT and Codex",
+   "lab": "other",
+   "id": "586b9164d5",
+   "rank": 51.5,
+   "headline": "Apps in ElevenCreative",
    "tag": "Tool",
    "importance": 3
   },
@@ -1903,7 +2038,7 @@
    "signal": 33,
    "lab": "anthropic",
    "id": "580a2bccd3",
-   "rank": 67.6,
+   "rank": 66.6,
    "brief": "Two headless Claude Code sessions hit a weekly limit the same night. One PR was already finished. Testing the completion check exposed two gaps.",
    "headline": "My coding agent doesn't decide when it's done. A 9-line script does, and it has two holes",
    "tag": "Agents",
@@ -1916,13 +2051,13 @@
    "source": "Show HN",
    "kind": "build",
    "published": "2026-12-25T16:15:17Z",
-   "points": 33,
+   "points": 35,
    "comments": 8,
    "discussion": "https://news.ycombinator.com/item?id=51050915",
-   "signal": 69.5,
+   "signal": 72.5,
    "lab": "open",
    "id": "b855359368",
-   "rank": 98.2,
+   "rank": 100.1,
    "headline": "\"Full Weights\" DeepSeek v4.1 Flash, 2x M5 Ultra 256GB, Tensor Parallel",
    "tag": "Tool",
    "importance": 5
@@ -1937,7 +2072,7 @@
    "signal": 45,
    "lab": "other",
    "id": "bf1258f62b",
-   "rank": 54.6,
+   "rank": 53.5,
    "headline": "Vercel Drives",
    "tag": "Agents",
    "importance": 3
@@ -1964,21 +2099,21 @@
    "importance": 5
   },
   {
-   "title": "My agent applied for two internships that didn't exist. Every step was green.",
-   "url": "https://dev.to/ronaksarda/my-agent-applied-for-two-internships-that-didnt-exist-every-step-was-green-2da7",
-   "summary": "This is a submission for the Sentry Agent Tracing Challenge \"One may smile, and smile, and be a...",
+   "title": "My SEO agent got 23 out of 24 title counts wrong. Sentry revealed it. Code fixed it.",
+   "url": "https://dev.to/dannwaneri/my-seo-agent-got-23-out-of-24-title-counts-wrong-sentry-revealed-it-code-fixed-it-1h27",
+   "summary": "This is a submission for the Sentry Agent Tracing Challenge. Notes for the...",
    "source": "dev.to",
    "kind": "build",
-   "published": "2026-12-24T10:22:34Z",
-   "likes": 11,
-   "author": "Ronak sarda",
-   "signal": 31,
+   "published": "2026-12-26T06:40:48Z",
+   "likes": 12,
+   "author": "Daniel Nwaneri",
+   "signal": 32,
    "lab": "other",
-   "id": "faa1c992ca",
-   "rank": 35.8,
-   "headline": "My agent applied for two internships that didn't exist. Every step was green.",
+   "id": "e77c0ab258",
+   "rank": 71.2,
+   "headline": "My SEO agent got 23 out of 24 title counts wrong. Sentry revealed it. Code fixed it.",
    "tag": "Agents",
-   "importance": 2
+   "importance": 4
   },
   {
    "title": "Jade",
@@ -1999,17 +2134,17 @@
    "importance": 2
   },
   {
-   "title": "Railway Express",
-   "url": "https://www.producthunt.com/products/railway-2",
-   "summary": "Give every coding agent its own copy of your cloud stack",
+   "title": "21st",
+   "url": "https://www.producthunt.com/products/21st-dev-the-npm-for-design-engineers",
+   "summary": "Teach your coding agent your design taste",
    "source": "Product Hunt",
    "kind": "build",
-   "published": "2026-12-23T10:20:09-08:00",
+   "published": "2026-12-23T09:39:21-08:00",
    "signal": 45,
    "lab": "other",
-   "id": "42769fb9c7",
+   "id": "052f60707e",
    "rank": 45,
-   "headline": "Railway Express",
+   "headline": "21st",
    "tag": "Agents",
    "importance": 2
   }
@@ -2034,6 +2169,24 @@
    "id": "239d078041"
   },
   {
+   "title": "Sholto Douglas: Opus 5.6 is very spikey and struggles to balance rule following with capab",
+   "url": "https://bsky.app/profile/timkellogg.me/post/3n5jdnudc2k22",
+   "summary": "Sholto Douglas: Opus 5.6 is very spikey and struggles to balance rule following with capabilities",
+   "source": "Bluesky",
+   "kind": "post",
+   "published": "2026-12-25T19:33:56.263000+00:00",
+   "author": "mr. TIM",
+   "handle": "timkellogg.me",
+   "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ckaz32jwl6t2cno6fmuw2nhn/bafkreidvgcq72e5erl4stnap6wjzas6a2wburoa7yzctwuy4vgx4vb5fsi",
+   "likes": 120,
+   "reposts": 6,
+   "link": null,
+   "image": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ckaz32jwl6t2cno6fmuw2nhn/bafkreiddtt6oas4whprijhfucckgfy4swpzabzw3ygufmco2yagib2vicm",
+   "signal": 40.0,
+   "lab": "other",
+   "id": "8edbd6d8b3"
+  },
+  {
    "title": "Alex Garcia @alexgarcia.xyz introduces his new service for sharing SQLite databases via th",
    "url": "https://bsky.app/profile/simonwillison.net/post/3n5h7c2kvxk2u",
    "summary": "Alex Garcia @alexgarcia.xyz introduces his new service for sharing SQLite databases via the AT Protocol (Bluesky) network, including integration with Datasette Lite datasette.io/videos/day-2...",
@@ -2056,24 +2209,6 @@
    "id": "29f600508b"
   },
   {
-   "title": "Sholto Douglas: Opus 5.6 is very spikey and struggles to balance rule following with capab",
-   "url": "https://bsky.app/profile/timkellogg.me/post/3n5jdnudc2k22",
-   "summary": "Sholto Douglas: Opus 5.6 is very spikey and struggles to balance rule following with capabilities",
-   "source": "Bluesky",
-   "kind": "post",
-   "published": "2026-12-25T19:33:56.263000+00:00",
-   "author": "mr. TIM",
-   "handle": "timkellogg.me",
-   "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ckaz32jwl6t2cno6fmuw2nhn/bafkreidvgcq72e5erl4stnap6wjzas6a2wburoa7yzctwuy4vgx4vb5fsi",
-   "likes": 117,
-   "reposts": 6,
-   "link": null,
-   "image": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ckaz32jwl6t2cno6fmuw2nhn/bafkreiddtt6oas4whprijhfucckgfy4swpzabzw3ygufmco2yagib2vicm",
-   "signal": 39.25,
-   "lab": "other",
-   "id": "8edbd6d8b3"
-  },
-  {
    "title": "OpenAI discloses that “king” of swarm has ordered the death of all male agents aged two ho",
    "url": "https://bsky.app/profile/colin-fraser.net/post/3n5jdwnu6ac2q",
    "summary": "OpenAI discloses that “king” of swarm has ordered the death of all male agents aged two hours and under to eliminate a perceived rival whose birth was brought to its attention by a fleet of rogue “Magi” agents",
@@ -2083,11 +2218,11 @@
    "author": "Colin",
    "handle": "colin-fraser.net",
    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:6rdthm3ihpqfd7vn2q2ktjrz/bafkreich5nw7tb63vjj2r4uohk5pk753lvru2b53s4qaqvszfzwc5oeq7q",
-   "likes": 99,
+   "likes": 101,
    "reposts": 5,
    "link": null,
    "image": null,
-   "signal": 34.75,
+   "signal": 35.25,
    "lab": "other",
    "id": "b6c8c0c0cf"
   },
@@ -2119,11 +2254,11 @@
    "author": "Ethan Mollick",
    "handle": "emollick.bsky.social",
    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:flxq4uyjfotciovpw3x3fxnu/bafkreigq63ljumc43yx5eoxchrq75d72irea6ddcceedwmdttxebyowc3q",
-   "likes": 74,
+   "likes": 77,
    "reposts": 5,
    "link": null,
    "image": null,
-   "signal": 28.5,
+   "signal": 29.25,
    "lab": "other",
    "id": "6625d99d6a"
   },
@@ -2137,11 +2272,11 @@
    "author": "Simon Willison",
    "handle": "simonwillison.net",
    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:kft6lu4trxowqmter2b6vg6z/bafkreiewl57f52tt6jrd7gtn75edweos7z6bjxsqhottxw4l7zme6o55ma",
-   "likes": 62,
+   "likes": 63,
    "reposts": 6,
    "link": null,
    "image": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:kft6lu4trxowqmter2b6vg6z/bafkreibf63fuinpnktat2k4y2ntnzt4owgqrqtpzo4x7qqk2xw3663wmuu",
-   "signal": 25.5,
+   "signal": 25.75,
    "lab": "other",
    "id": "bfc7caacfd"
   },
@@ -2168,6 +2303,42 @@
    "id": "f86ae78d38"
   },
   {
+   "title": "This paper introduces Looped Weight-Space Programming, which lets LLMs directly program a ",
+   "url": "https://bsky.app/profile/alphaxiv.org/post/3n5kbswdulc2u",
+   "summary": "This paper introduces Looped Weight-Space Programming, which lets LLMs directly program a single algorithmic step into a Transformer’s weights and repeatedly execute it until the problem is solved.",
+   "source": "Bluesky",
+   "kind": "post",
+   "published": "2026-12-26T04:33:38.404000+00:00",
+   "author": "alphaXiv",
+   "handle": "alphaxiv.org",
+   "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:xqp2wfy2sz5m7n2mu322izo2/bafkreievymaos2pmdx6wdcuriglkhilnvdms6qj6kmmnsla5vnbem72qtu",
+   "likes": 34,
+   "reposts": 0,
+   "link": null,
+   "image": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:xqp2wfy2sz5m7n2mu322izo2/bafkreiawu6ncsptecmmuoz55lvy2q5fhtfrzb6kr36ofbncbfdtp2deefy",
+   "signal": 18.5,
+   "lab": "other",
+   "id": "22551401c9"
+  },
+  {
+   "title": "Thoughts from economist Josh Gans on writing many papers using AI, including the incompati",
+   "url": "https://bsky.app/profile/emollick.bsky.social/post/3n5kgr2xnt226",
+   "summary": "Thoughts from economist Josh Gans on writing many papers using AI, including the incompatibility between how AI writes up results & what human reviewers want to read\n\nThe Frankenpaper where AI tries to address every possible concern is one such mismatch. joshuagans.substack.com/p/my-ongoing...",
+   "source": "Bluesky",
+   "kind": "post",
+   "published": "2026-12-26T06:02:04.852000+00:00",
+   "author": "Ethan Mollick",
+   "handle": "emollick.bsky.social",
+   "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:flxq4uyjfotciovpw3x3fxnu/bafkreigq63ljumc43yx5eoxchrq75d72irea6ddcceedwmdttxebyowc3q",
+   "likes": 31,
+   "reposts": 3,
+   "link": null,
+   "image": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:flxq4uyjfotciovpw3x3fxnu/bafkreidynlf3sygbegj5xplyeqehjaj2ip6aducmn6dvmq4pxkifetxtqi",
+   "signal": 17.75,
+   "lab": "other",
+   "id": "679f90de32"
+  },
+  {
    "title": "I bet we get some kind of generalized, privacy-preserving, human-authenticity token that p",
    "url": "https://bsky.app/profile/tedunderwood.com/post/3n5gjwxybic27",
    "summary": "I bet we get some kind of generalized, privacy-preserving, human-authenticity token that permits patrons to access libraries and archives but inhibits hammering and spamming. There are dozens of reasons why this will never work. But when a need is strong enough, things that can't work, do.",
@@ -2186,24 +2357,6 @@
    "id": "f2e73a24c9"
   },
   {
-   "title": "This paper introduces Looped Weight-Space Programming, which lets LLMs directly program a ",
-   "url": "https://bsky.app/profile/alphaxiv.org/post/3n5kbswdulc2u",
-   "summary": "This paper introduces Looped Weight-Space Programming, which lets LLMs directly program a single algorithmic step into a Transformer’s weights and repeatedly execute it until the problem is solved.",
-   "source": "Bluesky",
-   "kind": "post",
-   "published": "2026-12-26T04:33:38.404000+00:00",
-   "author": "alphaXiv",
-   "handle": "alphaxiv.org",
-   "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:xqp2wfy2sz5m7n2mu322izo2/bafkreievymaos2pmdx6wdcuriglkhilnvdms6qj6kmmnsla5vnbem72qtu",
-   "likes": 25,
-   "reposts": 0,
-   "link": null,
-   "image": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:xqp2wfy2sz5m7n2mu322izo2/bafkreiawu6ncsptecmmuoz55lvy2q5fhtfrzb6kr36ofbncbfdtp2deefy",
-   "signal": 16.25,
-   "lab": "other",
-   "id": "22551401c9"
-  },
-  {
    "title": "Looped CNNs just outperformed Looped Vision Transformers across image recognition, self-su",
    "url": "https://bsky.app/profile/alphaxiv.org/post/3n5fopw63h22u",
    "summary": "Looped CNNs just outperformed Looped Vision Transformers across image recognition, self-supervised learning, and image generation at the same parameter count.",
@@ -2220,24 +2373,6 @@
    "signal": 16.0,
    "lab": "other",
    "id": "4836aff632"
-  },
-  {
-   "title": "Thoughts from economist Josh Gans on writing many papers using AI, including the incompati",
-   "url": "https://bsky.app/profile/emollick.bsky.social/post/3n5kgr2xnt226",
-   "summary": "Thoughts from economist Josh Gans on writing many papers using AI, including the incompatibility between how AI writes up results & what human reviewers want to read\n\nThe Frankenpaper where AI tries to address every possible concern is one such mismatch. joshuagans.substack.com/p/my-ongoing...",
-   "source": "Bluesky",
-   "kind": "post",
-   "published": "2026-12-26T06:02:04.852000+00:00",
-   "author": "Ethan Mollick",
-   "handle": "emollick.bsky.social",
-   "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:flxq4uyjfotciovpw3x3fxnu/bafkreigq63ljumc43yx5eoxchrq75d72irea6ddcceedwmdttxebyowc3q",
-   "likes": 20,
-   "reposts": 2,
-   "link": null,
-   "image": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:flxq4uyjfotciovpw3x3fxnu/bafkreidynlf3sygbegj5xplyeqehjaj2ip6aducmn6dvmq4pxkifetxtqi",
-   "signal": 15.0,
-   "lab": "other",
-   "id": "679f90de32"
   },
   {
    "title": "A Christmas present: @geotessera.org v2 wall-to-wall embeddings (2019-25) are baked! But f",
