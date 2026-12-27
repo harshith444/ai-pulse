@@ -197,5 +197,15 @@
 "Residual connections became famous through a 2015 image model.",
 "LoRA adapters can fold into base weights before serving.",
 "Gradient checkpointing saves memory, but how does it work?",
-"A KV cache lets each new token reuse earlier work."
+"A KV cache lets each new token reuse earlier work.",
+"Ring attention scales long context by splitting what across devices?",
+"Which GPU memory is large, off-chip, and where model weights usually live?",
+"Which metric scores a ranked list where top results count more?",
+"FlashAttention gives an approximate attention result to save time.",
+"Batch normalization uses running averages of batch statistics at inference time.",
+"A bigger context window means the model uses every token equally well.",
+"Backpropagation became widely known for training neural networks in what year?",
+"Compute-optimal LLM training suggests roughly how many tokens per parameter?",
+"How does top-k sampling pick the next token?",
+"How does mixed-precision training keep weight updates accurate?"
 ]
