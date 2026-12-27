@@ -207,5 +207,15 @@
 "Backpropagation became widely known for training neural networks in what year?",
 "Compute-optimal LLM training suggests roughly how many tokens per parameter?",
 "How does top-k sampling pick the next token?",
-"How does mixed-precision training keep weight updates accurate?"
+"How does mixed-precision training keep weight updates accurate?",
+"In LoRA, which matrix starts at zero so training begins from the base model?",
+"Bigger models always memorize training data more than smaller ones.",
+"How much HBM memory does the H100 SXM GPU carry?",
+"How does sliding-window attention cap the cost of long inputs?",
+"What does a tokenizer's vocabulary size directly control in the model?",
+"What does recall at k measure in a retrieval system?",
+"Test accuracy always matches real-world accuracy after launch.",
+"Adam stores how many extra numbers per weight during training?",
+"How does gradient clipping stop exploding gradients?",
+"Many modern LLMs swap LayerNorm for which simpler normalization?"
 ]
