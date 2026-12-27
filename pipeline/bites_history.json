@@ -217,5 +217,15 @@
 "Test accuracy always matches real-world accuracy after launch.",
 "Adam stores how many extra numbers per weight during training?",
 "How does gradient clipping stop exploding gradients?",
-"Many modern LLMs swap LayerNorm for which simpler normalization?"
+"Many modern LLMs swap LayerNorm for which simpler normalization?",
+"What main cost does FlashAttention reduce in standard attention?",
+"Setting temperature to 0 makes an LLM fully deterministic everywhere.",
+"Half precision has a surprisingly small maximum value.",
+"What does the causal mask do during Transformer decoder training?",
+"How does Adam adapt the step size for each weight?",
+"Most modern deep Transformers normalize where relative to each sublayer?",
+"Very low training loss proves a model will generalize well.",
+"On ImageNet's 1000 classes, random guessing scores about this accuracy.",
+"Why do LLM teams deduplicate their pretraining data?",
+"How does cross-attention let a decoder use encoder outputs?"
 ]

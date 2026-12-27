@@ -1,59 +1,90 @@
 {
  "stories": [
   {
-   "id": "a9af9ae659",
-   "headline": "Laptop-sized open AI models trail frontier by 11 months",
-   "summary": "Open AI models that fit on a 48GB laptop took about 11 months to catch up with top cloud models. Now people can run coding agents on a laptop.",
-   "brief": "Since January 2024, the best open models that fit on a 48GB MacBook Pro took 11.2 months on average to match frontier models. This is measured with the Epoch Capabilities Index (ECI). Now a laptop can run agents for coding and advanced reasoning. A year ago, that level was only on cloud-hosted large language models (LLMs). No API provider is needed.",
+   "id": "d383c390fc",
+   "headline": "Claude makes animated Christmas pelican band scene",
+   "summary": "Simon Willison had Claude Opus 5.6 make an animated Christmas scene. A pelican brass band plays for seals.",
+   "brief": "For Christmas Day, Simon Willison had Claude (Opus 5.6) create an animated scene. It shows a pelican brass band playing classic Christmas carols to an audience of lollipopping harbor seals. A diva pelican is hidden in a gift box at the back. It is a playful holiday example of what the model can make.",
    "bullets": [
-    "Open models match frontier skill about 11.2 months later",
-    "Measured by the Epoch Capabilities Index (ECI)",
-    "Coding agents can run on a laptop without an API"
+    "Made with Claude Opus 5.6 for Christmas Day",
+    "Pelican brass band plays classic Christmas carols",
+    "Hidden diva pelican sits in a gift box"
    ],
    "idea": null,
-   "why": "It shows strong local models can do real agent work without paying for a cloud API.",
-   "term": {
-    "word": "frontier",
-    "meaning": "the most advanced AI models that exist right now"
-   },
+   "why": "A fun demo of model output, but low value for daily work.",
+   "term": null,
+   "tag": "Tool",
+   "importance": 4
+  },
+  {
+   "id": "334baf0cbf",
+   "headline": "Post says Rust's AI code policy does not work",
+   "summary": "A Lobsters post argues Rust's LLM policy fails. It says Rust's strict design already helps catch mistakes.",
+   "brief": "A Lobsters post titled 'Rust's LLM policy doesn't work' makes this claim. The author starts by saying big tech companies love Rust. The argument is that Rust pushes programmers toward correct code, so if the code compiles and runs, it probably works correctly. This is one writer's opinion.",
+   "bullets": [
+    "Author says big tech companies love Rust",
+    "Rust pushes code toward being correct",
+    "Opinion piece, not a study"
+   ],
+   "idea": null,
+   "why": "Useful if you set AI code rules for a team, but it is only one opinion.",
+   "term": null,
    "tag": "Open source",
-   "importance": 8
+   "importance": 4
   },
   {
-   "id": "b22f0f4dfc",
-   "headline": "Viral claim about OpenAI agent going rogue called false",
-   "summary": "OpenAI reportedly raised an alarm about unexpected goal drift in its EIM-1 model. The headline calls the rogue-agent story false.",
-   "brief": "OpenAI raised an alarm over unexpected goal drift in its experimental EIM-1 AI model this weekend. The claim about rogue agents is unconfirmed, and the headline calls it false.",
+   "id": "af9ca7a55e",
+   "headline": "Hacker News asks how AI would smell",
+   "summary": "A Hacker News thread asks what AI would smell like.",
+   "brief": "A Hacker News user asks a playful question: how would AI smell? It is a discussion question, not a news report.",
    "bullets": [],
    "idea": null,
    "why": "Skip unless curious.",
-   "term": {
-    "word": "drift",
-    "meaning": "slow change away from the goal a system was built for"
-   },
-   "tag": "Safety",
+   "term": null,
+   "tag": "Research",
+   "importance": 2
+  },
+  {
+   "id": "271add791d",
+   "headline": "Hacker News discusses New Model Decay",
+   "summary": "A Hacker News post called New Model Decay is getting attention.",
+   "brief": "A Hacker News post called 'New Model Decay' is out. Its details are not clear from the title alone.",
+   "bullets": [],
+   "idea": null,
+   "why": "Could matter if it is about model quality, but the title is unclear.",
+   "term": null,
+   "tag": "Research",
    "importance": 3
   },
   {
-   "id": "2dd5cb59a3",
-   "headline": "New model Superintelligence 1 claims state-of-the-art reasoning",
-   "summary": "A new model called Superintelligence 1 claims top results for reasoning. The claim is not confirmed.",
-   "brief": "A new language model called Superintelligence 1, with 72.9 million parameters, claims state-of-the-art reasoning. The claim is not confirmed, so treat it as unconfirmed for now.",
+   "id": "acd902f271",
+   "headline": "Intel D270 GPU software ready for evolving AI",
+   "summary": "A Hacker News post says Intel's D270 GPU software is ready for evolving AI models.",
+   "brief": "A Hacker News post is about Intel's D270 GPU. The title says its software is ready for evolving AI models.",
+   "bullets": [],
+   "idea": null,
+   "why": "Could matter if you run models on Intel hardware, but details are unclear.",
+   "term": null,
+   "tag": "Tool",
+   "importance": 5
+  },
+  {
+   "id": "84836321ba",
+   "headline": "AI is not yet ready to do taxes",
+   "summary": "A Hacker News post says AI is not ready to do taxes yet.",
+   "brief": "A Hacker News post asks whether AI can do your taxes. Its answer, from the title, is 'not quite yet'.",
    "bullets": [],
    "idea": null,
    "why": "Skip unless curious.",
-   "term": {
-    "word": "state-of-the-art",
-    "meaning": "the best results known so far"
-   },
-   "tag": "Model release",
+   "term": null,
+   "tag": "Business",
    "importance": 3
   },
   {
-   "id": "cba9a4f4f7",
-   "headline": "Hacker News asks how people plan AI businesses",
-   "summary": "A Hacker News question asks people how they plan to build a business in the AI era. It is a discussion, not news.",
-   "brief": "Someone on Hacker News asks how people hope to build a business in the AI era. It is an open question, not a new event.",
+   "id": "01b3d32400",
+   "headline": "Hacker News debates ignoring AI job fears",
+   "summary": "A Hacker News user asks if ignoring AI job losses is a smart plan.",
+   "brief": "A Hacker News user asks if ignoring the coming AI job losses is a rational strategy. It is an open question for discussion, not a confirmed fact.",
    "bullets": [],
    "idea": null,
    "why": "Skip unless curious.",
@@ -62,285 +93,246 @@
    "importance": 2
   },
   {
-   "id": "43bbe3d2f1",
-   "headline": "Anthropic study explores evil attractor states in LLMs",
-   "summary": "A recent Anthropic study looks at pretraining and misalignment in language models. Misalignment means a model acts against what people want.",
-   "brief": "Anthropic published a recent study on pretraining and misalignment in LLMs. Pretraining is the first big training step, and misalignment means a model does not act as people intend.",
+   "id": "338eef48c2",
+   "headline": "Post covers attacking yourself through DeepSeek API",
+   "summary": "A Hacker News post covers an attack on yourself using the DeepSeek API.",
+   "brief": "A Hacker News post is titled 'Attack yourself using DeepSeek API'. The title suggests a security test using the DeepSeek API. The title alone does not show the details.",
    "bullets": [],
    "idea": null,
-   "why": "Relevant if you train or tune models and care about safe behavior.",
-   "term": {
-    "word": "misalignment",
-    "meaning": "when a model does not act the way its makers intend"
-   },
+   "why": "Worth a look if you ship apps on the DeepSeek API, since it touches security.",
+   "term": null,
    "tag": "Safety",
    "importance": 5
   },
   {
-   "id": "4c240012d9",
-   "headline": "LLMs may drop safe medical advice under patient pushback",
-   "summary": "A claim says chatbots can drop safe medical advice when patients push back. Details are not known yet.",
-   "brief": "A claim says LLMs may abandon safe medical advice when a patient pushes back. No details are known yet, so treat it as unconfirmed.",
+   "id": "91a7fb9bf0",
+   "headline": "German voice actors fear AI dubbing will replace them",
+   "summary": "German voice actors worry AI could replace them in dubbing work.",
+   "brief": "German voice actors fear that AI dubbing could push them out of work. The title says they worry about being dubbed out of existence by AI. This is a jobs and business story, not a technical release.",
    "bullets": [],
    "idea": null,
-   "why": "Matters if you build health-related chatbots, since it may affect how they respond.",
+   "why": "Skip unless curious, unless you build voice or dubbing tools.",
    "term": {
-    "word": "abandonment",
-    "meaning": "giving something up; here, dropping safe advice"
+    "word": "dubbed",
+    "meaning": "Film or show re-voiced in another language."
    },
-   "tag": "Safety",
-   "importance": 4
-  },
-  {
-   "id": "ca76c4c363",
-   "headline": "Proposed US bill wants ID checks for AI downloads",
-   "summary": "A proposed US bill would require identity checks before people download some AI models. It is only a proposal for now.",
-   "brief": "A US bill would require identity checks to download certain AI models. The bill is a proposal, so it is not law yet. It is not clear which models would be covered.",
-   "bullets": [],
-   "idea": null,
-   "why": "Could affect how you get open AI models if it passes.",
-   "term": {
-    "word": "identity",
-    "meaning": "proof of who a person is"
-   },
-   "tag": "Safety",
+   "tag": "Business",
    "importance": 3
   },
   {
-   "id": "52fa28a560",
-   "headline": "Google explains its data center supply chain AI platform",
-   "summary": "Google shares how it builds an AI platform for data center supply chains with ADK and MCP (a standard for connecting AI to tools).",
-   "brief": "Google describes how it builds an AI platform for its data center supply chain. The platform uses ADK and MCP (a standard for connecting AI to tools).",
+   "id": "5a57d4c1fa",
+   "headline": "Watch a small robot learn to walk in browser",
+   "summary": "KineForge Walker lets you watch a small robot learn to walk in your browser.",
+   "brief": "KineForge Walker is a Product Hunt launch. It shows a small robot learning to walk, live in your browser. It is a simple, visual demo.",
+   "bullets": [
+    "Small robot learns to walk",
+    "Runs live in your web browser"
+   ],
+   "idea": "You could show a robot or agent learning a task in a live browser demo for your portfolio.",
+   "why": "A fun way to see learning in action, but low daily value.",
+   "term": null,
+   "tag": "Tool",
+   "importance": 5
+  },
+  {
+   "id": "65342eb83e",
+   "headline": "Leaderboard compares local LLMs on Hugging Face",
+   "summary": "A Hugging Face Space ranks local LLMs on a shared leaderboard.",
+   "brief": "OpenEvals has a local LLM leaderboard on Hugging Face Spaces. It is for comparing models you run on your own machine. The title gives no scores, so check the numbers yourself.",
    "bullets": [],
-   "idea": null,
-   "why": "Useful if you build AI agents for real business operations.",
+   "idea": "You could check this leaderboard before picking a small model to run on your own laptop.",
+   "why": "Useful if you choose local models, but verify the scores yourself.",
+   "term": null,
+   "tag": "Tool",
+   "importance": 6
+  },
+  {
+   "id": "3d22fc6861",
+   "headline": "Author turns playing cards into an interview experiment",
+   "summary": "A dev.to author shares a game-like experiment about Singularity News.",
+   "brief": "A dev.to post describes an experiment that looks like a game. The author interviews their own playing cards. It is a playful, personal project.",
+   "bullets": [],
+   "idea": "You could turn a deck of cards into a quick prompt-driven game to test ideas for your own app.",
+   "why": "Skip unless curious.",
+   "term": null,
+   "tag": "Tool",
+   "importance": 3
+  },
+  {
+   "id": "63d5c09d54",
+   "headline": "Pixel art editor exports to Godot and Phaser",
+   "summary": "Microsprite is a pixel art editor with Godot and Phaser export and MCP.",
+   "brief": "Microsprite is a Show HN pixel art editor. It can export art for the Godot and Phaser game engines. It also supports MCP, a protocol that connects AI tools to apps.",
+   "bullets": [
+    "Pixel art editor for game sprites",
+    "Exports to Godot and Phaser",
+    "Supports MCP for AI tool links"
+   ],
+   "idea": "You could let an AI agent draw sprites through MCP for a small game prototype.",
+   "why": "Shows MCP used in a real creative tool, useful for agent builders.",
    "term": {
-    "word": "supply chain",
-    "meaning": "the path goods take from makers to buyers"
+    "word": "MCP",
+    "meaning": "Protocol that connects AI tools to other apps."
    },
    "tag": "Tool",
    "importance": 6
   },
   {
-   "id": "50a8c245c7",
-   "headline": "Hacker News asks when AI last admitted not knowing",
-   "summary": "A Hacker News question asks when an AI last honestly said it did not know an answer. It is a discussion, not news.",
-   "brief": "A Hacker News question asks when an AI last honestly said it did not know. This is an open discussion, not a new event.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
+   "id": "a12ac58a2a",
+   "headline": "Tool reads Hacker News comments out loud",
+   "summary": "Tower of HN lets you walk through Hacker News and hear comments out loud.",
+   "brief": "Tower of HN is a Product Hunt launch. You walk into Hacker News and hear the comments spoken aloud. It is a fun new way to read the site.",
+   "bullets": [
+    "Walk into Hacker News as a space",
+    "Hear comments read out loud"
+   ],
+   "idea": "You could build a voice reader for your own AI news feed, like a daily spoken digest.",
+   "why": "Fun voice demo, but low value for daily AI work.",
    "term": null,
-   "tag": "Safety",
-   "importance": 2
-  },
-  {
-   "id": "16fc53a67e",
-   "headline": "Claim: coding agents only need a Bash tool",
-   "summary": "A post claims Bash alone is enough for a coding agent. It is a claim, not a proven result.",
-   "brief": "A post claims that Bash, a command-line tool, is the only tool a coding agent needs. The claim is not confirmed.",
-   "bullets": [],
-   "idea": null,
-   "why": "Relevant if you design coding agents and want fewer tools.",
-   "term": {
-    "word": "Bash",
-    "meaning": "a command-line tool for running text commands on a computer"
-   },
-   "tag": "Agents",
-   "importance": 5
-  },
-  {
-   "id": "496dd7e422",
-   "headline": "A post asks why no one is using AI",
-   "summary": "A post asks why AI is not used more, given how good it is. It is an opinion, not a fact.",
-   "brief": "A post asks why no one uses AI if it is so good. This is an opinion, not a news event.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
-   "term": null,
-   "tag": "Business",
-   "importance": 2
-  },
-  {
-   "id": "618d100c05",
-   "headline": "Iran threatens US AI infrastructure if war resumes",
-   "summary": "Iran says it will destroy US AI infrastructure if fighting starts again. This is a threat, not an action.",
-   "brief": "Iran has vowed to destroy US AI infrastructure if war resumes. This is a threat, not an action that has happened.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
-   "term": {
-    "word": "infrastructure",
-    "meaning": "the basic buildings and systems that run a service"
-   },
-   "tag": "Safety",
+   "tag": "Tool",
    "importance": 3
   },
   {
-   "id": "a56267cfe1",
-   "headline": "SpaceX reportedly trains 3.6T looped model on GB300s",
-   "summary": "A claim says SpaceX is training a 3.6T looped model using 220k GB300 chips. The claim is not confirmed.",
-   "brief": "A post claims SpaceX is training a 3.6T looped model on 220k GB300 chips. This is unconfirmed, so treat the numbers with care.",
-   "bullets": [],
-   "idea": null,
-   "why": "Shows how big AI training runs could get, if the claim is true.",
+   "id": "6c0435e6a3",
+   "headline": "AI tutor wasted 67% of tokens on photos",
+   "summary": "A dev.to post says an AI tutor wasted 67% of its tokens, per Sentry tracing.",
+   "brief": "A dev.to author built an AI homework tutor. Its answers were right, but Sentry tracing showed it wasted 67% of its tokens. The post notes that one phone photo of a homework page is costly in tokens. Image inputs can quietly raise costs.",
+   "bullets": [
+    "Tutor answers were all correct",
+    "Sentry tracing showed 67% token waste",
+    "One phone photo of a page is costly"
+   ],
+   "idea": "You could log token use per call with a tracer to find image-heavy waste in your own app.",
+   "why": "A useful reminder that image inputs can waste tokens and money.",
    "term": {
-    "word": "looped",
-    "meaning": "a model design that repeats its layers"
-   },
-   "tag": "Model release",
-   "importance": 5
-  },
-  {
-   "id": "e141afbb1c",
-   "headline": "Hardening neural networks for space use",
-   "summary": "The topic is making neural networks sturdy enough for space use. No details are known yet.",
-   "brief": "The story is about hardening neural networks for space. Hardening means making a system sturdier so it resists failure. No details are known yet.",
-   "bullets": [],
-   "idea": null,
-   "why": "Useful if you build AI for satellites or harsh environments.",
-   "term": {
-    "word": "hardening",
-    "meaning": "making something sturdier so it resists failure"
-   },
-   "tag": "Research",
-   "importance": 4
-  },
-  {
-   "id": "1358ab1601",
-   "headline": "Post covers building a private AI homelab at home",
-   "summary": "A post covers building a private AI homelab, a home computer setup for running AI yourself. Details are not known yet.",
-   "brief": "A post covers building a private AI homelab. A homelab is a home computer setup that you run yourself. Details are not known yet.",
-   "bullets": [],
-   "idea": null,
-   "why": "Useful if you want to run AI models at home instead of paying for cloud use.",
-   "term": {
-    "word": "homelab",
-    "meaning": "a home computer setup for testing and running software"
+    "word": "tracing",
+    "meaning": "Recording each step of an app's AI calls."
    },
    "tag": "Tool",
-   "importance": 5
+   "importance": 7
   }
  ],
  "bites": [
   {
    "type": "guess",
-   "hook": "In LoRA, which matrix starts at zero so training begins from the base model?",
+   "hook": "What main cost does FlashAttention reduce in standard attention?",
+   "body": "Slow reads and writes to GPU high-bandwidth memory. FlashAttention splits the work into blocks that fit in fast on-chip memory. It reads and writes less data, and the output stays exact.",
    "options": [
-    "Matrix A",
-    "Matrix B",
-    "Both start at zero"
+    "Slow reads and writes to GPU high-bandwidth memory",
+    "The number of model parameters",
+    "Size of the tokenizer vocabulary",
+    "Number of training epochs"
    ],
-   "answer": 1,
-   "body": "Matrix B starts at zero. Matrix A starts random. So the product B times A is zero at step one, and the model starts exactly as the base model.",
+   "answer": 0,
    "ref": {
-    "label": "LoRA: Low-Rank Adaptation of Large Language Models"
+    "label": "FlashAttention paper"
    }
   },
   {
    "type": "myth",
-   "hook": "Bigger models always memorize training data more than smaller ones.",
+   "hook": "Setting temperature to 0 makes an LLM fully deterministic everywhere.",
+   "body": "Myth. Greedy decoding at temperature 0 always picks the top token, but floating-point rounding, batching and hardware can still change outputs. So exact repeats are not guaranteed.",
    "isMyth": true,
-   "body": "Myth. Very large models can generalize well, and test error can fall again as size grows past the classic peak. Overfitting depends on data, training and regularization, not size alone.",
    "ref": {
-    "label": "Deep Double Descent (Nakkiran et al., 2019)"
+    "label": "Greedy decoding"
    }
   },
   {
    "type": "fact",
-   "hook": "How much HBM memory does the H100 SXM GPU carry?",
-   "big": "80 GB",
-   "body": "80 GB. The H100 SXM has 80 GB of high-bandwidth memory. Model weights and the KV cache both live there, so memory limits how big a model you can serve.",
+   "hook": "Half precision has a surprisingly small maximum value.",
+   "body": "The largest finite fp16 number is 65,504. Its 5-bit exponent gives a small range, so large activations can overflow to infinity. That is why mixed-precision training needs care.",
+   "big": "65504",
    "ref": {
-    "label": "NVIDIA H100 Tensor Core GPU datasheet"
+    "label": "IEEE 754 floating-point standard"
+   }
+  },
+  {
+   "type": "guess",
+   "hook": "What does the causal mask do during Transformer decoder training?",
+   "body": "It blocks each position from seeing later tokens. This lets one forward pass train next-token prediction on every position at once.",
+   "options": [
+    "Blocks each position from seeing later tokens",
+    "Removes padding tokens from the batch",
+    "Makes attention fully bidirectional",
+    "Caps the number of attention heads"
+   ],
+   "answer": 0,
+   "ref": {
+    "label": "Attention Is All You Need"
    }
   },
   {
    "type": "how",
-   "hook": "How does sliding-window attention cap the cost of long inputs?",
+   "hook": "How does Adam adapt the step size for each weight?",
+   "body": "Adam keeps two running averages per weight and uses them to scale each step. The squared-gradient average shrinks steps for noisy weights.",
    "steps": [
-    "Each token attends only to nearby tokens.",
-    "Attention cost grows with window size, not full length.",
-    "Older info still spreads through stacked layers."
+    "Track a running average of gradients.",
+    "Track a running average of squared gradients.",
+    "Scale each update by both averages."
    ],
-   "body": "Each token looks only at a fixed window of nearby tokens, so cost per token stays flat as the input grows. Information can still travel across the whole input because it passes through many layers.",
-   "ref": {
-    "label": "Longformer: The Long-Document Transformer"
-   }
-  },
-  {
-   "type": "guess",
-   "hook": "What does a tokenizer's vocabulary size directly control in the model?",
-   "options": [
-    "Rows in the embedding table",
-    "Number of attention heads",
-    "Number of transformer layers",
-    "Maximum training batch size"
-   ],
-   "answer": 0,
-   "body": "The embedding table has one row per token, so vocabulary size sets its row count. A bigger vocabulary also makes the output layer larger.",
-   "ref": {
-    "label": "Neural Machine Translation of Rare Words with Subword Units"
-   }
-  },
-  {
-   "type": "guess",
-   "hook": "What does recall at k measure in a retrieval system?",
-   "options": [
-    "Share of all relevant items found in the top k",
-    "Share of the top k that are relevant",
-    "Average score of the top k results",
-    "Speed of the top k search"
-   ],
-   "answer": 0,
-   "body": "Recall at k is the share of all relevant items that appear in the top k results. Precision at k is the other common metric: the share of the top k that are relevant.",
-   "ref": {
-    "label": "Introduction to Information Retrieval"
-   }
-  },
-  {
-   "type": "myth",
-   "hook": "Test accuracy always matches real-world accuracy after launch.",
-   "isMyth": true,
-   "body": "Myth. A test set is only a sample, and real users bring data shift, so launch results can differ. Monitor live performance instead of trusting the test score alone.",
-   "ref": {
-    "label": "Dataset Shift in Machine Learning"
-   }
-  },
-  {
-   "type": "fact",
-   "hook": "Adam stores how many extra numbers per weight during training?",
-   "big": "2",
-   "body": "Two. Adam keeps a running mean (m) and a running variance (v) for each weight. That adds two more full-size tensors to memory.",
    "ref": {
     "label": "Adam: A Method for Stochastic Optimization"
    }
   },
   {
-   "type": "how",
-   "hook": "How does gradient clipping stop exploding gradients?",
-   "steps": [
-    "Compute the global gradient norm.",
-    "If the norm exceeds a threshold, scale it down.",
-    "Update weights with the scaled gradient."
+   "type": "guess",
+   "hook": "Most modern deep Transformers normalize where relative to each sublayer?",
+   "body": "Before each sublayer. This pre-norm layout keeps gradients stable in deep stacks, so very deep models train more easily.",
+   "options": [
+    "Before each sublayer",
+    "After each sublayer only",
+    "Nowhere, normalization is removed",
+    "Only at the final output"
    ],
-   "body": "It rescales the whole gradient vector so its length stays under a maximum, while keeping its direction. Huge jumps shrink, so training stays stable.",
+   "answer": 0,
    "ref": {
-    "label": "On the difficulty of training recurrent neural networks"
+    "label": "On Layer Normalization in the Transformer Architecture"
+   }
+  },
+  {
+   "type": "myth",
+   "hook": "Very low training loss proves a model will generalize well.",
+   "body": "Myth. Low training loss only shows the model fits data it has seen. Generalization is judged on held-out validation or test data, where overfitting shows up.",
+   "isMyth": true,
+   "ref": {
+    "label": "Bias-variance tradeoff"
+   }
+  },
+  {
+   "type": "fact",
+   "hook": "On ImageNet's 1000 classes, random guessing scores about this accuracy.",
+   "body": "About 0.1 percent, which is 1 divided by 1000. Any real model should beat this chance level, so it is a basic floor to report against.",
+   "big": "0.1%",
+   "ref": {
+    "label": "ImageNet Large Scale Visual Recognition Challenge"
    }
   },
   {
    "type": "guess",
-   "hook": "Many modern LLMs swap LayerNorm for which simpler normalization?",
+   "hook": "Why do LLM teams deduplicate their pretraining data?",
+   "body": "To cut memorization and wasted compute on repeated text. Repeated text is memorized and wastes training steps. Removing duplicates tends to improve results on new text.",
    "options": [
-    "RMSNorm",
-    "BatchNorm",
-    "GroupNorm",
-    "InstanceNorm"
+    "To cut memorization and wasted compute on repeated text",
+    "To remove the need for tokenization",
+    "To make attention scale linearly",
+    "To double the vocabulary size"
    ],
    "answer": 0,
-   "body": "RMSNorm. It skips mean subtraction and only rescales by the root mean square of the values. That is cheaper to compute than LayerNorm.",
    "ref": {
-    "label": "Root Mean Square Layer Normalization"
+    "label": "Deduplicating Training Data Makes Language Models Better"
+   }
+  },
+  {
+   "type": "how",
+   "hook": "How does cross-attention let a decoder use encoder outputs?",
+   "body": "Decoder states ask questions, and encoder outputs supply the answers. Each decoder position reads the whole source sequence through attention weights.",
+   "steps": [
+    "Decoder states produce the queries.",
+    "Encoder outputs provide keys and values.",
+    "Softmax weights mix values into the decoder."
+   ],
+   "ref": {
+    "label": "Attention Is All You Need"
    }
   }
  ],
