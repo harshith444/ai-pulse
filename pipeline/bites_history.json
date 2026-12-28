@@ -246,5 +246,15 @@
 "High cosine similarity always proves two sentences mean the same thing.",
 "How does softmax cross-entropy produce its gradient on logits?",
 "A random guess on 10 balanced classes scores about this accuracy.",
-"INT8 quantization always causes a big drop in accuracy."
+"INT8 quantization always causes a big drop in accuracy.",
+"In self-attention, what do query-key dot products become after softmax?",
+"Dropout stays active when a model runs inference normally.",
+"Standard FP32 stores its fraction (mantissa) in this many bits.",
+"How does a Transformer know token order without recurrence?",
+"Which loss does DPO use to train directly on preference pairs?",
+"All embedding models map text into one shared vector space.",
+"Mixed-precision training keeps a master copy of weights in this format.",
+"How does beam search choose an output sequence?",
+"What does cosine similarity ignore when comparing two embedding vectors?",
+"Fine-tuning always erases a model's pretraining knowledge."
 ]

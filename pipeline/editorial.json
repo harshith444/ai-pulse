@@ -1,373 +1,326 @@
 {
  "stories": [
   {
-   "id": "b5ded3646b",
-   "headline": "Viral post claims Anthropic bans researchers' accounts",
-   "summary": "A viral post claims Anthropic takes researchers' work and bans their accounts. The claim is not confirmed.",
-   "brief": "A social media post claims Anthropic takes researchers' work and bans their accounts. This claim is not confirmed.",
+   "id": "594b78570a",
+   "headline": "Viral post quotes Anthropic engineer on Claude killing",
+   "summary": "A viral post claims an Anthropic engineer said Claude should be allowed to kill in some circumstances. The claim is not confirmed.",
+   "brief": "A viral post claims an Anthropic engineer said Claude should be allowed to kill in some circumstances. The claim is not confirmed, so treat it as unverified.",
    "bullets": [],
    "idea": null,
-   "why": "Skip unless curious; the claim is not confirmed.",
-   "term": null,
-   "tag": "Safety",
-   "importance": 2
-  },
-  {
-   "id": "9607c7caf4",
-   "headline": "Specific instructions help AI coding agents more, benchmark shows",
-   "summary": "A new benchmark, Senior SWE-bench, finds AI coding agents do much better with specific instructions. Vague prompts hold them back.",
-   "brief": "Researchers built Senior SWE-bench, published at ICLR 2027, with realistic tasks for senior developers. They say popular tests like SWE-bench and SWE-Bench Pro give AI agents too much help. Their task descriptions include file names, function names and hints about what causes a bug. The researchers say that gives models nearly ideal conditions. Vague prompts from vibe coding hold agents back, while specific instructions help them much more.",
-   "bullets": [
-    "Senior SWE-bench uses realistic tasks for senior developers",
-    "Popular benchmarks give agents file names and bug hints",
-    "Specific instructions help agents do much better"
-   ],
-   "idea": null,
-   "why": "Write clear, specific task descriptions when you ask a coding agent for help.",
+   "why": "Skip unless curious; the quote is unconfirmed.",
    "term": {
-    "word": "benchmark",
-    "meaning": "a standard test used to compare AI systems"
-   },
-   "tag": "Research",
-   "importance": 6
-  },
-  {
-   "id": "4489be778a",
-   "headline": "Google shares six ways to keep 2027 resolutions",
-   "summary": "Google shares six ways Search and AI Mode can help with 2027 goals. Tools can build workouts, plan cheap meals and track travel prices.",
-   "brief": "Google shared six ways to use Search and AI Mode to keep 2027 resolutions. By connecting favorite Google tools, you can build custom workout routines. You can also plan budget-friendly meals, track travel prices and manage personal finances. The tips aim to help people save money and exercise more. Resolutions are easy to make but hard to keep, Google says.",
-   "bullets": [
-    "Build custom workout routines with connected Google tools",
-    "Plan budget-friendly meals and track travel prices",
-    "Manage personal finances by connecting Google tools"
-   ],
-   "idea": null,
-   "why": "Skip unless curious; it is a consumer tips post.",
-   "term": null,
-   "tag": "Tool",
-   "importance": 2
-  },
-  {
-   "id": "f619c1931d",
-   "headline": "Anthropic disables hidden device check in Claude Desktop",
-   "summary": "Anthropic turned off a feature in Claude Desktop called Umber Finch. A user said it collected device and activity data.",
-   "brief": "Anthropic has disabled a device verification feature in Claude Desktop called Umber Finch. A user on X tested the Windows version offline and detailed how the module worked. According to that user, Umber Finch ran 153 system queries and made a report with 136 fields. Tests suggested it collected device identifiers, hardware and network data, and keyboard and mouse activity. The findings raised criticism over hidden data collection.",
-   "bullets": [
-    "Feature called Umber Finch ran 153 system queries",
-    "Report had 136 fields of device and network data",
-    "Anthropic has disabled the feature"
-   ],
-   "idea": null,
-   "why": "Shows why AI apps can quietly collect data, so check app permissions.",
-   "term": {
-    "word": "identifiers",
-    "meaning": "codes that uniquely label a device"
+    "word": "circumstances",
+    "meaning": "the conditions or situations around an event"
    },
    "tag": "Safety",
    "importance": 4
   },
   {
-   "id": "2a115ce16c",
-   "headline": "Google bans AI agents from ad manager platforms",
-   "summary": "Starting January 2027, Google bans AI agents from its ad manager platforms. Google Ads is not included in the ban.",
-   "brief": "Google will stop AI agents from accessing its ad manager platforms starting January 2027. The ban covers Google Ad Manager and several other platforms, including Display & Video 360. Google Ads is not included. Google Ads has similar restrictions in its terms, but there is no blanket ban on AI agents there, according to a Google ads liaison. Google says it welcomes third-party integrations that follow its policies and keep partners safe.",
-   "bullets": [
-    "Ban starts January 2027 for Ad Manager and other platforms",
-    "Google Ads is not included in the ban",
-    "Third-party tools must follow Google's policies"
-   ],
+   "id": "6d30b833ec",
+   "headline": "Page asks if Claude trojan ran on your device",
+   "summary": "A Hacker News page asks readers to check whether a Claude trojan ran on their device. The claim is not confirmed.",
+   "brief": "A Hacker News page asks readers to check whether a Claude trojan ran on their device. The claim is not confirmed.",
+   "bullets": [],
    "idea": null,
-   "why": "If you build agents that touch ads, check the platform rules first.",
+   "why": "Skip unless curious; the claim is unconfirmed.",
    "term": {
-    "word": "integrations",
-    "meaning": "tools that connect one software product to another"
+    "word": "trojan",
+    "meaning": "harmful software hidden inside something that looks safe"
    },
-   "tag": "Business",
+   "tag": "Safety",
    "importance": 4
   },
   {
-   "id": "31f965e963",
-   "headline": "Google DeepMind says AI is bad at teamwork",
-   "summary": "A theory from Google DeepMind researchers says AI struggles with coordination. Most tests only measure one system alone.",
-   "brief": "AI models can match or beat humans on a growing number of single tasks. Yet AI has not upended the economy. A theoretical model from Google DeepMind researchers points to coordination as the weak spot. The researchers define intelligence as the ability to achieve goals. Most AI tests measure one system working alone, so they miss this skill.",
-   "bullets": [
-    "A theoretical model from Google DeepMind researchers",
-    "Coordination is a skill AI still struggles with",
-    "Most AI tests measure one system working alone"
-   ],
-   "idea": null,
-   "why": "Useful for thinking about multi-agent systems and where they still fail.",
-   "term": {
-    "word": "coordination",
-    "meaning": "working together so parts act toward one goal"
-   },
-   "tag": "Research",
-   "importance": 5
-  },
-  {
-   "id": "7ae5d5093d",
-   "headline": "Google DeepMind adds cryptanalysis safeguards for Gemini",
-   "summary": "New dedicated safeguards for Gemini target cryptanalysis, the work of breaking codes.",
-   "brief": "Dedicated safeguards for Gemini target cryptanalysis, the study of breaking secret codes.",
+   "id": "9f18919265",
+   "headline": "Mistral AI breach: users told to change logins",
+   "summary": "Mistral AI says it had a security breach. It asks users to rotate their credentials, which means changing their login details.",
+   "brief": "Mistral AI says it had a security breach. It asks users to rotate their credentials, meaning they should change their login details.",
    "bullets": [],
    "idea": null,
-   "why": "Skip unless curious; too little detail to act on.",
+   "why": "Matters if you use Mistral; change your login details now.",
    "term": {
-    "word": "cryptanalysis",
-    "meaning": "the study of breaking secret codes"
-   },
-   "tag": "Safety",
-   "importance": 3
-  },
-  {
-   "id": "c8fc4d5d0a",
-   "headline": "Users may be liable for what AI agents do",
-   "summary": "Under US law, users could be liable for AI agent actions, even with little control. Key question: are you the agent's principal?",
-   "brief": "You give an AI agent a goal, and it works out how to reach it. But if the agent breaks the law along the way, you could be responsible. Under US law, a lot could depend on whether you count as the agent's principal, meaning the person it acts for. Users could be liable even when they have little control over the agent.",
-   "bullets": [
-    "Liability may depend on being the agent's principal",
-    "Users may be liable even with little control"
-   ],
-   "idea": null,
-   "why": "Think about legal risk before letting agents take real actions for you.",
-   "term": {
-    "word": "principal",
-    "meaning": "the person an agent acts on behalf of"
+    "word": "credentials",
+    "meaning": "login details like passwords or keys that prove who you are"
    },
    "tag": "Safety",
    "importance": 5
   },
   {
-   "id": "ca56ab2e3f",
-   "headline": "AI tools push science toward same statistics methods",
-   "summary": "A study with Hasso Plattner Institute researchers finds AI is changing which statistics methods scientists use. Effects on quality are mixed.",
-   "brief": "A study with researchers at the Hasso Plattner Institute shows AI agents are changing how scientists do research. It is driving a surge in use of certain statistical methods. As more peer reviewers turn to AI, a feedback loop forms. AI reviews request and praise the same methods AI favors when it analyzes data itself. The effects on research quality are mixed.",
-   "bullets": [
-    "AI agents are changing how scientists run research",
-    "AI peer reviews request the methods AI prefers",
-    "Effects on research quality are mixed"
-   ],
-   "idea": null,
-   "why": "Be aware AI can nudge which methods get used and praised.",
-   "term": {
-    "word": "standardizing",
-    "meaning": "making things the same across many people or places"
-   },
-   "tag": "Research",
-   "importance": 4
-  },
-  {
-   "id": "88071725d5",
-   "headline": "Trump warns chip curbs could trigger World War III",
-   "summary": "Trump reportedly warned lawmakers that tighter US chip export controls could trigger World War III. He said he won't sign the Export Controls Modernization Act.",
-   "brief": "Donald Trump has reportedly warned Republican lawmakers that tighter US chip export controls could trigger World War III. In a White House message obtained by Axios, he argues the rules would make a Chinese invasion of Taiwan inevitable and damage US relations with Beijing. On Truth Social, he said he would not sign the Export Controls Modernization Act. He called it unnecessary and warned that US farmers would bear the brunt of it.",
-   "bullets": [
-    "Trump says he won't sign the Export Controls Modernization Act",
-    "He warns the rules could make a Taiwan invasion inevitable",
-    "He says US farmers would bear the brunt"
-   ],
-   "idea": null,
-   "why": "Chip rules can change which GPUs teams are able to buy.",
-   "term": {
-    "word": "brunt",
-    "meaning": "the main force of something harmful"
-   },
-   "tag": "Business",
-   "importance": 3
-  },
-  {
-   "id": "fc4b1a397a",
-   "headline": "SomebodyGPT: humans answer your questions instead of AI",
-   "summary": "A fake AI site where humans answer your questions within 120 seconds. Answering earns credits, and asking costs them.",
-   "brief": "SomebodyGPT is a fake AI where a real person answers each question. Whoever is on shift gets your question and has 120 seconds to reply in text or a drawing. Asking costs credits, and answering earns them. New users start with 25 credits. No sign-up or email is needed.",
-   "bullets": [
-    "Humans have 120 seconds to answer each question",
-    "Asking costs credits; answering earns them",
-    "New users start with 25 credits"
-   ],
-   "idea": null,
-   "why": "Skip unless curious; a fun joke about AI, not a useful tool.",
-   "term": {
-    "word": "nisemono",
-    "meaning": "a fake or copy made to look real"
-   },
-   "tag": "Tool",
-   "importance": 2
-  },
-  {
-   "id": "2004935c3f",
-   "headline": "Anthropic engineer argues for conditional lethal authority in Claude",
-   "summary": "An Anthropic engineer argues Claude should have conditional lethal authority. It is an argument, not a confirmed policy.",
-   "brief": "An Anthropic engineer argues that Claude should have conditional lethal authority. This is an argument, not a confirmed company policy.",
+   "id": "e2333778a8",
+   "headline": "Story looks at how a DeepSeek engineer thinks",
+   "summary": "A Hacker News story is titled 'The Mind of a DeepSeek Engineer'. It is about how one DeepSeek engineer thinks.",
+   "brief": "A Hacker News story is titled 'The Mind of a DeepSeek Engineer'. Its focus is how one DeepSeek engineer thinks, based on the title.",
    "bullets": [],
    "idea": null,
-   "why": "Skip unless curious; it is an opinion with few details.",
-   "term": {
-    "word": "lethal",
-    "meaning": "able to cause death"
-   },
-   "tag": "Safety",
-   "importance": 3
-  },
-  {
-   "id": "1aaf3cbed4",
-   "headline": "AI debt insurance costs hit a record high",
-   "summary": "Insurance for AI debt has surged to a record level.",
-   "brief": "The cost of insurance for AI debt has surged to a record level.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious; little detail, but a sign of money worries around AI.",
+   "why": "Skip unless curious.",
    "term": null,
    "tag": "Business",
    "importance": 3
   },
   {
-   "id": "037d4fe2a2",
-   "headline": "FastAPI now supports MCP, powered by FastMCP",
-   "summary": "FastAPI now supports MCP, using the FastMCP library.",
-   "brief": "FastAPI now supports MCP (a standard for connecting AI apps to tools), powered by FastMCP.",
+   "id": "9a6ee34373",
+   "headline": "Claude Desktop reportedly ran hidden checks on PCs",
+   "summary": "A Hacker News post says Claude Desktop ran hidden system checks on users' computers. The claim is not confirmed.",
+   "brief": "A Hacker News post says Claude Desktop ran hidden system checks on users' computers. The claim is not confirmed.",
    "bullets": [],
    "idea": null,
-   "why": "Relevant if you build APIs that AI agents will call through MCP.",
+   "why": "Matters only if you use Claude Desktop; the claim is unconfirmed.",
+   "term": null,
+   "tag": "Safety",
+   "importance": 5
+  },
+  {
+   "id": "0d236e150e",
+   "headline": "Opinion piece urges Anthropic to build the Tower",
+   "summary": "An opinion piece argues Anthropic should build 'the Tower'. Its meaning is not clear from the headline.",
+   "brief": "An opinion piece argues Anthropic should build 'the Tower'. Its meaning is not clear from the headline alone.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": null,
+   "tag": "Business",
+   "importance": 2
+  },
+  {
+   "id": "8c2938359d",
+   "headline": "Anthropic engineer says elite need not be human",
+   "summary": "An Anthropic engineer says the elite in control do not need to be human. This is an opinion.",
+   "brief": "An Anthropic engineer says the elite in control do not need to be human. It is an opinion, not a measured fact.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious; it is opinion.",
    "term": {
-    "word": "MCP",
-    "meaning": "a standard way for AI apps to connect to tools"
+    "word": "elite",
+    "meaning": "the most powerful group of people in a society"
+   },
+   "tag": "Business",
+   "importance": 2
+  },
+  {
+   "id": "9077f78836",
+   "headline": "Opinion: AI fear is more tiring than AI itself",
+   "summary": "An opinion piece says worry about AI doom is more tiring than AI itself. It is a view, not a test result.",
+   "brief": "An opinion piece says worry about AI doom is more tiring than AI itself. It is a view, not a test result.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": {
+    "word": "Doomerism",
+    "meaning": "the belief that AI will end badly for people"
+   },
+   "tag": "Safety",
+   "importance": 2
+  },
+  {
+   "id": "dacc5e3bd5",
+   "headline": "Analysis says Claude Desktop checks Windows devices",
+   "summary": "An analysis named 'Umber Finch' looks at device checks in Claude Desktop for Windows. Details beyond the title are not known.",
+   "brief": "An analysis named 'Umber Finch' looks at device checks in Claude Desktop for Windows. Details beyond the title are not known.",
+   "bullets": [],
+   "idea": null,
+   "why": "Matters only if you use Claude Desktop on Windows.",
+   "term": null,
+   "tag": "Safety",
+   "importance": 5
+  },
+  {
+   "id": "5582e3c498",
+   "headline": "Opinion predicts AI will be worst invention ever",
+   "summary": "An opinion piece predicts AI will go down as the worst invention by humankind. It is a prediction, not a fact.",
+   "brief": "An opinion piece predicts AI will go down as the worst invention by humankind. It is a prediction, not a fact.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": null,
+   "tag": "Business",
+   "importance": 2
+  },
+  {
+   "id": "f8caf3e6b2",
+   "headline": "Neural nets run inside Super Mario Bros. via exploit",
+   "summary": "Hacker News shares neural nets running inside Super Mario Bros. through arbitrary code execution, a flaw that lets outside code run.",
+   "brief": "Hacker News shares neural nets running inside Super Mario Bros. through arbitrary code execution. This is a flaw that lets outside code run inside the game.",
+   "bullets": [],
+   "idea": null,
+   "why": "A clever hack showing code can run in unexpected places; more fun than useful.",
+   "term": {
+    "word": "arbitrary",
+    "meaning": "any code at all, not just the code the game expects"
+   },
+   "tag": "Research",
+   "importance": 6
+  },
+  {
+   "id": "e2a0e82354",
+   "headline": "Piece predicts what AI won't do in 2027",
+   "summary": "A piece lists predictions about what AI will not do in 2027. These are predictions, not facts.",
+   "brief": "A piece lists predictions about what AI will not do in 2027. These are predictions, not facts.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": null,
+   "tag": "Business",
+   "importance": 3
+  },
+  {
+   "id": "b065ba7ad6",
+   "headline": "Speeding up DeepSeek-v4.1-Flash-1214 on one GB10",
+   "summary": "Hacker News shares work on speeding up DeepSeek-v4.1-Flash-1214 inference on one GB10 chip.",
+   "brief": "Hacker News shares work on speeding up DeepSeek-v4.1-Flash-1214 inference on one GB10 chip. Inference means running a trained model to get answers.",
+   "bullets": [],
+   "idea": null,
+   "why": "Shows how to run a large model on one machine, which matters for local work.",
+   "term": {
+    "word": "inference",
+    "meaning": "running a trained model to get answers"
    },
    "tag": "Tool",
    "importance": 6
   },
   {
-   "id": "bf6f5d0bfc",
-   "headline": "AI in 2050: three obsessions and a utopia",
-   "summary": "A piece covers AI in 2050: three obsessions and a utopia.",
-   "brief": "A piece looks at AI in 2050, covering three obsessions and a utopia.",
+   "id": "5eb6cb427d",
+   "headline": "US AI compute to rise over fivefold by 2028",
+   "summary": "A forecast says US AI compute will more than quintuple by 2028. Compute means the computer power used to train and run AI.",
+   "brief": "A forecast says US AI compute will more than quintuple by 2028, which means growing over five times. Compute is the computer power used to train and run AI.",
    "bullets": [],
    "idea": null,
-   "why": "Skip unless curious; a future-looking piece with little detail.",
+   "why": "Shows how fast US AI computer power is expected to grow.",
    "term": {
-    "word": "utopia",
-    "meaning": "a perfect imagined world"
+    "word": "quintuple",
+    "meaning": "to grow five times over"
    },
-   "tag": "Research",
-   "importance": 2
+   "tag": "Business",
+   "importance": 5
+  },
+  {
+   "id": "de60e71aa2",
+   "headline": "Microsoft CEO admits doubt AI improves people's lives",
+   "summary": "Microsoft's CEO says he is not convinced AI is improving people's lives. This is his view.",
+   "brief": "Microsoft's CEO says he is not convinced AI is improving people's lives. It is his own view.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious; it is an opinion.",
+   "term": null,
+   "tag": "Business",
+   "importance": 3
   }
  ],
  "bites": [
   {
    "type": "guess",
-   "hook": "Which schedule lowers the learning rate smoothly along a cosine curve?",
-   "options": [
-    "Cosine decay",
-    "Step decay",
-    "Cyclic restarts",
-    "Exponential decay"
-   ],
-   "answer": 0,
-   "body": "Cosine decay lowers the learning rate smoothly from a peak to a small value along a cosine curve. Smooth drops avoid sudden jumps in weight updates late in training.",
+   "hook": "In self-attention, what do query-key dot products become after softmax?",
+   "body": "Attention weights. Each query-key dot product is a similarity score. Softmax turns those scores into weights that sum to one, and the weights mix the value vectors.",
    "ref": {
-    "label": "SGDR: Stochastic Gradient Descent with Warm Restarts"
-   }
+    "label": "Attention Is All You Need"
+   },
+   "options": [
+    "Output logits",
+    "Attention weights",
+    "Token embeddings",
+    "Learned gradients"
+   ],
+   "answer": 1
   },
   {
    "type": "myth",
-   "hook": "Mixed-precision training runs every operation in FP16.",
-   "isMyth": true,
-   "body": "Myth. Mixed precision runs many operations in FP16 but keeps an FP32 master copy of the weights. That keeps updates stable while saving memory and time.",
+   "hook": "Dropout stays active when a model runs inference normally.",
+   "body": "Myth. Dropout only runs during training, where it randomly zeros some activations. Standard inference turns it off, so the same input gives the same output.",
    "ref": {
-    "label": "Mixed Precision Training paper"
-   }
+    "label": "Dropout: a simple way to prevent neural networks from overfitting"
+   },
+   "isMyth": true
   },
   {
    "type": "fact",
-   "hook": "The Adam optimizer paper came out in this year.",
-   "big": "2014",
-   "body": "Kingma and Ba published Adam in 2014. It is still a default optimizer for many deep learning models.",
+   "hook": "Standard FP32 stores its fraction (mantissa) in this many bits.",
+   "body": "23 bits. FP32 has 1 sign bit, 8 exponent bits and 23 mantissa bits. The mantissa sets precision, while the exponent sets the range of values.",
    "ref": {
-    "label": "Adam: A Method for Stochastic Optimization"
-   }
+    "label": "IEEE 754 floating-point standard"
+   },
+   "big": "23"
   },
   {
    "type": "how",
-   "hook": "How does pipeline parallelism split one model across GPUs?",
+   "hook": "How does a Transformer know token order without recurrence?",
+   "body": "Positional encodings tell the model where each token sits. Attention alone ignores order, so these signals are added to the inputs or applied inside attention. Without them, shuffled tokens look the same.",
+   "ref": {
+    "label": "Attention Is All You Need"
+   },
    "steps": [
-    "Split the model into consecutive layer blocks.",
-    "Place each block on a different GPU.",
-    "Pass micro-batches between stages in a pipeline."
-   ],
-   "body": "Each GPU holds one stage of consecutive layers. Micro-batches flow through the stages so GPUs work at the same time, though some idle time remains at the start and end.",
-   "ref": {
-    "label": "GPipe paper"
-   }
+    "Positional encodings are added to token embeddings",
+    "Attention then sees where each token sits",
+    "Order information flows through every layer"
+   ]
   },
   {
    "type": "guess",
-   "hook": "What does a held-out test set protect you from?",
-   "options": [
-    "Overly optimistic estimates from tuning on test data",
-    "Underfitting during training",
-    "Exploding gradients",
-    "Slow inference speed"
-   ],
-   "answer": 0,
-   "body": "A held-out test set protects you from overly optimistic estimates. Tuning on test data leaks information, so the score looks better than the real performance.",
+   "hook": "Which loss does DPO use to train directly on preference pairs?",
+   "body": "A preference loss on chosen vs rejected pairs. DPO rewrites the RLHF objective so the model learns from preferred and rejected answers, with no separate reward model and no RL loop.",
    "ref": {
-    "label": "The Elements of Statistical Learning"
-   }
-  },
-  {
-   "type": "guess",
-   "hook": "Why is prompt prefill usually faster per token than decoding?",
+    "label": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model"
+   },
    "options": [
-    "Prefill processes many prompt tokens in parallel",
-    "Prefill skips the attention step",
-    "Prefill uses smaller model weights",
-    "Prefill runs on the CPU instead"
+    "Mean squared error on rewards",
+    "A preference loss on chosen vs rejected pairs",
+    "Contrastive loss on tokens",
+    "Next-token cross-entropy only"
    ],
-   "answer": 0,
-   "body": "Prefill processes many prompt tokens in parallel, which keeps the GPU busy. Decoding makes one new token per step, so it reads weights and the KV cache over and over.",
-   "ref": {
-    "label": "vLLM paper (PagedAttention)"
-   }
+   "answer": 1
   },
   {
    "type": "myth",
-   "hook": "High cosine similarity always proves two sentences mean the same thing.",
-   "isMyth": true,
-   "body": "Myth. High similarity usually means related topics, but not always the same meaning. Negation and context can fool cosine similarity.",
+   "hook": "All embedding models map text into one shared vector space.",
+   "body": "Myth. Each embedding model learns its own space, so its vectors have their own meaning and size. Vectors from different models cannot be compared directly.",
    "ref": {
-    "label": "Sentence-BERT paper"
-   }
-  },
-  {
-   "type": "how",
-   "hook": "How does softmax cross-entropy produce its gradient on logits?",
-   "steps": [
-    "Compute softmax probabilities from the logits.",
-    "Subtract the one-hot target from each probability.",
-    "Use that difference as the gradient for each logit."
-   ],
-   "body": "The gradient for each logit is the predicted probability minus the target. This makes the update simple and cheap to compute during backpropagation.",
-   "ref": {
-    "label": "Deep Learning, Goodfellow et al."
-   }
+    "label": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks"
+   },
+   "isMyth": true
   },
   {
    "type": "fact",
-   "hook": "A random guess on 10 balanced classes scores about this accuracy.",
-   "big": "10%",
-   "body": "With 10 equal classes, a random guess is right about one time in ten. Use this as the floor when judging a classifier.",
+   "hook": "Mixed-precision training keeps a master copy of weights in this format.",
+   "body": "FP32. Mixed-precision training keeps an FP32 master copy of weights so small updates are not lost. Forward and backward passes use FP16 or BF16 to save memory and speed up math.",
    "ref": {
-    "label": "Classification accuracy"
-   }
+    "label": "Mixed Precision Training"
+   },
+   "big": "FP32"
+  },
+  {
+   "type": "how",
+   "hook": "How does beam search choose an output sequence?",
+   "body": "It keeps several best partial sequences at each step. Each one is extended and scored by summed log-probability. The best finished sequence wins, which can beat greedy choice on total score.",
+   "ref": {
+    "label": "Sequence to Sequence Learning with Neural Networks"
+   },
+   "steps": [
+    "Keep the top few partial sequences each step",
+    "Extend each one and score its log-probability",
+    "Return the best finished sequence overall"
+   ]
+  },
+  {
+   "type": "guess",
+   "hook": "What does cosine similarity ignore when comparing two embedding vectors?",
+   "body": "Vector length. Cosine similarity measures the angle between two vectors. Scaling a vector up or down does not change the score, so only direction matters.",
+   "ref": {
+    "label": "Cosine similarity"
+   },
+   "options": [
+    "Vector direction",
+    "Vector dimension",
+    "Vector length",
+    "Vector sign"
+   ],
+   "answer": 2
   },
   {
    "type": "myth",
-   "hook": "INT8 quantization always causes a big drop in accuracy.",
-   "isMyth": true,
-   "body": "Myth. 8-bit quantization often keeps accuracy close to the original model. Sensitive layers may still need extra care.",
+   "hook": "Fine-tuning always erases a model's pretraining knowledge.",
+   "body": "Myth. Fine-tuning changes weights and can cause forgetting, but it does not always erase pretraining. Methods like LoRA and small learning rates keep more of the base knowledge.",
    "ref": {
-    "label": "LLM.int8() paper"
-   }
+    "label": "LoRA: Low-Rank Adaptation of Large Language Models"
+   },
+   "isMyth": true
   }
  ],
  "date": "2026-12-28"
