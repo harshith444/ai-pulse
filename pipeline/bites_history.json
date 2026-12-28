@@ -227,5 +227,14 @@
 "Very low training loss proves a model will generalize well.",
 "On ImageNet's 1000 classes, random guessing scores about this accuracy.",
 "Why do LLM teams deduplicate their pretraining data?",
-"How does cross-attention let a decoder use encoder outputs?"
+"How does cross-attention let a decoder use encoder outputs?",
+"What does the KV cache store during autoregressive decoding?",
+"Adding more GPUs always makes training finish in direct proportion faster.",
+"The A100 packs this many FP32 CUDA cores into one GPU.",
+"How does HNSW find approximate nearest neighbors so quickly?",
+"Approximate vector search always returns less accurate results than brute force.",
+"Which optimizer decouples weight decay from the adaptive gradient update?",
+"Which link gives fast GPU-to-GPU traffic inside one NVIDIA server?",
+"Batch normalization was introduced in this year, transforming deep network training.",
+"How does gradient accumulation mimic a bigger batch on one GPU?"
 ]

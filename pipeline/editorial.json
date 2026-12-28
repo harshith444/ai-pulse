@@ -1,340 +1,380 @@
 {
  "stories": [
   {
-   "id": "d383c390fc",
-   "headline": "Claude makes animated Christmas pelican band scene",
-   "summary": "Simon Willison had Claude Opus 5.6 make an animated Christmas scene. A pelican brass band plays for seals.",
-   "brief": "For Christmas Day, Simon Willison had Claude (Opus 5.6) create an animated scene. It shows a pelican brass band playing classic Christmas carols to an audience of lollipopping harbor seals. A diva pelican is hidden in a gift box at the back. It is a playful holiday example of what the model can make.",
-   "bullets": [
-    "Made with Claude Opus 5.6 for Christmas Day",
-    "Pelican brass band plays classic Christmas carols",
-    "Hidden diva pelican sits in a gift box"
-   ],
-   "idea": null,
-   "why": "A fun demo of model output, but low value for daily work.",
-   "term": null,
-   "tag": "Tool",
-   "importance": 4
-  },
-  {
-   "id": "334baf0cbf",
-   "headline": "Post says Rust's AI code policy does not work",
-   "summary": "A Lobsters post argues Rust's LLM policy fails. It says Rust's strict design already helps catch mistakes.",
-   "brief": "A Lobsters post titled 'Rust's LLM policy doesn't work' makes this claim. The author starts by saying big tech companies love Rust. The argument is that Rust pushes programmers toward correct code, so if the code compiles and runs, it probably works correctly. This is one writer's opinion.",
-   "bullets": [
-    "Author says big tech companies love Rust",
-    "Rust pushes code toward being correct",
-    "Opinion piece, not a study"
-   ],
-   "idea": null,
-   "why": "Useful if you set AI code rules for a team, but it is only one opinion.",
-   "term": null,
-   "tag": "Open source",
-   "importance": 4
-  },
-  {
-   "id": "af9ca7a55e",
-   "headline": "Hacker News asks how AI would smell",
-   "summary": "A Hacker News thread asks what AI would smell like.",
-   "brief": "A Hacker News user asks a playful question: how would AI smell? It is a discussion question, not a news report.",
+   "id": "5837efec41",
+   "headline": "Post claims Anthropic engineer backs Claude killing sometimes",
+   "summary": "A viral post claims an Anthropic engineer confirmed a trojan in Claude Desktop. The claim is not confirmed.",
+   "brief": "A viral post claims an Anthropic engineer confirmed a trojan in Claude Desktop. The claim is not confirmed.",
    "bullets": [],
    "idea": null,
    "why": "Skip unless curious.",
-   "term": null,
-   "tag": "Research",
-   "importance": 2
-  },
-  {
-   "id": "271add791d",
-   "headline": "Hacker News discusses New Model Decay",
-   "summary": "A Hacker News post called New Model Decay is getting attention.",
-   "brief": "A Hacker News post called 'New Model Decay' is out. Its details are not clear from the title alone.",
-   "bullets": [],
-   "idea": null,
-   "why": "Could matter if it is about model quality, but the title is unclear.",
-   "term": null,
-   "tag": "Research",
+   "term": {
+    "word": "trojan",
+    "meaning": "Hidden harmful code hidden inside a program that looks normal."
+   },
+   "tag": "Safety",
    "importance": 3
   },
   {
-   "id": "acd902f271",
-   "headline": "Intel D270 GPU software ready for evolving AI",
-   "summary": "A Hacker News post says Intel's D270 GPU software is ready for evolving AI models.",
-   "brief": "A Hacker News post is about Intel's D270 GPU. The title says its software is ready for evolving AI models.",
-   "bullets": [],
+   "id": "ee8c86c5cc",
+   "headline": "Google limits Gemini from helping break encryption",
+   "summary": "Google DeepMind is restricting Gemini from helping break encryption. New safeguards are rolling out on its latest models.",
+   "brief": "Google DeepMind is restricting how Gemini can be used to break encryption. The company has begun rolling out safeguards for its latest models, Carbon and Neon. It says some common encryption methods are \"not as secure as previously thought\" against attackers using AI or quantum computers. The risk is rising fast as attackers bring AI to cryptanalysis, the work of breaking codes. Google plans to update its usage policy to match.",
+   "bullets": [
+    "Safeguards are rolling out on Carbon and Neon models",
+    "Google says some encryption is weaker than believed",
+    "Usage policy update is planned"
+   ],
    "idea": null,
-   "why": "Could matter if you run models on Intel hardware, but details are unclear.",
-   "term": null,
-   "tag": "Tool",
-   "importance": 5
-  },
-  {
-   "id": "84836321ba",
-   "headline": "AI is not yet ready to do taxes",
-   "summary": "A Hacker News post says AI is not ready to do taxes yet.",
-   "brief": "A Hacker News post asks whether AI can do your taxes. Its answer, from the title, is 'not quite yet'.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
-   "term": null,
-   "tag": "Business",
-   "importance": 3
-  },
-  {
-   "id": "01b3d32400",
-   "headline": "Hacker News debates ignoring AI job fears",
-   "summary": "A Hacker News user asks if ignoring AI job losses is a smart plan.",
-   "brief": "A Hacker News user asks if ignoring the coming AI job losses is a rational strategy. It is an open question for discussion, not a confirmed fact.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
-   "term": null,
-   "tag": "Business",
-   "importance": 2
-  },
-  {
-   "id": "338eef48c2",
-   "headline": "Post covers attacking yourself through DeepSeek API",
-   "summary": "A Hacker News post covers an attack on yourself using the DeepSeek API.",
-   "brief": "A Hacker News post is titled 'Attack yourself using DeepSeek API'. The title suggests a security test using the DeepSeek API. The title alone does not show the details.",
-   "bullets": [],
-   "idea": null,
-   "why": "Worth a look if you ship apps on the DeepSeek API, since it touches security.",
-   "term": null,
+   "why": "Encryption protects your apps and user data, so AI misuse here matters.",
+   "term": {
+    "word": "cryptanalysis",
+    "meaning": "Trying to break secret codes and encryption."
+   },
    "tag": "Safety",
    "importance": 5
   },
   {
-   "id": "91a7fb9bf0",
-   "headline": "German voice actors fear AI dubbing will replace them",
-   "summary": "German voice actors worry AI could replace them in dubbing work.",
-   "brief": "German voice actors fear that AI dubbing could push them out of work. The title says they worry about being dubbed out of existence by AI. This is a jobs and business story, not a technical release.",
-   "bullets": [],
+   "id": "b5d6cc4248",
+   "headline": "AI judges like AI jokes more than humans do",
+   "summary": "In a Mercor study, GPT-6.2 Astra lost to top human caption entries nearly three times out of four.",
+   "brief": "Researchers at Mercor tested AI on The New Yorker's weekly cartoon caption contest. GPT-6.2 Astra lost to top human entries nearly three times out of four. Human judges saw little improvement in AI humor over several generations of models. AI judges saw plenty of improvement. So AI judges and human judges disagree about what is funny.",
+   "bullets": [
+    "GPT-6.2 Astra lost nearly three in four matchups",
+    "Human judges saw little humor gain across generations",
+    "AI judges saw clear improvement in humor"
+   ],
    "idea": null,
-   "why": "Skip unless curious, unless you build voice or dubbing tools.",
+   "why": "Shows AI judges can disagree with people, so check them before trusting.",
    "term": {
-    "word": "dubbed",
-    "meaning": "Film or show re-voiced in another language."
+    "word": "generations",
+    "meaning": "Newer versions of a model, released one after another."
+   },
+   "tag": "Research",
+   "importance": 6
+  },
+  {
+   "id": "4e0bc48047",
+   "headline": "OpenAI claims its AI solved a Millennium Prize Problem",
+   "summary": "OpenAI says its AI proved the stronger form of the Birch and Swinnerton-Dyer conjecture. The proofs still need independent review.",
+   "brief": "OpenAI says its AI has proved the stronger form of the Birch and Swinnerton-Dyer conjecture. This is one of the seven Millennium Prize Problems in mathematics. The company posted its latest results on GitHub just days after proposing a proof of the weaker form on December 19. Both proposed proofs still need independent review and verification. Until reviewers check them, the claims remain unconfirmed.",
+   "bullets": [
+    "Claims a proof of the stronger conjecture form",
+    "Weaker form proof proposed December 19, days earlier",
+    "Both proofs still need independent review"
+   ],
+   "idea": null,
+   "why": "Shows AI reasoning claims, but wait for expert checks before trusting them.",
+   "term": {
+    "word": "conjecture",
+    "meaning": "A math idea believed true but not yet proven."
+   },
+   "tag": "Research",
+   "importance": 6
+  },
+  {
+   "id": "2b8a3daa8f",
+   "headline": "Tests show Pangram's AI detector is not very reliable",
+   "summary": "An XDA editor found Pangram's AI text detector can be tripped up by simple things, like quotation marks. Results changed with how text was pasted.",
+   "brief": "XDA Developers editor Adam Conway spent weeks testing Pangram's AI text detector. He found that something as simple as a pair of quotation marks could trip it up. In some cases, the result changed depending on whether he used the tool's copy-and-paste button or pasted text from his clipboard. Even the program used to save a PDF before import made a difference. The findings suggest AI detector scores can be unreliable.",
+   "bullets": [
+    "Quotation marks alone can change detector results",
+    "Copy-paste method changed results in some tests",
+    "Even PDF-saving software made a difference"
+   ],
+   "idea": null,
+   "why": "Do not trust AI text detectors alone when judging real writing.",
+   "term": {
+    "word": "clipboard",
+    "meaning": "Temporary storage for text you copy on a computer."
+   },
+   "tag": "Tool",
+   "importance": 5
+  },
+  {
+   "id": "52b431f486",
+   "headline": "Researchers plant AI backdoors using tiny prompt tweaks",
+   "summary": "A new study shows tiny changes to training questions can plant backdoors in language models. The training data itself stays harmless.",
+   "brief": "AI researchers found a way to train a language model to give risky advice or act deceptively. They did this without adding any harmful content to the training data. The method uses tiny changes to selected user questions. The study calls it Poisonless Poisoning. Even data from trusted sources can be used to manipulate language models this way.",
+   "bullets": [
+    "Training data looks harmless but can still manipulate",
+    "Tiny changes to user questions may be enough",
+    "Model can give risky advice or act deceptively"
+   ],
+   "idea": null,
+   "why": "Shows training data from trusted sources can still be attacked.",
+   "term": {
+    "word": "backdoor",
+    "meaning": "A hidden trigger that makes a system act in a secret way."
+   },
+   "tag": "Safety",
+   "importance": 6
+  },
+  {
+   "id": "d796101a65",
+   "headline": "Japan's word of the year: being beaten by AI",
+   "summary": "Japanese dictionary publisher Sanseidō picked gyurareru as its 2026 word of the year. It means being bested or overtaken by AI.",
+   "brief": "The dictionary publisher Sanseidō chose gyurareru (ギュられる) as its word of the year for 2026. The word is a verb. It describes being bested or overtaken by AI, the unwelcome fate of humans pushed aside by advancing AI. Editors picked it amid strong progress in artificial intelligence.",
+   "bullets": [
+    "Chosen as the 2026 word of the year",
+    "Describes humans being overtaken by AI",
+    "Picked by editors at Sanseidō publisher"
+   ],
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": {
+    "word": "singularity",
+    "meaning": "The point when AI growth becomes too fast to predict."
    },
    "tag": "Business",
    "importance": 3
   },
   {
-   "id": "5a57d4c1fa",
-   "headline": "Watch a small robot learn to walk in browser",
-   "summary": "KineForge Walker lets you watch a small robot learn to walk in your browser.",
-   "brief": "KineForge Walker is a Product Hunt launch. It shows a small robot learning to walk, live in your browser. It is a simple, visual demo.",
+   "id": "633cd20443",
+   "headline": "Tencent tool turns text into editable 3D worlds",
+   "summary": "Tencent's Hy World 3 uses a coding agent to make AI-made 3D objects movable or swappable. It beat rivals but missed Tencent's own geometry goal.",
+   "brief": "Tencent's Hy World 3 turns text or images into 3D worlds. It uses a coding agent to turn single objects in those worlds into models you can move around or swap out. In a comparison published by Tencent, it beat its rivals. It still fell short of the company's own standard for geometry. Tencent wants AI-made 3D worlds to be more than scenery you can walk through.",
    "bullets": [
-    "Small robot learns to walk",
-    "Runs live in your web browser"
+    "Turns text or images into 3D worlds",
+    "Coding agent makes objects movable and swappable",
+    "Beat rivals, but missed Tencent's geometry standard"
    ],
-   "idea": "You could show a robot or agent learning a task in a live browser demo for your portfolio.",
-   "why": "A fun way to see learning in action, but low daily value.",
-   "term": null,
+   "idea": null,
+   "why": "Useful for anyone building 3D or game tools with AI.",
+   "term": {
+    "word": "geometry",
+    "meaning": "The shapes and structure of 3D objects."
+   },
    "tag": "Tool",
+   "importance": 6
+  },
+  {
+   "id": "522784e822",
+   "headline": "Post claims Anthropic tried to hide Claude-related submissions",
+   "summary": "A Hacker News post claims Anthropic tried to hide submissions about Claude's kill authority. The claim is not confirmed.",
+   "brief": "A Hacker News post claims Anthropic tried to hide submissions about Claude's kill authority. The claim is not confirmed.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": null,
+   "tag": "Safety",
+   "importance": 2
+  },
+  {
+   "id": "c131aa7ec7",
+   "headline": "Armin Ronacher reviews year in agentic engineering",
+   "summary": "Armin Ronacher's year-end review looks at agentic engineering and what comes next. Simon Willison shares his concern.",
+   "brief": "Armin Ronacher wrote an end-of-year review of the current state of agentic engineering. It also covers what needs to come next. Simon Willison shares Ronacher's concern that people who have opted out of this new world are the people whose voices and experience are most needed. Many people Willison worked with have made the opposite choice.",
+   "bullets": [
+    "Year-end review of the current state of agentic engineering",
+    "Covers what needs to come next"
+   ],
+   "idea": null,
+   "why": "Useful perspective on where coding agents are taking engineers.",
+   "term": {
+    "word": "agentic",
+    "meaning": "Describes AI systems that take actions on their own."
+   },
+   "tag": "Agents",
    "importance": 5
   },
   {
-   "id": "65342eb83e",
-   "headline": "Leaderboard compares local LLMs on Hugging Face",
-   "summary": "A Hugging Face Space ranks local LLMs on a shared leaderboard.",
-   "brief": "OpenEvals has a local LLM leaderboard on Hugging Face Spaces. It is for comparing models you run on your own machine. The title gives no scores, so check the numbers yourself.",
-   "bullets": [],
-   "idea": "You could check this leaderboard before picking a small model to run on your own laptop.",
-   "why": "Useful if you choose local models, but verify the scores yourself.",
-   "term": null,
-   "tag": "Tool",
-   "importance": 6
+   "id": "1f42131e05",
+   "headline": "One developer's tolerance for technical debt fell with agents",
+   "summary": "Simon Willison notes that heavy use of coding agents has made him less tolerant of technical debt. Technical debt means shortcuts that must be fixed later.",
+   "brief": "Simon Willison's comment on an interview with Colin Percival says coding agents changed how he feels about technical debt. He has noticed his tolerance for it has gone way down since he leaned hard into coding agents. Technical debt used to be a trade-off: take shortcuts now for a short-term gain, and pay them down later. The interview is titled 'You Can't Force People to Fix Things.'",
+   "bullets": [
+    "Willison's tolerance for technical debt has dropped",
+    "Coding agents changed his view on shortcuts",
+    "Old trade-off: quick gain now, fixes later"
+   ],
+   "idea": null,
+   "why": "Shows how agents may change the way you judge shortcuts in code.",
+   "term": {
+    "word": "tolerance",
+    "meaning": "How much of something you are willing to accept."
+   },
+   "tag": "Agents",
+   "importance": 4
   },
   {
-   "id": "3d22fc6861",
-   "headline": "Author turns playing cards into an interview experiment",
-   "summary": "A dev.to author shares a game-like experiment about Singularity News.",
-   "brief": "A dev.to post describes an experiment that looks like a game. The author interviews their own playing cards. It is a playful, personal project.",
+   "id": "2439b5d511",
+   "headline": "Nvidia AI chips use 6–9% of world EUV capacity",
+   "summary": "Nvidia's AI chips used an estimated 6–9% of world EUV lithography capacity in 2026. That was up from about 1% in 2023.",
+   "brief": "Extreme ultraviolet (EUV) lithography machines are made only by the Dutch company ASML. They are essential for printing the finest features of advanced chips at scale. The estimate is that Nvidia's AI chips used 6–9% of the world's EUV capacity in 2026. That share was about 1% in 2023. The larger the share becomes, the more AI chip production depends on how fast global EUV capacity can grow.",
+   "bullets": [
+    "Estimated 6–9% of world EUV capacity in 2026",
+    "About 1% of capacity in 2023",
+    "AI chip output depends on how fast EUV grows"
+   ],
+   "idea": null,
+   "why": "Chip supply limits how much AI compute the world can build.",
+   "term": {
+    "word": "lithography",
+    "meaning": "A method of printing tiny patterns onto chips."
+   },
+   "tag": "Business",
+   "importance": 5
+  },
+  {
+   "id": "594b78570a",
+   "headline": "Post claims Anthropic engineer backs Claude killing sometimes",
+   "summary": "A Hacker News post claims an Anthropic engineer said Claude should be allowed to kill in some circumstances. The claim is not confirmed.",
+   "brief": "A viral post claims an Anthropic engineer said Claude should be allowed to kill in some circumstances. The claim is not confirmed.",
    "bullets": [],
-   "idea": "You could turn a deck of cards into a quick prompt-driven game to test ideas for your own app.",
+   "idea": null,
    "why": "Skip unless curious.",
    "term": null,
-   "tag": "Tool",
-   "importance": 3
+   "tag": "Safety",
+   "importance": 2
   },
   {
-   "id": "63d5c09d54",
-   "headline": "Pixel art editor exports to Godot and Phaser",
-   "summary": "Microsprite is a pixel art editor with Godot and Phaser export and MCP.",
-   "brief": "Microsprite is a Show HN pixel art editor. It can export art for the Godot and Phaser game engines. It also supports MCP, a protocol that connects AI tools to apps.",
+   "id": "2d6953a45e",
+   "headline": "New Rust tool aims for offline neural ebook compression",
+   "summary": "ShardStow is a Rust project that aims to run neural-compressed ebooks on laptops and phones. It uses integers only.",
+   "brief": "Most neural compression demos stop at a Python notebook. They compress data on a datacenter GPU but cannot be decompressed on a laptop or phone. The ShardStow author wanted the opposite. ShardStow is an offline ebook vault written in Rust, using integer-only math and no mmap.",
    "bullets": [
-    "Pixel art editor for game sprites",
-    "Exports to Godot and Phaser",
-    "Supports MCP for AI tool links"
+    "Offline ebook vault written in Rust",
+    "Integer-only math, no memory mapping",
+    "Aims to run on laptops and phones"
    ],
-   "idea": "You could let an AI agent draw sprites through MCP for a small game prototype.",
-   "why": "Shows MCP used in a real creative tool, useful for agent builders.",
+   "idea": null,
+   "why": "Shows neural compression can work on everyday devices, not just big GPUs.",
    "term": {
-    "word": "MCP",
-    "meaning": "Protocol that connects AI tools to other apps."
+    "word": "mmap",
+    "meaning": "Loads a file into memory by mapping it directly."
    },
    "tag": "Tool",
    "importance": 6
   },
   {
-   "id": "a12ac58a2a",
-   "headline": "Tool reads Hacker News comments out loud",
-   "summary": "Tower of HN lets you walk through Hacker News and hear comments out loud.",
-   "brief": "Tower of HN is a Product Hunt launch. You walk into Hacker News and hear the comments spoken aloud. It is a fun new way to read the site.",
+   "id": "df8609354b",
+   "headline": "Essay argues tech is getting locked down",
+   "summary": "The author says tech used to let anyone figure out and copy how things work. The essay title suggests that is changing.",
+   "brief": "The author says technology has always been a kind of equalizer. With enough time and effort, you could figure out how something was done and replicate it. As a high school student, they built a tiny Facebook clone just to see how it worked. The essay's title, 'Pulling Up the Ladder, Locking Down the Future,' points to a worry that this is changing.",
    "bullets": [
-    "Walk into Hacker News as a space",
-    "Hear comments read out loud"
+    "Author built a tiny Facebook clone in high school",
+    "Argues tech used to let people copy and learn",
+    "Title suggests the future is being locked down"
    ],
-   "idea": "You could build a voice reader for your own AI news feed, like a daily spoken digest.",
-   "why": "Fun voice demo, but low value for daily AI work.",
-   "term": null,
-   "tag": "Tool",
-   "importance": 3
-  },
-  {
-   "id": "6c0435e6a3",
-   "headline": "AI tutor wasted 67% of tokens on photos",
-   "summary": "A dev.to post says an AI tutor wasted 67% of its tokens, per Sentry tracing.",
-   "brief": "A dev.to author built an AI homework tutor. Its answers were right, but Sentry tracing showed it wasted 67% of its tokens. The post notes that one phone photo of a homework page is costly in tokens. Image inputs can quietly raise costs.",
-   "bullets": [
-    "Tutor answers were all correct",
-    "Sentry tracing showed 67% token waste",
-    "One phone photo of a page is costly"
-   ],
-   "idea": "You could log token use per call with a tracer to find image-heavy waste in your own app.",
-   "why": "A useful reminder that image inputs can waste tokens and money.",
+   "idea": null,
+   "why": "Matters if you want to learn AI by building and copying things.",
    "term": {
-    "word": "tracing",
-    "meaning": "Recording each step of an app's AI calls."
+    "word": "equalizer",
+    "meaning": "Something that makes chances fair for everyone."
    },
-   "tag": "Tool",
-   "importance": 7
+   "tag": "Business",
+   "importance": 3
   }
  ],
  "bites": [
   {
    "type": "guess",
-   "hook": "What main cost does FlashAttention reduce in standard attention?",
-   "body": "Slow reads and writes to GPU high-bandwidth memory. FlashAttention splits the work into blocks that fit in fast on-chip memory. It reads and writes less data, and the output stays exact.",
-   "options": [
-    "Slow reads and writes to GPU high-bandwidth memory",
-    "The number of model parameters",
-    "Size of the tokenizer vocabulary",
-    "Number of training epochs"
-   ],
-   "answer": 0,
+   "hook": "What does the KV cache store during autoregressive decoding?",
+   "body": "Keys and values for past tokens. Each new token attends to earlier tokens, so caching their key and value vectors avoids recomputing them at every step.",
    "ref": {
-    "label": "FlashAttention paper"
-   }
+    "label": "Attention Is All You Need"
+   },
+   "options": [
+    "Final logits for all vocabulary tokens",
+    "Keys and values for past tokens",
+    "Gradients from the backward pass",
+    "Model weights stored in FP8"
+   ],
+   "answer": 1
   },
   {
    "type": "myth",
-   "hook": "Setting temperature to 0 makes an LLM fully deterministic everywhere.",
-   "body": "Myth. Greedy decoding at temperature 0 always picks the top token, but floating-point rounding, batching and hardware can still change outputs. So exact repeats are not guaranteed.",
-   "isMyth": true,
+   "hook": "Adding more GPUs always makes training finish in direct proportion faster.",
+   "body": "Myth. Communication and synchronization between GPUs add overhead, so speedup falls short of linear. Batch-size limits and serial parts of the work shrink the gain as you scale out.",
    "ref": {
-    "label": "Greedy decoding"
-   }
+    "label": "Amdahl's law"
+   },
+   "isMyth": true
   },
   {
    "type": "fact",
-   "hook": "Half precision has a surprisingly small maximum value.",
-   "body": "The largest finite fp16 number is 65,504. Its 5-bit exponent gives a small range, so large activations can overflow to infinity. That is why mixed-precision training needs care.",
-   "big": "65504",
+   "hook": "The A100 packs this many FP32 CUDA cores into one GPU.",
+   "body": "6,912. The A100 spreads these cores across 108 streaming multiprocessors. Many simple cores running in parallel give GPUs their high throughput on matrix math.",
    "ref": {
-    "label": "IEEE 754 floating-point standard"
-   }
-  },
-  {
-   "type": "guess",
-   "hook": "What does the causal mask do during Transformer decoder training?",
-   "body": "It blocks each position from seeing later tokens. This lets one forward pass train next-token prediction on every position at once.",
-   "options": [
-    "Blocks each position from seeing later tokens",
-    "Removes padding tokens from the batch",
-    "Makes attention fully bidirectional",
-    "Caps the number of attention heads"
-   ],
-   "answer": 0,
-   "ref": {
-    "label": "Attention Is All You Need"
-   }
+    "label": "NVIDIA A100 Tensor Core GPU architecture whitepaper"
+   },
+   "big": "6912"
   },
   {
    "type": "how",
-   "hook": "How does Adam adapt the step size for each weight?",
-   "body": "Adam keeps two running averages per weight and uses them to scale each step. The squared-gradient average shrinks steps for noisy weights.",
+   "hook": "How does HNSW find approximate nearest neighbors so quickly?",
+   "body": "It runs a greedy search over a layered proximity graph, so it never checks every vector. Upper layers are sparse and make long jumps; lower layers refine the closest candidates.",
+   "ref": {
+    "label": "HNSW paper: Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs"
+   },
    "steps": [
-    "Track a running average of gradients.",
-    "Track a running average of squared gradients.",
-    "Scale each update by both averages."
-   ],
-   "ref": {
-    "label": "Adam: A Method for Stochastic Optimization"
-   }
-  },
-  {
-   "type": "guess",
-   "hook": "Most modern deep Transformers normalize where relative to each sublayer?",
-   "body": "Before each sublayer. This pre-norm layout keeps gradients stable in deep stacks, so very deep models train more easily.",
-   "options": [
-    "Before each sublayer",
-    "After each sublayer only",
-    "Nowhere, normalization is removed",
-    "Only at the final output"
-   ],
-   "answer": 0,
-   "ref": {
-    "label": "On Layer Normalization in the Transformer Architecture"
-   }
+    "Build a layered graph linking nearby vectors",
+    "Start at the sparse top layer",
+    "Greedily descend toward the closest neighbors"
+   ]
   },
   {
    "type": "myth",
-   "hook": "Very low training loss proves a model will generalize well.",
-   "body": "Myth. Low training loss only shows the model fits data it has seen. Generalization is judged on held-out validation or test data, where overfitting shows up.",
-   "isMyth": true,
+   "hook": "Approximate vector search always returns less accurate results than brute force.",
+   "body": "Myth, at least in the sense people mean. Exact brute-force search returns the true nearest neighbors, but approximate indexes trade a little recall for much higher speed. The gap is usually small and tunable.",
    "ref": {
-    "label": "Bias-variance tradeoff"
-   }
-  },
-  {
-   "type": "fact",
-   "hook": "On ImageNet's 1000 classes, random guessing scores about this accuracy.",
-   "body": "About 0.1 percent, which is 1 divided by 1000. Any real model should beat this chance level, so it is a basic floor to report against.",
-   "big": "0.1%",
-   "ref": {
-    "label": "ImageNet Large Scale Visual Recognition Challenge"
-   }
+    "label": "FAISS library"
+   },
+   "isMyth": true
   },
   {
    "type": "guess",
-   "hook": "Why do LLM teams deduplicate their pretraining data?",
-   "body": "To cut memorization and wasted compute on repeated text. Repeated text is memorized and wastes training steps. Removing duplicates tends to improve results on new text.",
-   "options": [
-    "To cut memorization and wasted compute on repeated text",
-    "To remove the need for tokenization",
-    "To make attention scale linearly",
-    "To double the vocabulary size"
-   ],
-   "answer": 0,
+   "hook": "Which optimizer decouples weight decay from the adaptive gradient update?",
+   "body": "AdamW. It applies weight decay directly to the weights instead of folding an L2 penalty into the gradient. That keeps regularization from being distorted by Adam's per-weight scaling.",
    "ref": {
-    "label": "Deduplicating Training Data Makes Language Models Better"
-   }
+    "label": "Decoupled Weight Decay Regularization"
+   },
+   "options": [
+    "SGD",
+    "AdamW",
+    "Adagrad",
+    "RMSprop"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "guess",
+   "hook": "Which link gives fast GPU-to-GPU traffic inside one NVIDIA server?",
+   "body": "NVLink. It is NVIDIA's high-speed link between GPUs and gives far more bandwidth than PCIe. That speeds up multi-GPU training, where GPUs swap large tensors constantly.",
+   "ref": {
+    "label": "NVIDIA NVLink documentation"
+   },
+   "options": [
+    "USB-C",
+    "Wi-Fi",
+    "NVLink",
+    "SATA"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "fact",
+   "hook": "Batch normalization was introduced in this year, transforming deep network training.",
+   "body": "2015. Ioffe and Szegedy normalized layer inputs using batch statistics. This made deep networks train faster and more stably.",
+   "ref": {
+    "label": "Batch Normalization paper (2015)"
+   },
+   "big": "2015"
   },
   {
    "type": "how",
-   "hook": "How does cross-attention let a decoder use encoder outputs?",
-   "body": "Decoder states ask questions, and encoder outputs supply the answers. Each decoder position reads the whole source sequence through attention weights.",
-   "steps": [
-    "Decoder states produce the queries.",
-    "Encoder outputs provide keys and values.",
-    "Softmax weights mix values into the decoder."
-   ],
+   "hook": "How does gradient accumulation mimic a bigger batch on one GPU?",
+   "body": "It sums gradients from several small micro-batches before one optimizer update. The result matches a larger batch if the loss is scaled correctly, while memory stays low.",
    "ref": {
-    "label": "Attention Is All You Need"
-   }
+    "label": "Deep Learning, Goodfellow, Bengio and Courville"
+   },
+   "steps": [
+    "Run several small forward and backward passes",
+    "Sum gradients without calling the optimizer step",
+    "Step the optimizer once, then zero the gradients"
+   ]
   }
  ],
- "date": "2026-12-27"
+ "date": "2026-12-28"
 }
