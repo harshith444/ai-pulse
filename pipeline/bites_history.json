@@ -236,5 +236,15 @@
 "Which optimizer decouples weight decay from the adaptive gradient update?",
 "Which link gives fast GPU-to-GPU traffic inside one NVIDIA server?",
 "Batch normalization was introduced in this year, transforming deep network training.",
-"How does gradient accumulation mimic a bigger batch on one GPU?"
+"How does gradient accumulation mimic a bigger batch on one GPU?",
+"Which schedule lowers the learning rate smoothly along a cosine curve?",
+"Mixed-precision training runs every operation in FP16.",
+"The Adam optimizer paper came out in this year.",
+"How does pipeline parallelism split one model across GPUs?",
+"What does a held-out test set protect you from?",
+"Why is prompt prefill usually faster per token than decoding?",
+"High cosine similarity always proves two sentences mean the same thing.",
+"How does softmax cross-entropy produce its gradient on logits?",
+"A random guess on 10 balanced classes scores about this accuracy.",
+"INT8 quantization always causes a big drop in accuracy."
 ]
