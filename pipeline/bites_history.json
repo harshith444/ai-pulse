@@ -256,5 +256,15 @@
 "Mixed-precision training keeps a master copy of weights in this format.",
 "How does beam search choose an output sequence?",
 "What does cosine similarity ignore when comparing two embedding vectors?",
-"Fine-tuning always erases a model's pretraining knowledge."
+"Fine-tuning always erases a model's pretraining knowledge.",
+"Which three kinds of capabilities can an MCP server expose to a client?",
+"Softmax outputs can be negative when the input logits are negative.",
+"Four-bit integers have this many distinct values.",
+"How does instruction tuning turn a base model into an assistant?",
+"Why can a model score high on a benchmark it never really solved?",
+"How does the reparameterization trick make sampling trainable?",
+"Raising temperature above 1 makes LLM outputs more focused.",
+"What limit did Minsky and Papert show for single-layer perceptrons in 1969?",
+"What does hybrid search combine in a retrieval system?",
+"GPT-3, released in 2020, had roughly this many parameters."
 ]

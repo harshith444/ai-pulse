@@ -1,55 +1,25 @@
 {
  "stories": [
   {
-   "id": "594b78570a",
-   "headline": "Viral post quotes Anthropic engineer on Claude killing",
-   "summary": "A viral post claims an Anthropic engineer said Claude should be allowed to kill in some circumstances. The claim is not confirmed.",
-   "brief": "A viral post claims an Anthropic engineer said Claude should be allowed to kill in some circumstances. The claim is not confirmed, so treat it as unverified.",
+   "id": "5837efec41",
+   "headline": "Post claims Anthropic engineer put trojan in Claude Desktop",
+   "summary": "A post on X claims an Anthropic engineer put a trojan in Claude Desktop. The claim is not confirmed.",
+   "brief": "A post on X claims an Anthropic engineer put a trojan in Claude Desktop. The claim is not confirmed, and no other details are known yet.",
    "bullets": [],
    "idea": null,
-   "why": "Skip unless curious; the quote is unconfirmed.",
-   "term": {
-    "word": "circumstances",
-    "meaning": "the conditions or situations around an event"
-   },
-   "tag": "Safety",
-   "importance": 4
-  },
-  {
-   "id": "6d30b833ec",
-   "headline": "Page asks if Claude trojan ran on your device",
-   "summary": "A Hacker News page asks readers to check whether a Claude trojan ran on their device. The claim is not confirmed.",
-   "brief": "A Hacker News page asks readers to check whether a Claude trojan ran on their device. The claim is not confirmed.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious; the claim is unconfirmed.",
+   "why": "Skip unless curious, but unconfirmed security claims are worth a quick check if you use the app.",
    "term": {
     "word": "trojan",
-    "meaning": "harmful software hidden inside something that looks safe"
-   },
-   "tag": "Safety",
-   "importance": 4
-  },
-  {
-   "id": "9f18919265",
-   "headline": "Mistral AI breach: users told to change logins",
-   "summary": "Mistral AI says it had a security breach. It asks users to rotate their credentials, which means changing their login details.",
-   "brief": "Mistral AI says it had a security breach. It asks users to rotate their credentials, meaning they should change their login details.",
-   "bullets": [],
-   "idea": null,
-   "why": "Matters if you use Mistral; change your login details now.",
-   "term": {
-    "word": "credentials",
-    "meaning": "login details like passwords or keys that prove who you are"
+    "meaning": "harmful code hidden inside software that looks safe"
    },
    "tag": "Safety",
    "importance": 5
   },
   {
-   "id": "e2333778a8",
-   "headline": "Story looks at how a DeepSeek engineer thinks",
-   "summary": "A Hacker News story is titled 'The Mind of a DeepSeek Engineer'. It is about how one DeepSeek engineer thinks.",
-   "brief": "A Hacker News story is titled 'The Mind of a DeepSeek Engineer'. Its focus is how one DeepSeek engineer thinks, based on the title.",
+   "id": "92c771ae9b",
+   "headline": "New Fraude page titled Anthropic Wall of Shame",
+   "summary": "A page titled Fraude - Anthropic Wall of Shame was shared on Hacker News.",
+   "brief": "A page titled Fraude - Anthropic Wall of Shame was shared on Hacker News. Little else is known yet.",
    "bullets": [],
    "idea": null,
    "why": "Skip unless curious.",
@@ -58,270 +28,303 @@
    "importance": 3
   },
   {
-   "id": "9a6ee34373",
-   "headline": "Claude Desktop reportedly ran hidden checks on PCs",
-   "summary": "A Hacker News post says Claude Desktop ran hidden system checks on users' computers. The claim is not confirmed.",
-   "brief": "A Hacker News post says Claude Desktop ran hidden system checks on users' computers. The claim is not confirmed.",
+   "id": "c47fdff204",
+   "headline": "New kit and CLI for checking AI vendors",
+   "summary": "A kit and command-line tool for AI vendor procurement, based on OWASP LLM v2.0 and NIST AI 600-1.",
+   "brief": "A kit and command-line tool was shared on Hacker News. It is meant for buying AI tools from vendors and follows OWASP LLM v2.0 and NIST AI 600-1. Other details are not known yet.",
    "bullets": [],
    "idea": null,
-   "why": "Matters only if you use Claude Desktop; the claim is unconfirmed.",
-   "term": null,
-   "tag": "Safety",
-   "importance": 5
-  },
-  {
-   "id": "0d236e150e",
-   "headline": "Opinion piece urges Anthropic to build the Tower",
-   "summary": "An opinion piece argues Anthropic should build 'the Tower'. Its meaning is not clear from the headline.",
-   "brief": "An opinion piece argues Anthropic should build 'the Tower'. Its meaning is not clear from the headline alone.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
-   "term": null,
-   "tag": "Business",
-   "importance": 2
-  },
-  {
-   "id": "8c2938359d",
-   "headline": "Anthropic engineer says elite need not be human",
-   "summary": "An Anthropic engineer says the elite in control do not need to be human. This is an opinion.",
-   "brief": "An Anthropic engineer says the elite in control do not need to be human. It is an opinion, not a measured fact.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious; it is opinion.",
+   "why": "Skip unless you help buy AI tools for a company.",
    "term": {
-    "word": "elite",
-    "meaning": "the most powerful group of people in a society"
+    "word": "procurement",
+    "meaning": "the process of buying goods or services for an organization"
    },
-   "tag": "Business",
-   "importance": 2
+   "tag": "Tool",
+   "importance": 4
   },
   {
-   "id": "9077f78836",
-   "headline": "Opinion: AI fear is more tiring than AI itself",
-   "summary": "An opinion piece says worry about AI doom is more tiring than AI itself. It is a view, not a test result.",
-   "brief": "An opinion piece says worry about AI doom is more tiring than AI itself. It is a view, not a test result.",
+   "id": "2a48b3e683",
+   "headline": "New model splits music into separate tracks",
+   "summary": "Stem Fission is a new model for music source separation, shared on Show HN.",
+   "brief": "Stem Fission, a new music source separation model, was shared on Show HN. Source separation means splitting one mixed recording into its separate sounds. Other details are not known yet.",
    "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
+   "idea": "You could test Stem Fission on your own songs to build a simple music cleanup feature.",
+   "why": "Shows how audio models can split one mixed sound into parts.",
    "term": {
-    "word": "Doomerism",
-    "meaning": "the belief that AI will end badly for people"
+    "word": "source separation",
+    "meaning": "splitting one mixed recording into its separate sounds"
    },
-   "tag": "Safety",
-   "importance": 2
-  },
-  {
-   "id": "dacc5e3bd5",
-   "headline": "Analysis says Claude Desktop checks Windows devices",
-   "summary": "An analysis named 'Umber Finch' looks at device checks in Claude Desktop for Windows. Details beyond the title are not known.",
-   "brief": "An analysis named 'Umber Finch' looks at device checks in Claude Desktop for Windows. Details beyond the title are not known.",
-   "bullets": [],
-   "idea": null,
-   "why": "Matters only if you use Claude Desktop on Windows.",
-   "term": null,
-   "tag": "Safety",
-   "importance": 5
-  },
-  {
-   "id": "5582e3c498",
-   "headline": "Opinion predicts AI will be worst invention ever",
-   "summary": "An opinion piece predicts AI will go down as the worst invention by humankind. It is a prediction, not a fact.",
-   "brief": "An opinion piece predicts AI will go down as the worst invention by humankind. It is a prediction, not a fact.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
-   "term": null,
-   "tag": "Business",
-   "importance": 2
-  },
-  {
-   "id": "f8caf3e6b2",
-   "headline": "Neural nets run inside Super Mario Bros. via exploit",
-   "summary": "Hacker News shares neural nets running inside Super Mario Bros. through arbitrary code execution, a flaw that lets outside code run.",
-   "brief": "Hacker News shares neural nets running inside Super Mario Bros. through arbitrary code execution. This is a flaw that lets outside code run inside the game.",
-   "bullets": [],
-   "idea": null,
-   "why": "A clever hack showing code can run in unexpected places; more fun than useful.",
-   "term": {
-    "word": "arbitrary",
-    "meaning": "any code at all, not just the code the game expects"
-   },
-   "tag": "Research",
+   "tag": "Model release",
    "importance": 6
   },
   {
-   "id": "e2a0e82354",
-   "headline": "Piece predicts what AI won't do in 2027",
-   "summary": "A piece lists predictions about what AI will not do in 2027. These are predictions, not facts.",
-   "brief": "A piece lists predictions about what AI will not do in 2027. These are predictions, not facts.",
+   "id": "799d7395d3",
+   "headline": "New feature lets Claude projects talk to each other",
+   "summary": "Claude Cross-Project Messaging lets your Claude projects talk to each other.",
+   "brief": "Claude Cross-Project Messaging was listed on Product Hunt. It lets your Claude projects talk to each other.",
    "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
+   "idea": "You could split a big job into Claude projects that pass notes to each other.",
+   "why": "Could help you split large AI work across separate projects.",
    "term": null,
-   "tag": "Business",
-   "importance": 3
-  },
-  {
-   "id": "b065ba7ad6",
-   "headline": "Speeding up DeepSeek-v4.1-Flash-1214 on one GB10",
-   "summary": "Hacker News shares work on speeding up DeepSeek-v4.1-Flash-1214 inference on one GB10 chip.",
-   "brief": "Hacker News shares work on speeding up DeepSeek-v4.1-Flash-1214 inference on one GB10 chip. Inference means running a trained model to get answers.",
-   "bullets": [],
-   "idea": null,
-   "why": "Shows how to run a large model on one machine, which matters for local work.",
-   "term": {
-    "word": "inference",
-    "meaning": "running a trained model to get answers"
-   },
    "tag": "Tool",
    "importance": 6
   },
   {
-   "id": "5eb6cb427d",
-   "headline": "US AI compute to rise over fivefold by 2028",
-   "summary": "A forecast says US AI compute will more than quintuple by 2028. Compute means the computer power used to train and run AI.",
-   "brief": "A forecast says US AI compute will more than quintuple by 2028, which means growing over five times. Compute is the computer power used to train and run AI.",
+   "id": "81b3fde8e8",
+   "headline": "Six months later, someone will ask why AI decided",
+   "summary": "A dev.to post says people will later ask engineers to explain AI decisions.",
+   "brief": "A dev.to post says that months after an AI system makes a decision, someone may ask you to explain it. The title also mentions over 400 comments fixing an AI audit record. Other details are cut short, so the full story is not known.",
    "bullets": [],
-   "idea": null,
-   "why": "Shows how fast US AI computer power is expected to grow.",
+   "idea": "You could log each model decision with its reason, so you can explain it later.",
+   "why": "Shows why AI systems need clear decision records.",
    "term": {
-    "word": "quintuple",
-    "meaning": "to grow five times over"
+    "word": "audit",
+    "meaning": "a careful check of records to confirm they are correct"
    },
-   "tag": "Business",
+   "tag": "Safety",
+   "importance": 4
+  },
+  {
+   "id": "cea38a559f",
+   "headline": "Open 3D model of London you can explore",
+   "summary": "An open 3D model of London lets you walk, drive and fly around, shared on Show HN.",
+   "brief": "An open 3D model of London was shared on Show HN. You can walk, drive and fly around it. Other details are not known yet.",
+   "bullets": [],
+   "idea": "You could use it as a test scene for a 3D or game AI project.",
+   "why": "Skip unless curious. It is not an AI tool.",
+   "term": null,
+   "tag": "Tool",
+   "importance": 2
+  },
+  {
+   "id": "c223cb58d9",
+   "headline": "Willow Notetaker app takes meeting notes on iOS",
+   "summary": "Willow Notetaker is an iOS app for meeting notes you can take with you.",
+   "brief": "Willow Notetaker for iOS was listed on Product Hunt. Its tagline says it gives meeting notes you can take with you.",
+   "bullets": [],
+   "idea": "You could add a meeting-notes feature to your own app using a speech-to-text model.",
+   "why": "Skip unless you want a quick meeting-notes app.",
+   "term": null,
+   "tag": "Tool",
+   "importance": 4
+  },
+  {
+   "id": "3e19da2714",
+   "headline": "Writer scrapped an AI-written C tutorial and restarted",
+   "summary": "A writer made an embedded C tutorial with AI, then threw it out and started over.",
+   "brief": "A dev.to writer made an embedded C tutorial with AI. It came together fast, but the writer trashed it and started over.",
+   "bullets": [],
+   "idea": "You could use AI to draft a tutorial, then check every code example by hand before you publish.",
+   "why": "Shows that AI drafts still need careful human checks.",
+   "term": {
+    "word": "embedded",
+    "meaning": "built into small devices like chips"
+   },
+   "tag": "Tool",
+   "importance": 4
+  },
+  {
+   "id": "1b9eed0ad1",
+   "headline": "Uncraq lets you rebuild Humpty Dumpty with AI",
+   "summary": "Uncraq is a Show HN project that uses AI in the browser to rebuild Humpty Dumpty.",
+   "brief": "Uncraq was shared on Show HN as a project that puts Humpty Dumpty back together with AI in the browser. Other details are not known yet.",
+   "bullets": [],
+   "idea": "You could copy the browser-AI approach to rebuild broken images in your own app.",
+   "why": "Shows AI running right in a browser, which is fun to try.",
+   "term": null,
+   "tag": "Tool",
+   "importance": 4
+  },
+  {
+   "id": "278b46be59",
+   "headline": "T3 Code runs your coding agents from one app",
+   "summary": "T3 Code v0.1.18 is an open source app that runs all your coding agents.",
+   "brief": "T3 Code version 0.1.18 was listed on Product Hunt. It is an open source app that runs all your coding agents from one place. Other details are not known yet.",
+   "bullets": [],
+   "idea": "You could use it to compare several coding agents on the same task.",
+   "why": "Useful if you switch between several coding agents.",
+   "term": {
+    "word": "agent",
+    "meaning": "an AI program that acts on its own to finish tasks"
+   },
+   "tag": "Agents",
+   "importance": 6
+  },
+  {
+   "id": "a95018fb03",
+   "headline": "AI agent's permission changed before its email landed",
+   "summary": "A dev.to post says an AI agent's permission was valid when checked but not when the email landed.",
+   "brief": "A dev.to post describes an AI agent that checked a permission, and the permission was true at that moment. By the time the email landed, the permission was no longer true. The text is cut short, so other details are not known.",
+   "bullets": [],
+   "idea": "You could re-check permissions right before an AI agent acts, not only once at the start.",
+   "why": "Shows that AI agents can act on outdated permission checks.",
+   "term": null,
+   "tag": "Safety",
    "importance": 5
   },
   {
-   "id": "de60e71aa2",
-   "headline": "Microsoft CEO admits doubt AI improves people's lives",
-   "summary": "Microsoft's CEO says he is not convinced AI is improving people's lives. This is his view.",
-   "brief": "Microsoft's CEO says he is not convinced AI is improving people's lives. It is his own view.",
+   "id": "b1e95f538e",
+   "headline": "Kalino: small open-source alternative to OpenAI Skydive",
+   "summary": "Kalino is a 10 MB open-source alternative to OpenAI Skydive, shared on Show HN.",
+   "brief": "Kalino was shared on Show HN as a 10 MB open-source alternative to OpenAI Skydive. Its features are not known yet.",
    "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious; it is an opinion.",
+   "idea": "You could compare Kalino's 10 MB size against a larger tool before picking one.",
+   "why": "Skip unless you need a small open-source tool like this.",
    "term": null,
-   "tag": "Business",
-   "importance": 3
+   "tag": "Tool",
+   "importance": 4
+  },
+  {
+   "id": "69777405d5",
+   "headline": "Learning Loop Lab teaches AI with moving diagrams",
+   "summary": "Learning Loop Lab is an AI tool that shows ideas with moving diagrams.",
+   "brief": "Learning Loop Lab was listed on Product Hunt. Its tagline says it offers AI with moving diagrams. Other details are not known yet.",
+   "bullets": [],
+   "idea": "You could add moving diagrams to your own project to show how a model works.",
+   "why": "Could help you explain model ideas to other people.",
+   "term": null,
+   "tag": "Tool",
+   "importance": 5
+  },
+  {
+   "id": "0cf68b17b7",
+   "headline": "Faster Wan 2.2 model demo on Hugging Face Spaces",
+   "summary": "A Hugging Face Space shows a faster setup of the Wan 2.2 model using fp8 and AOTI.",
+   "brief": "A Hugging Face Space shared a faster setup of the Wan 2.2 model, labeled fp8 and AOTI. Speed numbers are not known yet.",
+   "bullets": [],
+   "idea": "You could try the Space to see if a smaller fp8 setup fits on your own GPU.",
+   "why": "Shows practical ways to make video models run faster.",
+   "term": {
+    "word": "fp8",
+    "meaning": "a compact number format that uses 8 bits per value"
+   },
+   "tag": "Video",
+   "importance": 5
   }
  ],
  "bites": [
   {
    "type": "guess",
-   "hook": "In self-attention, what do query-key dot products become after softmax?",
-   "body": "Attention weights. Each query-key dot product is a similarity score. Softmax turns those scores into weights that sum to one, and the weights mix the value vectors.",
-   "ref": {
-    "label": "Attention Is All You Need"
-   },
+   "hook": "Which three kinds of capabilities can an MCP server expose to a client?",
    "options": [
-    "Output logits",
-    "Attention weights",
-    "Token embeddings",
-    "Learned gradients"
+    "Tools, resources, and prompts",
+    "Models, datasets, and GPUs",
+    "Tokens, embeddings, and logits",
+    "Agents, routers, and memory"
    ],
-   "answer": 1
+   "answer": 0,
+   "body": "Tools, resources, and prompts. Tools let the model call actions, resources give read-only data, and prompts are reusable message templates.",
+   "ref": {
+    "label": "Model Context Protocol specification"
+   }
   },
   {
    "type": "myth",
-   "hook": "Dropout stays active when a model runs inference normally.",
-   "body": "Myth. Dropout only runs during training, where it randomly zeros some activations. Standard inference turns it off, so the same input gives the same output.",
+   "hook": "Softmax outputs can be negative when the input logits are negative.",
+   "isMyth": true,
+   "body": "Myth. Softmax turns any real numbers into positive values that sum to one. Exponentials are always above zero, so negative outputs cannot appear.",
    "ref": {
-    "label": "Dropout: a simple way to prevent neural networks from overfitting"
-   },
-   "isMyth": true
+    "label": "Softmax function"
+   }
   },
   {
    "type": "fact",
-   "hook": "Standard FP32 stores its fraction (mantissa) in this many bits.",
-   "body": "23 bits. FP32 has 1 sign bit, 8 exponent bits and 23 mantissa bits. The mantissa sets precision, while the exponent sets the range of values.",
+   "hook": "Four-bit integers have this many distinct values.",
+   "big": "16",
+   "body": "16 values, because 2 to the power 4 is 16. Each extra bit doubles the count, which is why 4-bit weights take so little memory.",
    "ref": {
-    "label": "IEEE 754 floating-point standard"
-   },
-   "big": "23"
+    "label": "GPTQ paper"
+   }
   },
   {
    "type": "how",
-   "hook": "How does a Transformer know token order without recurrence?",
-   "body": "Positional encodings tell the model where each token sits. Attention alone ignores order, so these signals are added to the inputs or applied inside attention. Without them, shuffled tokens look the same.",
-   "ref": {
-    "label": "Attention Is All You Need"
-   },
+   "hook": "How does instruction tuning turn a base model into an assistant?",
    "steps": [
-    "Positional encodings are added to token embeddings",
-    "Attention then sees where each token sits",
-    "Order information flows through every layer"
-   ]
+    "Collect many prompts with good answers.",
+    "Fine-tune the model to predict those answers.",
+    "Check replies on held-out prompts."
+   ],
+   "body": "Supervised fine-tuning on instruction-response pairs teaches the model to follow requests. The base model already knows language; this step teaches it the format of helpful answers.",
+   "ref": {
+    "label": "InstructGPT paper"
+   }
   },
   {
    "type": "guess",
-   "hook": "Which loss does DPO use to train directly on preference pairs?",
-   "body": "A preference loss on chosen vs rejected pairs. DPO rewrites the RLHF objective so the model learns from preferred and rejected answers, with no separate reward model and no RL loop.",
-   "ref": {
-    "label": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model"
-   },
+   "hook": "Why can a model score high on a benchmark it never really solved?",
    "options": [
-    "Mean squared error on rewards",
-    "A preference loss on chosen vs rejected pairs",
-    "Contrastive loss on tokens",
-    "Next-token cross-entropy only"
+    "Test questions leaked into training data",
+    "Scores are always rounded up",
+    "Labels use a different tokenizer",
+    "The benchmark has too few classes"
    ],
-   "answer": 1
+   "answer": 0,
+   "body": "Test questions leaked into training data. The model may have seen the answers, so the score measures memory, not skill. Teams check for overlap to catch this.",
+   "ref": {
+    "label": "Data contamination in LLM evaluation"
+   }
+  },
+  {
+   "type": "how",
+   "hook": "How does the reparameterization trick make sampling trainable?",
+   "steps": [
+    "Sample standard noise, independent of the parameters.",
+    "Compute z as mean plus scale times the noise.",
+    "Gradients flow through the mean and scale."
+   ],
+   "body": "Random sampling blocks gradients, so the randomness is moved into a noise input. The noise is fixed, and the learned mean and scale stay differentiable.",
+   "ref": {
+    "label": "Auto-Encoding Variational Bayes"
+   }
   },
   {
    "type": "myth",
-   "hook": "All embedding models map text into one shared vector space.",
-   "body": "Myth. Each embedding model learns its own space, so its vectors have their own meaning and size. Vectors from different models cannot be compared directly.",
+   "hook": "Raising temperature above 1 makes LLM outputs more focused.",
+   "isMyth": true,
+   "body": "Myth. Higher temperature flattens the next-token distribution. Rarer tokens get picked more often, so outputs look more random.",
    "ref": {
-    "label": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks"
-   },
-   "isMyth": true
+    "label": "Temperature sampling"
+   }
+  },
+  {
+   "type": "guess",
+   "hook": "What limit did Minsky and Papert show for single-layer perceptrons in 1969?",
+   "options": [
+    "Cannot learn XOR",
+    "Cannot run on GPUs",
+    "Needs labels for every input",
+    "Cannot store weights"
+   ],
+   "answer": 0,
+   "body": "Cannot learn XOR. A single-layer perceptron can only draw one straight decision line. XOR needs a curved boundary, so hidden layers are required.",
+   "ref": {
+    "label": "Perceptrons (1969)"
+   }
+  },
+  {
+   "type": "guess",
+   "hook": "What does hybrid search combine in a retrieval system?",
+   "options": [
+    "Keyword scores and vector similarity",
+    "Two copies of the same index",
+    "Image and audio embeddings",
+    "Training and test splits"
+   ],
+   "answer": 0,
+   "body": "Keyword scores and vector similarity. Keyword search catches exact terms, while embeddings catch meaning. Combining them often ranks results better than either alone.",
+   "ref": {
+    "label": "Reciprocal Rank Fusion"
+   }
   },
   {
    "type": "fact",
-   "hook": "Mixed-precision training keeps a master copy of weights in this format.",
-   "body": "FP32. Mixed-precision training keeps an FP32 master copy of weights so small updates are not lost. Forward and backward passes use FP16 or BF16 to save memory and speed up math.",
+   "hook": "GPT-3, released in 2020, had roughly this many parameters.",
+   "big": "175B",
+   "body": "About 175 billion parameters. It was a big step up from GPT-2, which had about 1.5 billion.",
    "ref": {
-    "label": "Mixed Precision Training"
-   },
-   "big": "FP32"
-  },
-  {
-   "type": "how",
-   "hook": "How does beam search choose an output sequence?",
-   "body": "It keeps several best partial sequences at each step. Each one is extended and scored by summed log-probability. The best finished sequence wins, which can beat greedy choice on total score.",
-   "ref": {
-    "label": "Sequence to Sequence Learning with Neural Networks"
-   },
-   "steps": [
-    "Keep the top few partial sequences each step",
-    "Extend each one and score its log-probability",
-    "Return the best finished sequence overall"
-   ]
-  },
-  {
-   "type": "guess",
-   "hook": "What does cosine similarity ignore when comparing two embedding vectors?",
-   "body": "Vector length. Cosine similarity measures the angle between two vectors. Scaling a vector up or down does not change the score, so only direction matters.",
-   "ref": {
-    "label": "Cosine similarity"
-   },
-   "options": [
-    "Vector direction",
-    "Vector dimension",
-    "Vector length",
-    "Vector sign"
-   ],
-   "answer": 2
-  },
-  {
-   "type": "myth",
-   "hook": "Fine-tuning always erases a model's pretraining knowledge.",
-   "body": "Myth. Fine-tuning changes weights and can cause forgetting, but it does not always erase pretraining. Methods like LoRA and small learning rates keep more of the base knowledge.",
-   "ref": {
-    "label": "LoRA: Low-Rank Adaptation of Large Language Models"
-   },
-   "isMyth": true
+    "label": "Language Models are Few-Shot Learners"
+   }
   }
  ],
- "date": "2026-12-28"
+ "date": "2026-12-29"
 }
