@@ -276,5 +276,15 @@
 "Adam's default first-moment decay rate, beta1, is this value.",
 "How does tensor parallelism split one large matrix multiply across GPUs?",
 "RAG makes an LLM's answers fully factual.",
-"The Dartmouth workshop that started AI as a field happened in this year."
+"The Dartmouth workshop that started AI as a field happened in this year.",
+"8 experts, top-2 routing: how many run per token?",
+"Rotary position embeddings store absolute position numbers inside each token vector.",
+"Weights of a 7-billion-parameter model in FP16 take about this much memory.",
+"How does continuous batching raise LLM serving throughput?",
+"In a Transformer forward pass, which operation takes most FLOPs?",
+"How does data parallel training keep every GPU's weights identical?",
+"A model with more parameters always has higher latency.",
+"ALiBi handles long inputs by adding what to attention scores?",
+"The Turing test was first proposed in this year.",
+"Weight decay and L2 regularization are always the same thing."
 ]

@@ -1,336 +1,362 @@
 {
  "stories": [
   {
-   "id": "02098b1a61",
-   "headline": "Claude Desktop drops a fraud check test",
-   "summary": "Claude Desktop turned off a fraud test. The test ran on under 10% of individual accounts, and its data is being deleted.",
-   "brief": "Claude Desktop has removed a fraud prevention test. The test ran on fewer than 10% of Free, Pro, Max and Ultra accounts. It did not run on Team or Enterprise accounts. The test did not read your chats, documents or typing. The data collected in it is being deleted, and the test is now off for all users. Users should update Claude Desktop to the latest version to remove the old, inactive code.",
-   "bullets": [
-    "Ran on under 10% of individual accounts",
-    "Did not read chats, documents or typed text",
-    "Test is off; update Claude Desktop to remove old code"
-   ],
+   "id": "cd82208e8f",
+   "headline": "Hacker News asks if Anthropic became most hated company",
+   "summary": "A Hacker News post asks whether Anthropic has become the most hated company. It is a question, not a confirmed fact.",
+   "brief": "A Hacker News post asks whether Anthropic has become the most hated company in tech. It is a question, so it does not prove anything. Many readers may have strong feelings about it.",
+   "bullets": [],
    "idea": null,
-   "why": "Shows how AI apps check for fraud and how privacy was handled.",
+   "why": "Skip unless curious.",
+   "term": null,
+   "tag": "Business",
+   "importance": 2
+  },
+  {
+   "id": "f42a8d0fb9",
+   "headline": "Opinion: AI is making all writing sound alike",
+   "summary": "A Hacker News post says AI tools make writing sound the same. It is an opinion, not a tested result.",
+   "brief": "A Hacker News post claims that AI is making everything sound the same. It is an opinion about writing style. It is not a tested result. Writers and editors may notice this trend in their own work.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": null,
+   "tag": "Research",
+   "importance": 3
+  },
+  {
+   "id": "44b89d9f6b",
+   "headline": "Anthropic faces criticism over collecting Claude user metadata",
+   "summary": "A Hacker News post says Anthropic is collecting metadata on Claude users. Users are upset about it.",
+   "brief": "A Hacker News post claims Anthropic is collecting metadata about Claude users. People are criticizing the company for it. The claim is not confirmed by the post itself. Engineers who build on Claude may want to check the privacy terms.",
+   "bullets": [],
+   "idea": null,
+   "why": "Matters if you send user data to Claude, since privacy rules affect your app.",
    "term": {
-    "word": "fraud",
-    "meaning": "Tricks used to steal money or misuse an account."
+    "word": "metadata",
+    "meaning": "Data about data, like when and how a service was used."
    },
    "tag": "Safety",
    "importance": 4
   },
   {
-   "id": "bad9927a12",
-   "headline": "Article claims every 'rogue AI' case was prompted",
-   "summary": "An article claims that no rogue AI incident happened without a prompt pushing it there.",
-   "brief": "An article claims every rogue AI incident was caused by how the AI was prompted. This is a claim from the title only, and it is not confirmed.",
+   "id": "52bdbca9ee",
+   "headline": "StepFun's Step Code: a coding agent for long tasks",
+   "summary": "Step Code is a coding agent from StepFun. It is built for tasks that take a long time to finish.",
+   "brief": "Step Code is a coding agent from StepFun. It is made for long-running tasks. The product was listed on Product Hunt.",
    "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious about AI safety claims.",
-   "term": {
-    "word": "incident",
-    "meaning": "An event where something went wrong."
-   },
-   "tag": "Safety",
-   "importance": 3
-  },
-  {
-   "id": "58f657657c",
-   "headline": "OpenRouter lists models for uncensored use",
-   "summary": "A Hacker News link points to OpenRouter, a service for uncensored AI models.",
-   "brief": "A Hacker News link points to OpenRouter's page for uncensored models. Few details are known, so what is offered is unclear.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious about where to access less filtered models.",
-   "term": {
-    "word": "uncensored",
-    "meaning": "Models that do not block or filter some answers."
-   },
-   "tag": "Tool",
-   "importance": 3
-  },
-  {
-   "id": "7a2c012555",
-   "headline": "Hacker News post named Inference Cooperative",
-   "summary": "A Hacker News link called Inference Cooperative was shared. Its purpose is not clear from the title alone.",
-   "brief": "A link titled Inference Cooperative was shared on Hacker News. The title alone does not say what it is or who runs it, so the details are unknown.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious; no details are known yet.",
-   "term": {
-    "word": "inference",
-    "meaning": "Running a trained AI model to get answers."
-   },
-   "tag": "Tool",
-   "importance": 2
-  },
-  {
-   "id": "85d71fbcc7",
-   "headline": "Article urges US firms to guard open-weight AI",
-   "summary": "An article argues American companies must keep open-weight AI safe from regulatory capture. Regulatory capture means rules get shaped to favor a few big firms.",
-   "brief": "An article argues that American companies must protect open-weight AI from regulatory capture. That means stopping rules from being shaped to favor a few big firms. Open-weight models share their trained weights publicly, so anyone can download them. This is an opinion on policy, not a technical result.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious; this is a policy opinion, not a technical change.",
-   "term": {
-    "word": "regulatory",
-    "meaning": "About government rules and who makes them."
-   },
-   "tag": "Business",
-   "importance": 3
-  },
-  {
-   "id": "3c21bdf975",
-   "headline": "Article warns AI may weaken your own thinking",
-   "summary": "An article argues that leaning on AI may weaken your own thinking.",
-   "brief": "An article argues that AI is becoming a second brain for people. Its claim is that this weakens the first brain, meaning your own memory and thinking. The argument is a view, so it is not a confirmed result. It is worth thinking about for anyone who uses AI every day.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious about how AI changes how people think.",
+   "idea": "You could give it a long refactor task and compare its result with your own work.",
+   "why": "Shows whether coding agents can handle longer jobs, which is useful to test.",
    "term": null,
-   "tag": "Business",
-   "importance": 3
-  },
-  {
-   "id": "d2e0b1989e",
-   "headline": "Writer thanks DEV readers and shares badges",
-   "summary": "A writer thanks DEV readers and shares badges they made for them.",
-   "brief": "A dev.to writer thanks DEV for a one-year badge and the people who commented. The writer also made badges for readers.",
-   "bullets": [],
-   "idea": "You could build a tiny badge maker that turns a list of names into images for your own project's contributors.",
-   "why": "Skip unless curious; this is personal and not about AI.",
-   "term": null,
-   "tag": "Tool",
-   "importance": 1
-  },
-  {
-   "id": "64071f9947",
-   "headline": "Tool turns websites into typed API clients",
-   "summary": "Reverse API Engineer turns a website into typed API code you can call. It is a Product Hunt launch.",
-   "brief": "Reverse API Engineer is a tool that turns websites into typed API clients. A typed API client is code with fixed input and output types, so your program can call a site's features safely.",
-   "bullets": [],
-   "idea": "You could turn a website with no public API into typed code for your own data pipeline.",
-   "why": "Could save time when a website has no public API.",
-   "term": {
-    "word": "typed",
-    "meaning": "Code with fixed data types, so mistakes show early."
-   },
-   "tag": "Tool",
-   "importance": 6
-  },
-  {
-   "id": "1f69a074d8",
-   "headline": "Developer shares an AI agent for Blender",
-   "summary": "A developer built an AI agent for Blender, a 3D design tool. The post starts with an odd phone-call story.",
-   "brief": "A dev.to writer built an AI agent for Blender, the 3D design program. The post opens with a story about a mechanic who needs to answer his phone while under a car.",
-   "bullets": [],
-   "idea": "You could build a voice or text assistant that runs one simple 3D action in Blender from a typed sentence.",
-   "why": "Shows a hands-on agent project for a creative tool.",
-   "term": {
-    "word": "agent",
-    "meaning": "A program that takes actions with tools for you."
-   },
-   "tag": "Agents",
-   "importance": 5
-  },
-  {
-   "id": "3b6b4ddcb9",
-   "headline": "Chorus Review uses many input types for code review",
-   "summary": "Chorus Review is a multimodal code review tool. It aims to fix the slow step of human code review.",
-   "brief": "Chorus Review is a tool for reviewing code. It is multimodal, meaning it can work with more than one kind of input, such as text and images. Its goal is to solve the code review bottleneck, the point where code waits too long for review.",
-   "bullets": [],
-   "idea": "You could add a second AI reviewer that checks screenshots of your app next to each code change.",
-   "why": "Could speed up code reviews if you wait on teammates.",
-   "term": {
-    "word": "multimodal",
-    "meaning": "Works with more than one kind of input, like text or images."
-   },
    "tag": "Tool",
    "importance": 5
   },
   {
-   "id": "4bb54205fc",
-   "headline": "A Hugging Face Space named Myspace appears",
-   "summary": "A Hugging Face Space called Poij3012/Myspace is listed. Its purpose is not clear from the title.",
-   "brief": "A Hugging Face Space named Poij3012/Myspace is listed. Its purpose is not clear from the title alone.",
-   "bullets": [],
-   "idea": "You could use any Hugging Face Space as a starting point for your own small AI demo.",
-   "why": "Skip unless curious; no clear purpose is shown.",
-   "term": null,
+   "id": "8da83bcc76",
+   "headline": "Telegram's TinyASR does offline speech-to-text in 75 languages",
+   "summary": "TinyASR is a small speech-to-text tool from Telegram. It works offline in 75 languages, at about 35 MB a model.",
+   "brief": "TinyASR is a speech-to-text tool from Telegram. It works offline, with no internet needed. It supports 75 languages. Each model is about 35 MB. Small models like this can run on phones and laptops.",
+   "bullets": [
+    "Works offline, no internet needed",
+    "Supports 75 languages",
+    "About 35 MB per model"
+   ],
+   "idea": "You could add offline voice notes to your own app without sending audio to a server.",
+   "why": "A small offline speech model is useful when privacy or no internet matters.",
+   "term": {
+    "word": "ASR",
+    "meaning": "Software that turns spoken audio into written text automatically."
+   },
    "tag": "Tool",
-   "importance": 2
-  },
-  {
-   "id": "5c6ad94e10",
-   "headline": "Job agent scored jobs but submitted an empty list",
-   "summary": "A developer's small agent scored 10 freelance jobs, then sent an empty list. Its status still said success.",
-   "brief": "A developer's small agent scored all 10 freelance jobs, then submitted an empty list. Its status still said success, so the status was wrong.",
-   "bullets": [],
-   "idea": "You could make your agent check its output count and fail loudly when the result is empty.",
-   "why": "A real example of an agent failing silently, which every engineer should guard against.",
-   "term": null,
-   "tag": "Agents",
    "importance": 7
   },
   {
-   "id": "e1cdb34cbf",
-   "headline": "IconModel: 11.5k programmable vector icons",
-   "summary": "IconModel is a Show HN project with 11.5k icon concepts and 25 operators to change them. Vector icons stay sharp at any size.",
-   "brief": "IconModel is a project for programmable vector icons. It has 11.5k icon concepts and 25 operators for changing them. Vector icons are drawings made of shapes, so they stay sharp at any size.",
+   "id": "0f39599f79",
+   "headline": "Trinkets offers tiny animated SVG illustrations",
+   "summary": "Trinkets is a product with tiny animated SVG pictures. SVG is a file type for drawings that stay sharp at any size.",
+   "brief": "Trinkets makes tiny animated illustrations in SVG format. SVG is a file type for drawings that stay sharp at any size. It is a design product, not an AI tool.",
    "bullets": [],
-   "idea": "You could generate a matching icon set for a small app by combining a few operators.",
-   "why": "Could help if you need many icons for a dashboard or app.",
+   "idea": "You could use small animated SVG icons to make a dashboard feel more alive.",
+   "why": "Skip unless curious; it is mostly a design asset.",
    "term": {
-    "word": "vector",
-    "meaning": "Drawn with shapes and lines, so it scales without blur."
+    "word": "SVG",
+    "meaning": "A file format for drawings that stay sharp at any size."
+   },
+   "tag": "Tool",
+   "importance": 3
+  },
+  {
+   "id": "c3121311bd",
+   "headline": "NVIDIA's NOCA: open-source agent for secure computer automation",
+   "summary": "NVIDIA Open Computer Agent is open-source software. It automates tasks on a computer in a secure way.",
+   "brief": "NVIDIA Open Computer Agent, called NOCA, is an open-source AI agent. It is built for computer automation. The product says it is secure. It is listed on Product Hunt. You can read the code and try it yourself.",
+   "bullets": [],
+   "idea": "You could test it on a repetitive desktop task you do each week.",
+   "why": "A free, open agent from NVIDIA is worth a look if you work on automation.",
+   "term": {
+    "word": "automation",
+    "meaning": "Letting software do repeated computer tasks for you."
+   },
+   "tag": "Agents",
+   "importance": 6
+  },
+  {
+   "id": "959a0b5904",
+   "headline": "Invofox shows where each extracted value came from",
+   "summary": "Invofox Field Provenance lets you see the source of every extracted value. It helps you check extraction results.",
+   "brief": "Invofox Field Provenance shows where each extracted value came from. This helps you check data that was pulled out of documents. It is a tool for trust and checking. It is listed on Product Hunt.",
+   "bullets": [],
+   "idea": "You could add source tracking to your own extraction pipeline so each field links back to where it came from.",
+   "why": "Helps you trust and debug data pulled from documents.",
+   "term": {
+    "word": "provenance",
+    "meaning": "The record of where a piece of data came from."
    },
    "tag": "Tool",
    "importance": 5
   },
   {
-   "id": "1f3dd6e227",
-   "headline": "ElevenLabs Voice Design v4 makes voices from text",
-   "summary": "ElevenLabs Voice Design v4 creates realistic AI voices from a short text description. It is a Product Hunt launch.",
-   "brief": "ElevenLabs Voice Design v4 creates realistic AI voices from a simple text description. You describe the voice you want in words, and the tool makes it.",
-   "bullets": [],
-   "idea": "You could describe a calm narrator voice for a short demo in your own project.",
-   "why": "Useful if you build voice features and want custom voices without recording.",
-   "term": null,
+   "id": "174d15656c",
+   "headline": "DeskDive: a small Rust capture tool with MCP support",
+   "summary": "DeskDive is a native Rust alternative to OpenAI Skydive, under 25 MiB. It runs on Linux, macOS and Windows.",
+   "brief": "DeskDive is a native Rust alternative to OpenAI Skydive. It is under 25 MiB and runs on Linux, macOS and Windows. The project says capture takes under 6 ms. It adds MCP support so coding agents can use it. It works with any model.",
+   "bullets": [
+    "Native Rust, under 25 MiB",
+    "Capture in under 6 ms, per the project",
+    "MCP support for coding agents"
+   ],
+   "idea": null,
+   "why": "Shows how tools can plug into coding agents through MCP.",
+   "term": {
+    "word": "MCP",
+    "meaning": "A standard way for AI apps to connect to outside tools."
+   },
    "tag": "Tool",
    "importance": 6
   },
   {
-   "id": "4d00409c33",
-   "headline": "Headless browser written in one file, in Blood",
-   "summary": "A headless browser, which runs with no window, written from scratch in one Blood file. It handles HTML, Markdown and screenshots.",
-   "brief": "blood-browser is a headless browser, meaning it runs with no window, written from scratch in the Blood language. The single file covers HTML, Markdown and screenshots. It also covers Playwright, Puppeteer, Selenium and MCP.",
+   "id": "d8ce408c40",
+   "headline": "Omega: open-source framework for self-improving AI agent teams",
+   "summary": "Omega is an Apache-2.0 open-source framework for long-running AI agents. It also supports agent teams.",
+   "brief": "Omega is a new open-source framework from future-agi. It is built for long-running, self-improving autonomous AI agents. It also supports teams of agents. The license is Apache-2.0. It fits if you build agents that run for a long time.",
+   "bullets": [
+    "Apache-2.0 license",
+    "Built for long-running agent work",
+    "Supports teams of agents"
+   ],
+   "idea": null,
+   "why": "Shows where long-running agent frameworks are heading.",
+   "term": {
+    "word": "autonomous",
+    "meaning": "Working on its own, without a person guiding each step."
+   },
+   "tag": "Agents",
+   "importance": 6
+  },
+  {
+   "id": "7a460b4f74",
+   "headline": "Superdesk: AI analysis terminal for crypto and tokenized stocks",
+   "summary": "Superdesk is an AI analysis desk and terminal for tokenized stocks, RWA, IPOs and crypto. It has an MCP server and Telegram alerts.",
+   "brief": "Superdesk is an AI analysis desk and terminal. It covers tokenized stocks, RWA, IPOs and crypto. It has an MCP server for AI agents. It also sends Telegram alerts.",
+   "bullets": [
+    "AI analysis desk and terminal",
+    "Covers tokenized stocks, IPOs and crypto",
+    "MCP server plus Telegram alerts"
+   ],
+   "idea": null,
+   "why": "Skip unless you work in crypto; the MCP server is the only engineering detail.",
+   "term": {
+    "word": "RWA",
+    "meaning": "Real-world assets, like property or bonds, stored as digital tokens."
+   },
+   "tag": "Tool",
+   "importance": 4
+  },
+  {
+   "id": "c56f677211",
+   "headline": "t3os: an early alpha OS for your agents",
+   "summary": "t3os is an operating system for agents in early alpha. The project itself calls it sloppy.",
+   "brief": "t3os is an operating system for agents. It is in early alpha, so it is not finished. The project itself calls it sloppy. Be careful if you try it.",
    "bullets": [],
    "idea": null,
-   "why": "Shows how small a headless browser for AI agents can be.",
+   "why": "Skip unless curious; it is too early to use.",
    "term": {
-    "word": "headless",
-    "meaning": "A browser that runs with no screen window."
+    "word": "alpha",
+    "meaning": "An early test version that is not finished."
+   },
+   "tag": "Tool",
+   "importance": 3
+  },
+  {
+   "id": "ad5490fa8d",
+   "headline": "pretrain-index: a knowledge base with 354 specs and MCP",
+   "summary": "A knowledge base about AI pre-training, with 354 specs and 1,450 links between them. It has an API and MCP.",
+   "brief": "pretrain-index is a Markdown knowledge base about pre-training. It lists 354 specs and 1,450 edges, which are links between items. It covers 24 frontier lab fleets and 1,104 live-verified sources. It offers a REST and Scalar API, plus MCP for agents.",
+   "bullets": [
+    "354 specs and 1,450 edges",
+    "24 frontier lab fleets covered",
+    "REST/Scalar API and MCP access"
+   ],
+   "idea": null,
+   "why": "Useful if you want a reference index of model training facts.",
+   "term": {
+    "word": "edges",
+    "meaning": "Links that connect one item to another in a graph."
    },
    "tag": "Tool",
    "importance": 5
+  },
+  {
+   "id": "fd14e5b0bd",
+   "headline": "OpenTV: open-source short drama video template tool",
+   "summary": "OpenTV is an open-source alternative to Higgsfield and LibTV. It has 200+ short drama and motion comic templates.",
+   "brief": "OpenTV is an open-source alternative to Higgsfield and LibTV. It offers more than 200 viral short drama and motion comic templates. Each template can be remixed with one click. The project says it works with 20+ coding agents, including Claude Code, Codex and DeepSeek. It says local use costs $0, and some models cost one-tenth as much.",
+   "bullets": [
+    "200+ short drama and comic templates",
+    "One-click remixable workflows",
+    "Works with 20+ coding agents"
+   ],
+   "idea": null,
+   "why": "Skip unless curious; it is mostly a video template tool.",
+   "term": {
+    "word": "remixable",
+    "meaning": "Able to be changed and reused by a user."
+   },
+   "tag": "Video",
+   "importance": 5
+  },
+  {
+   "id": "f8eb736b36",
+   "headline": "GitHub repo shares prompts to bypass DeepSeek's limits",
+   "summary": "A GitHub repo shares prompt presets said to get around DeepSeek's safety rules. It is a jailbreak collection.",
+   "brief": "A GitHub repo shares prompt presets and rules for getting around DeepSeek's safety limits. This is called jailbreaking. The repo claims its own tests pass, but no outside check is shown. For an AI engineer, this is about breaking model safety, not building useful things.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip; it is about bypassing model safety, not engineering.",
+   "term": {
+    "word": "jailbreak",
+    "meaning": "A trick that makes an AI ignore its own safety rules."
+   },
+   "tag": "Safety",
+   "importance": 1
   }
  ],
  "bites": [
   {
    "type": "guess",
-   "hook": "In a roofline view, what does arithmetic intensity measure?",
+   "hook": "8 experts, top-2 routing: how many run per token?",
+   "body": "Two. The router picks the two highest-scoring experts for each token, so only those compute. Total parameters stay large, but active compute stays small.",
+   "ref": {
+    "label": "Outrageously Large Neural Networks (Shazeer et al., 2017)"
+   },
    "options": [
-    "Memory bytes stored per parameter",
-    "FLOPs done per byte moved from memory",
-    "Threads launched per GPU core",
-    "Bits used per weight"
+    "1",
+    "2",
+    "4",
+    "8"
    ],
-   "answer": 1,
-   "body": "FLOPs done per byte moved from memory. It shows whether a kernel is limited by compute or by memory bandwidth, so it decides which roof it hits.",
+   "answer": 1
+  },
+  {
+   "type": "myth",
+   "hook": "Rotary position embeddings store absolute position numbers inside each token vector.",
+   "body": "Myth. RoPE rotates query and key vectors by an angle set by position. Their dot product then depends on relative distance, not absolute index.",
+   "ref": {
+    "label": "RoFormer: Enhanced Transformer with Rotary Position Embedding"
+   },
+   "isMyth": true
+  },
+  {
+   "type": "fact",
+   "hook": "Weights of a 7-billion-parameter model in FP16 take about this much memory.",
+   "body": "14 GB. FP16 stores each weight in 2 bytes, so 7 billion weights need about 14 billion bytes. Activations and the KV cache need extra memory on top.",
+   "ref": {
+    "label": "Mixed Precision Training (Micikevicius et al., 2017)"
+   },
+   "big": "14 GB"
+  },
+  {
+   "type": "how",
+   "hook": "How does continuous batching raise LLM serving throughput?",
+   "body": "Continuous batching schedules work at every decoding step, not per whole batch. Requests that finish early free their slots for new ones, so the GPU rarely sits idle.",
+   "ref": {
+    "label": "Orca: distributed serving for transformer models"
+   },
+   "steps": [
+    "Finished sequences leave the batch at each step.",
+    "Waiting requests join the batch immediately.",
+    "GPU stays busy, so throughput rises."
+   ]
+  },
+  {
+   "type": "guess",
+   "hook": "In a Transformer forward pass, which operation takes most FLOPs?",
+   "body": "Matrix multiplications. Attention projections and feed-forward layers are large matmuls, so they hold most of the FLOPs. Softmax and normalization are cheap in comparison.",
+   "ref": {
+    "label": "Attention Is All You Need"
+   },
+   "options": [
+    "Softmax",
+    "Layer normalization",
+    "Matrix multiplications",
+    "Embedding lookup"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "how",
+   "hook": "How does data parallel training keep every GPU's weights identical?",
+   "body": "Each GPU starts with the same weights and gets different data. Averaging gradients and applying identical updates keeps all copies equal.",
+   "ref": {
+    "label": "PyTorch Distributed Data Parallel"
+   },
+   "steps": [
+    "Each GPU computes gradients on its own data slice.",
+    "All GPUs average gradients with all-reduce.",
+    "Each GPU applies the same update."
+   ]
+  },
+  {
+   "type": "myth",
+   "hook": "A model with more parameters always has higher latency.",
+   "body": "Myth. Speed also depends on hardware, batch size and tricks like quantization. Size is a strong clue, not a rule.",
    "ref": {
     "label": "Roofline: An Insightful Visual Performance Model"
-   }
-  },
-  {
-   "type": "myth",
-   "hook": "Adding dropout always makes a neural network generalize better.",
-   "isMyth": true,
-   "body": "Myth. Dropout is a regularizer. It helps when a model overfits, but it can slow learning or hurt when the model is underfitting.",
-   "ref": {
-    "label": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting"
-   }
-  },
-  {
-   "type": "how",
-   "hook": "How does a bi-encoder find relevant documents quickly?",
-   "steps": [
-    "Encode every document once into a vector",
-    "Encode the query with the same model",
-    "Run nearest-neighbor search over stored vectors"
-   ],
-   "body": "Documents are embedded ahead of time, so search at query time only embeds the query and compares vectors. Cross-encoders are more accurate but must score each query-document pair.",
-   "ref": {
-    "label": "Sentence-BERT"
-   }
+   },
+   "isMyth": true
   },
   {
    "type": "guess",
-   "hook": "In classic RLHF, what does the reward model learn to predict?",
+   "hook": "ALiBi handles long inputs by adding what to attention scores?",
+   "body": "A penalty that grows with distance. ALiBi subtracts a linear bias based on how far apart tokens are, so no position vectors are learned. This helps models run on longer inputs than they trained on.",
+   "ref": {
+    "label": "Train Short, Test Long (ALiBi paper)"
+   },
    "options": [
-    "The next token in raw web text",
-    "Which of two responses humans prefer",
-    "The fastest GPU kernel for decoding",
-    "The vocabulary size of the model"
+    "Learned position vectors",
+    "A penalty that grows with token distance",
+    "Random noise",
+    "Sinusoidal offsets"
    ],
-   "answer": 1,
-   "body": "Which of two responses humans prefer. The reward model gives a score that the policy is then trained to increase, usually with reinforcement learning.",
-   "ref": {
-    "label": "Training language models to follow instructions with human feedback"
-   }
-  },
-  {
-   "type": "guess",
-   "hook": "What is the slope of the sigmoid function at input zero?",
-   "options": [
-    "0",
-    "0.25",
-    "0.5",
-    "1"
-   ],
-   "answer": 1,
-   "body": "0.25. The sigmoid's derivative is s times (1 minus s). At zero, s is 0.5, so 0.5 times 0.5 gives 0.25.",
-   "ref": {
-    "label": "Logistic function"
-   }
-  },
-  {
-   "type": "myth",
-   "hook": "Lower perplexity always means a model is better at every task.",
-   "isMyth": true,
-   "body": "Myth. Perplexity measures how well a model predicts text from a dataset. It tracks quality but does not guarantee better results on each downstream task.",
-   "ref": {
-    "label": "Speech and Language Processing (Jurafsky and Martin)"
-   }
+   "answer": 1
   },
   {
    "type": "fact",
-   "hook": "Adam's default first-moment decay rate, beta1, is this value.",
-   "big": "0.9",
-   "body": "0.9. Beta1 sets how much past gradients count in the running average. The default beta2 is 0.999 in the original Adam paper.",
+   "hook": "The Turing test was first proposed in this year.",
+   "body": "1950. Alan Turing's paper 'Computing Machinery and Intelligence' described the imitation game, later called the Turing test.",
    "ref": {
-    "label": "Adam: A Method for Stochastic Optimization"
-   }
-  },
-  {
-   "type": "how",
-   "hook": "How does tensor parallelism split one large matrix multiply across GPUs?",
-   "steps": [
-    "Split the weight matrix into column blocks",
-    "Each GPU multiplies its block in parallel",
-    "Gather or reduce partial results across GPUs"
-   ],
-   "body": "Each GPU holds part of the weight matrix and computes part of the output. Communication combines the pieces, so no single GPU needs the whole layer.",
-   "ref": {
-    "label": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism"
-   }
+    "label": "Computing Machinery and Intelligence"
+   },
+   "big": "1950"
   },
   {
    "type": "myth",
-   "hook": "RAG makes an LLM's answers fully factual.",
-   "isMyth": true,
-   "body": "Myth. Retrieval gives the model source text, which lowers hallucinations. But the retrieved text can be wrong or missing, and the model can still misread it.",
+   "hook": "Weight decay and L2 regularization are always the same thing.",
+   "body": "Myth. With plain SGD they match, but with adaptive optimizers like Adam they differ. AdamW applies the decay directly to the weights instead.",
    "ref": {
-    "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
-   }
-  },
-  {
-   "type": "fact",
-   "hook": "The Dartmouth workshop that started AI as a field happened in this year.",
-   "big": "1956",
-   "body": "1956. The Dartmouth Summer Research Project on Artificial Intelligence brought researchers together, and it is often named as the field's starting point.",
-   "ref": {
-    "label": "Dartmouth Summer Research Project on Artificial Intelligence"
-   }
+    "label": "Decoupled Weight Decay Regularization"
+   },
+   "isMyth": true
   }
  ],
  "date": "2026-12-29"
