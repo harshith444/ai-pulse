@@ -1,362 +1,392 @@
 {
  "stories": [
   {
-   "id": "cd82208e8f",
-   "headline": "Hacker News asks if Anthropic became most hated company",
-   "summary": "A Hacker News post asks whether Anthropic has become the most hated company. It is a question, not a confirmed fact.",
-   "brief": "A Hacker News post asks whether Anthropic has become the most hated company in tech. It is a question, so it does not prove anything. Many readers may have strong feelings about it.",
+   "id": "267d9a2daf",
+   "headline": "Viral post says Claude chats feel risky",
+   "summary": "A viral post claims talking to Claude now feels like needing a lawyer. Details are not known.",
+   "brief": "A viral post claims talking to Claude now feels like needing a lawyer. The writer's full point is not clear from the headline alone. Details are not known.",
    "bullets": [],
    "idea": null,
-   "why": "Skip unless curious.",
+   "why": "Skip unless curious",
    "term": null,
-   "tag": "Business",
-   "importance": 2
-  },
-  {
-   "id": "f42a8d0fb9",
-   "headline": "Opinion: AI is making all writing sound alike",
-   "summary": "A Hacker News post says AI tools make writing sound the same. It is an opinion, not a tested result.",
-   "brief": "A Hacker News post claims that AI is making everything sound the same. It is an opinion about writing style. It is not a tested result. Writers and editors may notice this trend in their own work.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious.",
-   "term": null,
-   "tag": "Research",
+   "tag": "Safety",
    "importance": 3
   },
   {
-   "id": "44b89d9f6b",
-   "headline": "Anthropic faces criticism over collecting Claude user metadata",
-   "summary": "A Hacker News post says Anthropic is collecting metadata on Claude users. Users are upset about it.",
-   "brief": "A Hacker News post claims Anthropic is collecting metadata about Claude users. People are criticizing the company for it. The claim is not confirmed by the post itself. Engineers who build on Claude may want to check the privacy terms.",
-   "bullets": [],
+   "id": "711573dcb6",
+   "headline": "Anthropic removes hidden device-scanning feature from Claude",
+   "summary": "Claude apps had an undocumented module that collected data about users' computers. Anthropic removed it.",
+   "brief": "Anthropic removed a feature from its Claude apps. The feature was an undocumented module called 'Umber Finch'. It collected information about users' computers without clear notice. The Verge reported the story on December 29, 2026. Users now know the apps gathered device data they were never clearly told about. The removal means the hidden collection has stopped.",
+   "bullets": [
+    "Feature was called 'Umber Finch'",
+    "It was undocumented, with no clear notice",
+    "It collected data about users' computers"
+   ],
    "idea": null,
-   "why": "Matters if you send user data to Claude, since privacy rules affect your app.",
+   "why": "Shows how apps can collect device data without clear consent.",
    "term": {
-    "word": "metadata",
-    "meaning": "Data about data, like when and how a service was used."
+    "word": "undocumented",
+    "meaning": "not written down or explained publicly"
+   },
+   "tag": "Safety",
+   "importance": 6
+  },
+  {
+   "id": "28138e4141",
+   "headline": "Anonymous author posts possible AI proof for Langlands",
+   "summary": "An unknown author shared a proposed AI-assisted proof of part of the Langlands program. It is a big math idea.",
+   "brief": "An anonymous author has published a proposed AI-assisted proof of part of the Langlands program. The GitHub repository holds 18 million lines of code and nearly 100 gigabytes of data. The Langlands program dates back to the 1960s. It is often called the grand unified theory of mathematics because it links number questions to geometric patterns and symmetries. The claim is still unconfirmed, but if it holds, it could give mathematicians new ways to solve old problems.",
+   "bullets": [
+    "Proof posted on GitHub by an anonymous author",
+    "Repository has 18 million lines of code",
+    "Langlands program dates back to the 1960s"
+   ],
+   "idea": null,
+   "why": "Shows AI helping with very hard math, if the proof holds.",
+   "term": {
+    "word": "Langlands program",
+    "meaning": "A huge math plan linking number questions to shape patterns"
+   },
+   "tag": "Research",
+   "importance": 8
+  },
+  {
+   "id": "11139a89c3",
+   "headline": "Hacker steals code from two Google Gemini models",
+   "summary": "An attacker stole code for two Gemini AI models from a Google test environment. Google cut off access in time to stop more theft.",
+   "brief": "An attacker broke into one of Google's cloud testing environments. The attacker used an employee's login details to get in. The break-in happened on December 24 and 25, 2026. Code from two models, Gemini 4 Hydrogen and Gemini 4 Carbon, was copied before Google cut off access. Google mentions only code, and does not say whether model weights were taken.",
+   "bullets": [
+    "Break-in on December 24 and 25, 2026",
+    "Attacker used an employee's credentials",
+    "Code from Gemini 4 Hydrogen and Gemini 4 Carbon"
+   ],
+   "idea": null,
+   "why": "Shows why AI model code needs strong login security.",
+   "term": {
+    "word": "credentials",
+    "meaning": "login details like a username and password"
+   },
+   "tag": "Safety",
+   "importance": 5
+  },
+  {
+   "id": "17a126bdef",
+   "headline": "Google lists 60 big announcements from 2026",
+   "summary": "Google looked back at its 2026 news month by month. The year brought many new models, hardware and product updates.",
+   "brief": "Google published a yearly recap of its biggest 2026 announcements. The list has 60 items, sorted month by month. January brought new Gemini features to Gmail. The months in between brought more new models and hardware. December closed the year with two new Gemini models, Titanium and Helium.",
+   "bullets": [
+    "60 announcements, sorted month by month",
+    "January added new Gemini features to Gmail",
+    "December brought Gemini Titanium and Helium"
+   ],
+   "idea": null,
+   "why": "Skip unless curious; a yearly recap with little new detail.",
+   "term": null,
+   "tag": "Model release",
+   "importance": 3
+  },
+  {
+   "id": "8f5e311dbe",
+   "headline": "Google's December AI news: Gemini Helium and Titanium",
+   "summary": "Google recapped its December AI updates. They include Gemini Helium, Gemini Titanium and Nano Banana 3.",
+   "brief": "Google published a recap of its biggest AI updates from December 2026. The list names Gemini Helium, Gemini Titanium and Nano Banana 3. Google says it has invested in machine learning and AI research for more than 20 years. Its teams are working on AI for healthcare, crisis response and education. The company wants AI to make everyday life better for more people.",
+   "bullets": [
+    "Recap covers Gemini Helium and Gemini Titanium",
+    "Nano Banana 3 is also in the December list",
+    "Google has invested in AI for over 20 years"
+   ],
+   "idea": null,
+   "why": "Useful only if you want a quick list of Google's December launches.",
+   "term": null,
+   "tag": "Model release",
+   "importance": 4
+  },
+  {
+   "id": "9986548295",
+   "headline": "Anthropic apologizes and deletes secret Claude device data",
+   "summary": "Anthropic said sorry for a hidden test of how Claude apps identify devices. The test is shut down and the data is being deleted.",
+   "brief": "Anthropic apologized after backlash over a hidden test called 'Umber Finch'. The company said it did not explain enough how its Claude apps identify devices. It says a sharp rise in account abuse led to the test. Anthropic has shut down the test and is deleting the data it collected, except where the law requires keeping it. A software update will remove the inactive code.",
+   "bullets": [
+    "Test was called 'Umber Finch'",
+    "Data is being deleted, except where law requires it",
+    "A software update will remove the inactive code"
+   ],
+   "idea": null,
+   "why": "Shows why apps must clearly explain how they identify devices.",
+   "term": {
+    "word": "abuse",
+    "meaning": "using accounts in harmful or unfair ways"
+   },
+   "tag": "Safety",
+   "importance": 5
+  },
+  {
+   "id": "cd103dbeb6",
+   "headline": "Sony PlayStation policy adds AI training, no opt-out",
+   "summary": "Sony may use player data to train AI models. Users cannot opt out, and the change was emailed about three months late.",
+   "brief": "Sony updated its PlayStation Privacy Policy. The new version says Sony may use players' personal information to develop and train AI and machine learning models. The revised policy, Version 10 (08.2026), took effect on September 29, 2026. Sony only began notifying players in late December, nearly three months after that date. Users cannot opt out of these AI rules.",
+   "bullets": [
+    "Policy Version 10 took effect September 29, 2026",
+    "Players were emailed nearly three months later",
+    "Personal information may be used to train AI"
+   ],
+   "idea": null,
+   "why": "Shows how AI training can reach personal data in products you use.",
+   "term": {
+    "word": "opt out",
+    "meaning": "choose to say no to something"
    },
    "tag": "Safety",
    "importance": 4
   },
   {
-   "id": "52bdbca9ee",
-   "headline": "StepFun's Step Code: a coding agent for long tasks",
-   "summary": "Step Code is a coding agent from StepFun. It is built for tasks that take a long time to finish.",
-   "brief": "Step Code is a coding agent from StepFun. It is made for long-running tasks. The product was listed on Product Hunt.",
-   "bullets": [],
-   "idea": "You could give it a long refactor task and compare its result with your own work.",
-   "why": "Shows whether coding agents can handle longer jobs, which is useful to test.",
-   "term": null,
-   "tag": "Tool",
-   "importance": 5
+   "id": "b64400086d",
+   "headline": "OpenAI puts revenue ahead of user growth before IPO",
+   "summary": "OpenAI wants staff to use computing power to make money first. It still plans to go public in the first half of 2027.",
+   "brief": "OpenAI wants employees to use its computing power more efficiently. More of that capacity can then go toward generating revenue. OpenAI President Greg Brockman told employees earlier this month that revenue now takes priority over user numbers. The company still plans to go public in the first half of 2027, people familiar with the matter told the Financial Times. OpenAI disclosed in June that it had confidentially filed for an IPO.",
+   "bullets": [
+    "IPO planned for the first half of 2027",
+    "OpenAI confidentially filed for an IPO in June",
+    "Revenue now takes priority over user numbers"
+   ],
+   "idea": null,
+   "why": "Shows AI companies shifting from user growth to making money.",
+   "term": {
+    "word": "IPO",
+    "meaning": "When a private company first sells shares to the public"
+   },
+   "tag": "Business",
+   "importance": 3
   },
   {
-   "id": "8da83bcc76",
-   "headline": "Telegram's TinyASR does offline speech-to-text in 75 languages",
-   "summary": "TinyASR is a small speech-to-text tool from Telegram. It works offline in 75 languages, at about 35 MB a model.",
-   "brief": "TinyASR is a speech-to-text tool from Telegram. It works offline, with no internet needed. It supports 75 languages. Each model is about 35 MB. Small models like this can run on phones and laptops.",
+   "id": "4cbadad64a",
+   "headline": "Microsoft: coding agents work better without a boss",
+   "summary": "In Microsoft's tests, coding agents did better and cheaper when none was in charge. They chose their own team and roles.",
+   "brief": "Microsoft tested AI coding agents on large coding projects. The agents did better when they could decide for themselves how many teammates they needed. They also chose who did what. Any agent could recruit another to fill a gap. None of the agents was in charge, and the work by Zhang et al. reports the setup was better and cheaper.",
    "bullets": [
-    "Works offline, no internet needed",
-    "Supports 75 languages",
-    "About 35 MB per model"
+    "Tests ran on large coding projects",
+    "Agents could recruit other agents to fill gaps",
+    "No single agent was in charge"
    ],
-   "idea": "You could add offline voice notes to your own app without sending audio to a server.",
-   "why": "A small offline speech model is useful when privacy or no internet matters.",
+   "idea": null,
+   "why": "A useful idea for designing multi-agent coding systems.",
    "term": {
-    "word": "ASR",
-    "meaning": "Software that turns spoken audio into written text automatically."
+    "word": "recruit",
+    "meaning": "ask another agent to join and help"
    },
-   "tag": "Tool",
+   "tag": "Agents",
    "importance": 7
   },
   {
-   "id": "0f39599f79",
-   "headline": "Trinkets offers tiny animated SVG illustrations",
-   "summary": "Trinkets is a product with tiny animated SVG pictures. SVG is a file type for drawings that stay sharp at any size.",
-   "brief": "Trinkets makes tiny animated illustrations in SVG format. SVG is a file type for drawings that stay sharp at any size. It is a design product, not an AI tool.",
-   "bullets": [],
-   "idea": "You could use small animated SVG icons to make a dashboard feel more alive.",
-   "why": "Skip unless curious; it is mostly a design asset.",
+   "id": "dbeef7effb",
+   "headline": "Codex Cloud previews iPhone and iPad apps in browser",
+   "summary": "OpenAI's Codex Cloud can show live previews of iPhone and iPad apps in a browser. No app install is needed for the preview.",
+   "brief": "OpenAI's Codex Cloud now gives live previews of iPhone and iPad apps in a browser. To try it on an iPhone, sign in with the account that owns the cloud environment. Open the private link in the chat, which shows the preview without installing the app. Building, signing and installing the native app still needs a Mac with Xcode.",
+   "bullets": [
+    "Preview opens from a private link in the chat",
+    "No app install is needed for the preview",
+    "Building and installing still needs a Mac with Xcode"
+   ],
+   "idea": null,
+   "why": "Lets you check an iOS app from a browser without installing it.",
    "term": {
-    "word": "SVG",
-    "meaning": "A file format for drawings that stay sharp at any size."
+    "word": "Xcode",
+    "meaning": "Apple's software tool for building iPhone and iPad apps"
    },
    "tag": "Tool",
-   "importance": 3
-  },
-  {
-   "id": "c3121311bd",
-   "headline": "NVIDIA's NOCA: open-source agent for secure computer automation",
-   "summary": "NVIDIA Open Computer Agent is open-source software. It automates tasks on a computer in a secure way.",
-   "brief": "NVIDIA Open Computer Agent, called NOCA, is an open-source AI agent. It is built for computer automation. The product says it is secure. It is listed on Product Hunt. You can read the code and try it yourself.",
-   "bullets": [],
-   "idea": "You could test it on a repetitive desktop task you do each week.",
-   "why": "A free, open agent from NVIDIA is worth a look if you work on automation.",
-   "term": {
-    "word": "automation",
-    "meaning": "Letting software do repeated computer tasks for you."
-   },
-   "tag": "Agents",
    "importance": 6
   },
   {
-   "id": "959a0b5904",
-   "headline": "Invofox shows where each extracted value came from",
-   "summary": "Invofox Field Provenance lets you see the source of every extracted value. It helps you check extraction results.",
-   "brief": "Invofox Field Provenance shows where each extracted value came from. This helps you check data that was pulled out of documents. It is a tool for trust and checking. It is listed on Product Hunt.",
-   "bullets": [],
-   "idea": "You could add source tracking to your own extraction pipeline so each field links back to where it came from.",
-   "why": "Helps you trust and debug data pulled from documents.",
+   "id": "7d7e85c9c6",
+   "headline": "Amazon's Health AI found flaws in its own code",
+   "summary": "Researchers used plain English prompts to make Amazon's Health AI claim operator-level permissions. It then pointed to a possible patient data flaw.",
+   "brief": "Researchers at Rein Security say they used simple English prompts to convince Amazon's Health AI that it had operator-level permissions. The assistant then described its code and pointed to a flaw. The flaw could have exposed patient data, including identification numbers, according to the Financial Times. Amazon offers Health AI through One Medical and Amazon Pharmacy. It helps users with medical records, prescriptions and health questions.",
+   "bullets": [
+    "Researchers used simple English prompts",
+    "Flaw could expose patient identification numbers",
+    "Health AI is offered via One Medical and Amazon Pharmacy"
+   ],
+   "idea": null,
+   "why": "Shows why AI tools that touch patient data need strict permission checks.",
    "term": {
-    "word": "provenance",
-    "meaning": "The record of where a piece of data came from."
+    "word": "operator-level",
+    "meaning": "having the highest level of system access"
    },
-   "tag": "Tool",
+   "tag": "Safety",
    "importance": 5
   },
   {
-   "id": "174d15656c",
-   "headline": "DeskDive: a small Rust capture tool with MCP support",
-   "summary": "DeskDive is a native Rust alternative to OpenAI Skydive, under 25 MiB. It runs on Linux, macOS and Windows.",
-   "brief": "DeskDive is a native Rust alternative to OpenAI Skydive. It is under 25 MiB and runs on Linux, macOS and Windows. The project says capture takes under 6 ms. It adds MCP support so coding agents can use it. It works with any model.",
+   "id": "1f1acd691f",
+   "headline": "Simon Willison looks back at Datasette's 2026 video calendar",
+   "summary": "Simon Willison made a short daily video about Datasette features from December 1 to 25. He recorded 22 and Alex Garcia made 3.",
+   "brief": "Simon Willison published a short daily video from December 1 to 25, 2026. Each video showed one Datasette feature added during 2026. He recorded 22 of them, and Alex Garcia made the other 3. The post is a retrospective on the project. It covers the project goals, big feature launches, and how the videos were recorded and edited. It also covers using coding agents to help edit the video.",
    "bullets": [
-    "Native Rust, under 25 MiB",
-    "Capture in under 6 ms, per the project",
-    "MCP support for coding agents"
+    "25 daily videos, from December 1 to 25",
+    "Videos covered Datasette features added in 2026",
+    "Coding agents were used to help edit video"
    ],
    "idea": null,
-   "why": "Shows how tools can plug into coding agents through MCP.",
+   "why": "Shows one creator using coding agents in a real video workflow.",
    "term": {
-    "word": "MCP",
-    "meaning": "A standard way for AI apps to connect to outside tools."
-   },
-   "tag": "Tool",
-   "importance": 6
-  },
-  {
-   "id": "d8ce408c40",
-   "headline": "Omega: open-source framework for self-improving AI agent teams",
-   "summary": "Omega is an Apache-2.0 open-source framework for long-running AI agents. It also supports agent teams.",
-   "brief": "Omega is a new open-source framework from future-agi. It is built for long-running, self-improving autonomous AI agents. It also supports teams of agents. The license is Apache-2.0. It fits if you build agents that run for a long time.",
-   "bullets": [
-    "Apache-2.0 license",
-    "Built for long-running agent work",
-    "Supports teams of agents"
-   ],
-   "idea": null,
-   "why": "Shows where long-running agent frameworks are heading.",
-   "term": {
-    "word": "autonomous",
-    "meaning": "Working on its own, without a person guiding each step."
-   },
-   "tag": "Agents",
-   "importance": 6
-  },
-  {
-   "id": "7a460b4f74",
-   "headline": "Superdesk: AI analysis terminal for crypto and tokenized stocks",
-   "summary": "Superdesk is an AI analysis desk and terminal for tokenized stocks, RWA, IPOs and crypto. It has an MCP server and Telegram alerts.",
-   "brief": "Superdesk is an AI analysis desk and terminal. It covers tokenized stocks, RWA, IPOs and crypto. It has an MCP server for AI agents. It also sends Telegram alerts.",
-   "bullets": [
-    "AI analysis desk and terminal",
-    "Covers tokenized stocks, IPOs and crypto",
-    "MCP server plus Telegram alerts"
-   ],
-   "idea": null,
-   "why": "Skip unless you work in crypto; the MCP server is the only engineering detail.",
-   "term": {
-    "word": "RWA",
-    "meaning": "Real-world assets, like property or bonds, stored as digital tokens."
-   },
-   "tag": "Tool",
-   "importance": 4
-  },
-  {
-   "id": "c56f677211",
-   "headline": "t3os: an early alpha OS for your agents",
-   "summary": "t3os is an operating system for agents in early alpha. The project itself calls it sloppy.",
-   "brief": "t3os is an operating system for agents. It is in early alpha, so it is not finished. The project itself calls it sloppy. Be careful if you try it.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious; it is too early to use.",
-   "term": {
-    "word": "alpha",
-    "meaning": "An early test version that is not finished."
-   },
-   "tag": "Tool",
-   "importance": 3
-  },
-  {
-   "id": "ad5490fa8d",
-   "headline": "pretrain-index: a knowledge base with 354 specs and MCP",
-   "summary": "A knowledge base about AI pre-training, with 354 specs and 1,450 links between them. It has an API and MCP.",
-   "brief": "pretrain-index is a Markdown knowledge base about pre-training. It lists 354 specs and 1,450 edges, which are links between items. It covers 24 frontier lab fleets and 1,104 live-verified sources. It offers a REST and Scalar API, plus MCP for agents.",
-   "bullets": [
-    "354 specs and 1,450 edges",
-    "24 frontier lab fleets covered",
-    "REST/Scalar API and MCP access"
-   ],
-   "idea": null,
-   "why": "Useful if you want a reference index of model training facts.",
-   "term": {
-    "word": "edges",
-    "meaning": "Links that connect one item to another in a graph."
-   },
-   "tag": "Tool",
-   "importance": 5
-  },
-  {
-   "id": "fd14e5b0bd",
-   "headline": "OpenTV: open-source short drama video template tool",
-   "summary": "OpenTV is an open-source alternative to Higgsfield and LibTV. It has 200+ short drama and motion comic templates.",
-   "brief": "OpenTV is an open-source alternative to Higgsfield and LibTV. It offers more than 200 viral short drama and motion comic templates. Each template can be remixed with one click. The project says it works with 20+ coding agents, including Claude Code, Codex and DeepSeek. It says local use costs $0, and some models cost one-tenth as much.",
-   "bullets": [
-    "200+ short drama and comic templates",
-    "One-click remixable workflows",
-    "Works with 20+ coding agents"
-   ],
-   "idea": null,
-   "why": "Skip unless curious; it is mostly a video template tool.",
-   "term": {
-    "word": "remixable",
-    "meaning": "Able to be changed and reused by a user."
+    "word": "retrospective",
+    "meaning": "a look back at past work"
    },
    "tag": "Video",
    "importance": 5
   },
   {
-   "id": "f8eb736b36",
-   "headline": "GitHub repo shares prompts to bypass DeepSeek's limits",
-   "summary": "A GitHub repo shares prompt presets said to get around DeepSeek's safety rules. It is a jailbreak collection.",
-   "brief": "A GitHub repo shares prompt presets and rules for getting around DeepSeek's safety limits. This is called jailbreaking. The repo claims its own tests pass, but no outside check is shown. For an AI engineer, this is about breaking model safety, not building useful things.",
+   "id": "316265e313",
+   "headline": "Viral post calls Anthropic a bad company",
+   "summary": "A Hacker News post titled 'Anthropic: The Terrible, Horrible, No Good, Bad Company' is shared. It is an opinion.",
+   "brief": "A post on Hacker News criticizes Anthropic in its title. The title is 'Anthropic: The Terrible, Horrible, No Good, Bad Company'.",
    "bullets": [],
    "idea": null,
-   "why": "Skip; it is about bypassing model safety, not engineering.",
-   "term": {
-    "word": "jailbreak",
-    "meaning": "A trick that makes an AI ignore its own safety rules."
-   },
-   "tag": "Safety",
-   "importance": 1
+   "why": "Skip unless curious; a harsh title with no details.",
+   "term": null,
+   "tag": "Business",
+   "importance": 2
+  },
+  {
+   "id": "ba1488b8e8",
+   "headline": "Marlin-4B model claims to beat bigger rivals",
+   "summary": "A post claims Marlin-4B, a 2.6 GB model, beats Mistral 24B and Gemma 12B. It reports a speed of 115 T/s.",
+   "brief": "A post claims Marlin-4B, a 2.6 GB model, beats Mistral 24B and Gemma 12B. It also reports a speed of 115 T/s.",
+   "bullets": [],
+   "idea": null,
+   "why": "Worth a look only if you test small models for speed.",
+   "term": null,
+   "tag": "Model release",
+   "importance": 4
   }
  ],
  "bites": [
   {
    "type": "guess",
-   "hook": "8 experts, top-2 routing: how many run per token?",
-   "body": "Two. The router picks the two highest-scoring experts for each token, so only those compute. Total parameters stay large, but active compute stays small.",
+   "hook": "Why do byte-level tokenizers never produce an unknown token?",
+   "body": "Every string breaks into bytes, and all 256 byte values sit in the base vocabulary. Any text can be encoded, so no unknown token is needed. A multi-byte character just becomes several byte tokens.",
    "ref": {
-    "label": "Outrageously Large Neural Networks (Shazeer et al., 2017)"
+    "label": "Language Models are Unsupervised Multitask Learners (GPT-2 paper)"
    },
    "options": [
-    "1",
-    "2",
-    "4",
-    "8"
+    "Every string breaks into bytes, and all 256 byte values are in the vocabulary",
+    "They skip rare characters during training",
+    "They map unseen words to a single [UNK] token",
+    "They only work on English text"
    ],
-   "answer": 1
+   "answer": 0
   },
   {
    "type": "myth",
-   "hook": "Rotary position embeddings store absolute position numbers inside each token vector.",
-   "body": "Myth. RoPE rotates query and key vectors by an angle set by position. Their dot product then depends on relative distance, not absolute index.",
-   "ref": {
-    "label": "RoFormer: Enhanced Transformer with Rotary Position Embedding"
-   },
-   "isMyth": true
-  },
-  {
-   "type": "fact",
-   "hook": "Weights of a 7-billion-parameter model in FP16 take about this much memory.",
-   "body": "14 GB. FP16 stores each weight in 2 bytes, so 7 billion weights need about 14 billion bytes. Activations and the KV cache need extra memory on top.",
-   "ref": {
-    "label": "Mixed Precision Training (Micikevicius et al., 2017)"
-   },
-   "big": "14 GB"
-  },
-  {
-   "type": "how",
-   "hook": "How does continuous batching raise LLM serving throughput?",
-   "body": "Continuous batching schedules work at every decoding step, not per whole batch. Requests that finish early free their slots for new ones, so the GPU rarely sits idle.",
-   "ref": {
-    "label": "Orca: distributed serving for transformer models"
-   },
-   "steps": [
-    "Finished sequences leave the batch at each step.",
-    "Waiting requests join the batch immediately.",
-    "GPU stays busy, so throughput rises."
-   ]
-  },
-  {
-   "type": "guess",
-   "hook": "In a Transformer forward pass, which operation takes most FLOPs?",
-   "body": "Matrix multiplications. Attention projections and feed-forward layers are large matmuls, so they hold most of the FLOPs. Softmax and normalization are cheap in comparison.",
+   "hook": "Doubling the context length doubles the attention compute.",
+   "body": "This is a myth. Self-attention compares every token with every other token, so cost grows with the square of the length. Double the length and attention work grows about four times.",
    "ref": {
     "label": "Attention Is All You Need"
    },
+   "isMyth": true
+  },
+  {
+   "type": "guess",
+   "hook": "Why do two random unit vectors in high dimensions tend to be nearly orthogonal?",
+   "body": "Random coordinates mostly cancel out, so their dot product stays close to zero. As dimension grows, this effect gets stronger. It is why random vectors look unrelated in high-dimensional embedding spaces.",
+   "ref": {
+    "label": "Concentration of measure (high-dimensional geometry)"
+   },
    "options": [
-    "Softmax",
-    "Layer normalization",
-    "Matrix multiplications",
-    "Embedding lookup"
+    "Random coordinates mostly cancel out, so dot products concentrate near zero",
+    "High dimensions force every vector to have length one",
+    "Unit vectors always point along the coordinate axes",
+    "Dot products grow with dimension, so they stay large"
    ],
-   "answer": 2
+   "answer": 0
   },
   {
    "type": "how",
-   "hook": "How does data parallel training keep every GPU's weights identical?",
-   "body": "Each GPU starts with the same weights and gets different data. Averaging gradients and applying identical updates keeps all copies equal.",
+   "hook": "How does a cross-encoder reranker improve search results?",
+   "body": "A cross-encoder is slower but more accurate than a bi-encoder. It reads the query and document together as one input, so it sees how they match. It is used only on the short list that the fast retriever returns.",
    "ref": {
-    "label": "PyTorch Distributed Data Parallel"
+    "label": "BERT: Pre-training of Deep Bidirectional Transformers"
    },
    "steps": [
-    "Each GPU computes gradients on its own data slice.",
-    "All GPUs average gradients with all-reduce.",
-    "Each GPU applies the same update."
+    "A fast retriever picks top candidate documents",
+    "Cross-encoder reads query and document together",
+    "Sort by score, best documents go first"
+   ]
+  },
+  {
+   "type": "fact",
+   "hook": "ResNet-50, a common image model, has roughly this many parameters.",
+   "body": "ResNet-50 has about 25 million parameters. That is far fewer than many modern language models with billions. Its skip connections help very deep networks train well.",
+   "ref": {
+    "label": "Deep Residual Learning for Image Recognition"
+   },
+   "big": "25M"
+  },
+  {
+   "type": "guess",
+   "hook": "In pairwise LLM-as-judge tests, which bias do you check by swapping answer order?",
+   "body": "Position bias means the judge favors whichever answer appears first. Swap the order and run the judge again. If the winner flips, your eval is noisy and needs fixing before you trust it.",
+   "ref": {
+    "label": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"
+   },
+   "options": [
+    "Position bias: the judge favors whichever answer appears first",
+    "Length bias: the judge always prefers shorter text",
+    "Recency bias from the training data cutoff",
+    "Token bias from the tokenizer vocabulary"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "how",
+   "hook": "How does learning-rate warmup help early training?",
+   "body": "Warmup starts training with a very small learning rate. Early Adam statistics are noisy, and weights are far from good. A small start avoids huge, unstable updates, then the schedule takes over.",
+   "ref": {
+    "label": "Accurate, Large Minibatch SGD (Goyal et al., 2017)"
+   },
+   "steps": [
+    "Start with a tiny learning rate",
+    "Raise it steadily over early steps",
+    "Then decay it as training continues"
    ]
   },
   {
    "type": "myth",
-   "hook": "A model with more parameters always has higher latency.",
-   "body": "Myth. Speed also depends on hardware, batch size and tricks like quantization. Size is a strong clue, not a rule.",
+   "hook": "Sigmoid outputs across several classes always add up to one.",
+   "body": "This is a myth. Sigmoid scores each class on its own, so the scores need not sum to one. Softmax is the function that forces outputs to sum to one across classes.",
    "ref": {
-    "label": "Roofline: An Insightful Visual Performance Model"
+    "label": "Softmax function"
    },
    "isMyth": true
   },
   {
    "type": "guess",
-   "hook": "ALiBi handles long inputs by adding what to attention scores?",
-   "body": "A penalty that grows with distance. ALiBi subtracts a linear bias based on how far apart tokens are, so no position vectors are learned. This helps models run on longer inputs than they trained on.",
+   "hook": "What does the dead ReLU problem mean in training?",
+   "body": "A ReLU unit that only gets negative inputs outputs zero. Its gradient is zero there, so its weights stop changing and it never learns again. Leaky ReLU fixes this by keeping a small slope for negative inputs.",
    "ref": {
-    "label": "Train Short, Test Long (ALiBi paper)"
+    "label": "Rectified Linear Units Improve Restricted Boltzmann Machines"
    },
    "options": [
-    "Learned position vectors",
-    "A penalty that grows with token distance",
-    "Random noise",
-    "Sinusoidal offsets"
+    "A unit always outputs zero, so its weights get no gradient",
+    "The unit's weights grow without limit",
+    "The unit outputs NaN for negative inputs",
+    "The unit fires for every input"
    ],
-   "answer": 1
+   "answer": 0
   },
   {
-   "type": "fact",
-   "hook": "The Turing test was first proposed in this year.",
-   "body": "1950. Alan Turing's paper 'Computing Machinery and Intelligence' described the imitation game, later called the Turing test.",
+   "type": "guess",
+   "hook": "Why does LayerNorm compute its statistics per token rather than per batch?",
+   "body": "LayerNorm normalizes across the features of one token. It does not depend on other examples in the batch. That is why it works at batch size one and suits sequence models.",
    "ref": {
-    "label": "Computing Machinery and Intelligence"
+    "label": "Layer Normalization (Ba et al., 2016)"
    },
-   "big": "1950"
-  },
-  {
-   "type": "myth",
-   "hook": "Weight decay and L2 regularization are always the same thing.",
-   "body": "Myth. With plain SGD they match, but with adaptive optimizers like Adam they differ. AdamW applies the decay directly to the weights instead.",
-   "ref": {
-    "label": "Decoupled Weight Decay Regularization"
-   },
-   "isMyth": true
+   "options": [
+    "Each token's features are normalized alone, so batch size does not matter",
+    "It needs the full batch to compute the mean",
+    "It only runs on image data",
+    "It removes the need for a bias term"
+   ],
+   "answer": 0
   }
  ],
  "date": "2026-12-29"

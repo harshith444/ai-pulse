@@ -286,5 +286,15 @@
 "A model with more parameters always has higher latency.",
 "ALiBi handles long inputs by adding what to attention scores?",
 "The Turing test was first proposed in this year.",
-"Weight decay and L2 regularization are always the same thing."
+"Weight decay and L2 regularization are always the same thing.",
+"Why do byte-level tokenizers never produce an unknown token?",
+"Doubling the context length doubles the attention compute.",
+"Why do two random unit vectors in high dimensions tend to be nearly orthogonal?",
+"How does a cross-encoder reranker improve search results?",
+"ResNet-50, a common image model, has roughly this many parameters.",
+"In pairwise LLM-as-judge tests, which bias do you check by swapping answer order?",
+"How does learning-rate warmup help early training?",
+"Sigmoid outputs across several classes always add up to one.",
+"What does the dead ReLU problem mean in training?",
+"Why does LayerNorm compute its statistics per token rather than per batch?"
 ]
