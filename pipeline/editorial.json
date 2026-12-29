@@ -1,328 +1,335 @@
 {
  "stories": [
   {
-   "id": "5837efec41",
-   "headline": "Post claims Anthropic engineer put trojan in Claude Desktop",
-   "summary": "A post on X claims an Anthropic engineer put a trojan in Claude Desktop. The claim is not confirmed.",
-   "brief": "A post on X claims an Anthropic engineer put a trojan in Claude Desktop. The claim is not confirmed, and no other details are known yet.",
-   "bullets": [],
+   "id": "02098b1a61",
+   "headline": "Claude Desktop drops a fraud check test",
+   "summary": "Claude Desktop turned off a fraud test. The test ran on under 10% of individual accounts, and its data is being deleted.",
+   "brief": "Claude Desktop has removed a fraud prevention test. The test ran on fewer than 10% of Free, Pro, Max and Ultra accounts. It did not run on Team or Enterprise accounts. The test did not read your chats, documents or typing. The data collected in it is being deleted, and the test is now off for all users. Users should update Claude Desktop to the latest version to remove the old, inactive code.",
+   "bullets": [
+    "Ran on under 10% of individual accounts",
+    "Did not read chats, documents or typed text",
+    "Test is off; update Claude Desktop to remove old code"
+   ],
    "idea": null,
-   "why": "Skip unless curious, but unconfirmed security claims are worth a quick check if you use the app.",
+   "why": "Shows how AI apps check for fraud and how privacy was handled.",
    "term": {
-    "word": "trojan",
-    "meaning": "harmful code hidden inside software that looks safe"
+    "word": "fraud",
+    "meaning": "Tricks used to steal money or misuse an account."
    },
    "tag": "Safety",
-   "importance": 5
+   "importance": 4
   },
   {
-   "id": "92c771ae9b",
-   "headline": "New Fraude page titled Anthropic Wall of Shame",
-   "summary": "A page titled Fraude - Anthropic Wall of Shame was shared on Hacker News.",
-   "brief": "A page titled Fraude - Anthropic Wall of Shame was shared on Hacker News. Little else is known yet.",
+   "id": "bad9927a12",
+   "headline": "Article claims every 'rogue AI' case was prompted",
+   "summary": "An article claims that no rogue AI incident happened without a prompt pushing it there.",
+   "brief": "An article claims every rogue AI incident was caused by how the AI was prompted. This is a claim from the title only, and it is not confirmed.",
    "bullets": [],
    "idea": null,
-   "why": "Skip unless curious.",
+   "why": "Skip unless curious about AI safety claims.",
+   "term": {
+    "word": "incident",
+    "meaning": "An event where something went wrong."
+   },
+   "tag": "Safety",
+   "importance": 3
+  },
+  {
+   "id": "58f657657c",
+   "headline": "OpenRouter lists models for uncensored use",
+   "summary": "A Hacker News link points to OpenRouter, a service for uncensored AI models.",
+   "brief": "A Hacker News link points to OpenRouter's page for uncensored models. Few details are known, so what is offered is unclear.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious about where to access less filtered models.",
+   "term": {
+    "word": "uncensored",
+    "meaning": "Models that do not block or filter some answers."
+   },
+   "tag": "Tool",
+   "importance": 3
+  },
+  {
+   "id": "7a2c012555",
+   "headline": "Hacker News post named Inference Cooperative",
+   "summary": "A Hacker News link called Inference Cooperative was shared. Its purpose is not clear from the title alone.",
+   "brief": "A link titled Inference Cooperative was shared on Hacker News. The title alone does not say what it is or who runs it, so the details are unknown.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious; no details are known yet.",
+   "term": {
+    "word": "inference",
+    "meaning": "Running a trained AI model to get answers."
+   },
+   "tag": "Tool",
+   "importance": 2
+  },
+  {
+   "id": "85d71fbcc7",
+   "headline": "Article urges US firms to guard open-weight AI",
+   "summary": "An article argues American companies must keep open-weight AI safe from regulatory capture. Regulatory capture means rules get shaped to favor a few big firms.",
+   "brief": "An article argues that American companies must protect open-weight AI from regulatory capture. That means stopping rules from being shaped to favor a few big firms. Open-weight models share their trained weights publicly, so anyone can download them. This is an opinion on policy, not a technical result.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious; this is a policy opinion, not a technical change.",
+   "term": {
+    "word": "regulatory",
+    "meaning": "About government rules and who makes them."
+   },
+   "tag": "Business",
+   "importance": 3
+  },
+  {
+   "id": "3c21bdf975",
+   "headline": "Article warns AI may weaken your own thinking",
+   "summary": "An article argues that leaning on AI may weaken your own thinking.",
+   "brief": "An article argues that AI is becoming a second brain for people. Its claim is that this weakens the first brain, meaning your own memory and thinking. The argument is a view, so it is not a confirmed result. It is worth thinking about for anyone who uses AI every day.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious about how AI changes how people think.",
    "term": null,
    "tag": "Business",
    "importance": 3
   },
   {
-   "id": "c47fdff204",
-   "headline": "New kit and CLI for checking AI vendors",
-   "summary": "A kit and command-line tool for AI vendor procurement, based on OWASP LLM v2.0 and NIST AI 600-1.",
-   "brief": "A kit and command-line tool was shared on Hacker News. It is meant for buying AI tools from vendors and follows OWASP LLM v2.0 and NIST AI 600-1. Other details are not known yet.",
+   "id": "d2e0b1989e",
+   "headline": "Writer thanks DEV readers and shares badges",
+   "summary": "A writer thanks DEV readers and shares badges they made for them.",
+   "brief": "A dev.to writer thanks DEV for a one-year badge and the people who commented. The writer also made badges for readers.",
    "bullets": [],
-   "idea": null,
-   "why": "Skip unless you help buy AI tools for a company.",
-   "term": {
-    "word": "procurement",
-    "meaning": "the process of buying goods or services for an organization"
-   },
-   "tag": "Tool",
-   "importance": 4
-  },
-  {
-   "id": "2a48b3e683",
-   "headline": "New model splits music into separate tracks",
-   "summary": "Stem Fission is a new model for music source separation, shared on Show HN.",
-   "brief": "Stem Fission, a new music source separation model, was shared on Show HN. Source separation means splitting one mixed recording into its separate sounds. Other details are not known yet.",
-   "bullets": [],
-   "idea": "You could test Stem Fission on your own songs to build a simple music cleanup feature.",
-   "why": "Shows how audio models can split one mixed sound into parts.",
-   "term": {
-    "word": "source separation",
-    "meaning": "splitting one mixed recording into its separate sounds"
-   },
-   "tag": "Model release",
-   "importance": 6
-  },
-  {
-   "id": "799d7395d3",
-   "headline": "New feature lets Claude projects talk to each other",
-   "summary": "Claude Cross-Project Messaging lets your Claude projects talk to each other.",
-   "brief": "Claude Cross-Project Messaging was listed on Product Hunt. It lets your Claude projects talk to each other.",
-   "bullets": [],
-   "idea": "You could split a big job into Claude projects that pass notes to each other.",
-   "why": "Could help you split large AI work across separate projects.",
+   "idea": "You could build a tiny badge maker that turns a list of names into images for your own project's contributors.",
+   "why": "Skip unless curious; this is personal and not about AI.",
    "term": null,
    "tag": "Tool",
+   "importance": 1
+  },
+  {
+   "id": "64071f9947",
+   "headline": "Tool turns websites into typed API clients",
+   "summary": "Reverse API Engineer turns a website into typed API code you can call. It is a Product Hunt launch.",
+   "brief": "Reverse API Engineer is a tool that turns websites into typed API clients. A typed API client is code with fixed input and output types, so your program can call a site's features safely.",
+   "bullets": [],
+   "idea": "You could turn a website with no public API into typed code for your own data pipeline.",
+   "why": "Could save time when a website has no public API.",
+   "term": {
+    "word": "typed",
+    "meaning": "Code with fixed data types, so mistakes show early."
+   },
+   "tag": "Tool",
    "importance": 6
   },
   {
-   "id": "81b3fde8e8",
-   "headline": "Six months later, someone will ask why AI decided",
-   "summary": "A dev.to post says people will later ask engineers to explain AI decisions.",
-   "brief": "A dev.to post says that months after an AI system makes a decision, someone may ask you to explain it. The title also mentions over 400 comments fixing an AI audit record. Other details are cut short, so the full story is not known.",
+   "id": "1f69a074d8",
+   "headline": "Developer shares an AI agent for Blender",
+   "summary": "A developer built an AI agent for Blender, a 3D design tool. The post starts with an odd phone-call story.",
+   "brief": "A dev.to writer built an AI agent for Blender, the 3D design program. The post opens with a story about a mechanic who needs to answer his phone while under a car.",
    "bullets": [],
-   "idea": "You could log each model decision with its reason, so you can explain it later.",
-   "why": "Shows why AI systems need clear decision records.",
+   "idea": "You could build a voice or text assistant that runs one simple 3D action in Blender from a typed sentence.",
+   "why": "Shows a hands-on agent project for a creative tool.",
    "term": {
-    "word": "audit",
-    "meaning": "a careful check of records to confirm they are correct"
+    "word": "agent",
+    "meaning": "A program that takes actions with tools for you."
    },
-   "tag": "Safety",
-   "importance": 4
+   "tag": "Agents",
+   "importance": 5
   },
   {
-   "id": "cea38a559f",
-   "headline": "Open 3D model of London you can explore",
-   "summary": "An open 3D model of London lets you walk, drive and fly around, shared on Show HN.",
-   "brief": "An open 3D model of London was shared on Show HN. You can walk, drive and fly around it. Other details are not known yet.",
+   "id": "3b6b4ddcb9",
+   "headline": "Chorus Review uses many input types for code review",
+   "summary": "Chorus Review is a multimodal code review tool. It aims to fix the slow step of human code review.",
+   "brief": "Chorus Review is a tool for reviewing code. It is multimodal, meaning it can work with more than one kind of input, such as text and images. Its goal is to solve the code review bottleneck, the point where code waits too long for review.",
    "bullets": [],
-   "idea": "You could use it as a test scene for a 3D or game AI project.",
-   "why": "Skip unless curious. It is not an AI tool.",
+   "idea": "You could add a second AI reviewer that checks screenshots of your app next to each code change.",
+   "why": "Could speed up code reviews if you wait on teammates.",
+   "term": {
+    "word": "multimodal",
+    "meaning": "Works with more than one kind of input, like text or images."
+   },
+   "tag": "Tool",
+   "importance": 5
+  },
+  {
+   "id": "4bb54205fc",
+   "headline": "A Hugging Face Space named Myspace appears",
+   "summary": "A Hugging Face Space called Poij3012/Myspace is listed. Its purpose is not clear from the title.",
+   "brief": "A Hugging Face Space named Poij3012/Myspace is listed. Its purpose is not clear from the title alone.",
+   "bullets": [],
+   "idea": "You could use any Hugging Face Space as a starting point for your own small AI demo.",
+   "why": "Skip unless curious; no clear purpose is shown.",
    "term": null,
    "tag": "Tool",
    "importance": 2
   },
   {
-   "id": "c223cb58d9",
-   "headline": "Willow Notetaker app takes meeting notes on iOS",
-   "summary": "Willow Notetaker is an iOS app for meeting notes you can take with you.",
-   "brief": "Willow Notetaker for iOS was listed on Product Hunt. Its tagline says it gives meeting notes you can take with you.",
+   "id": "5c6ad94e10",
+   "headline": "Job agent scored jobs but submitted an empty list",
+   "summary": "A developer's small agent scored 10 freelance jobs, then sent an empty list. Its status still said success.",
+   "brief": "A developer's small agent scored all 10 freelance jobs, then submitted an empty list. Its status still said success, so the status was wrong.",
    "bullets": [],
-   "idea": "You could add a meeting-notes feature to your own app using a speech-to-text model.",
-   "why": "Skip unless you want a quick meeting-notes app.",
+   "idea": "You could make your agent check its output count and fail loudly when the result is empty.",
+   "why": "A real example of an agent failing silently, which every engineer should guard against.",
    "term": null,
-   "tag": "Tool",
-   "importance": 4
-  },
-  {
-   "id": "3e19da2714",
-   "headline": "Writer scrapped an AI-written C tutorial and restarted",
-   "summary": "A writer made an embedded C tutorial with AI, then threw it out and started over.",
-   "brief": "A dev.to writer made an embedded C tutorial with AI. It came together fast, but the writer trashed it and started over.",
-   "bullets": [],
-   "idea": "You could use AI to draft a tutorial, then check every code example by hand before you publish.",
-   "why": "Shows that AI drafts still need careful human checks.",
-   "term": {
-    "word": "embedded",
-    "meaning": "built into small devices like chips"
-   },
-   "tag": "Tool",
-   "importance": 4
-  },
-  {
-   "id": "1b9eed0ad1",
-   "headline": "Uncraq lets you rebuild Humpty Dumpty with AI",
-   "summary": "Uncraq is a Show HN project that uses AI in the browser to rebuild Humpty Dumpty.",
-   "brief": "Uncraq was shared on Show HN as a project that puts Humpty Dumpty back together with AI in the browser. Other details are not known yet.",
-   "bullets": [],
-   "idea": "You could copy the browser-AI approach to rebuild broken images in your own app.",
-   "why": "Shows AI running right in a browser, which is fun to try.",
-   "term": null,
-   "tag": "Tool",
-   "importance": 4
-  },
-  {
-   "id": "278b46be59",
-   "headline": "T3 Code runs your coding agents from one app",
-   "summary": "T3 Code v0.1.18 is an open source app that runs all your coding agents.",
-   "brief": "T3 Code version 0.1.18 was listed on Product Hunt. It is an open source app that runs all your coding agents from one place. Other details are not known yet.",
-   "bullets": [],
-   "idea": "You could use it to compare several coding agents on the same task.",
-   "why": "Useful if you switch between several coding agents.",
-   "term": {
-    "word": "agent",
-    "meaning": "an AI program that acts on its own to finish tasks"
-   },
    "tag": "Agents",
+   "importance": 7
+  },
+  {
+   "id": "e1cdb34cbf",
+   "headline": "IconModel: 11.5k programmable vector icons",
+   "summary": "IconModel is a Show HN project with 11.5k icon concepts and 25 operators to change them. Vector icons stay sharp at any size.",
+   "brief": "IconModel is a project for programmable vector icons. It has 11.5k icon concepts and 25 operators for changing them. Vector icons are drawings made of shapes, so they stay sharp at any size.",
+   "bullets": [],
+   "idea": "You could generate a matching icon set for a small app by combining a few operators.",
+   "why": "Could help if you need many icons for a dashboard or app.",
+   "term": {
+    "word": "vector",
+    "meaning": "Drawn with shapes and lines, so it scales without blur."
+   },
+   "tag": "Tool",
+   "importance": 5
+  },
+  {
+   "id": "1f3dd6e227",
+   "headline": "ElevenLabs Voice Design v4 makes voices from text",
+   "summary": "ElevenLabs Voice Design v4 creates realistic AI voices from a short text description. It is a Product Hunt launch.",
+   "brief": "ElevenLabs Voice Design v4 creates realistic AI voices from a simple text description. You describe the voice you want in words, and the tool makes it.",
+   "bullets": [],
+   "idea": "You could describe a calm narrator voice for a short demo in your own project.",
+   "why": "Useful if you build voice features and want custom voices without recording.",
+   "term": null,
+   "tag": "Tool",
    "importance": 6
   },
   {
-   "id": "a95018fb03",
-   "headline": "AI agent's permission changed before its email landed",
-   "summary": "A dev.to post says an AI agent's permission was valid when checked but not when the email landed.",
-   "brief": "A dev.to post describes an AI agent that checked a permission, and the permission was true at that moment. By the time the email landed, the permission was no longer true. The text is cut short, so other details are not known.",
+   "id": "4d00409c33",
+   "headline": "Headless browser written in one file, in Blood",
+   "summary": "A headless browser, which runs with no window, written from scratch in one Blood file. It handles HTML, Markdown and screenshots.",
+   "brief": "blood-browser is a headless browser, meaning it runs with no window, written from scratch in the Blood language. The single file covers HTML, Markdown and screenshots. It also covers Playwright, Puppeteer, Selenium and MCP.",
    "bullets": [],
-   "idea": "You could re-check permissions right before an AI agent acts, not only once at the start.",
-   "why": "Shows that AI agents can act on outdated permission checks.",
-   "term": null,
-   "tag": "Safety",
-   "importance": 5
-  },
-  {
-   "id": "b1e95f538e",
-   "headline": "Kalino: small open-source alternative to OpenAI Skydive",
-   "summary": "Kalino is a 10 MB open-source alternative to OpenAI Skydive, shared on Show HN.",
-   "brief": "Kalino was shared on Show HN as a 10 MB open-source alternative to OpenAI Skydive. Its features are not known yet.",
-   "bullets": [],
-   "idea": "You could compare Kalino's 10 MB size against a larger tool before picking one.",
-   "why": "Skip unless you need a small open-source tool like this.",
-   "term": null,
-   "tag": "Tool",
-   "importance": 4
-  },
-  {
-   "id": "69777405d5",
-   "headline": "Learning Loop Lab teaches AI with moving diagrams",
-   "summary": "Learning Loop Lab is an AI tool that shows ideas with moving diagrams.",
-   "brief": "Learning Loop Lab was listed on Product Hunt. Its tagline says it offers AI with moving diagrams. Other details are not known yet.",
-   "bullets": [],
-   "idea": "You could add moving diagrams to your own project to show how a model works.",
-   "why": "Could help you explain model ideas to other people.",
-   "term": null,
-   "tag": "Tool",
-   "importance": 5
-  },
-  {
-   "id": "0cf68b17b7",
-   "headline": "Faster Wan 2.2 model demo on Hugging Face Spaces",
-   "summary": "A Hugging Face Space shows a faster setup of the Wan 2.2 model using fp8 and AOTI.",
-   "brief": "A Hugging Face Space shared a faster setup of the Wan 2.2 model, labeled fp8 and AOTI. Speed numbers are not known yet.",
-   "bullets": [],
-   "idea": "You could try the Space to see if a smaller fp8 setup fits on your own GPU.",
-   "why": "Shows practical ways to make video models run faster.",
+   "idea": null,
+   "why": "Shows how small a headless browser for AI agents can be.",
    "term": {
-    "word": "fp8",
-    "meaning": "a compact number format that uses 8 bits per value"
+    "word": "headless",
+    "meaning": "A browser that runs with no screen window."
    },
-   "tag": "Video",
+   "tag": "Tool",
    "importance": 5
   }
  ],
  "bites": [
   {
    "type": "guess",
-   "hook": "Which three kinds of capabilities can an MCP server expose to a client?",
+   "hook": "In a roofline view, what does arithmetic intensity measure?",
    "options": [
-    "Tools, resources, and prompts",
-    "Models, datasets, and GPUs",
-    "Tokens, embeddings, and logits",
-    "Agents, routers, and memory"
+    "Memory bytes stored per parameter",
+    "FLOPs done per byte moved from memory",
+    "Threads launched per GPU core",
+    "Bits used per weight"
    ],
-   "answer": 0,
-   "body": "Tools, resources, and prompts. Tools let the model call actions, resources give read-only data, and prompts are reusable message templates.",
+   "answer": 1,
+   "body": "FLOPs done per byte moved from memory. It shows whether a kernel is limited by compute or by memory bandwidth, so it decides which roof it hits.",
    "ref": {
-    "label": "Model Context Protocol specification"
+    "label": "Roofline: An Insightful Visual Performance Model"
    }
   },
   {
    "type": "myth",
-   "hook": "Softmax outputs can be negative when the input logits are negative.",
+   "hook": "Adding dropout always makes a neural network generalize better.",
    "isMyth": true,
-   "body": "Myth. Softmax turns any real numbers into positive values that sum to one. Exponentials are always above zero, so negative outputs cannot appear.",
+   "body": "Myth. Dropout is a regularizer. It helps when a model overfits, but it can slow learning or hurt when the model is underfitting.",
    "ref": {
-    "label": "Softmax function"
-   }
-  },
-  {
-   "type": "fact",
-   "hook": "Four-bit integers have this many distinct values.",
-   "big": "16",
-   "body": "16 values, because 2 to the power 4 is 16. Each extra bit doubles the count, which is why 4-bit weights take so little memory.",
-   "ref": {
-    "label": "GPTQ paper"
+    "label": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting"
    }
   },
   {
    "type": "how",
-   "hook": "How does instruction tuning turn a base model into an assistant?",
+   "hook": "How does a bi-encoder find relevant documents quickly?",
    "steps": [
-    "Collect many prompts with good answers.",
-    "Fine-tune the model to predict those answers.",
-    "Check replies on held-out prompts."
+    "Encode every document once into a vector",
+    "Encode the query with the same model",
+    "Run nearest-neighbor search over stored vectors"
    ],
-   "body": "Supervised fine-tuning on instruction-response pairs teaches the model to follow requests. The base model already knows language; this step teaches it the format of helpful answers.",
+   "body": "Documents are embedded ahead of time, so search at query time only embeds the query and compares vectors. Cross-encoders are more accurate but must score each query-document pair.",
    "ref": {
-    "label": "InstructGPT paper"
+    "label": "Sentence-BERT"
    }
   },
   {
    "type": "guess",
-   "hook": "Why can a model score high on a benchmark it never really solved?",
+   "hook": "In classic RLHF, what does the reward model learn to predict?",
    "options": [
-    "Test questions leaked into training data",
-    "Scores are always rounded up",
-    "Labels use a different tokenizer",
-    "The benchmark has too few classes"
+    "The next token in raw web text",
+    "Which of two responses humans prefer",
+    "The fastest GPU kernel for decoding",
+    "The vocabulary size of the model"
    ],
-   "answer": 0,
-   "body": "Test questions leaked into training data. The model may have seen the answers, so the score measures memory, not skill. Teams check for overlap to catch this.",
+   "answer": 1,
+   "body": "Which of two responses humans prefer. The reward model gives a score that the policy is then trained to increase, usually with reinforcement learning.",
    "ref": {
-    "label": "Data contamination in LLM evaluation"
+    "label": "Training language models to follow instructions with human feedback"
    }
   },
   {
-   "type": "how",
-   "hook": "How does the reparameterization trick make sampling trainable?",
-   "steps": [
-    "Sample standard noise, independent of the parameters.",
-    "Compute z as mean plus scale times the noise.",
-    "Gradients flow through the mean and scale."
+   "type": "guess",
+   "hook": "What is the slope of the sigmoid function at input zero?",
+   "options": [
+    "0",
+    "0.25",
+    "0.5",
+    "1"
    ],
-   "body": "Random sampling blocks gradients, so the randomness is moved into a noise input. The noise is fixed, and the learned mean and scale stay differentiable.",
+   "answer": 1,
+   "body": "0.25. The sigmoid's derivative is s times (1 minus s). At zero, s is 0.5, so 0.5 times 0.5 gives 0.25.",
    "ref": {
-    "label": "Auto-Encoding Variational Bayes"
+    "label": "Logistic function"
    }
   },
   {
    "type": "myth",
-   "hook": "Raising temperature above 1 makes LLM outputs more focused.",
+   "hook": "Lower perplexity always means a model is better at every task.",
    "isMyth": true,
-   "body": "Myth. Higher temperature flattens the next-token distribution. Rarer tokens get picked more often, so outputs look more random.",
+   "body": "Myth. Perplexity measures how well a model predicts text from a dataset. It tracks quality but does not guarantee better results on each downstream task.",
    "ref": {
-    "label": "Temperature sampling"
-   }
-  },
-  {
-   "type": "guess",
-   "hook": "What limit did Minsky and Papert show for single-layer perceptrons in 1969?",
-   "options": [
-    "Cannot learn XOR",
-    "Cannot run on GPUs",
-    "Needs labels for every input",
-    "Cannot store weights"
-   ],
-   "answer": 0,
-   "body": "Cannot learn XOR. A single-layer perceptron can only draw one straight decision line. XOR needs a curved boundary, so hidden layers are required.",
-   "ref": {
-    "label": "Perceptrons (1969)"
-   }
-  },
-  {
-   "type": "guess",
-   "hook": "What does hybrid search combine in a retrieval system?",
-   "options": [
-    "Keyword scores and vector similarity",
-    "Two copies of the same index",
-    "Image and audio embeddings",
-    "Training and test splits"
-   ],
-   "answer": 0,
-   "body": "Keyword scores and vector similarity. Keyword search catches exact terms, while embeddings catch meaning. Combining them often ranks results better than either alone.",
-   "ref": {
-    "label": "Reciprocal Rank Fusion"
+    "label": "Speech and Language Processing (Jurafsky and Martin)"
    }
   },
   {
    "type": "fact",
-   "hook": "GPT-3, released in 2020, had roughly this many parameters.",
-   "big": "175B",
-   "body": "About 175 billion parameters. It was a big step up from GPT-2, which had about 1.5 billion.",
+   "hook": "Adam's default first-moment decay rate, beta1, is this value.",
+   "big": "0.9",
+   "body": "0.9. Beta1 sets how much past gradients count in the running average. The default beta2 is 0.999 in the original Adam paper.",
    "ref": {
-    "label": "Language Models are Few-Shot Learners"
+    "label": "Adam: A Method for Stochastic Optimization"
+   }
+  },
+  {
+   "type": "how",
+   "hook": "How does tensor parallelism split one large matrix multiply across GPUs?",
+   "steps": [
+    "Split the weight matrix into column blocks",
+    "Each GPU multiplies its block in parallel",
+    "Gather or reduce partial results across GPUs"
+   ],
+   "body": "Each GPU holds part of the weight matrix and computes part of the output. Communication combines the pieces, so no single GPU needs the whole layer.",
+   "ref": {
+    "label": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism"
+   }
+  },
+  {
+   "type": "myth",
+   "hook": "RAG makes an LLM's answers fully factual.",
+   "isMyth": true,
+   "body": "Myth. Retrieval gives the model source text, which lowers hallucinations. But the retrieved text can be wrong or missing, and the model can still misread it.",
+   "ref": {
+    "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+   }
+  },
+  {
+   "type": "fact",
+   "hook": "The Dartmouth workshop that started AI as a field happened in this year.",
+   "big": "1956",
+   "body": "1956. The Dartmouth Summer Research Project on Artificial Intelligence brought researchers together, and it is often named as the field's starting point.",
+   "ref": {
+    "label": "Dartmouth Summer Research Project on Artificial Intelligence"
    }
   }
  ],

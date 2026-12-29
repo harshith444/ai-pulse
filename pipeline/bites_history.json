@@ -266,5 +266,15 @@
 "Raising temperature above 1 makes LLM outputs more focused.",
 "What limit did Minsky and Papert show for single-layer perceptrons in 1969?",
 "What does hybrid search combine in a retrieval system?",
-"GPT-3, released in 2020, had roughly this many parameters."
+"GPT-3, released in 2020, had roughly this many parameters.",
+"In a roofline view, what does arithmetic intensity measure?",
+"Adding dropout always makes a neural network generalize better.",
+"How does a bi-encoder find relevant documents quickly?",
+"In classic RLHF, what does the reward model learn to predict?",
+"What is the slope of the sigmoid function at input zero?",
+"Lower perplexity always means a model is better at every task.",
+"Adam's default first-moment decay rate, beta1, is this value.",
+"How does tensor parallelism split one large matrix multiply across GPUs?",
+"RAG makes an LLM's answers fully factual.",
+"The Dartmouth workshop that started AI as a field happened in this year."
 ]
