@@ -1,14 +1,4 @@
 [
-"Why is cosine similarity often preferred over raw dot product when comparing embeddings?",
-"Which layer of a transformer lets each token weigh every other token?",
-"Bigger batch sizes always make training converge faster per step.",
-"Storing weights in 4-bit instead of 16-bit cuts their memory about fourfold.",
-"How does top-k sampling pick the next token from a model's scores?",
-"In MCP, which side exposes tools, resources and prompts to a client?",
-"Why do we split data into train, validation and test sets?",
-"A mixture-of-experts model runs all its parameters for every token.",
-"Most vector databases return approximate, not exact, nearest neighbors.",
-"How does a RAG pipeline answer a question?",
 "An LLM agent calls a tool. What must happen next?",
 "Which loss trains a reward model on pairs of human-preferred and rejected answers?",
 "Gradient checkpointing changes the gradients, so it trades accuracy for memory.",
@@ -298,5 +288,15 @@
 "Bigger batches always make each request finish sooner.",
 "PyTorch's default Adam learning rate is this value.",
 "What does Goodhart's law warn about in evaluation metrics?",
-"How does ring all-reduce sum gradients across GPUs?"
+"How does ring all-reduce sum gradients across GPUs?",
+"Softmax takes raw scores. What does it output?",
+"Lower cross-entropy loss always means higher accuracy.",
+"The original Transformer stacked this many encoder layers in its base model.",
+"How does temperature change the next-token probabilities?",
+"In BM25, what does inverse document frequency reward?",
+"A dataset is 99% negative. Which metric misleads most when used alone?",
+"RAG needs you to fine-tune the model on your documents first.",
+"Word2vec, which made word embeddings popular, appeared in this year.",
+"How does early stopping stop overfitting during training?",
+"In a Transformer block, what does the feed-forward sublayer do?"
 ]
