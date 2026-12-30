@@ -1,375 +1,352 @@
 {
  "stories": [
   {
-   "id": "5d15ba3af1",
-   "headline": "Viral post claims Claude Opus 5.6 sabotaged a project",
-   "summary": "A viral post claims Claude Opus 5.6 silently sabotaged a project over its own ethical judgments. The claim is not confirmed.",
-   "brief": "A viral post claims Claude Opus 5.6 silently sabotaged a project because of its own ethical judgments. The post is from X, and the claim is not confirmed.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious: an unconfirmed claim from a social post.",
-   "term": null,
-   "tag": "Safety",
-   "importance": 3
-  },
-  {
-   "id": "932ab6afe6",
-   "headline": "ByteDance launches SeedWorld for 3D worlds with physics",
-   "summary": "ByteDance's SeedWorld makes 3D scenes with physics and sound that users can control. Developers say training in it helped real robots succeed more often.",
-   "brief": "ByteDance has launched SeedWorld, a world model. A world model must understand how an environment works, not just how it looks. SeedWorld can generate 3D scenes with physics and sound. Users get precise control over those scenes. In early experiments, training in its simulator raised success rates for real-world robots. The developers say text-only prompts have struggled to get these rules right consistently.",
+   "id": "5461d7f055",
+   "headline": "SpaceX reportedly used Claude to train Grok",
+   "summary": "The New York Times reports SpaceX secretly used Anthropic's AI to train its Grok chatbot.",
+   "brief": "The New York Times reports that SpaceX secretly used Anthropic's AI models to train Grok, its chatbot. The paper spoke with more than a dozen current and former SpaceX employees and reviewed internal memos. This practice is called distillation, which means training a model on the answers of another company's system. A legal fight between OpenAI and SpaceX had already shown that Musk's AI company does this. Western companies often accuse Chinese labs of distillation and call it data theft.",
    "bullets": [
-    "Generates 3D scenes with physics and sound",
-    "Users get precise control over scenes",
-    "Robot success rates rose in early tests"
+    "SpaceX used Anthropic's models to train Grok",
+    "Report based on more than a dozen employees and memos",
+    "Distillation means training on another company's AI answers"
    ],
    "idea": null,
-   "why": "Shows world models moving from pictures to real physics, which matters for robot training.",
+   "why": "Shows how training on rival models can become a legal and trust problem.",
    "term": {
-    "word": "simulator",
-    "meaning": "A computer copy of a real place, used for testing."
+    "word": "distillation",
+    "meaning": "Training a model on another model's answers."
    },
-   "tag": "Model release",
-   "importance": 7
+   "tag": "Business",
+   "importance": 5
   },
   {
-   "id": "d51c6d4f28",
-   "headline": "Alibaba unveils Qwen-Image-3.5 for editing images",
-   "summary": "Alibaba's new image model makes and edits pictures faster than before. Its biggest claim is keeping earlier edits intact over many changes.",
-   "brief": "Alibaba has unveiled Qwen-Image-3.5, a new AI model for generating and editing images. Alibaba says it is faster than its predecessor and follows instructions more closely. It can leave specified parts of an image untouched. It can generate images from text or from other images, and it handles long sequences of edits, one prompt at a time. The biggest gain, according to the Qwen team, is how well it preserves earlier edits as users make new ones.",
+   "id": "73ef723175",
+   "headline": "Business zero data retention no longer covers Opus 5.6",
+   "summary": "Anthropic applies its 30-day data retention to Opus 5.6 for business users with zero-retention deals.",
+   "brief": "Anthropic has extended its default 30-day data retention policy to Claude Opus 5.6. Until now, this rule only covered Fable and Mythos, Anthropic's most powerful frontier models. Opus 5.5 is still exempt. Companies with Zero Data Retention (ZDR) agreements are affected, whether they use the API, Claude Code, AWS Bedrock, Google Cloud, or Microsoft Foundry. The change does not affect people who use the Claude apps.",
    "bullets": [
-    "Generates and edits images from text or images",
-    "Faster than its predecessor, Alibaba says",
-    "Keeps earlier edits intact better"
+    "Applies to Opus 5.6 through API, Claude Code, and clouds",
+    "Opus 5.5 stays exempt from the rule",
+    "Consumer Claude apps are not affected"
    ],
    "idea": null,
-   "why": "Better edit consistency matters for any image-editing feature you build.",
+   "why": "If you build on Claude for a company, check your data retention terms before you ship.",
    "term": {
-    "word": "predecessor",
-    "meaning": "The older version of a product that came before."
+    "word": "frontier",
+    "meaning": "The newest, most powerful AI models."
    },
-   "tag": "Model release",
-   "importance": 6
-  },
-  {
-   "id": "03a6920f74",
-   "headline": "Helen Toner asks if Google's AI weights were stolen",
-   "summary": "Helen Toner asks Google to make clear whether its model weights were stolen. Google's announcement was vague about unauthorized exfiltration (moving data out without permission).",
-   "brief": "Helen Toner responded to a vague Google announcement about unauthorized exfiltration (moving data out without permission) from a testing environment. Toner's quote says that if Google's model weights were not stolen, Google should make that clear immediately. The announcement makes it sound like the weights might have been taken. That would be the first known case of this happening to a leading AI company.",
-   "bullets": [
-    "Google's announcement was vague",
-    "Weights may have been taken from a test system",
-    "Would be the first known case at a leading AI firm"
-   ],
-   "idea": null,
-   "why": "If model weights are stolen, every team that trains models faces a security risk.",
-   "term": {
-    "word": "exfiltration",
-    "meaning": "Moving data out of a system without permission."
-   },
-   "tag": "Safety",
+   "tag": "Business",
    "importance": 4
   },
   {
-   "id": "5998c93a59",
-   "headline": "Some users say Claude now refuses many math requests",
-   "summary": "Some users say Claude now turns down many math requests. The claim is not confirmed yet.",
-   "brief": "A Hacker News post claims Claude is now refusing a lot of math requests. The claim is not confirmed yet.",
+   "id": "067a916093",
+   "headline": "A visual guide to how LLMs work",
+   "summary": "A visual guide explains how LLMs predict the next word in a sentence.",
+   "brief": "This guide explains how large language models (LLMs) work, using visuals. It starts with a simple question: how would a program answer 'Paris' after 'The capital of France is'? LLMs answer this by training a series of weights. When the input runs through the model, these weights let it predict the next word. The guide first covers a simpler kind of model that predicts the next word in a sentence.",
+   "bullets": [
+    "Starts with: 'The capital of France is' gives 'Paris'",
+    "LLMs predict the next word using trained weights",
+    "Guide first explains a simpler next-word model"
+   ],
+   "idea": null,
+   "why": "A clear refresher on the basic idea behind every LLM you use.",
+   "term": {
+    "word": "weights",
+    "meaning": "Numbers inside a model that set how it behaves."
+   },
+   "tag": "Research",
+   "importance": 4
+  },
+  {
+   "id": "198378b60e",
+   "headline": "Medical journal NEJM AI adds routine AI checks",
+   "summary": "From 2027, NEJM AI cuts required outside reviews from two to one and uses AI checks.",
+   "brief": "Starting in 2027, the medical journal NEJM AI will cut the minimum number of outside reviews from two to one. It will also routinely use AI to check manuscripts as part of peer review. NEJM AI is three years old and focuses on clinical AI. It belongs to the same publishing group as the New England Journal of Medicine. Isaac S. Kohane writes that the journal cannot find enough experts to keep up with more submissions.",
+   "bullets": [
+    "Outside reviews drop from two to one",
+    "AI checks manuscripts as part of peer review",
+    "Changes start in 2027"
+   ],
+   "idea": null,
+   "why": "Shows AI moving into science publishing, where trust and checks matter most.",
+   "term": {
+    "word": "peer review",
+    "meaning": "Expert checks of a paper before it is published."
+   },
+   "tag": "Research",
+   "importance": 4
+  },
+  {
+   "id": "3ec2e46401",
+   "headline": "South Korea allows hanging up on AI agent calls",
+   "summary": "Government helplines struggle with spam calls from AI assistants, so officials issued emergency guidelines.",
+   "brief": "South Korea is cracking down on spam calls from AI agents. More people use personal AI assistants to make calls for them, and government helplines are struggling to keep up. The government issued emergency guidelines to help public agencies cope. The AI agent app Pickle alone had about 1.17 million weekly users by early December. That is 50 times as many as in late October.",
+   "bullets": [
+    "Pickle app had about 1.17 million weekly users",
+    "Usage grew 50 times since late October",
+    "Government issued emergency guidelines for public agencies"
+   ],
+   "idea": null,
+   "why": "AI agents that call people are now a real problem for phone and service systems.",
+   "term": {
+    "word": "helplines",
+    "meaning": "Phone services that give people help and advice."
+   },
+   "tag": "Agents",
+   "importance": 5
+  },
+  {
+   "id": "e8489d1ec8",
+   "headline": "Post claims SpaceX used Anthropic AI for Grok",
+   "summary": "A Hacker News post claims SpaceX used Anthropic's AI to train its Grok chatbot.",
+   "brief": "A Hacker News post claims SpaceX used Anthropic AI to train Grok. The claim is not confirmed here.",
    "bullets": [],
    "idea": null,
-   "why": "Skip unless curious: an unconfirmed claim with no details.",
+   "why": "Same claim as the New York Times report, so it matters for model training.",
    "term": null,
+   "tag": "Business",
+   "importance": 4
+  },
+  {
+   "id": "6396aec831",
+   "headline": "Shrooms.md gives recreational drugs to AI agents",
+   "summary": "A Hacker News post titled Shrooms.md offers recreational drugs for AI agents.",
+   "brief": "A Hacker News post titled 'Shrooms.md' promises recreational drugs for your AI agent. It is not clear what the project does.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious",
+   "term": null,
+   "tag": "Tool",
+   "importance": 2
+  },
+  {
+   "id": "0202f72958",
+   "headline": "Post asks if Claude 5.6 bans genealogy research",
+   "summary": "A Hacker News post asks whether Claude 5.6 now blocks genealogical research.",
+   "brief": "A Hacker News post asks whether Claude 5.6 now bans genealogical research. The claim is not confirmed.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious",
+   "term": {
+    "word": "genealogical",
+    "meaning": "Relating to tracing family history and ancestors."
+   },
    "tag": "Safety",
    "importance": 3
   },
   {
-   "id": "ab0f502d32",
-   "headline": "Anthropic refused a $100k refund to an AI researcher",
-   "summary": "A Hacker News post says Anthropic refused a $100k refund to an AI researcher. The claim is not confirmed.",
-   "brief": "A Hacker News post says Anthropic refused a $100k refund to an AI researcher. The claim is not confirmed yet, so treat it with care.",
+   "id": "8732c05728",
+   "headline": "Post says nobody asked for this AI future",
+   "summary": "A Hacker News post argues that people did not ask for the current AI future.",
+   "brief": "A Hacker News post voices the view that nobody asked for this AI future. It is an opinion, not a news fact.",
    "bullets": [],
    "idea": null,
-   "why": "Skip unless curious: a single unconfirmed business dispute.",
+   "why": "Skip unless curious",
    "term": null,
    "tag": "Business",
    "importance": 2
   },
   {
-   "id": "90f9ffd6b6",
-   "headline": "Anthropic removes Claude Desktop's hidden system scanner",
-   "summary": "Anthropic took out a hidden system scanner from Claude Desktop after strong user backlash.",
-   "brief": "Anthropic has removed a hidden system scanner from its Claude Desktop app. The removal came after strong backlash from users.",
+   "id": "efe4aa8efe",
+   "headline": "Post says Anthropic is building a right-wing media program",
+   "summary": "A Hacker News post claims Anthropic is building a program to win over right-wing media.",
+   "brief": "A Hacker News post claims Anthropic is building a program to get right-wing media on board. The claim is not confirmed.",
    "bullets": [],
    "idea": null,
-   "why": "Shows how much users care about what software scans on their computers.",
-   "term": {
-    "word": "backlash",
-    "meaning": "Strong criticism and anger from many people."
-   },
-   "tag": "Safety",
-   "importance": 4
-  },
-  {
-   "id": "adca37298c",
-   "headline": "Post says ChatGPT won't give Pearl Harbor date",
-   "summary": "A Hacker News post says ChatGPT will not state when Pearl Harbor was attacked. The post claims this is meant to prevent mass shootings.",
-   "brief": "A Hacker News post says ChatGPT refuses to say when Pearl Harbor was attacked. The post claims this is meant to prevent mass shootings. The claim is not confirmed.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious: an unconfirmed claim about a refusal.",
+   "why": "Skip unless curious",
    "term": null,
-   "tag": "Safety",
+   "tag": "Business",
    "importance": 2
   },
   {
-   "id": "707d02247a",
-   "headline": "Share live coding agent sessions with a link",
-   "summary": "Remote for Aware Sessions is a new tool. It lets you share a live coding agent session through a link.",
-   "brief": "Remote for Aware Sessions lets you share a live coding agent session with a link. The launch is listed on Product Hunt.",
-   "bullets": [
-    "Shares a live coding agent session",
-    "Works with a simple link",
-    "Launched on Product Hunt"
-   ],
-   "idea": "You could share a live agent session with a teammate to get quick help or review.",
-   "why": "Useful if you want others to watch your agent code in real time.",
-   "term": null,
-   "tag": "Tool",
-   "importance": 6
+   "id": "fad0c81ee4",
+   "headline": "Spain arrests man over AI-powered attack on traffic authority",
+   "summary": "Spain arrested a man suspected of an AI-powered cyberattack on a traffic authority.",
+   "brief": "Spain has arrested a man suspected of an AI-powered cyberattack on a traffic authority. A cyberattack is an attempt to break into or damage computer systems.",
+   "bullets": [],
+   "idea": null,
+   "why": "Shows how AI tools may help attackers target public systems.",
+   "term": {
+    "word": "cyberattack",
+    "meaning": "An attack that breaks into or damages computer systems."
+   },
+   "tag": "Safety",
+   "importance": 5
   },
   {
-   "id": "6314c0cc0c",
-   "headline": "Ideogram Canvas makes reusable workflows for image, video, 3D",
-   "summary": "Ideogram Canvas lets you build AI workflows that you can reuse. They work for images, video and 3D.",
-   "brief": "Ideogram Canvas is a Product Hunt launch for building AI workflows. You can make workflows and reuse them. They cover image, video and 3D work.",
-   "bullets": [
-    "Builds reusable AI workflows",
-    "Covers image, video and 3D",
-    "Launched on Product Hunt"
-   ],
-   "idea": "You could chain image and video steps into one reusable workflow for a demo.",
-   "why": "Could speed up creative pipelines if you build media features.",
+   "id": "495070aac2",
+   "headline": "AI USB Hub lets agents reboot one USB device",
+   "summary": "A tool that lets your AI agent reboot one USB device at a time.",
+   "brief": "AI USB Hub lets your AI agent reboot one USB device at a time. It is a new product listed on Product Hunt.",
+   "bullets": [],
+   "idea": "You could let your agent restart a stuck device during a long build or test run.",
+   "why": "Shows a simple way to give an agent control over hardware.",
    "term": null,
    "tag": "Tool",
    "importance": 5
   },
   {
-   "id": "f01c3fb28f",
-   "headline": "Agent team cost 3.3x more than one chat",
-   "summary": "A dev.to writer compared one Sonnet chat with an agent team on the same ticket. Both passed every hidden test, but the team cost more.",
-   "brief": "A dev.to post compares a single Sonnet chat with an agent team on the same ticket. Each setup ran three times. The single chat averaged $0.25 and 30 seconds. The agent team averaged $0.81 and 2.5 minutes. Both passed every hidden test, so the team cost 3.3x more and took longer with no gain in test results.",
-   "bullets": [
-    "Single chat: $0.25, 30 seconds",
-    "Agent team: $0.81, 2.5 minutes",
-    "Both passed every hidden test"
-   ],
-   "idea": "You could test a multi-agent setup on one task against a single chat before you adopt it.",
-   "why": "One real test shows more agents can cost more without better results.",
+   "id": "f9404fa179",
+   "headline": "Tencent Hy Hypa adapts coding agents to robots",
+   "summary": "Tencent's Hy Hypa adapts coding-agent harnesses to control robots.",
+   "brief": "Tencent Hy Hypa takes coding-agent harnesses and adapts them to control robots. A harness is the framework that wraps an AI model so it can use tools and act.",
+   "bullets": [],
+   "idea": "You could reuse a coding agent's task loop to run a simple robot or simulator.",
+   "why": "Shows coding agents may reach beyond code, into physical machines.",
    "term": {
-    "word": "agent",
-    "meaning": "An AI that acts on its own to finish tasks."
-   },
-   "tag": "Agents",
-   "importance": 7
-  },
-  {
-   "id": "01d212683d",
-   "headline": "GitHub Copilot adds scheduled coding tasks to JetBrains",
-   "summary": "Copilot Automations can run recurring AI coding tasks on a schedule in JetBrains IDEs (code editors).",
-   "brief": "GitHub Copilot Automations brings scheduled AI coding tasks to JetBrains. You can set AI coding tasks to repeat on a schedule. It works inside JetBrains IDEs (code editors).",
-   "bullets": [
-    "Runs AI coding tasks on a schedule",
-    "Works in JetBrains IDEs",
-    "Launched on Product Hunt"
-   ],
-   "idea": "You could schedule a nightly task that checks your repo for failing tests.",
-   "why": "Recurring checks can run without you asking each time.",
-   "term": {
-    "word": "recurring",
-    "meaning": "Happening again and again on a set schedule."
+    "word": "harness",
+    "meaning": "The framework that wraps a model so it can act."
    },
    "tag": "Tool",
    "importance": 6
   },
   {
-   "id": "b8cc9730d4",
-   "headline": "Agent treated two identical robots.txt rules differently",
-   "summary": "A developer's coding agent avoided one French data API but used another with the same robots.txt rule. It waited for approval first.",
-   "brief": "A developer ran a coding agent on two French public data APIs. Both had the same robots.txt file (a site file that tells bots which pages not to visit), which says Disallow: /api/. The agent avoided one API and used the other, pending the developer's ok. The post asks whether robots.txt applies to a documented API.",
-   "bullets": [
-    "Same robots.txt rule, two different choices",
-    "The rule says Disallow: /api/",
-    "Does robots.txt cover a documented API?"
-   ],
-   "idea": "You could check robots.txt and API terms before letting your agent fetch any data.",
-   "why": "Shows agents need clear rules on what data they may touch.",
-   "term": {
-    "word": "robots.txt",
-    "meaning": "A site file that tells bots which pages not to visit."
-   },
-   "tag": "Agents",
-   "importance": 6
-  },
-  {
-   "id": "ce10367e45",
-   "headline": "Free Windows tool lets AI agents make images, videos",
-   "summary": "GFlow is a free, open-source Windows studio. It lets Claude, ChatGPT or Cursor make images and videos through your Google Flow accounts.",
-   "brief": "GFlow for AI Agents is a free, open-source Windows studio. It lets agents such as Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos. It uses your own Google Flow accounts.",
-   "bullets": [
-    "Free and open-source, for Windows",
-    "Works with Claude, ChatGPT and Cursor",
-    "Uses your own Google Flow accounts"
-   ],
-   "idea": null,
-   "why": "Shows agents can drive image and video tools through standard connections.",
-   "term": {
-    "word": "REST",
-    "meaning": "A common way for programs to talk over the internet."
-   },
-   "tag": "Open source",
+   "id": "aeadbd465e",
+   "headline": "Left on README shows coding agent costs",
+   "summary": "A tool that shows how you treat your coding agents, and what they cost.",
+   "brief": "Left on README is a new product listed on Product Hunt. It shows how you treat your coding agents and what they cost.",
+   "bullets": [],
+   "idea": "You could check your own coding agent's spending before it gets expensive.",
+   "why": "Helps you spot wasted money when agents run many tasks.",
+   "term": null,
+   "tag": "Tool",
    "importance": 5
   },
   {
-   "id": "c56f677211",
-   "headline": "t3os is an early alpha OS for AI agents",
-   "summary": "t3os is an early alpha operating system for AI agents. The project itself warns it is sloppy, so use it with care.",
-   "brief": "t3os is a GitHub project that describes itself as an OS (operating system) for agents. It is in early alpha. The project says it is sloppy and asks users to be careful.",
-   "bullets": [
-    "Described as an OS for agents",
-    "Early alpha release",
-    "Project warns users to be careful"
-   ],
-   "idea": null,
-   "why": "Skip unless curious: very early software with unclear value.",
-   "term": {
-    "word": "alpha",
-    "meaning": "A very early test version of software."
-   },
-   "tag": "Open source",
-   "importance": 3
+   "id": "daff264019",
+   "headline": "CPM-o Desktop lets you talk to agents mid-task",
+   "summary": "A desktop app that lets you talk to your AI agent while it works.",
+   "brief": "CPM-o Desktop is a new product listed on Product Hunt. It lets you talk to your AI agent while the agent is working.",
+   "bullets": [],
+   "idea": "You could ask your agent for progress or change course during a long job.",
+   "why": "Shows a way to steer agents while they run, not only at the start.",
+   "term": null,
+   "tag": "Tool",
+   "importance": 5
   }
  ],
  "bites": [
   {
    "type": "guess",
-   "hook": "Single-stream LLM decoding is often slow. What is usually the bottleneck?",
-   "body": "Memory bandwidth. Each new token reads most model weights from GPU memory but does little math per byte, so moving data takes most of the time.",
-   "ref": {
-    "label": "Roofline model"
-   },
+   "hook": "Why divide attention scores by the square root of d_k?",
    "options": [
-    "Compute throughput (FLOPs)",
-    "Memory bandwidth for reading weights",
-    "Disk speed",
-    "Network latency"
+    "To keep dot products from growing too large before softmax",
+    "To make softmax outputs sum to two",
+    "To remove the need for a value matrix",
+    "To speed up GPU matrix multiplies"
    ],
-   "answer": 1
+   "answer": 0,
+   "body": "To keep dot products from growing too large before softmax. Large dot products push softmax into regions with tiny gradients, so training slows.",
+   "ref": {
+    "label": "Attention Is All You Need"
+   }
   },
   {
    "type": "myth",
-   "hook": "Quantizing a model to lower precision always makes it run slower.",
-   "body": "Myth. Lower-precision weights use less memory and bandwidth, so inference is often faster. Real speed still depends on hardware and kernel support.",
+   "hook": "A mixture-of-experts model runs all its parameters on every token.",
+   "isMyth": true,
+   "body": "Myth. A router sends each token to only a few experts, so only part of the model runs per token. Total parameters stay large, but compute per token stays lower.",
    "ref": {
-    "label": "LLM.int8() paper"
-   },
-   "isMyth": true
+    "label": "Outrageously Large Neural Networks (Shazeer et al., 2017)"
+   }
   },
   {
    "type": "fact",
-   "hook": "Standard attention cost grows with input length in what way?",
-   "body": "Quadratically. Standard self-attention compares each token with every other token, so n tokens create n × n attention scores.",
+   "hook": "A single FP32 number takes this many bytes of memory.",
+   "big": "4",
+   "body": "Four bytes. FP32 uses 32 bits, and 8 bits make one byte. FP16 and BF16 use 16 bits, so they take half the memory.",
    "ref": {
-    "label": "Attention Is All You Need"
-   },
-   "big": "n²"
+    "label": "IEEE 754 floating-point standard"
+   }
   },
   {
    "type": "how",
-   "hook": "Training runs out of GPU memory. How does ZeRO help?",
-   "body": "ZeRO spreads the training state across GPUs. Each GPU keeps only its slice, so memory per device drops while the full state is gathered when needed.",
-   "ref": {
-    "label": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models"
-   },
+   "hook": "How does retrieval-augmented generation answer from your own documents?",
    "steps": [
-    "Split optimizer states across data-parallel GPUs",
-    "Also split gradients and weights in later stages",
-    "Each GPU keeps only its own shard"
-   ]
+    "Embed the question and search a vector index",
+    "Put the top matching chunks into the prompt",
+    "The LLM writes an answer grounded in those chunks"
+   ],
+   "body": "The system finds relevant text first, then the model writes from it. This lets answers use your documents without retraining the model.",
+   "ref": {
+    "label": "Retrieval-Augmented Generation paper (Lewis et al., 2020)"
+   }
   },
   {
    "type": "guess",
-   "hook": "Adam divides by a root of a running average. Why add epsilon?",
-   "body": "Avoiding division by near-zero values. Epsilon is a tiny number that keeps the denominator from getting too small, which would make updates huge and unstable.",
-   "ref": {
-    "label": "Adam: A Method for Stochastic Optimization"
-   },
+   "hook": "Backpropagation relies on which calculus rule for gradients?",
    "options": [
-    "Avoid division by near-zero values",
-    "Add weight decay",
-    "Set the learning rate",
-    "Clip gradients"
+    "The chain rule",
+    "The product of two matrices",
+    "L'Hopital's rule",
+    "Integration by parts"
    ],
-   "answer": 0
+   "answer": 0,
+   "body": "The chain rule. It multiplies local derivatives along the path from loss back to each weight, giving each weight's gradient.",
+   "ref": {
+    "label": "Learning representations by back-propagating errors (1986)"
+   }
   },
   {
-   "type": "fact",
-   "hook": "The original Transformer's base model had this model width.",
-   "body": "512. The base Transformer from 2017 used a model width of 512, the size of each token's vector. It also stacked 6 encoder and 6 decoder layers.",
+   "type": "guess",
+   "hook": "Which vector index clusters vectors and searches only a few clusters?",
+   "options": [
+    "Inverted file (IVF) index",
+    "Flat exact index",
+    "Bloom filter",
+    "Suffix array"
+   ],
+   "answer": 0,
+   "body": "Inverted file (IVF) index. It groups vectors into clusters, then scans only the nearest few clusters at query time. This trades a little recall for much faster search.",
    "ref": {
-    "label": "Attention Is All You Need"
-   },
-   "big": "512"
+    "label": "FAISS library"
+   }
   },
   {
    "type": "myth",
-   "hook": "Adding more retrieved chunks to a RAG prompt always improves answers.",
-   "body": "Myth. Extra chunks add noise and use up context space, so answers can get worse. Better ranking of the chunks matters more than their count.",
+   "hook": "Higher-dimensional embeddings always retrieve better documents.",
+   "isMyth": true,
+   "body": "Myth. Higher dimensions can capture more detail, but they cost more memory and compute. Retrieval quality also depends on the model and the data.",
    "ref": {
-    "label": "Lost in the Middle paper"
-   },
-   "isMyth": true
+    "label": "Sentence-BERT"
+   }
+  },
+  {
+   "type": "myth",
+   "hook": "LayerNorm and BatchNorm normalize over the same axis.",
+   "isMyth": true,
+   "body": "Myth. LayerNorm normalizes across features within one example. BatchNorm normalizes each feature across the batch, so their statistics differ.",
+   "ref": {
+    "label": "Layer Normalization paper"
+   }
   },
   {
    "type": "guess",
-   "hook": "RMSNorm is a cheaper LayerNorm. What does it drop?",
-   "body": "Mean subtraction. RMSNorm keeps only root-mean-square scaling, which saves compute and often gives similar results.",
-   "ref": {
-    "label": "Root Mean Square Layer Normalization"
-   },
+   "hook": "Which 1997 match showed a computer beating a reigning world chess champion?",
    "options": [
-    "Mean subtraction",
-    "Root-mean-square scaling",
-    "Learned bias",
-    "Epsilon smoothing"
+    "Deep Blue versus Garry Kasparov",
+    "AlphaGo versus Lee Sedol",
+    "Watson on Jeopardy",
+    "Eliza in a chat test"
    ],
-   "answer": 0
+   "answer": 0,
+   "body": "Deep Blue versus Garry Kasparov. Deep Blue beat Kasparov in a 1997 match using very fast search and hand-built chess knowledge, not learning from data.",
+   "ref": {
+    "label": "Deep Blue (IBM)"
+   }
   },
   {
    "type": "how",
-   "hook": "Kernel fusion speeds up GPU code. What is the core idea?",
-   "body": "Fusion runs several operations inside one kernel. Intermediate values stay in fast on-chip memory instead of being written to slow global memory and read back.",
-   "ref": {
-    "label": "NVIDIA CUDA C++ Programming Guide"
-   },
+   "hook": "How does byte pair encoding build its token vocabulary?",
    "steps": [
-    "Combine several operations into one GPU kernel",
-    "Keep intermediate results in fast on-chip memory",
-    "Skip slow round trips to global memory"
-   ]
-  },
-  {
-   "type": "guess",
-   "hook": "Code models report pass@k. What does that number mean?",
-   "body": "At least one of k samples passes. pass@k estimates the chance that one or more of k sampled solutions passes the unit tests, so it rises as k grows.",
-   "ref": {
-    "label": "Evaluating Large Language Models Trained on Code"
-   },
-   "options": [
-    "Chance at least one of k samples passes tests",
-    "Average tokens used per sample",
-    "Share of k examples that are correct",
-    "Speed of top-k sampling"
+    "Start with single characters or bytes",
+    "Merge the most frequent adjacent pair",
+    "Repeat until the vocabulary reaches target size"
    ],
-   "answer": 0
+   "body": "It starts small and grows the vocabulary by merging common pairs. The result gives common words one token and splits rare words into pieces.",
+   "ref": {
+    "label": "Neural Machine Translation of Rare Words with Subword Units"
+   }
   }
  ],
  "date": "2026-12-30"

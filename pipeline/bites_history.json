@@ -1,14 +1,4 @@
 [
-"What happens when you raise the sampling temperature of an LLM well above 1?",
-"BatchNorm uses the current batch's statistics at inference time too.",
-"Rotary position embeddings (RoPE) inject position by rotating which vectors?",
-"How does byte pair encoding build its subword vocabulary?",
-"bfloat16 has only 16 bits, yet its range matches a much wider format.",
-"Direct Preference Optimization removes which stage from standard RLHF pipelines?",
-"Layer normalization normalizes each example across its features, not across the batch.",
-"With softmax and cross-entropy, what is the gradient on the logits?",
-"A single-layer perceptron cannot represent XOR. Which 1969 book proved this?",
-"How does backpropagation compute gradients for every weight in a network?",
 "Which method picks retrieved chunks that are relevant yet mutually diverse?",
 "FlashAttention gives exact attention, not an approximation. Why is it faster?",
 "Setting temperature to 0 makes LLM output fully reproducible.",
@@ -298,5 +288,15 @@
 "Adding more retrieved chunks to a RAG prompt always improves answers.",
 "RMSNorm is a cheaper LayerNorm. What does it drop?",
 "Kernel fusion speeds up GPU code. What is the core idea?",
-"Code models report pass@k. What does that number mean?"
+"Code models report pass@k. What does that number mean?",
+"Why divide attention scores by the square root of d_k?",
+"A mixture-of-experts model runs all its parameters on every token.",
+"A single FP32 number takes this many bytes of memory.",
+"How does retrieval-augmented generation answer from your own documents?",
+"Backpropagation relies on which calculus rule for gradients?",
+"Which vector index clusters vectors and searches only a few clusters?",
+"Higher-dimensional embeddings always retrieve better documents.",
+"LayerNorm and BatchNorm normalize over the same axis.",
+"Which 1997 match showed a computer beating a reigning world chess champion?",
+"How does byte pair encoding build its token vocabulary?"
 ]
