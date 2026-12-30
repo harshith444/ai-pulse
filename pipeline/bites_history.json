@@ -1,14 +1,4 @@
 [
-"An LLM agent calls a tool. What must happen next?",
-"Which loss trains a reward model on pairs of human-preferred and rejected answers?",
-"Gradient checkpointing changes the gradients, so it trades accuracy for memory.",
-"AlexNet's 2012 ImageNet breakthrough depended on an unusual hardware choice. What was it?",
-"How does speculative decoding speed up generation without changing the output distribution?",
-"Quantizing a language model to 8-bit always noticeably hurts its answer quality.",
-"Doubling a transformer's context length roughly multiplies self-attention compute by how much?",
-"What is data contamination when evaluating a language model on a benchmark?",
-"How does reciprocal rank fusion merge several ranked retrieval lists into one?",
-"Which 2013 model popularized dense word vectors and the king-queen analogy trick?",
 "What happens when you raise the sampling temperature of an LLM well above 1?",
 "BatchNorm uses the current batch's statistics at inference time too.",
 "Rotary position embeddings (RoPE) inject position by rotating which vectors?",
@@ -298,5 +288,15 @@
 "RAG needs you to fine-tune the model on your documents first.",
 "Word2vec, which made word embeddings popular, appeared in this year.",
 "How does early stopping stop overfitting during training?",
-"In a Transformer block, what does the feed-forward sublayer do?"
+"In a Transformer block, what does the feed-forward sublayer do?",
+"Single-stream LLM decoding is often slow. What is usually the bottleneck?",
+"Quantizing a model to lower precision always makes it run slower.",
+"Standard attention cost grows with input length in what way?",
+"Training runs out of GPU memory. How does ZeRO help?",
+"Adam divides by a root of a running average. Why add epsilon?",
+"The original Transformer's base model had this model width.",
+"Adding more retrieved chunks to a RAG prompt always improves answers.",
+"RMSNorm is a cheaper LayerNorm. What does it drop?",
+"Kernel fusion speeds up GPU code. What is the core idea?",
+"Code models report pass@k. What does that number mean?"
 ]
