@@ -1,12 +1,4 @@
 [
-"Why does KV caching speed up autoregressive decoding so much?",
-"A huge context window makes retrieval unnecessary for knowledge-heavy apps.",
-"The transformer architecture debuted in a paper with a famously blunt title.",
-"How does LoRA fine-tune a model without updating most weights?",
-"What does top-k routing do in a mixture-of-experts layer?",
-"During single-request LLM decoding, what usually limits generation speed?",
-"A lower training loss always means the model will serve users better.",
-"Why do transformers divide attention scores by the square root of the key dimension?",
 "Why is cosine similarity often preferred over raw dot product when comparing embeddings?",
 "Which layer of a transformer lets each token weigh every other token?",
 "Bigger batch sizes always make training converge faster per step.",
@@ -296,5 +288,15 @@
 "How does learning-rate warmup help early training?",
 "Sigmoid outputs across several classes always add up to one.",
 "What does the dead ReLU problem mean in training?",
-"Why does LayerNorm compute its statistics per token rather than per batch?"
+"Why does LayerNorm compute its statistics per token rather than per batch?",
+"Grouped-query attention shares what among query heads?",
+"Knowledge distillation copies the teacher's weights into the student.",
+"IEEE FP16 spends this many bits on its exponent.",
+"How does a ReAct agent solve a task step by step?",
+"Why do RAG pipelines often overlap neighboring text chunks?",
+"For a convex function f, is f(average) above or below average of f?",
+"Bigger batches always make each request finish sooner.",
+"PyTorch's default Adam learning rate is this value.",
+"What does Goodhart's law warn about in evaluation metrics?",
+"How does ring all-reduce sum gradients across GPUs?"
 ]

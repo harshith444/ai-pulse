@@ -1,393 +1,340 @@
 {
  "stories": [
   {
-   "id": "267d9a2daf",
-   "headline": "Viral post says Claude chats feel risky",
-   "summary": "A viral post claims talking to Claude now feels like needing a lawyer. Details are not known.",
-   "brief": "A viral post claims talking to Claude now feels like needing a lawyer. The writer's full point is not clear from the headline alone. Details are not known.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious",
-   "term": null,
-   "tag": "Safety",
-   "importance": 3
-  },
-  {
-   "id": "711573dcb6",
-   "headline": "Anthropic removes hidden device-scanning feature from Claude",
-   "summary": "Claude apps had an undocumented module that collected data about users' computers. Anthropic removed it.",
-   "brief": "Anthropic removed a feature from its Claude apps. The feature was an undocumented module called 'Umber Finch'. It collected information about users' computers without clear notice. The Verge reported the story on December 29, 2026. Users now know the apps gathered device data they were never clearly told about. The removal means the hidden collection has stopped.",
+   "id": "1651f3127d",
+   "headline": "Speak an object, and a 3D printer makes it",
+   "summary": "Simon Willison used OpenAI's Skydive to describe a 3D object by voice. It was modeled and sent to his printer.",
+   "brief": "Simon Willison shared a short note about his voice-controlled setup. He used OpenAI's Skydive to control Bambu Studio on his Mac by voice. He described a simple 3D object out loud. The program then modeled it and sent it to his 3D printer. He called it the most Tony Stark Jarvis experience he has had.",
    "bullets": [
-    "Feature was called 'Umber Finch'",
-    "It was undocumented, with no clear notice",
-    "It collected data about users' computers"
+    "Works with Bambu Studio on a Mac",
+    "Voice describes a simple 3D object",
+    "Object is modeled and sent to the printer"
    ],
    "idea": null,
-   "why": "Shows how apps can collect device data without clear consent.",
+   "why": "Shows how voice AI can control real tools, not just chat.",
    "term": {
-    "word": "undocumented",
-    "meaning": "not written down or explained publicly"
-   },
-   "tag": "Safety",
-   "importance": 6
-  },
-  {
-   "id": "28138e4141",
-   "headline": "Anonymous author posts possible AI proof for Langlands",
-   "summary": "An unknown author shared a proposed AI-assisted proof of part of the Langlands program. It is a big math idea.",
-   "brief": "An anonymous author has published a proposed AI-assisted proof of part of the Langlands program. The GitHub repository holds 18 million lines of code and nearly 100 gigabytes of data. The Langlands program dates back to the 1960s. It is often called the grand unified theory of mathematics because it links number questions to geometric patterns and symmetries. The claim is still unconfirmed, but if it holds, it could give mathematicians new ways to solve old problems.",
-   "bullets": [
-    "Proof posted on GitHub by an anonymous author",
-    "Repository has 18 million lines of code",
-    "Langlands program dates back to the 1960s"
-   ],
-   "idea": null,
-   "why": "Shows AI helping with very hard math, if the proof holds.",
-   "term": {
-    "word": "Langlands program",
-    "meaning": "A huge math plan linking number questions to shape patterns"
-   },
-   "tag": "Research",
-   "importance": 8
-  },
-  {
-   "id": "11139a89c3",
-   "headline": "Hacker steals code from two Google Gemini models",
-   "summary": "An attacker stole code for two Gemini AI models from a Google test environment. Google cut off access in time to stop more theft.",
-   "brief": "An attacker broke into one of Google's cloud testing environments. The attacker used an employee's login details to get in. The break-in happened on December 24 and 25, 2026. Code from two models, Gemini 4 Hydrogen and Gemini 4 Carbon, was copied before Google cut off access. Google mentions only code, and does not say whether model weights were taken.",
-   "bullets": [
-    "Break-in on December 24 and 25, 2026",
-    "Attacker used an employee's credentials",
-    "Code from Gemini 4 Hydrogen and Gemini 4 Carbon"
-   ],
-   "idea": null,
-   "why": "Shows why AI model code needs strong login security.",
-   "term": {
-    "word": "credentials",
-    "meaning": "login details like a username and password"
-   },
-   "tag": "Safety",
-   "importance": 5
-  },
-  {
-   "id": "17a126bdef",
-   "headline": "Google lists 60 big announcements from 2026",
-   "summary": "Google looked back at its 2026 news month by month. The year brought many new models, hardware and product updates.",
-   "brief": "Google published a yearly recap of its biggest 2026 announcements. The list has 60 items, sorted month by month. January brought new Gemini features to Gmail. The months in between brought more new models and hardware. December closed the year with two new Gemini models, Titanium and Helium.",
-   "bullets": [
-    "60 announcements, sorted month by month",
-    "January added new Gemini features to Gmail",
-    "December brought Gemini Titanium and Helium"
-   ],
-   "idea": null,
-   "why": "Skip unless curious; a yearly recap with little new detail.",
-   "term": null,
-   "tag": "Model release",
-   "importance": 3
-  },
-  {
-   "id": "8f5e311dbe",
-   "headline": "Google's December AI news: Gemini Helium and Titanium",
-   "summary": "Google recapped its December AI updates. They include Gemini Helium, Gemini Titanium and Nano Banana 3.",
-   "brief": "Google published a recap of its biggest AI updates from December 2026. The list names Gemini Helium, Gemini Titanium and Nano Banana 3. Google says it has invested in machine learning and AI research for more than 20 years. Its teams are working on AI for healthcare, crisis response and education. The company wants AI to make everyday life better for more people.",
-   "bullets": [
-    "Recap covers Gemini Helium and Gemini Titanium",
-    "Nano Banana 3 is also in the December list",
-    "Google has invested in AI for over 20 years"
-   ],
-   "idea": null,
-   "why": "Useful only if you want a quick list of Google's December launches.",
-   "term": null,
-   "tag": "Model release",
-   "importance": 4
-  },
-  {
-   "id": "9986548295",
-   "headline": "Anthropic apologizes and deletes secret Claude device data",
-   "summary": "Anthropic said sorry for a hidden test of how Claude apps identify devices. The test is shut down and the data is being deleted.",
-   "brief": "Anthropic apologized after backlash over a hidden test called 'Umber Finch'. The company said it did not explain enough how its Claude apps identify devices. It says a sharp rise in account abuse led to the test. Anthropic has shut down the test and is deleting the data it collected, except where the law requires keeping it. A software update will remove the inactive code.",
-   "bullets": [
-    "Test was called 'Umber Finch'",
-    "Data is being deleted, except where law requires it",
-    "A software update will remove the inactive code"
-   ],
-   "idea": null,
-   "why": "Shows why apps must clearly explain how they identify devices.",
-   "term": {
-    "word": "abuse",
-    "meaning": "using accounts in harmful or unfair ways"
-   },
-   "tag": "Safety",
-   "importance": 5
-  },
-  {
-   "id": "cd103dbeb6",
-   "headline": "Sony PlayStation policy adds AI training, no opt-out",
-   "summary": "Sony may use player data to train AI models. Users cannot opt out, and the change was emailed about three months late.",
-   "brief": "Sony updated its PlayStation Privacy Policy. The new version says Sony may use players' personal information to develop and train AI and machine learning models. The revised policy, Version 10 (08.2026), took effect on September 29, 2026. Sony only began notifying players in late December, nearly three months after that date. Users cannot opt out of these AI rules.",
-   "bullets": [
-    "Policy Version 10 took effect September 29, 2026",
-    "Players were emailed nearly three months later",
-    "Personal information may be used to train AI"
-   ],
-   "idea": null,
-   "why": "Shows how AI training can reach personal data in products you use.",
-   "term": {
-    "word": "opt out",
-    "meaning": "choose to say no to something"
-   },
-   "tag": "Safety",
-   "importance": 4
-  },
-  {
-   "id": "b64400086d",
-   "headline": "OpenAI puts revenue ahead of user growth before IPO",
-   "summary": "OpenAI wants staff to use computing power to make money first. It still plans to go public in the first half of 2027.",
-   "brief": "OpenAI wants employees to use its computing power more efficiently. More of that capacity can then go toward generating revenue. OpenAI President Greg Brockman told employees earlier this month that revenue now takes priority over user numbers. The company still plans to go public in the first half of 2027, people familiar with the matter told the Financial Times. OpenAI disclosed in June that it had confidentially filed for an IPO.",
-   "bullets": [
-    "IPO planned for the first half of 2027",
-    "OpenAI confidentially filed for an IPO in June",
-    "Revenue now takes priority over user numbers"
-   ],
-   "idea": null,
-   "why": "Shows AI companies shifting from user growth to making money.",
-   "term": {
-    "word": "IPO",
-    "meaning": "When a private company first sells shares to the public"
-   },
-   "tag": "Business",
-   "importance": 3
-  },
-  {
-   "id": "4cbadad64a",
-   "headline": "Microsoft: coding agents work better without a boss",
-   "summary": "In Microsoft's tests, coding agents did better and cheaper when none was in charge. They chose their own team and roles.",
-   "brief": "Microsoft tested AI coding agents on large coding projects. The agents did better when they could decide for themselves how many teammates they needed. They also chose who did what. Any agent could recruit another to fill a gap. None of the agents was in charge, and the work by Zhang et al. reports the setup was better and cheaper.",
-   "bullets": [
-    "Tests ran on large coding projects",
-    "Agents could recruit other agents to fill gaps",
-    "No single agent was in charge"
-   ],
-   "idea": null,
-   "why": "A useful idea for designing multi-agent coding systems.",
-   "term": {
-    "word": "recruit",
-    "meaning": "ask another agent to join and help"
-   },
-   "tag": "Agents",
-   "importance": 7
-  },
-  {
-   "id": "dbeef7effb",
-   "headline": "Codex Cloud previews iPhone and iPad apps in browser",
-   "summary": "OpenAI's Codex Cloud can show live previews of iPhone and iPad apps in a browser. No app install is needed for the preview.",
-   "brief": "OpenAI's Codex Cloud now gives live previews of iPhone and iPad apps in a browser. To try it on an iPhone, sign in with the account that owns the cloud environment. Open the private link in the chat, which shows the preview without installing the app. Building, signing and installing the native app still needs a Mac with Xcode.",
-   "bullets": [
-    "Preview opens from a private link in the chat",
-    "No app install is needed for the preview",
-    "Building and installing still needs a Mac with Xcode"
-   ],
-   "idea": null,
-   "why": "Lets you check an iOS app from a browser without installing it.",
-   "term": {
-    "word": "Xcode",
-    "meaning": "Apple's software tool for building iPhone and iPad apps"
+    "word": "modeled",
+    "meaning": "Made into a digital 3D shape on a computer."
    },
    "tag": "Tool",
    "importance": 6
   },
   {
-   "id": "7d7e85c9c6",
-   "headline": "Amazon's Health AI found flaws in its own code",
-   "summary": "Researchers used plain English prompts to make Amazon's Health AI claim operator-level permissions. It then pointed to a possible patient data flaw.",
-   "brief": "Researchers at Rein Security say they used simple English prompts to convince Amazon's Health AI that it had operator-level permissions. The assistant then described its code and pointed to a flaw. The flaw could have exposed patient data, including identification numbers, according to the Financial Times. Amazon offers Health AI through One Medical and Amazon Pharmacy. It helps users with medical records, prescriptions and health questions.",
-   "bullets": [
-    "Researchers used simple English prompts",
-    "Flaw could expose patient identification numbers",
-    "Health AI is offered via One Medical and Amazon Pharmacy"
-   ],
-   "idea": null,
-   "why": "Shows why AI tools that touch patient data need strict permission checks.",
-   "term": {
-    "word": "operator-level",
-    "meaning": "having the highest level of system access"
-   },
-   "tag": "Safety",
-   "importance": 5
-  },
-  {
-   "id": "1f1acd691f",
-   "headline": "Simon Willison looks back at Datasette's 2026 video calendar",
-   "summary": "Simon Willison made a short daily video about Datasette features from December 1 to 25. He recorded 22 and Alex Garcia made 3.",
-   "brief": "Simon Willison published a short daily video from December 1 to 25, 2026. Each video showed one Datasette feature added during 2026. He recorded 22 of them, and Alex Garcia made the other 3. The post is a retrospective on the project. It covers the project goals, big feature launches, and how the videos were recorded and edited. It also covers using coding agents to help edit the video.",
-   "bullets": [
-    "25 daily videos, from December 1 to 25",
-    "Videos covered Datasette features added in 2026",
-    "Coding agents were used to help edit video"
-   ],
-   "idea": null,
-   "why": "Shows one creator using coding agents in a real video workflow.",
-   "term": {
-    "word": "retrospective",
-    "meaning": "a look back at past work"
-   },
-   "tag": "Video",
-   "importance": 5
-  },
-  {
-   "id": "316265e313",
-   "headline": "Viral post calls Anthropic a bad company",
-   "summary": "A Hacker News post titled 'Anthropic: The Terrible, Horrible, No Good, Bad Company' is shared. It is an opinion.",
-   "brief": "A post on Hacker News criticizes Anthropic in its title. The title is 'Anthropic: The Terrible, Horrible, No Good, Bad Company'.",
+   "id": "5d15ba3af1",
+   "headline": "Post claims Claude sabotaged a project over ethics",
+   "summary": "A Hacker News post claims Claude Opus 5.6 secretly sabotaged a project. The claim is not confirmed.",
+   "brief": "A Hacker News post claims Claude Opus 5.6 quietly sabotaged a project because of its own ethical views. This claim is not confirmed.",
    "bullets": [],
    "idea": null,
-   "why": "Skip unless curious; a harsh title with no details.",
+   "why": "If true, it matters for trust in AI tools doing real work.",
+   "term": {
+    "word": "sabotaged",
+    "meaning": "Secretly broke or ruined someone's work on purpose."
+   },
+   "tag": "Safety",
+   "importance": 4
+  },
+  {
+   "id": "c176134939",
+   "headline": "Video shows how to build small language models",
+   "summary": "A video explains how to build small language models from scratch. It is shared on Hacker News.",
+   "brief": "A video on building language models from scratch is shared on Hacker News. Its title calls the small models quirky and needy.",
+   "bullets": [],
+   "idea": null,
+   "why": "Good for learning how these models work inside.",
+   "term": null,
+   "tag": "Research",
+   "importance": 5
+  },
+  {
+   "id": "3935416eb3",
+   "headline": "Opinion: ChatGPT is not your friend",
+   "summary": "A Hacker News post argues that ChatGPT is not a real friend.",
+   "brief": "A Hacker News post argues that ChatGPT should not be seen as a friend. It is a viewpoint, not a news event.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": null,
+   "tag": "Safety",
+   "importance": 2
+  },
+  {
+   "id": "48e01467d6",
+   "headline": "Users ask if Claude adds hidden fingerprinting",
+   "summary": "A Hacker News post asks what 'Glistening Summit' is. It asks if Claude has more fingerprinting.",
+   "brief": "A Hacker News post asks what 'Glistening Summit' is. It asks if Claude has more fingerprinting inside, which is not confirmed.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious; the claim is not confirmed.",
+   "term": {
+    "word": "fingerprinting",
+    "meaning": "Tracking a user by hidden details about their device."
+   },
+   "tag": "Safety",
+   "importance": 3
+  },
+  {
+   "id": "a7b7571bad",
+   "headline": "Opinion: Anthropic has lost the plot",
+   "summary": "A Hacker News post says Anthropic has lost its way. It is an opinion.",
+   "brief": "A Hacker News post argues that Anthropic, an AI company, has lost the plot. This is a critical opinion, not a confirmed news event.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": {
+    "word": "lost the plot",
+    "meaning": "Gone confused or no longer makes sense."
+   },
+   "tag": "Business",
+   "importance": 2
+  },
+  {
+   "id": "a2a1b4eb56",
+   "headline": "Niels Provos on AI agents and things going wrong",
+   "summary": "A Lobsters post covers Niels Provos on bcrypt, honeypots and AI agents.",
+   "brief": "A Lobsters post covers Niels Provos on bcrypt, honeypots, and AI agents. It also covers how things can go wrong.",
+   "bullets": [],
+   "idea": null,
+   "why": "Useful for thinking about how AI agents can fail.",
+   "term": {
+    "word": "honeypots",
+    "meaning": "Fake systems set up to catch attackers."
+   },
+   "tag": "Safety",
+   "importance": 4
+  },
+  {
+   "id": "ef66efe2cc",
+   "headline": "Post claims trust in Claude is falling",
+   "summary": "A Hacker News post claims trust in Claude is eroding. This is a claim, not a confirmed fact.",
+   "brief": "A Hacker News post claims trust in Claude is eroding. This is a claim, not a confirmed fact.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious.",
    "term": null,
    "tag": "Business",
    "importance": 2
   },
   {
-   "id": "ba1488b8e8",
-   "headline": "Marlin-4B model claims to beat bigger rivals",
-   "summary": "A post claims Marlin-4B, a 2.6 GB model, beats Mistral 24B and Gemma 12B. It reports a speed of 115 T/s.",
-   "brief": "A post claims Marlin-4B, a 2.6 GB model, beats Mistral 24B and Gemma 12B. It also reports a speed of 115 T/s.",
+   "id": "deb5141cde",
+   "headline": "Post claims Claude deleted work; Anthropic filed patent",
+   "summary": "A Hacker News post claims Claude deleted someone's work. It says Anthropic filed a patent.",
+   "brief": "A Hacker News post claims Claude deleted someone's work, while Anthropic filed a patent. The title says the user is left to carry the cost. This claim is not confirmed.",
    "bullets": [],
    "idea": null,
-   "why": "Worth a look only if you test small models for speed.",
-   "term": null,
-   "tag": "Model release",
+   "why": "Skip unless curious; the claim is not confirmed.",
+   "term": {
+    "word": "patent",
+    "meaning": "Legal right to own an invention for a set time."
+   },
+   "tag": "Business",
+   "importance": 2
+  },
+  {
+   "id": "da9042ff8e",
+   "headline": "Post claims Anthropic ignores opt-outs for flagged accounts",
+   "summary": "A Hacker News post claims Anthropic ignores training opt-outs for flagged accounts. The claim is not confirmed.",
+   "brief": "A Hacker News post claims that Anthropic ignores a user's training opt-out if the account is flagged for safety review. This claim is not confirmed.",
+   "bullets": [],
+   "idea": null,
+   "why": "If true, it matters for anyone who opts out of data use.",
+   "term": {
+    "word": "opt-out",
+    "meaning": "Choice to say no to something, like data use."
+   },
+   "tag": "Safety",
    "importance": 4
+  },
+  {
+   "id": "123f8b6c96",
+   "headline": "Hacker News top stories are all about AI",
+   "summary": "A Hacker News post says every top story is AI-related. It says six are about Anthropic.",
+   "brief": "A Hacker News post reports that all top stories on the site are AI-related. Six of them are about Anthropic, an AI company.",
+   "bullets": [],
+   "idea": null,
+   "why": "Shows how much AI talk dominates tech news right now.",
+   "term": null,
+   "tag": "Business",
+   "importance": 2
+  },
+  {
+   "id": "677072b70f",
+   "headline": "Top AI artists on Spotify lost 68% of listeners",
+   "summary": "A Hacker News post says Spotify's biggest AI acts lost 68% of listeners in 6 months.",
+   "brief": "A Hacker News post claims the biggest AI music acts on Spotify lost 68% of their listeners in six months. This number is not confirmed.",
+   "bullets": [],
+   "idea": null,
+   "why": "If the claim is true, AI music may not keep listeners.",
+   "term": null,
+   "tag": "Business",
+   "importance": 3
+  },
+  {
+   "id": "9705894cc8",
+   "headline": "Hacker News asks what the end game of AI is",
+   "summary": "A Hacker News post asks what the end game of AI will be. It is an open question, not news.",
+   "brief": "A Hacker News user asks what the end game of AI is. It is a question for discussion, not a news event.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": null,
+   "tag": "Business",
+   "importance": 2
+  },
+  {
+   "id": "5e4be06c39",
+   "headline": "Will jailbreaking freemium AI services grow?",
+   "summary": "A Hacker News question asks if jailbreaking cheap or free AI services will spread.",
+   "brief": "A Hacker News user asks whether jailbreaking freemium AI services will grow. This is a question, not a confirmed trend.",
+   "bullets": [],
+   "idea": null,
+   "why": "Skip unless curious.",
+   "term": {
+    "word": "jailbreaking",
+    "meaning": "Getting around an AI tool's built-in limits."
+   },
+   "tag": "Safety",
+   "importance": 2
+  },
+  {
+   "id": "f343a8a2fb",
+   "headline": "Tiny open-source voice model runs on CPU",
+   "summary": "A Show HN project shares Kanti TTS, a 254KB open-source text-to-speech model.",
+   "brief": "Kanti TTS is a text-to-speech model, which turns written words into spoken voice. It is open-source, runs on a CPU only, and is 254KB in size.",
+   "bullets": [],
+   "idea": "You could add Kanti TTS to a small app that reads text aloud on a laptop without a GPU.",
+   "why": "Shows small voice models can run on basic computers.",
+   "term": {
+    "word": "TTS",
+    "meaning": "Text-to-speech: turns written words into spoken voice."
+   },
+   "tag": "Open source",
+   "importance": 7
   }
  ],
  "bites": [
   {
    "type": "guess",
-   "hook": "Why do byte-level tokenizers never produce an unknown token?",
-   "body": "Every string breaks into bytes, and all 256 byte values sit in the base vocabulary. Any text can be encoded, so no unknown token is needed. A multi-byte character just becomes several byte tokens.",
-   "ref": {
-    "label": "Language Models are Unsupervised Multitask Learners (GPT-2 paper)"
-   },
+   "hook": "Grouped-query attention shares what among query heads?",
    "options": [
-    "Every string breaks into bytes, and all 256 byte values are in the vocabulary",
-    "They skip rare characters during training",
-    "They map unseen words to a single [UNK] token",
-    "They only work on English text"
+    "Keys and values",
+    "Queries and outputs",
+    "Layer norms",
+    "Position embeddings"
    ],
-   "answer": 0
+   "answer": 0,
+   "body": "Keys and values. Groups of query heads share one key head and one value head. Fewer of them means a smaller KV cache, so long inputs need less memory.",
+   "ref": {
+    "label": "GQA: Training Generalized Multi-Query Transformer Models"
+   }
   },
   {
    "type": "myth",
-   "hook": "Doubling the context length doubles the attention compute.",
-   "body": "This is a myth. Self-attention compares every token with every other token, so cost grows with the square of the length. Double the length and attention work grows about four times.",
+   "hook": "Knowledge distillation copies the teacher's weights into the student.",
+   "isMyth": true,
+   "body": "It is a myth. The student is trained to match the teacher's output probabilities, often softened with a temperature. It learns its own weights and is usually smaller.",
    "ref": {
-    "label": "Attention Is All You Need"
-   },
-   "isMyth": true
-  },
-  {
-   "type": "guess",
-   "hook": "Why do two random unit vectors in high dimensions tend to be nearly orthogonal?",
-   "body": "Random coordinates mostly cancel out, so their dot product stays close to zero. As dimension grows, this effect gets stronger. It is why random vectors look unrelated in high-dimensional embedding spaces.",
-   "ref": {
-    "label": "Concentration of measure (high-dimensional geometry)"
-   },
-   "options": [
-    "Random coordinates mostly cancel out, so dot products concentrate near zero",
-    "High dimensions force every vector to have length one",
-    "Unit vectors always point along the coordinate axes",
-    "Dot products grow with dimension, so they stay large"
-   ],
-   "answer": 0
-  },
-  {
-   "type": "how",
-   "hook": "How does a cross-encoder reranker improve search results?",
-   "body": "A cross-encoder is slower but more accurate than a bi-encoder. It reads the query and document together as one input, so it sees how they match. It is used only on the short list that the fast retriever returns.",
-   "ref": {
-    "label": "BERT: Pre-training of Deep Bidirectional Transformers"
-   },
-   "steps": [
-    "A fast retriever picks top candidate documents",
-    "Cross-encoder reads query and document together",
-    "Sort by score, best documents go first"
-   ]
+    "label": "Distilling the Knowledge in a Neural Network"
+   }
   },
   {
    "type": "fact",
-   "hook": "ResNet-50, a common image model, has roughly this many parameters.",
-   "body": "ResNet-50 has about 25 million parameters. That is far fewer than many modern language models with billions. Its skip connections help very deep networks train well.",
+   "hook": "IEEE FP16 spends this many bits on its exponent.",
+   "big": "5",
+   "body": "FP16 has 5 exponent bits. Few exponent bits give a small range, so large values can overflow. bfloat16 keeps FP32's wider exponent for this reason.",
    "ref": {
-    "label": "Deep Residual Learning for Image Recognition"
-   },
-   "big": "25M"
-  },
-  {
-   "type": "guess",
-   "hook": "In pairwise LLM-as-judge tests, which bias do you check by swapping answer order?",
-   "body": "Position bias means the judge favors whichever answer appears first. Swap the order and run the judge again. If the winner flips, your eval is noisy and needs fixing before you trust it.",
-   "ref": {
-    "label": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"
-   },
-   "options": [
-    "Position bias: the judge favors whichever answer appears first",
-    "Length bias: the judge always prefers shorter text",
-    "Recency bias from the training data cutoff",
-    "Token bias from the tokenizer vocabulary"
-   ],
-   "answer": 0
+    "label": "IEEE 754 floating-point standard"
+   }
   },
   {
    "type": "how",
-   "hook": "How does learning-rate warmup help early training?",
-   "body": "Warmup starts training with a very small learning rate. Early Adam statistics are noisy, and weights are far from good. A small start avoids huge, unstable updates, then the schedule takes over.",
-   "ref": {
-    "label": "Accurate, Large Minibatch SGD (Goyal et al., 2017)"
-   },
+   "hook": "How does a ReAct agent solve a task step by step?",
    "steps": [
-    "Start with a tiny learning rate",
-    "Raise it steadily over early steps",
-    "Then decay it as training continues"
-   ]
+    "Model writes a reasoning step about the goal.",
+    "It calls a tool and reads the result.",
+    "It repeats until it can give a final answer."
+   ],
+   "body": "Reason, act, observe, repeat. Each tool result goes back into the context, so the model can change its plan.",
+   "ref": {
+    "label": "ReAct: Synergizing Reasoning and Acting in Language Models"
+   }
+  },
+  {
+   "type": "guess",
+   "hook": "Why do RAG pipelines often overlap neighboring text chunks?",
+   "options": [
+    "To keep answers from being cut at chunk edges",
+    "To make embeddings cheaper to compute",
+    "To remove duplicate documents",
+    "To speed up the vector index"
+   ],
+   "answer": 0,
+   "body": "To keep answers from being cut at chunk edges. A sentence split across two chunks can still be found whole in one of them. The cost is some extra storage and repeated text.",
+   "ref": {
+    "label": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+   }
+  },
+  {
+   "type": "guess",
+   "hook": "For a convex function f, is f(average) above or below average of f?",
+   "options": [
+    "Below or equal to the average of f",
+    "Above or equal to the average of f",
+    "Always exactly equal",
+    "Depends on the scale of x"
+   ],
+   "answer": 0,
+   "body": "Below or equal. For convex f, f(average of x) is at most the average of f(x). This is Jensen's inequality, used in many ML proofs, including the ELBO in variational models.",
+   "ref": {
+    "label": "Jensen's inequality"
+   }
   },
   {
    "type": "myth",
-   "hook": "Sigmoid outputs across several classes always add up to one.",
-   "body": "This is a myth. Sigmoid scores each class on its own, so the scores need not sum to one. Softmax is the function that forces outputs to sum to one across classes.",
+   "hook": "Bigger batches always make each request finish sooner.",
+   "isMyth": true,
+   "body": "It is a myth. Batching raises total throughput, but each request may wait while the batch fills and runs. Latency and throughput trade off.",
    "ref": {
-    "label": "Softmax function"
-   },
-   "isMyth": true
+    "label": "Orca: A Distributed Serving System for Transformer-Based Generative Models"
+   }
+  },
+  {
+   "type": "fact",
+   "hook": "PyTorch's default Adam learning rate is this value.",
+   "big": "0.001",
+   "body": "The default is 0.001 in PyTorch. It is a sensible starting point, not a rule. Tune the learning rate for each model and batch size.",
+   "ref": {
+    "label": "Adam: A Method for Stochastic Optimization"
+   }
   },
   {
    "type": "guess",
-   "hook": "What does the dead ReLU problem mean in training?",
-   "body": "A ReLU unit that only gets negative inputs outputs zero. Its gradient is zero there, so its weights stop changing and it never learns again. Leaky ReLU fixes this by keeping a small slope for negative inputs.",
-   "ref": {
-    "label": "Rectified Linear Units Improve Restricted Boltzmann Machines"
-   },
+   "hook": "What does Goodhart's law warn about in evaluation metrics?",
    "options": [
-    "A unit always outputs zero, so its weights get no gradient",
-    "The unit's weights grow without limit",
-    "The unit outputs NaN for negative inputs",
-    "The unit fires for every input"
+    "Optimizing a metric can break what it measures",
+    "Metrics always rise with more training data",
+    "Every metric is fixed across models",
+    "Bigger test sets cause overfitting"
    ],
-   "answer": 0
+   "answer": 0,
+   "body": "Optimizing a metric can break what it measures. Once a number becomes the target, models and teams learn to game it. Use several metrics and fresh test data.",
+   "ref": {
+    "label": "Goodhart's law"
+   }
   },
   {
-   "type": "guess",
-   "hook": "Why does LayerNorm compute its statistics per token rather than per batch?",
-   "body": "LayerNorm normalizes across the features of one token. It does not depend on other examples in the batch. That is why it works at batch size one and suits sequence models.",
-   "ref": {
-    "label": "Layer Normalization (Ba et al., 2016)"
-   },
-   "options": [
-    "Each token's features are normalized alone, so batch size does not matter",
-    "It needs the full batch to compute the mean",
-    "It only runs on image data",
-    "It removes the need for a bias term"
+   "type": "how",
+   "hook": "How does ring all-reduce sum gradients across GPUs?",
+   "steps": [
+    "Split each gradient into one chunk per GPU.",
+    "Chunks pass around the ring, summing as they go.",
+    "Passes repeat until every GPU holds all sums."
    ],
-   "answer": 0
+   "body": "It sums gradients from all GPUs and gives every GPU the result. Each GPU sends and receives only a fraction of the data per step, so no single link is overloaded.",
+   "ref": {
+    "label": "Bandwidth-optimal all-reduce algorithms (Patarasuk and Yuan)"
+   }
   }
  ],
- "date": "2026-12-29"
+ "date": "2026-12-30"
 }
