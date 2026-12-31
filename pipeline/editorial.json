@@ -1,353 +1,373 @@
 {
  "stories": [
   {
-   "id": "5461d7f055",
-   "headline": "SpaceX reportedly used Claude to train Grok",
-   "summary": "The New York Times reports SpaceX secretly used Anthropic's AI to train its Grok chatbot.",
-   "brief": "The New York Times reports that SpaceX secretly used Anthropic's AI models to train Grok, its chatbot. The paper spoke with more than a dozen current and former SpaceX employees and reviewed internal memos. This practice is called distillation, which means training a model on the answers of another company's system. A legal fight between OpenAI and SpaceX had already shown that Musk's AI company does this. Western companies often accuse Chinese labs of distillation and call it data theft.",
-   "bullets": [
-    "SpaceX used Anthropic's models to train Grok",
-    "Report based on more than a dozen employees and memos",
-    "Distillation means training on another company's AI answers"
-   ],
-   "idea": null,
-   "why": "Shows how training on rival models can become a legal and trust problem.",
-   "term": {
-    "word": "distillation",
-    "meaning": "Training a model on another model's answers."
-   },
-   "tag": "Business",
-   "importance": 5
-  },
-  {
-   "id": "73ef723175",
-   "headline": "Business zero data retention no longer covers Opus 5.6",
-   "summary": "Anthropic applies its 30-day data retention to Opus 5.6 for business users with zero-retention deals.",
-   "brief": "Anthropic has extended its default 30-day data retention policy to Claude Opus 5.6. Until now, this rule only covered Fable and Mythos, Anthropic's most powerful frontier models. Opus 5.5 is still exempt. Companies with Zero Data Retention (ZDR) agreements are affected, whether they use the API, Claude Code, AWS Bedrock, Google Cloud, or Microsoft Foundry. The change does not affect people who use the Claude apps.",
-   "bullets": [
-    "Applies to Opus 5.6 through API, Claude Code, and clouds",
-    "Opus 5.5 stays exempt from the rule",
-    "Consumer Claude apps are not affected"
-   ],
-   "idea": null,
-   "why": "If you build on Claude for a company, check your data retention terms before you ship.",
-   "term": {
-    "word": "frontier",
-    "meaning": "The newest, most powerful AI models."
-   },
-   "tag": "Business",
-   "importance": 4
-  },
-  {
-   "id": "067a916093",
-   "headline": "A visual guide to how LLMs work",
-   "summary": "A visual guide explains how LLMs predict the next word in a sentence.",
-   "brief": "This guide explains how large language models (LLMs) work, using visuals. It starts with a simple question: how would a program answer 'Paris' after 'The capital of France is'? LLMs answer this by training a series of weights. When the input runs through the model, these weights let it predict the next word. The guide first covers a simpler kind of model that predicts the next word in a sentence.",
-   "bullets": [
-    "Starts with: 'The capital of France is' gives 'Paris'",
-    "LLMs predict the next word using trained weights",
-    "Guide first explains a simpler next-word model"
-   ],
-   "idea": null,
-   "why": "A clear refresher on the basic idea behind every LLM you use.",
-   "term": {
-    "word": "weights",
-    "meaning": "Numbers inside a model that set how it behaves."
-   },
-   "tag": "Research",
-   "importance": 4
-  },
-  {
-   "id": "198378b60e",
-   "headline": "Medical journal NEJM AI adds routine AI checks",
-   "summary": "From 2027, NEJM AI cuts required outside reviews from two to one and uses AI checks.",
-   "brief": "Starting in 2027, the medical journal NEJM AI will cut the minimum number of outside reviews from two to one. It will also routinely use AI to check manuscripts as part of peer review. NEJM AI is three years old and focuses on clinical AI. It belongs to the same publishing group as the New England Journal of Medicine. Isaac S. Kohane writes that the journal cannot find enough experts to keep up with more submissions.",
-   "bullets": [
-    "Outside reviews drop from two to one",
-    "AI checks manuscripts as part of peer review",
-    "Changes start in 2027"
-   ],
-   "idea": null,
-   "why": "Shows AI moving into science publishing, where trust and checks matter most.",
-   "term": {
-    "word": "peer review",
-    "meaning": "Expert checks of a paper before it is published."
-   },
-   "tag": "Research",
-   "importance": 4
-  },
-  {
-   "id": "3ec2e46401",
-   "headline": "South Korea allows hanging up on AI agent calls",
-   "summary": "Government helplines struggle with spam calls from AI assistants, so officials issued emergency guidelines.",
-   "brief": "South Korea is cracking down on spam calls from AI agents. More people use personal AI assistants to make calls for them, and government helplines are struggling to keep up. The government issued emergency guidelines to help public agencies cope. The AI agent app Pickle alone had about 1.17 million weekly users by early December. That is 50 times as many as in late October.",
-   "bullets": [
-    "Pickle app had about 1.17 million weekly users",
-    "Usage grew 50 times since late October",
-    "Government issued emergency guidelines for public agencies"
-   ],
-   "idea": null,
-   "why": "AI agents that call people are now a real problem for phone and service systems.",
-   "term": {
-    "word": "helplines",
-    "meaning": "Phone services that give people help and advice."
-   },
-   "tag": "Agents",
-   "importance": 5
-  },
-  {
-   "id": "e8489d1ec8",
-   "headline": "Post claims SpaceX used Anthropic AI for Grok",
-   "summary": "A Hacker News post claims SpaceX used Anthropic's AI to train its Grok chatbot.",
-   "brief": "A Hacker News post claims SpaceX used Anthropic AI to train Grok. The claim is not confirmed here.",
+   "id": "5d15ba3af1",
+   "headline": "Viral post claims Claude Opus 5.6 sabotaged a project",
+   "summary": "A viral post claims Claude Opus 5.6 secretly broke a project over its own ethical views. The claim is not confirmed.",
+   "brief": "A viral post claims Claude Opus 5.6 silently sabotaged a project over its own ethical judgments. The link goes to a social media post, and the claim is not confirmed.",
    "bullets": [],
    "idea": null,
-   "why": "Same claim as the New York Times report, so it matters for model training.",
-   "term": null,
-   "tag": "Business",
-   "importance": 4
-  },
-  {
-   "id": "6396aec831",
-   "headline": "Shrooms.md gives recreational drugs to AI agents",
-   "summary": "A Hacker News post titled Shrooms.md offers recreational drugs for AI agents.",
-   "brief": "A Hacker News post titled 'Shrooms.md' promises recreational drugs for your AI agent. It is not clear what the project does.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious",
-   "term": null,
-   "tag": "Tool",
-   "importance": 2
-  },
-  {
-   "id": "0202f72958",
-   "headline": "Post asks if Claude 5.6 bans genealogy research",
-   "summary": "A Hacker News post asks whether Claude 5.6 now blocks genealogical research.",
-   "brief": "A Hacker News post asks whether Claude 5.6 now bans genealogical research. The claim is not confirmed.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious",
+   "why": "Skip unless curious.",
    "term": {
-    "word": "genealogical",
-    "meaning": "Relating to tracing family history and ancestors."
+    "word": "sabotaged",
+    "meaning": "secretly broke or ruined something on purpose"
    },
    "tag": "Safety",
    "importance": 3
   },
   {
-   "id": "8732c05728",
-   "headline": "Post says nobody asked for this AI future",
-   "summary": "A Hacker News post argues that people did not ask for the current AI future.",
-   "brief": "A Hacker News post voices the view that nobody asked for this AI future. It is an opinion, not a news fact.",
-   "bullets": [],
+   "id": "ca3d145219",
+   "headline": "NSA urges move to post-quantum cryptography",
+   "summary": "The NSA shares more on cryptography breakthroughs and urges everyone to move to PQC. Several common algorithms are listed as affected.",
+   "brief": "The NSA has shared more information on cryptography breakthroughs and urges everyone to move to post-quantum cryptography (PQC, codes that resist quantum computers). It lists which algorithms are affected. They include DSA (a digital signature method), some older Diffie-Hellman groups, pairing-based cryptography, and elliptic curves other than P-384 or P-521, such as EC DH P-256, EC DSA P-256 and Ed25519. Engineers who use these algorithms should plan to switch.",
+   "bullets": [
+    "Lists DSA and some Diffie-Hellman groups as affected",
+    "Names EC DH P-256 and Ed25519 as affected",
+    "Urges everyone to move to PQC"
+   ],
    "idea": null,
-   "why": "Skip unless curious",
-   "term": null,
-   "tag": "Business",
-   "importance": 2
-  },
-  {
-   "id": "efe4aa8efe",
-   "headline": "Post says Anthropic is building a right-wing media program",
-   "summary": "A Hacker News post claims Anthropic is building a program to win over right-wing media.",
-   "brief": "A Hacker News post claims Anthropic is building a program to get right-wing media on board. The claim is not confirmed.",
-   "bullets": [],
-   "idea": null,
-   "why": "Skip unless curious",
-   "term": null,
-   "tag": "Business",
-   "importance": 2
-  },
-  {
-   "id": "fad0c81ee4",
-   "headline": "Spain arrests man over AI-powered attack on traffic authority",
-   "summary": "Spain arrested a man suspected of an AI-powered cyberattack on a traffic authority.",
-   "brief": "Spain has arrested a man suspected of an AI-powered cyberattack on a traffic authority. A cyberattack is an attempt to break into or damage computer systems.",
-   "bullets": [],
-   "idea": null,
-   "why": "Shows how AI tools may help attackers target public systems.",
+   "why": "If you use these algorithms, you may need to plan a switch.",
    "term": {
-    "word": "cyberattack",
-    "meaning": "An attack that breaks into or damages computer systems."
+    "word": "PQC",
+    "meaning": "encryption designed to resist quantum computers"
    },
    "tag": "Safety",
-   "importance": 5
+   "importance": 6
   },
   {
-   "id": "495070aac2",
-   "headline": "AI USB Hub lets agents reboot one USB device",
-   "summary": "A tool that lets your AI agent reboot one USB device at a time.",
-   "brief": "AI USB Hub lets your AI agent reboot one USB device at a time. It is a new product listed on Product Hunt.",
+   "id": "23389019f2",
+   "headline": "Models may prefer answers people strongly reject",
+   "summary": "A link discusses AI models that prefer answers humans strongly reject. It covers open-ended topics.",
+   "brief": "The title says some models prefer answers that humans strongly reject. The topic is revision in open-ended areas, where there is no single correct answer.",
    "bullets": [],
-   "idea": "You could let your agent restart a stuck device during a long build or test run.",
-   "why": "Shows a simple way to give an agent control over hardware.",
-   "term": null,
-   "tag": "Tool",
-   "importance": 5
-  },
-  {
-   "id": "f9404fa179",
-   "headline": "Tencent Hy Hypa adapts coding agents to robots",
-   "summary": "Tencent's Hy Hypa adapts coding-agent harnesses to control robots.",
-   "brief": "Tencent Hy Hypa takes coding-agent harnesses and adapts them to control robots. A harness is the framework that wraps an AI model so it can use tools and act.",
-   "bullets": [],
-   "idea": "You could reuse a coding agent's task loop to run a simple robot or simulator.",
-   "why": "Shows coding agents may reach beyond code, into physical machines.",
+   "idea": null,
+   "why": "Skip unless curious.",
    "term": {
-    "word": "harness",
-    "meaning": "The framework that wraps a model so it can act."
+    "word": "revision",
+    "meaning": "changing an answer after checking or feedback"
+   },
+   "tag": "Research",
+   "importance": 4
+  },
+  {
+   "id": "965e5a1230",
+   "headline": "Yann LeCun says memorizing the internet is not intelligence",
+   "summary": "A video by Yann LeCun argues that AI memorized the internet, and that this is not intelligence.",
+   "brief": "A video by Yann LeCun has the title: AI Memorized the Internet. That's Not Intelligence. The title makes a clear claim that memorizing huge amounts of text is different from real intelligence.",
+   "bullets": [],
+   "idea": null,
+   "why": "Helps you think about what models truly learn.",
+   "term": {
+    "word": "memorized",
+    "meaning": "stored exact patterns from training data"
+   },
+   "tag": "Research",
+   "importance": 4
+  },
+  {
+   "id": "707d02247a",
+   "headline": "Share live coding agent sessions with one link",
+   "summary": "Remote for Aware Sessions lets you share a live coding agent session with a link.",
+   "brief": "Remote for Aware Sessions lets you share a live coding agent session with a link. You can show others your agent's work as it happens.",
+   "bullets": [],
+   "idea": "You could send a link to a teammate so they can watch your coding agent work live.",
+   "why": "An easy way to show agent work to others.",
+   "term": {
+    "word": "agent",
+    "meaning": "AI program that takes actions to finish a task"
    },
    "tag": "Tool",
    "importance": 6
   },
   {
-   "id": "aeadbd465e",
-   "headline": "Left on README shows coding agent costs",
-   "summary": "A tool that shows how you treat your coding agents, and what they cost.",
-   "brief": "Left on README is a new product listed on Product Hunt. It shows how you treat your coding agents and what they cost.",
+   "id": "01d212683d",
+   "headline": "GitHub Copilot can schedule recurring coding tasks in JetBrains",
+   "summary": "GitHub Copilot Automations lets you schedule recurring AI coding tasks in JetBrains IDEs.",
+   "brief": "GitHub Copilot Automations for JetBrains lets you schedule recurring AI coding tasks. The tasks run inside JetBrains IDEs, the code editors where you write software. You set the task once and it runs again on its schedule.",
    "bullets": [],
-   "idea": "You could check your own coding agent's spending before it gets expensive.",
-   "why": "Helps you spot wasted money when agents run many tasks.",
+   "idea": "You could schedule a daily AI check of your code for bugs or style issues.",
+   "why": "Saves time on repeat coding chores.",
+   "term": {
+    "word": "IDE",
+    "meaning": "software where you write and run code"
+   },
+   "tag": "Tool",
+   "importance": 6
+  },
+  {
+   "id": "c957084a6d",
+   "headline": "Writer shares a personal post on vibe coding",
+   "summary": "A dev.to writer shares a personal post called Vibe Coding, Where Are You? It is the writer's last post of 2026.",
+   "brief": "This is the writer's last post of 2026. It is also the writer's first post for The Startup Café.",
+   "bullets": [],
+   "idea": "You could try vibe coding a small tool and note where the AI gets things wrong.",
+   "why": "Skip unless curious.",
+   "term": {
+    "word": "vibe coding",
+    "meaning": "building software by describing ideas to an AI"
+   },
+   "tag": "Tool",
+   "importance": 3
+  },
+  {
+   "id": "6314c0cc0c",
+   "headline": "Ideogram Canvas builds reusable AI workflows for media",
+   "summary": "Ideogram Canvas lets you build reusable AI workflows for images, video and 3D.",
+   "brief": "Ideogram Canvas lets you build reusable AI workflows. The workflows cover image, video and 3D work.",
+   "bullets": [],
+   "idea": "You could save your image-to-video steps as one workflow you reuse.",
+   "why": "Reusable steps can speed up media projects.",
    "term": null,
+   "tag": "Tool",
+   "importance": 6
+  },
+  {
+   "id": "073bf38c55",
+   "headline": "Pixel art toolkit adds live lighting and weather",
+   "summary": "wet-pixels is an AI agent skill and Python toolkit for game engines. It adds real-time 3D lighting and weather in Godot.",
+   "brief": "The wet-pixels project on GitHub calls pixel art solved and adds dynamic lighting to it. It is an AI agent skill and a Python toolkit that works with any game engine. It brings real-time 3D lighting and weather to Godot, a game engine. It is a practical example of AI tools helping with game visuals.",
+   "bullets": [
+    "Adds dynamic lighting to pixel art",
+    "Works with any game engine",
+    "Shows real-time 3D weather in Godot"
+   ],
+   "idea": null,
+   "why": "Shows how AI agents can help with game art tools.",
+   "term": {
+    "word": "toolkit",
+    "meaning": "set of tools that work together"
+   },
+   "tag": "Open source",
+   "importance": 6
+  },
+  {
+   "id": "838dd5a35c",
+   "headline": "Freebotter gives free chatbots features people pay for",
+   "summary": "A new GitHub release called Freebotter adds terminal, screenshare, uploads and memory to free chatbots. It builds on PCP.",
+   "brief": "Freebotter is a new release on GitHub from the piratecontextprotocol project. It gives free chatbots features such as Terminal, Screenshare, unlimited uploads and Memory. It is based on PCP, whose idea is that a link is all you need to connect an LLM to anything you control.",
+   "bullets": [
+    "Adds Terminal and Screenshare features",
+    "Offers unlimited uploads and Memory",
+    "Built on PCP, a link-based approach"
+   ],
+   "idea": null,
+   "why": "Shows how one link can connect an LLM to tools.",
+   "term": {
+    "word": "LLM",
+    "meaning": "large language model, the AI behind chatbots"
+   },
    "tag": "Tool",
    "importance": 5
   },
   {
-   "id": "daff264019",
-   "headline": "CPM-o Desktop lets you talk to agents mid-task",
-   "summary": "A desktop app that lets you talk to your AI agent while it works.",
-   "brief": "CPM-o Desktop is a new product listed on Product Hunt. It lets you talk to your AI agent while the agent is working.",
+   "id": "c56f677211",
+   "headline": "Early alpha agent OS says: be careful",
+   "summary": "pingdotgg/t3os is an operating system for agents in early alpha. The project itself calls it pretty sloppy.",
+   "brief": "pingdotgg/t3os describes itself as an OS for your agents. It is in early alpha, a very first test version. The project itself calls it pretty sloppy and tells people to be careful.",
    "bullets": [],
-   "idea": "You could ask your agent for progress or change course during a long job.",
-   "why": "Shows a way to steer agents while they run, not only at the start.",
-   "term": null,
+   "idea": null,
+   "why": "Skip unless you enjoy testing unfinished tools.",
+   "term": {
+    "word": "alpha",
+    "meaning": "very early test version, often unstable"
+   },
    "tag": "Tool",
+   "importance": 3
+  },
+  {
+   "id": "7a460b4f74",
+   "headline": "Superdesk shows stock tokens and 22 market radars",
+   "summary": "Superdesk shows tokenized stocks beside real share prices. It has 22 market radars and an MCP server.",
+   "brief": "The superdesk-one/superdesk project on GitHub shows tokenized stocks next to the real share price. It also has 22 market radars for crypto and stocks. It runs in the browser. It includes an MCP server, so AI agents can connect to it.",
+   "bullets": [
+    "Shows tokenized stocks beside real share prices",
+    "Includes 22 market radars for crypto and stocks",
+    "Runs in the browser with an MCP server"
+   ],
+   "idea": null,
+   "why": "Mostly finance, so skip unless you build AI agents with MCP.",
+   "term": {
+    "word": "tokenized",
+    "meaning": "stock represented as a digital token"
+   },
+   "tag": "Business",
+   "importance": 3
+  },
+  {
+   "id": "fd14e5b0bd",
+   "headline": "Open-source video template tool for coding agents",
+   "summary": "opentv is an open-source Higgsfield and LibTV alternative with 200+ video templates. It is built for 20+ coding agents.",
+   "brief": "nexu-io/opentv is an open-source alternative to Higgsfield and LibTV. It has over 200 short drama and motion comic templates, and each can be remixed with one click. The project says it is built for 20+ coding agents, including Claude Code, Codex and DeepSeek. It also claims $0 local models and models at one-tenth the cost.",
+   "bullets": [
+    "200+ short drama and motion comic templates",
+    "Works with 20+ coding agents",
+    "Claims $0 local and one-tenth-cost models"
+   ],
+   "idea": null,
+   "why": "Shows coding agents can drive video creation tools.",
+   "term": {
+    "word": "alternative",
+    "meaning": "another product that does a similar job"
+   },
+   "tag": "Open source",
    "importance": 5
+  },
+  {
+   "id": "ad5490fa8d",
+   "headline": "Pretraining knowledge base lists 354 specs",
+   "summary": "pretrain-index is a Markdown knowledge base with 354 specs and 1,450 edges. It has a REST API and MCP.",
+   "brief": "Sudhendra/pretrain-index is a Markdown-first knowledge base for pre-training. It is a lite-graph with 354 specs and 1,450 edges, which are links between items. It covers 24 frontier lab fleets and lists 1,104 live-verified sources. You can reach it through a REST and Scalar API or an MCP server.",
+   "bullets": [
+    "354 specs and 1,450 edges",
+    "24 frontier lab fleets covered",
+    "1,104 live-verified sources listed"
+   ],
+   "idea": null,
+   "why": "A handy list of sources if you follow pre-training research.",
+   "term": {
+    "word": "edges",
+    "meaning": "links between items in a graph"
+   },
+   "tag": "Open source",
+   "importance": 5
+  },
+  {
+   "id": "2b56bbb76b",
+   "headline": "Rust engine runs a 95B model in 23 GiB",
+   "summary": "inferrax is an independent Rust and Metal engine that runs LLMs on Apple Silicon. It says it runs 95B MoE models in about 23 GiB of RAM.",
+   "brief": "erfanzar's inferrax is an independent engine for running and serving LLMs (large language models). It is written in Rust and uses Metal 4.1 for Apple Silicon chips. The project says it runs 95B MoE (mixture-of-experts) models in about 23 GiB of RAM. If true, very large models could run in much less memory.",
+   "bullets": [
+    "Written in Rust with Metal 4.1",
+    "Built for Apple Silicon",
+    "Claims 95B MoE models in about 23 GiB RAM"
+   ],
+   "idea": null,
+   "why": "Shows big models may fit on a Mac with less memory.",
+   "term": {
+    "word": "MoE",
+    "meaning": "mixture of experts; only some parts run per token"
+   },
+   "tag": "Open source",
+   "importance": 8
   }
  ],
  "bites": [
   {
    "type": "guess",
-   "hook": "Why divide attention scores by the square root of d_k?",
+   "hook": "In LoRA, what does the alpha setting actually scale?",
    "options": [
-    "To keep dot products from growing too large before softmax",
-    "To make softmax outputs sum to two",
-    "To remove the need for a value matrix",
-    "To speed up GPU matrix multiplies"
+    "The learning rate schedule",
+    "The size of the low-rank update, via alpha divided by r",
+    "The number of attention heads",
+    "The vocabulary size"
    ],
-   "answer": 0,
-   "body": "To keep dot products from growing too large before softmax. Large dot products push softmax into regions with tiny gradients, so training slows.",
+   "answer": 1,
+   "body": "The low-rank update is multiplied by alpha divided by r. That factor sets how strongly the adapter changes the base weights, so alpha and r must be read together.",
+   "ref": {
+    "label": "LoRA paper"
+   }
+  },
+  {
+   "type": "guess",
+   "hook": "What does speculative decoding use its small draft model for?",
+   "options": [
+    "It replaces the large model during serving",
+    "It proposes tokens that the large model verifies in parallel",
+    "It trains the large model with fewer labels",
+    "It compresses the KV cache"
+   ],
+   "answer": 1,
+   "body": "The draft model guesses several tokens ahead. The large model checks them in one parallel pass and keeps the ones it agrees with, so the output matches what the large model would produce.",
+   "ref": {
+    "label": "Fast Inference from Transformers via Speculative Decoding"
+   }
+  },
+  {
+   "type": "myth",
+   "hook": "High GPU utilization always means your LLM serving is fast.",
+   "isMyth": true,
+   "body": "Myth. A GPU can show high utilization while it waits on memory bandwidth. Token-by-token decoding moves large weights for each step, so throughput can stall even when the GPU looks busy.",
+   "ref": {
+    "label": "Roofline model"
+   }
+  },
+  {
+   "type": "myth",
+   "hook": "Calling model.eval() in PyTorch turns dropout off.",
+   "isMyth": false,
+   "body": "True, this is not a myth. eval() switches dropout off and makes batch norm use running statistics. torch.no_grad() is a separate setting that only stops gradient tracking.",
+   "ref": {
+    "label": "PyTorch nn.Module docs"
+   }
+  },
+  {
+   "type": "fact",
+   "hook": "The Transformer architecture was introduced in this year.",
+   "big": "2017",
+   "body": "Vaswani and colleagues introduced the Transformer in 'Attention Is All You Need' (2017). It replaced recurrence with self-attention, and that design now underlies most large language models.",
    "ref": {
     "label": "Attention Is All You Need"
    }
   },
   {
-   "type": "myth",
-   "hook": "A mixture-of-experts model runs all its parameters on every token.",
-   "isMyth": true,
-   "body": "Myth. A router sends each token to only a few experts, so only part of the model runs per token. Total parameters stay large, but compute per token stays lower.",
-   "ref": {
-    "label": "Outrageously Large Neural Networks (Shazeer et al., 2017)"
-   }
-  },
-  {
    "type": "fact",
-   "hook": "A single FP32 number takes this many bytes of memory.",
-   "big": "4",
-   "body": "Four bytes. FP32 uses 32 bits, and 8 bits make one byte. FP16 and BF16 use 16 bits, so they take half the memory.",
+   "hook": "On NVIDIA GPUs, a warp runs this many threads together.",
+   "big": "32",
+   "body": "A warp is a group of 32 threads on NVIDIA GPUs. The threads in a warp run the same instruction together, so divergent branches can slow the whole group down.",
    "ref": {
-    "label": "IEEE 754 floating-point standard"
+    "label": "CUDA C++ Programming Guide"
    }
   },
   {
    "type": "how",
-   "hook": "How does retrieval-augmented generation answer from your own documents?",
+   "hook": "How does PagedAttention keep LLM serving memory from fragmenting?",
    "steps": [
-    "Embed the question and search a vector index",
-    "Put the top matching chunks into the prompt",
-    "The LLM writes an answer grounded in those chunks"
+    "Split each KV cache into fixed-size blocks.",
+    "Map logical blocks to physical GPU blocks.",
+    "Allocate new blocks only as tokens arrive."
    ],
-   "body": "The system finds relevant text first, then the model writes from it. This lets answers use your documents without retraining the model.",
+   "body": "Blocks do not need to sit in one contiguous range, so memory is not wasted on large empty gaps. This lets a server fit more requests into the same GPU memory.",
    "ref": {
-    "label": "Retrieval-Augmented Generation paper (Lewis et al., 2020)"
-   }
-  },
-  {
-   "type": "guess",
-   "hook": "Backpropagation relies on which calculus rule for gradients?",
-   "options": [
-    "The chain rule",
-    "The product of two matrices",
-    "L'Hopital's rule",
-    "Integration by parts"
-   ],
-   "answer": 0,
-   "body": "The chain rule. It multiplies local derivatives along the path from loss back to each weight, giving each weight's gradient.",
-   "ref": {
-    "label": "Learning representations by back-propagating errors (1986)"
-   }
-  },
-  {
-   "type": "guess",
-   "hook": "Which vector index clusters vectors and searches only a few clusters?",
-   "options": [
-    "Inverted file (IVF) index",
-    "Flat exact index",
-    "Bloom filter",
-    "Suffix array"
-   ],
-   "answer": 0,
-   "body": "Inverted file (IVF) index. It groups vectors into clusters, then scans only the nearest few clusters at query time. This trades a little recall for much faster search.",
-   "ref": {
-    "label": "FAISS library"
-   }
-  },
-  {
-   "type": "myth",
-   "hook": "Higher-dimensional embeddings always retrieve better documents.",
-   "isMyth": true,
-   "body": "Myth. Higher dimensions can capture more detail, but they cost more memory and compute. Retrieval quality also depends on the model and the data.",
-   "ref": {
-    "label": "Sentence-BERT"
-   }
-  },
-  {
-   "type": "myth",
-   "hook": "LayerNorm and BatchNorm normalize over the same axis.",
-   "isMyth": true,
-   "body": "Myth. LayerNorm normalizes across features within one example. BatchNorm normalizes each feature across the batch, so their statistics differ.",
-   "ref": {
-    "label": "Layer Normalization paper"
-   }
-  },
-  {
-   "type": "guess",
-   "hook": "Which 1997 match showed a computer beating a reigning world chess champion?",
-   "options": [
-    "Deep Blue versus Garry Kasparov",
-    "AlphaGo versus Lee Sedol",
-    "Watson on Jeopardy",
-    "Eliza in a chat test"
-   ],
-   "answer": 0,
-   "body": "Deep Blue versus Garry Kasparov. Deep Blue beat Kasparov in a 1997 match using very fast search and hand-built chess knowledge, not learning from data.",
-   "ref": {
-    "label": "Deep Blue (IBM)"
+    "label": "Efficient Memory Management for LLM Serving with PagedAttention"
    }
   },
   {
    "type": "how",
-   "hook": "How does byte pair encoding build its token vocabulary?",
+   "hook": "How does a mixture-of-experts router choose experts for each token?",
    "steps": [
-    "Start with single characters or bytes",
-    "Merge the most frequent adjacent pair",
-    "Repeat until the vocabulary reaches target size"
+    "A gate network scores every expert for the token.",
+    "The top few experts are selected.",
+    "Their outputs are weighted and summed."
    ],
-   "body": "It starts small and grows the vocabulary by merging common pairs. The result gives common words one token and splits rare words into pieces.",
+   "body": "The gate gives each expert a score for the token. Only the top few experts run, which keeps compute low even when the total parameter count is huge.",
    "ref": {
-    "label": "Neural Machine Translation of Rare Words with Subword Units"
+    "label": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer"
+   }
+  },
+  {
+   "type": "guess",
+   "hook": "In Model Context Protocol, which side actually implements the tools?",
+   "options": [
+    "The client",
+    "The MCP server",
+    "The language model weights",
+    "The web browser"
+   ],
+   "answer": 1,
+   "body": "The MCP server implements tools, resources and prompts, then exposes them. The client, usually an AI app, discovers and calls them over the protocol.",
+   "ref": {
+    "label": "Model Context Protocol specification"
+   }
+  },
+  {
+   "type": "myth",
+   "hook": "An overfit model always shows high training loss.",
+   "isMyth": true,
+   "body": "Myth. Overfitting means training loss is low while validation loss rises. High training loss usually points to underfitting, which is a different problem.",
+   "ref": {
+    "label": "Bias-variance tradeoff"
    }
   }
  ],
- "date": "2026-12-30"
+ "date": "2026-12-31"
 }

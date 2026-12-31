@@ -1,14 +1,4 @@
 [
-"Which method picks retrieved chunks that are relevant yet mutually diverse?",
-"FlashAttention gives exact attention, not an approximation. Why is it faster?",
-"Setting temperature to 0 makes LLM output fully reproducible.",
-"Compute-optimal training needs far more data than many large models used.",
-"Mixed-precision training uses 16-bit math yet keeps model accuracy.",
-"A B-tree index is the standard way to find nearest vectors.",
-"Which metric scores ranked retrieval and rewards hits at rank 1?",
-"Which 1986 paper helped popularize backpropagation for multilayer networks?",
-"Diffusion models start from something that looks like pure static.",
-"More CPU cores train neural networks as fast as a GPU.",
 "Why does dropout help models generalize better?",
 "Adam keeps running averages of which two quantities for each weight?",
 "Self-attention cost grows linearly with sequence length, so long inputs stay cheap.",
@@ -298,5 +288,15 @@
 "Higher-dimensional embeddings always retrieve better documents.",
 "LayerNorm and BatchNorm normalize over the same axis.",
 "Which 1997 match showed a computer beating a reigning world chess champion?",
-"How does byte pair encoding build its token vocabulary?"
+"How does byte pair encoding build its token vocabulary?",
+"In LoRA, what does the alpha setting actually scale?",
+"What does speculative decoding use its small draft model for?",
+"High GPU utilization always means your LLM serving is fast.",
+"Calling model.eval() in PyTorch turns dropout off.",
+"The Transformer architecture was introduced in this year.",
+"On NVIDIA GPUs, a warp runs this many threads together.",
+"How does PagedAttention keep LLM serving memory from fragmenting?",
+"How does a mixture-of-experts router choose experts for each token?",
+"In Model Context Protocol, which side actually implements the tools?",
+"An overfit model always shows high training loss."
 ]
