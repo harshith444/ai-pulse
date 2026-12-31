@@ -1,14 +1,4 @@
 [
-"Why does dropout help models generalize better?",
-"Adam keeps running averages of which two quantities for each weight?",
-"Self-attention cost grows linearly with sequence length, so long inputs stay cheap.",
-"The original Transformer base model used how many attention heads?",
-"How does gradient clipping stop exploding gradients?",
-"Which normalization layer is widely used in modern LLMs instead of LayerNorm?",
-"Accuracy is a good metric when one class is very rare.",
-"What does pass@k measure in code generation evaluations?",
-"How does beam search pick one output from many candidates?",
-"The sigmoid's largest possible derivative is a value that slows deep training.",
 "Which parallelism places different layers of one model on different GPUs?",
 "What does continuous batching let an LLM server do?",
 "In knowledge distillation, what does the student learn from?",
@@ -298,5 +288,15 @@
 "How does PagedAttention keep LLM serving memory from fragmenting?",
 "How does a mixture-of-experts router choose experts for each token?",
 "In Model Context Protocol, which side actually implements the tools?",
-"An overfit model always shows high training loss."
+"An overfit model always shows high training loss.",
+"Gradient checkpointing saves memory. What does it cost?",
+"Residual connections exist mainly to add more parameters.",
+"A deep CNN dominated ImageNet in this year.",
+"How does a Transformer block keep deep stacks trainable?",
+"Which latency metric measures wait before the first output token?",
+"The LLM itself executes the function it calls.",
+"Which trick softens one-hot targets to reduce overconfidence?",
+"A fair coin flip carries this many bits of entropy.",
+"How does nucleus sampling choose the next token?",
+"Xavier initialization sets weight variance based on which sizes?"
 ]
