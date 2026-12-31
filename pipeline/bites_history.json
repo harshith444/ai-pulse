@@ -1,14 +1,4 @@
 [
-"What does NVLink mainly give you in a multi-GPU server?",
-"Which index builds layered proximity graphs for fast approximate nearest-neighbor search?",
-"How does a ReAct-style agent alternate reasoning with tool use?",
-"A higher score on a public leaderboard means the model will work best for my product.",
-"A chess computer defeated the reigning world champion in a full match in what year?",
-"Is the prefill phase of LLM inference usually compute-bound or memory-bound?",
-"Adding more GPUs always makes a single request return its answer faster.",
-"Why does nearest-neighbor search degrade in very high-dimensional spaces?",
-"How does contrastive training teach an embedding model to place matching pairs close?",
-"What perplexity value would mean a language model predicts every next token perfectly?",
 "Bigger embedding dimensions always give better retrieval quality.",
 "Why do LLM training runs usually start with a very low learning rate?",
 "A smaller learning rate always makes training more stable.",
@@ -298,5 +288,15 @@
 "Greedy decoding always gives the single best answer.",
 "How does PPO keep each RLHF policy update from moving too far?",
 "Compute-optimal LLM training suggested roughly this many tokens per parameter.",
-"Which fast memory do threads in one CUDA block share?"
+"Which fast memory do threads in one CUDA block share?",
+"Why do gradients in very deep networks often shrink toward zero?",
+"One token always equals one English word.",
+"GPT-2's byte-level BPE tokenizer has this many tokens in its vocabulary.",
+"How does one attention head compute its output?",
+"When fine-tuning with LoRA, which weights stay frozen?",
+"A bigger context window makes retrieval unnecessary.",
+"BERT-base stacks this many Transformer encoder layers.",
+"Why does stable softmax subtract the maximum logit first?",
+"How does raw text become numbers a model reads?",
+"In weight tying, which two matrices share one set of parameters?"
 ]
