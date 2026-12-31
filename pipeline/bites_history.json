@@ -1,14 +1,4 @@
 [
-"Which parallelism places different layers of one model on different GPUs?",
-"What does continuous batching let an LLM server do?",
-"In knowledge distillation, what does the student learn from?",
-"Adam with an L2 penalty is the same as AdamW.",
-"Cross-entropy and log loss are two different loss functions.",
-"Float16's largest finite value is surprisingly small.",
-"The perceptron, an early neural model, dates to which year?",
-"How does the reparameterization trick let gradients flow through sampling?",
-"How does gradient accumulation mimic a bigger batch?",
-"What is the job of a causal mask in decoder self-attention?",
 "What does NVLink mainly give you in a multi-GPU server?",
 "Which index builds layered proximity graphs for fast approximate nearest-neighbor search?",
 "How does a ReAct-style agent alternate reasoning with tool use?",
@@ -298,5 +288,15 @@
 "Which trick softens one-hot targets to reduce overconfidence?",
 "A fair coin flip carries this many bits of entropy.",
 "How does nucleus sampling choose the next token?",
-"Xavier initialization sets weight variance based on which sizes?"
+"Xavier initialization sets weight variance based on which sizes?",
+"Which activation does SwiGLU-style feed-forward layers use as their gate?",
+"Larger batch sizes always converge to better final accuracy.",
+"bfloat16 has the same exponent bits as FP32, but fewer fraction bits.",
+"How do you merge a trained LoRA adapter into its base model?",
+"Which metric averages the reciprocal rank of the first correct result?",
+"What does an auxiliary load-balancing loss in a mixture-of-experts model prevent?",
+"Greedy decoding always gives the single best answer.",
+"How does PPO keep each RLHF policy update from moving too far?",
+"Compute-optimal LLM training suggested roughly this many tokens per parameter.",
+"Which fast memory do threads in one CUDA block share?"
 ]
